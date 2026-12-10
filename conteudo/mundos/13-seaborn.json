@@ -1,0 +1,369 @@
+{
+ "cor": "#e76f51",
+ "corTexto": "#fff",
+ "titulo": {
+  "pt": "Seaborn",
+  "en": "Seaborn"
+ },
+ "descricao": {
+  "pt": "distribuições e mapas de calor",
+  "en": "distributions and heatmaps"
+ },
+ "artigo": "https://medium.com/@yucavalcante/seaborn-em-a%C3%A7%C3%A3o-elevando-a-visualiza%C3%A7%C3%A3o-de-dados-a-novas-alturas-com-python-11d69da27aec",
+ "licoes": [
+  {
+   "id": "u14a",
+   "titulo": {
+    "pt": "Distribuições",
+    "en": "Distributions"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "O Seaborn entende DataFrames: em vez de listas, você passa a tabela em data= e o nome das colunas em x= e y=. sns.set_theme() aplica um visual limpo a todos os gráficos. Os dados aqui são reais: a taxa de atraso de cada mês de Gol, LATAM e Azul, de 2024 a 2026 (ANAC).",
+      "en": "Seaborn understands DataFrames: instead of lists, you pass the table in data= and the column names in x= and y=. sns.set_theme() gives every chart a clean look. The data here is real: each month’s delay rate for Gol, LATAM and Azul, 2024 to 2026 (ANAC)."
+     },
+     "codigo": "import seaborn as sns\nimport matplotlib.pyplot as plt\nmensal = pd.read_json(\"https://yucavalcante.com/voos/dados/mensal.json\")\nsns.set_theme(style=\"whitegrid\")"
+    },
+    {
+     "titulo": {
+      "pt": "Histograma",
+      "en": "Histogram"
+     },
+     "texto": {
+      "pt": "Um histograma mostra a distribuição: em quantos meses o atraso ficou em cada faixa. hue= separa as cores por empresa. Barras mais à direita são meses piores.",
+      "en": "A histogram shows the distribution: in how many months the delay fell in each range. hue= splits the colours by airline. Bars further right are worse months."
+     },
+     "codigo": "sns.histplot(data=d, x=\"atraso_pct\", hue=\"empresa\")\nplt.title(\"Distribuição da taxa de atraso mensal (%)\")\nplt.show()",
+     "grafico": "hist"
+    },
+    {
+     "titulo": {
+      "pt": "Boxplot",
+      "en": "Boxplot"
+     },
+     "texto": {
+      "pt": "O boxplot resume a distribuição numa caixa. A linha grossa do meio é a mediana. A caixa vai do 1º ao 3º quartil: metade dos meses está ali dentro. As hastes mostram o resto, e as bolinhas são meses fora do padrão. Assim dá para comparar as empresas lado a lado.",
+      "en": "The boxplot sums up the distribution in a box. The thick middle line is the median. The box runs from the 1st to the 3rd quartile: half of the months are inside it. The whiskers show the rest, and the circles are unusual months. That lets you compare airlines side by side."
+     },
+     "codigo": "sns.boxplot(data=d, x=\"empresa\", y=\"atraso_pct\")\nplt.show()",
+     "grafico": "box"
+    },
+    {
+     "texto": {
+      "pt": "Atenção a tutoriais antigos: sns.distplot foi descontinuado. Use sns.histplot (com kde=True, se quiser a curva suavizada) ou sns.kdeplot. E sns.violinplot mostra a forma inteira da distribuição, não só os quartis.",
+      "en": "Watch out for old tutorials: sns.distplot is deprecated. Use sns.histplot (with kde=True for the smooth curve) or sns.kdeplot. And sns.violinplot shows the whole shape of the distribution, not just the quartiles."
+     },
+     "codigo": "sns.histplot(data=d, x=\"atraso_pct\", kde=True)\nsns.violinplot(data=d, x=\"empresa\", y=\"atraso_pct\")"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u14a.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "No Seaborn, onde você passa a tabela?",
+      "en": "In Seaborn, where do you pass the table?"
+     },
+     "opcoes": [
+      "data=df",
+      "table=df",
+      "df=data",
+      "plt(df)"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "data= recebe o DataFrame; x= e y= recebem os nomes das colunas.",
+      "en": "data= takes the DataFrame; x= and y= take column names."
+     }
+    },
+    {
+     "id": "u14a.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O que hue=\"empresa\" faz?",
+      "en": "What does hue=\"empresa\" do?"
+     },
+     "opcoes": [
+      {
+       "pt": "Separa cada empresa por cor",
+       "en": "Colours each airline separately"
+      },
+      {
+       "pt": "Ordena as empresas",
+       "en": "Sorts the airlines"
+      },
+      {
+       "pt": "Apaga a coluna",
+       "en": "Deletes the column"
+      },
+      {
+       "pt": "Muda o título",
+       "en": "Changes the title"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "hue é tom de cor em inglês.",
+      "en": "hue means colour tone."
+     }
+    },
+    {
+     "id": "u14a.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "No boxplot, a linha grossa dentro da caixa é…",
+      "en": "In a boxplot, the thick line inside the box is…"
+     },
+     "opcoes": [
+      {
+       "pt": "A mediana",
+       "en": "The median"
+      },
+      {
+       "pt": "O máximo",
+       "en": "The maximum"
+      },
+      {
+       "pt": "A soma",
+       "en": "The sum"
+      },
+      {
+       "pt": "O primeiro mês",
+       "en": "The first month"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Metade dos valores fica abaixo dela e metade acima.",
+      "en": "Half the values are below it and half above."
+     }
+    },
+    {
+     "id": "u14a.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Pelo boxplot, qual empresa teve a mediana de atraso mais alta?",
+      "en": "From the boxplot, which airline had the highest median delay?"
+     },
+     "opcoes": [
+      "LATAM",
+      "Gol",
+      "Azul",
+      {
+       "pt": "Empataram",
+       "en": "A tie"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "A linha do meio da LATAM está mais alta, perto de 17%.",
+      "en": "LATAM’s middle line is highest, near 17%."
+     }
+    },
+    {
+     "id": "u14a.5",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "sns.distplot está descontinuado. O que usar?",
+      "en": "sns.distplot is deprecated. What do you use?"
+     },
+     "opcoes": [
+      "sns.histplot",
+      "sns.oldplot",
+      "plt.distplot",
+      "sns.dist"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "histplot, com kde=True se quiser a curva.",
+      "en": "histplot, with kde=True for the curve."
+     }
+    }
+   ]
+  },
+  {
+   "id": "u14b",
+   "titulo": {
+    "pt": "Mapa de calor",
+    "en": "Heatmap"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Um mapa de calor pinta cada célula de uma tabela conforme o valor: quanto mais escuro, maior. Primeiro monte a tabela com pivot_table: empresas nas linhas, meses do ano nas colunas e o atraso médio nas células.",
+      "en": "A heatmap paints each cell of a table by its value: the darker, the higher. First build the table with pivot_table: airlines in rows, months of the year in columns and the average delay in the cells."
+     },
+     "codigo": "d[\"mes_do_ano\"] = d[\"mes\"].str[5:7]\ntabela = d.pivot_table(index=\"empresa\", columns=\"mes_do_ano\", values=\"atraso_pct\")"
+    },
+    {
+     "texto": {
+      "pt": "Depois, sns.heatmap desenha a tabela. annot=True escreve o número em cada célula, fmt=\".0f\" mostra sem casas decimais e cmap=\"Reds\" usa a escala de vermelhos.",
+      "en": "Then sns.heatmap draws the table. annot=True writes the number in each cell, fmt=\".0f\" shows it with no decimals and cmap=\"Reds\" uses the red scale."
+     },
+     "codigo": "plt.figure(figsize=(11, 2.8))\nsns.heatmap(tabela, annot=True, fmt=\".0f\", cmap=\"Reds\")\nplt.title(\"Atraso médio por mês do ano (%)\")\nplt.show()",
+     "grafico": "calor"
+    },
+    {
+     "titulo": {
+      "pt": "Lendo o mapa",
+      "en": "Reading the map"
+     },
+     "texto": {
+      "pt": "Dezembro é o pior mês para as três empresas: férias e fim de ano lotam os aeroportos. Entre março e agosto o atraso costuma ser menor. A LATAM fica mais escura que a Gol em todos os meses.",
+      "en": "December is the worst month for all three airlines: holidays and year-end fill the airports. Between March and August delays tend to be lower. LATAM is darker than Gol in every month."
+     },
+     "grafico": "calor"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u14b.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O que annot=True faz no heatmap?",
+      "en": "What does annot=True do in a heatmap?"
+     },
+     "opcoes": [
+      {
+       "pt": "Escreve o valor em cada célula",
+       "en": "Writes the value in each cell"
+      },
+      {
+       "pt": "Adiciona um título",
+       "en": "Adds a title"
+      },
+      {
+       "pt": "Muda a cor",
+       "en": "Changes the colour"
+      },
+      {
+       "pt": "Ordena as linhas",
+       "en": "Sorts the rows"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "annot vem de annotate, anotar.",
+      "en": "annot comes from annotate."
+     }
+    },
+    {
+     "id": "u14b.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Pelo mapa de calor, qual é o pior mês para atrasos?",
+      "en": "From the heatmap, which month has the most delays?"
+     },
+     "opcoes": [
+      {
+       "pt": "Dezembro",
+       "en": "December"
+      },
+      {
+       "pt": "Março",
+       "en": "March"
+      },
+      {
+       "pt": "Julho",
+       "en": "July"
+      },
+      {
+       "pt": "Maio",
+       "en": "May"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "A coluna 12 é a mais escura para as três.",
+      "en": "Column 12 is the darkest for all three."
+     }
+    },
+    {
+     "id": "u14b.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Antes do heatmap, como montar a tabela empresas × meses?",
+      "en": "Before the heatmap, how do you build the airlines × months table?"
+     },
+     "opcoes": [
+      "pivot_table",
+      "concat",
+      "head",
+      "nlargest"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "pivot_table põe empresas nas linhas e meses nas colunas.",
+      "en": "pivot_table puts airlines in rows and months in columns."
+     }
+    },
+    {
+     "id": "u14b.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "cmap=\"Reds\" define…",
+      "en": "cmap=\"Reds\" sets…"
+     },
+     "opcoes": [
+      {
+       "pt": "A escala de cores",
+       "en": "The colour scale"
+      },
+      {
+       "pt": "O tamanho",
+       "en": "The size"
+      },
+      {
+       "pt": "A fonte",
+       "en": "The font"
+      },
+      {
+       "pt": "O formato do número",
+       "en": "The number format"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "cmap é colormap: o mapa de cores.",
+      "en": "cmap is the colormap."
+     }
+    },
+    {
+     "id": "u14b.5",
+     "tipo": "lacuna",
+     "pergunta": {
+      "pt": "Complete para desenhar um boxplot por empresa",
+      "en": "Fill in to draw a boxplot per airline"
+     },
+     "codigo": "sns.___(data=df, x=\"empresa\", y=\"atraso\")",
+     "lacunas": [
+      "boxplot"
+     ],
+     "extras": [
+      "heatmap",
+      "pie"
+     ],
+     "explicacao": {
+      "pt": "sns.boxplot recebe a tabela e as colunas de cada eixo.",
+      "en": "sns.boxplot takes the table and the column for each axis."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "d13",
+  "titulo": {
+   "pt": "A linha do meio do boxplot",
+   "en": "The boxplot’s middle line"
+  },
+  "enunciado": {
+   "pt": "A linha grossa do boxplot é a mediana. Calcule a mediana de atraso de cada empresa com np.median e mostre no formato: Gol: 12.0",
+   "en": "The boxplot’s thick line is the median. Compute each airline’s median delay with np.median and print in the format: Gol: 12.0"
+  },
+  "inicial": "import numpy as np\natrasos = {\n    \"Gol\": [12, 10, 14, 22, 11],\n    \"LATAM\": [18, 16, 17, 26, 15],\n    \"Azul\": [15, 14, 13, 26, 16],\n}\n",
+  "solucao": "import numpy as np\natrasos = {\n    \"Gol\": [12, 10, 14, 22, 11],\n    \"LATAM\": [18, 16, 17, 26, 15],\n    \"Azul\": [15, 14, 13, 26, 16],\n}\nfor empresa, valores in atrasos.items():\n    print(f\"{empresa}: {np.median(valores)}\")",
+  "saida": "Gol: 12.0\nLATAM: 17.0\nAzul: 15.0"
+ }
+}

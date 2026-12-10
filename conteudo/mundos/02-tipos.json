@@ -1,0 +1,284 @@
+{
+ "cor": "#ffc61a",
+ "corTexto": "#3d2c00",
+ "titulo": {
+  "pt": "Tipos",
+  "en": "Types"
+ },
+ "descricao": {
+  "pt": "int, float, str e bool",
+  "en": "int, float, str and bool"
+ },
+ "licoes": [
+  {
+   "id": "u2a",
+   "titulo": {
+    "pt": "int e float",
+    "en": "int and float"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Todo valor tem um tipo. int é número inteiro (7). float é número com casas decimais (7.5). Atenção: no Python o decimal usa ponto, não vírgula! A função type() conta o tipo.",
+      "en": "Every value has a type. int is a whole number (7). float has decimal places (7.5). Python uses a point for decimals, never a comma. The type() function tells you the type."
+     },
+     "codigo": "print(type(7))    # <class 'int'>\nprint(type(7.5))  # <class 'float'>"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u2a.1",
+     "tipo": "escolha",
+     "pergunta": "tp",
+     "codigo": "42",
+     "opcoes": [
+      "int",
+      "float",
+      "str",
+      "bool"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "42 é um número inteiro.",
+      "en": "42 is a whole number."
+     }
+    },
+    {
+     "id": "u2a.2",
+     "tipo": "escolha",
+     "pergunta": "tp",
+     "codigo": "3.14",
+     "opcoes": [
+      "float",
+      "int",
+      "str",
+      "bool"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Tem ponto decimal, então é float.",
+      "en": "It has a decimal point, so it is a float."
+     }
+    },
+    {
+     "id": "u2a.3",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "print(type(2.0))",
+     "opcoes": [
+      "<class 'float'>",
+      "<class 'int'>",
+      "2.0",
+      "float"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "2.0 tem ponto, então é float, mesmo valendo dois.",
+      "en": "2.0 has a point, so it is a float even though it equals two."
+     }
+    },
+    {
+     "id": "u2a.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Como escrever dois e meio em Python?",
+      "en": "How do you write two and a half in Python?"
+     },
+     "opcoes": [
+      "2.5",
+      "2,5",
+      "\"2.5\"",
+      "2_5"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Decimal usa ponto. \"2.5\" com aspas seria texto.",
+      "en": "Decimals use a point. \"2.5\" in quotes would be text."
+     }
+    },
+    {
+     "id": "u2a.5",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "print(7 / 2)",
+     "resposta": "3.5",
+     "explicacao": {
+      "pt": "A divisão com / sempre dá um float.",
+      "en": "Division with / always gives a float."
+     }
+    },
+    {
+     "id": "u2a.6",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "print(7 // 2)",
+     "opcoes": [
+      "3",
+      "3.5",
+      "4",
+      "1"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "// é a divisão inteira: descarta a parte decimal.",
+      "en": "// is floor division: it drops the decimal part."
+     }
+    }
+   ]
+  },
+  {
+   "id": "u2b",
+   "titulo": {
+    "pt": "str e bool",
+    "en": "str and bool"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "str é texto, sempre entre aspas: \"42\" é texto, não número. bool tem só dois valores, True e False, com a primeira letra maiúscula.",
+      "en": "str is text, always in quotes: \"42\" is text, not a number. bool has only two values, True and False, capitalized."
+     },
+     "codigo": "nome = \"Ana\"   # str\nativo = True   # bool"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u2b.1",
+     "tipo": "escolha",
+     "pergunta": "tp",
+     "codigo": "\"42\"",
+     "opcoes": [
+      "str",
+      "int",
+      "float",
+      "bool"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Com aspas, é texto.",
+      "en": "In quotes, it is text."
+     }
+    },
+    {
+     "id": "u2b.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual destes é um bool?",
+      "en": "Which of these is a bool?"
+     },
+     "opcoes": [
+      "True",
+      "\"True\"",
+      "true",
+      "1.0"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "True sem aspas e com T maiúsculo.",
+      "en": "True with no quotes and a capital T."
+     }
+    },
+    {
+     "id": "u2b.3",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "print(\"5\" + \"5\")",
+     "opcoes": [
+      "55",
+      "10",
+      "\"55\"",
+      {
+       "pt": "Dá erro",
+       "en": "Error"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Somar textos junta um no outro.",
+      "en": "Adding text joins the pieces."
+     }
+    },
+    {
+     "id": "u2b.4",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "print(int(\"5\") + 5)",
+     "resposta": "10",
+     "explicacao": {
+      "pt": "int() transforma o texto \"5\" no número 5.",
+      "en": "int() turns the text \"5\" into the number 5."
+     }
+    },
+    {
+     "id": "u2b.5",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "print(type(3 > 2))",
+     "opcoes": [
+      "<class 'bool'>",
+      "<class 'int'>",
+      "True",
+      "<class 'str'>"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Uma comparação sempre dá um bool.",
+      "en": "A comparison always gives a bool."
+     }
+    },
+    {
+     "id": "u2b.6",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "print(\"5\" + 5)",
+     "opcoes": [
+      {
+       "pt": "Dá erro (TypeError)",
+       "en": "Error (TypeError)"
+      },
+      "55",
+      "10",
+      "\"55\""
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Não dá para somar texto com número. Converta antes com int() ou str().",
+      "en": "You cannot add text and a number. Convert first with int() or str()."
+     }
+    },
+    {
+     "id": "u2b.7",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "idade = ___(\"30\")\nprint(idade + 1)",
+     "lacunas": [
+      "int"
+     ],
+     "extras": [
+      "str",
+      "bool"
+     ],
+     "saida": "31",
+     "explicacao": {
+      "pt": "int(\"30\") transforma o texto em número inteiro, e aí dá para somar.",
+      "en": "int(\"30\") turns the text into a whole number, so it can be added."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "d02",
+  "titulo": {
+   "pt": "Texto vira número",
+   "en": "Text becomes a number"
+  },
+  "enunciado": {
+   "pt": "Converta o texto \"3.5\" para float, multiplique por 2 e mostre o resultado. Na linha de baixo, mostre o tipo dele com type().",
+   "en": "Convert the text \"3.5\" to a float, multiply it by 2 and print the result. On the next line, print its type with type()."
+  },
+  "inicial": "texto = \"3.5\"\n",
+  "solucao": "texto = \"3.5\"\nx = float(texto) * 2\nprint(x)\nprint(type(x))",
+  "saida": "7.0\n<class 'float'>"
+ }
+}

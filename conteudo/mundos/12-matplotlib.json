@@ -1,0 +1,394 @@
+{
+ "cor": "#11829b",
+ "corTexto": "#fff",
+ "titulo": {
+  "pt": "Matplotlib",
+  "en": "Matplotlib"
+ },
+ "descricao": {
+  "pt": "gráficos peça por peça, com dados reais",
+  "en": "charts piece by piece, with real data"
+ },
+ "artigo": "https://medium.com/@yucavalcante/matplotlib-em-foco-a-arte-da-visualiza%C3%A7%C3%A3o-de-dados-com-python-a8020629a241",
+ "licoes": [
+  {
+   "id": "u11a",
+   "titulo": {
+    "pt": "Figura e eixos",
+    "en": "Figure and axes"
+   },
+   "cartoes": [
+    {
+     "titulo": {
+      "pt": "A anatomia de um gráfico",
+      "en": "Anatomy of a chart"
+     },
+     "texto": {
+      "pt": "Todo gráfico do Matplotlib tem duas peças. A figura (fig) é a tela inteira, como uma folha de papel. Os eixos (ax) são a área onde o desenho acontece, com a régua de x e de y. Uma figura pode ter vários eixos, um ao lado do outro.",
+      "en": "Every Matplotlib chart has two pieces. The figure (fig) is the whole canvas, like a sheet of paper. The axes (ax) are the area where the drawing happens, with the x and y rulers. One figure can hold several axes side by side."
+     },
+     "codigo": "import matplotlib.pyplot as plt\nfig, ax = plt.subplots()  # cria a figura e um par de eixos",
+     "grafico": "anatomia"
+    },
+    {
+     "titulo": {
+      "pt": "Desenhando a linha",
+      "en": "Drawing the line"
+     },
+     "texto": {
+      "pt": "Para desenhar uma linha, passe os valores de x e depois os de y para ax.plot. Cada chamada desenha uma linha nova no mesmo eixo. label dá o nome que vai aparecer na legenda.",
+      "en": "To draw a line, pass the x values and then the y values to ax.plot. Each call draws a new line on the same axes. label sets the name shown in the legend."
+     },
+     "codigo": "anual = comex.groupby(\"ano\")[[\"export\", \"import\"]].sum() / 1e9\nax.plot(anual.index, anual[\"export\"], label=\"exportação\")\nax.plot(anual.index, anual[\"import\"], label=\"importação\")"
+    },
+    {
+     "titulo": {
+      "pt": "Título, eixos e legenda",
+      "en": "Title, axes and legend"
+     },
+     "texto": {
+      "pt": "Depois vêm os ajustes que deixam o gráfico legível: título, nome de cada eixo e a legenda. plt.show() mostra o resultado. Este é o gráfico de verdade, com 29 anos de comércio exterior do Brasil.",
+      "en": "Then come the touches that make a chart readable: a title, a name for each axis and the legend. plt.show() displays the result. This is the real chart, with 29 years of Brazil’s foreign trade."
+     },
+     "codigo": "ax.set_title(\"Comércio exterior do Brasil (US$ bi por ano)\")\nax.set_xlabel(\"ano\")\nax.set_ylabel(\"US$ bilhões\")\nax.legend()\nplt.show()",
+     "grafico": "comex"
+    },
+    {
+     "titulo": {
+      "pt": "Lendo o gráfico",
+      "en": "Reading the chart"
+     },
+     "texto": {
+      "pt": "As duas linhas sobem juntas até 2011, caem em 2015 e 2016 e voltam a subir. Na maioria dos anos a linha azul (exportação) fica acima da laranja (importação): o Brasil vende mais do que compra. As exceções foram de 1997 a 2000 e os anos de 2013 e 2014.",
+      "en": "Both lines rise together until 2011, fall in 2015 and 2016 and climb again. In most years the blue line (exports) sits above the orange one (imports): Brazil sells more than it buys. The exceptions were 1997 to 2000, 2013 and 2014."
+     },
+     "grafico": "comex"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u11a.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "No Matplotlib, o que é o ax?",
+      "en": "In Matplotlib, what is ax?"
+     },
+     "opcoes": [
+      {
+       "pt": "A área do desenho, com os eixos x e y",
+       "en": "The drawing area, with the x and y axes"
+      },
+      {
+       "pt": "A tela inteira",
+       "en": "The whole canvas"
+      },
+      {
+       "pt": "O arquivo da imagem",
+       "en": "The image file"
+      },
+      {
+       "pt": "A legenda",
+       "en": "The legend"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "fig é a tela inteira; ax é onde o gráfico é desenhado.",
+      "en": "fig is the whole canvas; ax is where the chart is drawn."
+     }
+    },
+    {
+     "id": "u11a.2",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Crie a figura e os eixos",
+      "en": "Create the figure and the axes"
+     },
+     "blocos": [
+      "fig",
+      ",",
+      "ax",
+      "=",
+      "plt.subplots()"
+     ],
+     "extras": [
+      "plt.show()",
+      "=="
+     ],
+     "explicacao": {
+      "pt": "plt.subplots() devolve os dois de uma vez.",
+      "en": "plt.subplots() returns both at once."
+     }
+    },
+    {
+     "id": "u11a.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual linha desenha y = export ao longo de x = anos?",
+      "en": "Which line draws y = export along x = anos?"
+     },
+     "opcoes": [
+      "ax.plot(anos, export)",
+      "ax.plot(export, anos)",
+      "ax.line(export)",
+      "plt.title(anos)"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Primeiro x, depois y.",
+      "en": "x first, then y."
+     }
+    },
+    {
+     "id": "u11a.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Para a legenda funcionar, o que cada linha precisa?",
+      "en": "For the legend to work, what does each line need?"
+     },
+     "opcoes": [
+      "label=\"nome\"",
+      "color=\"red\"",
+      "plt.show()",
+      "ax.set_title()"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "ax.legend() usa o label de cada linha.",
+      "en": "ax.legend() uses each line’s label."
+     }
+    },
+    {
+     "id": "u11a.5",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Pelo gráfico, o Brasil exportou ou importou mais em 2024?",
+      "en": "From the chart, did Brazil export or import more in 2024?"
+     },
+     "opcoes": [
+      {
+       "pt": "Exportou mais",
+       "en": "Exported more"
+      },
+      {
+       "pt": "Importou mais",
+       "en": "Imported more"
+      },
+      {
+       "pt": "Foi igual",
+       "en": "The same"
+      },
+      {
+       "pt": "O gráfico não mostra",
+       "en": "The chart does not show"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Em 2024 a linha azul (US$ 337 bi) está acima da laranja (US$ 263 bi).",
+      "en": "In 2024 the blue line (US$ 337 bn) is above the orange one (US$ 263 bn)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "u11b",
+   "titulo": {
+    "pt": "Vários gráficos numa figura",
+    "en": "Several charts in one figure"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "plt.subplots(1, 2) cria uma figura com 1 linha e 2 colunas de eixos. Você recebe os dois eixos e desenha em cada um separadamente. figsize=(11, 4) define a largura e a altura, em polegadas.",
+      "en": "plt.subplots(1, 2) creates a figure with 1 row and 2 columns of axes. You get both axes and draw on each one separately. figsize=(11, 4) sets width and height, in inches."
+     },
+     "codigo": "fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4))"
+    },
+    {
+     "titulo": {
+      "pt": "Barras: o saldo",
+      "en": "Bars: the balance"
+     },
+     "texto": {
+      "pt": "No primeiro eixo, barras com o saldo comercial (exportação menos importação). Uma lista de cores pinta de verde os anos positivos e de vermelho os negativos.",
+      "en": "On the first axes, bars with the trade balance (exports minus imports). A list of colours paints positive years green and negative years red."
+     },
+     "codigo": "saldo = anual[\"export\"] - anual[\"import\"]\ncores = [\"#15803d\" if v >= 0 else \"#b91c1c\" for v in saldo]\na1.bar(anual.index, saldo, color=cores)\na1.set_title(\"Saldo comercial (US$ bi)\")",
+     "grafico": "saldo"
+    },
+    {
+     "titulo": {
+      "pt": "Dispersão: cada ponto é um ano",
+      "en": "Scatter: each dot is a year"
+     },
+     "texto": {
+      "pt": "No segundo, um gráfico de dispersão: a importação no eixo x e a exportação no y. c= pinta cada ponto conforme o ano e cmap escolhe a escala de cores (viridis vai do roxo ao amarelo). fig.tight_layout() acerta os espaços para nada se sobrepor.",
+      "en": "On the second, a scatter plot: imports on the x axis and exports on the y axis. c= colours each dot by year and cmap picks the colour scale (viridis goes from purple to yellow). fig.tight_layout() fixes spacing so nothing overlaps."
+     },
+     "codigo": "a2.scatter(anual[\"import\"], anual[\"export\"], c=anual.index, cmap=\"viridis\")\na2.set_xlabel(\"importação\")\na2.set_ylabel(\"exportação\")\nfig.tight_layout()\nplt.show()",
+     "grafico": "dispersao"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u11b.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O que plt.subplots(1, 2) cria?",
+      "en": "What does plt.subplots(1, 2) create?"
+     },
+     "opcoes": [
+      {
+       "pt": "1 linha e 2 colunas de gráficos",
+       "en": "1 row and 2 columns of charts"
+      },
+      {
+       "pt": "2 linhas e 1 coluna",
+       "en": "2 rows and 1 column"
+      },
+      {
+       "pt": "Um gráfico com 2 linhas",
+       "en": "One chart with 2 lines"
+      },
+      {
+       "pt": "Dois arquivos",
+       "en": "Two files"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Primeiro o número de linhas, depois o de colunas.",
+      "en": "Number of rows first, then columns."
+     }
+    },
+    {
+     "id": "u11b.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual função faz um gráfico de dispersão (pontos)?",
+      "en": "Which function makes a scatter plot (dots)?"
+     },
+     "opcoes": [
+      "ax.scatter(x, y)",
+      "ax.bar(x, y)",
+      "ax.plot(x)",
+      "ax.pie(x)"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "scatter quer dizer espalhar: um ponto por par (x, y).",
+      "en": "scatter: one dot per (x, y) pair."
+     }
+    },
+    {
+     "id": "u11b.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Pelo gráfico de barras, qual ano teve o saldo mais negativo?",
+      "en": "From the bar chart, which year had the most negative balance?"
+     },
+     "opcoes": [
+      "2014",
+      "1998",
+      "2023",
+      "2001"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "A barra vermelha mais funda é a de 2014, perto de -10 bilhões.",
+      "en": "The deepest red bar is 2014, close to -10 billion."
+     }
+    },
+    {
+     "id": "u11b.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Para que serve fig.tight_layout()?",
+      "en": "What is fig.tight_layout() for?"
+     },
+     "opcoes": [
+      {
+       "pt": "Acertar os espaços para nada se sobrepor",
+       "en": "Fix spacing so nothing overlaps"
+      },
+      {
+       "pt": "Apagar a figura",
+       "en": "Delete the figure"
+      },
+      {
+       "pt": "Mudar as cores",
+       "en": "Change colours"
+      },
+      {
+       "pt": "Salvar em PDF",
+       "en": "Save as PDF"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Sem ele, títulos e rótulos de um gráfico podem invadir o outro.",
+      "en": "Without it, titles and labels can spill onto the other chart."
+     }
+    },
+    {
+     "id": "u11b.5",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Pinte as barras com a lista cores",
+      "en": "Colour the bars with the cores list"
+     },
+     "blocos": [
+      "a1.bar(",
+      "anos",
+      ",",
+      "saldo",
+      ",",
+      "color=cores",
+      ")"
+     ],
+     "extras": [
+      "cmap=",
+      "plt.show()"
+     ],
+     "explicacao": {
+      "pt": "x, y e o parâmetro color.",
+      "en": "x, y and the color parameter."
+     }
+    },
+    {
+     "id": "u11b.6",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "fig, ax = plt.___()\nax.___([1, 2, 3], [3, 1, 2])",
+     "lacunas": [
+      "subplots",
+      "plot"
+     ],
+     "extras": [
+      "figure",
+      "show"
+     ],
+     "explicacao": {
+      "pt": "plt.subplots() cria a figura e os eixos; ax.plot desenha a linha.",
+      "en": "plt.subplots() creates the figure and the axes; ax.plot draws the line."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "d12",
+  "titulo": {
+   "pt": "Os dados do gráfico de barras",
+   "en": "The bar chart’s data"
+  },
+  "enunciado": {
+   "pt": "Antes de desenhar, prepare os dados (reais, do Comex Stat). Calcule o saldo de cada ano (exportação menos importação), arredonde a 1 casa e mostre a lista. Depois mostre o ano de menor saldo.",
+   "en": "Before drawing, prepare the data (real, from Comex Stat). Compute each year’s balance (exports minus imports), round to 1 decimal and print the list. Then print the year with the lowest balance."
+  },
+  "inicial": "anos = [2012, 2013, 2014, 2015, 2016]\nexportacao = [240.0, 232.5, 220.9, 186.8, 179.5]\nimportacao = [225.2, 241.5, 230.8, 173.1, 139.3]\n",
+  "solucao": "anos = [2012, 2013, 2014, 2015, 2016]\nexportacao = [240.0, 232.5, 220.9, 186.8, 179.5]\nimportacao = [225.2, 241.5, 230.8, 173.1, 139.3]\nsaldo = [round(e - i, 1) for e, i in zip(exportacao, importacao)]\nprint(saldo)\nprint(anos[saldo.index(min(saldo))])",
+  "saida": "[14.8, -9.0, -9.9, 13.7, 40.2]\n2014"
+ }
+}

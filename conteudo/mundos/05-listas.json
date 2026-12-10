@@ -1,0 +1,256 @@
+{
+ "cor": "#7356d1",
+ "corTexto": "#fff",
+ "titulo": {
+  "pt": "Listas",
+  "en": "Lists"
+ },
+ "descricao": {
+  "pt": "vários valores e o laço for",
+  "en": "many values and the for loop"
+ },
+ "licoes": [
+  {
+   "id": "u5a",
+   "titulo": {
+    "pt": "Criar listas",
+    "en": "Making lists"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Uma lista guarda vários valores em ordem, entre colchetes. O primeiro item fica na posição 0 e o -1 é o último. .append() adiciona no fim.",
+      "en": "A list holds several values in order, inside square brackets. The first item is at position 0, and -1 is the last. .append() adds to the end."
+     },
+     "codigo": "frutas = [\"maçã\", \"uva\", \"kiwi\"]\nprint(frutas[0])  # maçã"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u5a.1",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "frutas = [\"maçã\", \"uva\", \"kiwi\"]\nprint(frutas[1])",
+     "opcoes": [
+      "uva",
+      "maçã",
+      "kiwi",
+      {
+       "pt": "Dá erro",
+       "en": "Error"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "A posição 1 é o segundo item.",
+      "en": "Position 1 is the second item."
+     }
+    },
+    {
+     "id": "u5a.2",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "frutas = [\"maçã\", \"uva\", \"kiwi\"]\nprint(frutas[-1])",
+     "opcoes": [
+      "kiwi",
+      "maçã",
+      "uva",
+      {
+       "pt": "Dá erro",
+       "en": "Error"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "-1 conta de trás para frente.",
+      "en": "-1 counts from the end."
+     }
+    },
+    {
+     "id": "u5a.3",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "print(len([4, 8, 15, 16]))",
+     "resposta": "4",
+     "explicacao": {
+      "pt": "len() conta os itens da lista.",
+      "en": "len() counts the items in the list."
+     }
+    },
+    {
+     "id": "u5a.4",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "nums = [1, 2]\nnums.append(3)\nprint(nums)",
+     "opcoes": [
+      "[1, 2, 3]",
+      "[3, 1, 2]",
+      "[1, 2]",
+      "3"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": ".append() coloca no final.",
+      "en": ".append() puts it at the end."
+     }
+    },
+    {
+     "id": "u5a.5",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "print([1, 2] + [3])",
+     "opcoes": [
+      "[1, 2, 3]",
+      "[4, 2]",
+      "6",
+      {
+       "pt": "Dá erro",
+       "en": "Error"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Somar listas junta as duas.",
+      "en": "Adding lists joins them."
+     }
+    }
+   ]
+  },
+  {
+   "id": "u5b",
+   "titulo": {
+    "pt": "Repetir com for",
+    "en": "Looping with for"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "for passa por cada item, um de cada vez. range(3) gera 0, 1 e 2 (para antes do 3). Assim você repete tarefas sem copiar código.",
+      "en": "for goes through each item, one at a time. range(3) gives 0, 1 and 2 (it stops before 3). That lets you repeat work without copying code."
+     },
+     "codigo": "for fruta in [\"maçã\", \"uva\"]:\n    print(fruta)"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u5b.1",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "for i in range(3):\n    print(i)",
+     "opcoes": [
+      "0\n1\n2",
+      "1\n2\n3",
+      "0\n1\n2\n3",
+      "3"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "range(3) começa no 0 e para antes do 3.",
+      "en": "range(3) starts at 0 and stops before 3."
+     }
+    },
+    {
+     "id": "u5b.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "total = 0\nfor n in [2, 3, 5]:\n    total = total + n\nprint(total)",
+     "resposta": "10",
+     "explicacao": {
+      "pt": "0 + 2 + 3 + 5 = 10.",
+      "en": "0 + 2 + 3 + 5 = 10."
+     }
+    },
+    {
+     "id": "u5b.3",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte a linha que percorre a lista frutas",
+      "en": "Build the line that loops over the list frutas"
+     },
+     "blocos": [
+      "for",
+      "fruta",
+      "in",
+      "frutas",
+      ":"
+     ],
+     "extras": [
+      "of",
+      "="
+     ],
+     "explicacao": {
+      "pt": "for, o nome do item, in, a lista e dois-pontos.",
+      "en": "for, the item name, in, the list, and a colon."
+     }
+    },
+    {
+     "id": "u5b.4",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "print(list(range(2, 5)))",
+     "opcoes": [
+      "[2, 3, 4]",
+      "[2, 3, 4, 5]",
+      "[2, 5]",
+      "[3, 4, 5]"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Começa no 2 e para antes do 5.",
+      "en": "Starts at 2 and stops before 5."
+     }
+    },
+    {
+     "id": "u5b.5",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "for letra in \"oi\":\n    print(letra)",
+     "opcoes": [
+      "o\ni",
+      "oi",
+      "\"oi\"",
+      "o i"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "for também percorre texto, letra por letra.",
+      "en": "for also walks through text, one letter at a time."
+     }
+    },
+    {
+     "id": "u5b.6",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "total = 0\n___ n ___ [1, 2, 3]:\n    total = total + n\nprint(total)",
+     "lacunas": [
+      "for",
+      "in"
+     ],
+     "extras": [
+      "while",
+      "of"
+     ],
+     "saida": "6",
+     "explicacao": {
+      "pt": "for n in lista passa por cada item; o total vai somando 1 + 2 + 3.",
+      "en": "for n in list goes through each item; the total adds up 1 + 2 + 3."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "d05",
+  "titulo": {
+   "pt": "Soma dos pares",
+   "en": "Sum of the even numbers"
+  },
+  "enunciado": {
+   "pt": "Some todos os números pares de 1 a 100 e mostre o total. Dica: range e o resto da divisão, %.",
+   "en": "Add up every even number from 1 to 100 and print the total. Hint: range and the remainder operator, %."
+  },
+  "inicial": "total = 0\n",
+  "solucao": "total = 0\nfor n in range(1, 101):\n    if n % 2 == 0:\n        total = total + n\nprint(total)",
+  "saida": "2550"
+ }
+}

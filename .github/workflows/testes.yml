@@ -1,0 +1,30 @@
+name: Testes
+
+# Roda a cada envio e a cada pull request: confere a estrutura do conteúdo e roda em
+# Python de verdade o código de cada exercício, para nenhuma resposta errada ir ao ar.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  conteudo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Instalar os pacotes usados nos exercícios
+        run: pip install -r testes/requisitos.txt
+      - name: Sintaxe do JavaScript
+        run: node --check js/jogo.js && node --check sw.js
+      - name: Estrutura do conteúdo
+        run: python testes/verificar_conteudo.py
+      - name: Respostas conferidas rodando o código
+        run: python testes/verificar_respostas.py

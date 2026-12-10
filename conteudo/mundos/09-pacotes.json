@@ -1,0 +1,351 @@
+{
+ "cor": "#f0a020",
+ "corTexto": "#2b1a00",
+ "titulo": {
+  "pt": "Pacotes",
+  "en": "Packages"
+ },
+ "descricao": {
+  "pt": "o que são e o que cada um faz",
+  "en": "what they are and what each one does"
+ },
+ "licoes": [
+  {
+   "id": "u8a",
+   "titulo": {
+    "pt": "pip e import",
+    "en": "pip and import"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Pacotes são código pronto que outras pessoas escreveram e deixaram de graça. Em vez de programar do zero uma tabela ou um gráfico, você instala um pacote que já faz isso muito bem.",
+      "en": "Packages are ready-made code that other people wrote and share for free. Instead of programming a table or a chart from scratch, you install a package that already does it very well."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Você instala uma vez, no terminal, com pip install. Depois, em cada programa, traz o pacote com import. Quase todos ganham um apelido curto com as, e todo mundo usa os mesmos: np, pd, plt, sns e pl.",
+      "en": "You install once, in the terminal, with pip install. Then, in each program, you bring it in with import. Most get a short nickname with as, and everyone uses the same ones: np, pd, plt, sns and pl."
+     },
+     "codigo": "# no terminal (uma vez só):\n# pip install numpy pandas matplotlib seaborn polars\n\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nimport polars as pl"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u8a.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Onde se instala um pacote?",
+      "en": "Where do you install a package?"
+     },
+     "opcoes": [
+      {
+       "pt": "No terminal, com pip install",
+       "en": "In the terminal, with pip install"
+      },
+      {
+       "pt": "Dentro do print()",
+       "en": "Inside print()"
+      },
+      {
+       "pt": "Com def",
+       "en": "With def"
+      },
+      {
+       "pt": "Não precisa instalar nada",
+       "en": "Nothing needs installing"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "pip baixa e instala. O import só usa o que já está instalado.",
+      "en": "pip downloads and installs. import only uses what is already installed."
+     }
+    },
+    {
+     "id": "u8a.2",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Importe o pandas com o apelido pd",
+      "en": "Import pandas with the nickname pd"
+     },
+     "blocos": [
+      "import",
+      "pandas",
+      "as",
+      "pd"
+     ],
+     "extras": [
+      "from",
+      "="
+     ],
+     "explicacao": {
+      "pt": "import, nome do pacote, as e o apelido.",
+      "en": "import, the package name, as, and the nickname."
+     }
+    },
+    {
+     "id": "u8a.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Depois de import numpy as np, como chamar a função mean?",
+      "en": "After import numpy as np, how do you call the mean function?"
+     },
+     "opcoes": [
+      "np.mean(x)",
+      "numpy(mean)",
+      "mean.np(x)",
+      "import mean"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Apelido, ponto e o nome da função.",
+      "en": "Nickname, a dot, and the function name."
+     }
+    },
+    {
+     "id": "u8a.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual apelido todo mundo usa para o Seaborn?",
+      "en": "What nickname does everyone use for Seaborn?"
+     },
+     "opcoes": [
+      "sns",
+      "sb",
+      "sea",
+      "s"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "É convenção: np, pd, plt, sns e pl.",
+      "en": "It is a convention: np, pd, plt, sns and pl."
+     }
+    }
+   ]
+  },
+  {
+   "id": "u8b",
+   "titulo": {
+    "pt": "Mapa dos pacotes",
+    "en": "Package map"
+   },
+   "cartoes": [
+    {
+     "titulo": {
+      "pt": "NumPy: números",
+      "en": "NumPy: numbers"
+     },
+     "texto": {
+      "pt": "NumPy (Numerical Python) é a base de quase tudo em dados. Ele guarda números em arrays: blocos em que todos os itens têm o mesmo tipo. Por isso faz uma conta em um milhão de números de uma vez, muito mais rápido que um for. Use para estatísticas, matrizes, sorteios e álgebra linear.",
+      "en": "NumPy (Numerical Python) is the base of almost everything in data. It stores numbers in arrays: blocks where every item has the same type. That is why it can do math on a million numbers at once, much faster than a for loop. Use it for statistics, matrices, random numbers and linear algebra."
+     },
+     "codigo": "import numpy as np\nnotas = np.array([7, 8.5, 6, 9])\nprint(notas.mean())  # 7.625"
+    },
+    {
+     "titulo": {
+      "pt": "pandas: tabelas",
+      "en": "pandas: tables"
+     },
+     "texto": {
+      "pt": "pandas traz tabelas para o Python: o DataFrame, com linhas, colunas com nome e um índice, como uma planilha. Lê CSV, Excel, JSON e bancos de dados, e tem tudo para limpar, filtrar, agrupar, juntar e resumir. Por baixo, usa o NumPy. Use para qualquer análise de planilhas.",
+      "en": "pandas brings tables to Python: the DataFrame, with rows, named columns and an index, like a spreadsheet. It reads CSV, Excel, JSON and databases, and has everything to clean, filter, group, join and summarise. Underneath, it uses NumPy. Use it for any spreadsheet analysis."
+     },
+     "codigo": "import pandas as pd\ndf = pd.read_csv(\"voos.csv\")\nprint(df.groupby(\"empresa\")[\"atraso\"].mean())"
+    },
+    {
+     "titulo": {
+      "pt": "Matplotlib: gráficos",
+      "en": "Matplotlib: charts"
+     },
+     "texto": {
+      "pt": "Matplotlib é o pacote de gráficos mais antigo e completo do Python. Você controla cada peça: a figura, os eixos, as linhas, as cores e os textos. Dá mais trabalho, mas faz qualquer gráfico. Use para linhas, barras, dispersão e painéis com vários gráficos.",
+      "en": "Matplotlib is the oldest and most complete charting package in Python. You control every piece: the figure, the axes, the lines, the colours and the text. It takes more work, but it draws anything. Use it for lines, bars, scatter plots and panels with several charts."
+     },
+     "codigo": "import matplotlib.pyplot as plt\nplt.plot([2022, 2023, 2024], [10, 14, 12])\nplt.show()"
+    },
+    {
+     "titulo": {
+      "pt": "Seaborn: gráficos estatísticos",
+      "en": "Seaborn: statistical charts"
+     },
+     "texto": {
+      "pt": "Seaborn é construído em cima do Matplotlib e já entende DataFrames: você diz qual coluna vai em cada eixo e ele faz o resto, com cores e estatística prontas (médias, distribuições, comparações entre grupos). Use para histogramas, boxplots e mapas de calor.",
+      "en": "Seaborn is built on top of Matplotlib and understands DataFrames: you say which column goes on each axis and it does the rest, with colours and statistics ready (means, distributions, group comparisons). Use it for histograms, boxplots and heatmaps."
+     },
+     "codigo": "import seaborn as sns\nsns.boxplot(data=df, x=\"empresa\", y=\"atraso\")"
+    },
+    {
+     "titulo": {
+      "pt": "Polars: tabelas rápidas",
+      "en": "Polars: fast tables"
+     },
+     "texto": {
+      "pt": "Polars faz o papel do pandas, mas foi escrito em Rust, usa todos os núcleos do processador e pode planejar a consulta inteira antes de rodar. Em tabelas de milhões de linhas costuma ser várias vezes mais rápido. Use para bases grandes e consultas pesadas.",
+      "en": "Polars plays the role of pandas, but it is written in Rust, uses every processor core and can plan the whole query before running it. On tables with millions of rows it is often several times faster. Use it for big datasets and heavy queries."
+     },
+     "codigo": "import polars as pl\ndf = pl.read_csv(\"voos.csv\")\ndf.group_by(\"empresa\").agg(pl.col(\"atraso\").mean())"
+    },
+    {
+     "titulo": {
+      "pt": "E mais dois",
+      "en": "And two more"
+     },
+     "texto": {
+      "pt": "scikit-learn tem modelos de machine learning prontos, como árvores de decisão e regressões. statsmodels tem estatística e séries temporais, como separar tendência e sazonalidade. Os dois aparecem no fim do jogo.",
+      "en": "scikit-learn has ready-made machine learning models, such as decision trees and regressions. statsmodels has statistics and time series, such as separating trend and seasonality. Both show up at the end of the game."
+     },
+     "codigo": "from sklearn.tree import DecisionTreeClassifier\nfrom statsmodels.tsa.seasonal import seasonal_decompose"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u8b.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Você quer abrir uma planilha CSV e filtrar linhas. Qual pacote?",
+      "en": "You want to open a CSV spreadsheet and filter rows. Which package?"
+     },
+     "opcoes": [
+      "pandas",
+      "Matplotlib",
+      "NumPy",
+      "Seaborn"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "pandas é o pacote das tabelas.",
+      "en": "pandas is the table package."
+     }
+    },
+    {
+     "id": "u8b.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Você quer desenhar um gráfico de linha, peça por peça. Qual pacote?",
+      "en": "You want to draw a line chart, piece by piece. Which package?"
+     },
+     "opcoes": [
+      "Matplotlib",
+      "pandas",
+      "Polars",
+      "pip"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Matplotlib controla cada peça do gráfico.",
+      "en": "Matplotlib controls every piece of the chart."
+     }
+    },
+    {
+     "id": "u8b.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Você precisa fazer contas com 1 milhão de números de uma vez. Qual pacote?",
+      "en": "You need to do math on 1 million numbers at once. Which package?"
+     },
+     "opcoes": [
+      "NumPy",
+      "Seaborn",
+      "Matplotlib",
+      "pip"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "NumPy faz contas em arrays inteiros de uma vez.",
+      "en": "NumPy does math on whole arrays at once."
+     }
+    },
+    {
+     "id": "u8b.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Sua tabela é enorme e o pandas ficou lento. O que tentar?",
+      "en": "Your table is huge and pandas got slow. What do you try?"
+     },
+     "opcoes": [
+      "Polars",
+      "Seaborn",
+      "Matplotlib",
+      "NumPy"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Polars foi feito para ser rápido em tabelas grandes.",
+      "en": "Polars was built to be fast on large tables."
+     }
+    },
+    {
+     "id": "u8b.5",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual pacote faz um boxplot por grupo em uma linha?",
+      "en": "Which package draws a boxplot by group in one line?"
+     },
+     "opcoes": [
+      "Seaborn",
+      "NumPy",
+      "Polars",
+      "pip"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Seaborn entende o DataFrame e já calcula a estatística.",
+      "en": "Seaborn understands the DataFrame and computes the statistics."
+     }
+    },
+    {
+     "id": "u8b.6",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual pacote está por baixo do pandas?",
+      "en": "Which package sits underneath pandas?"
+     },
+     "opcoes": [
+      "NumPy",
+      "Seaborn",
+      "Polars",
+      "scikit-learn"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "As colunas do pandas são arrays do NumPy por dentro.",
+      "en": "pandas columns are NumPy arrays inside."
+     }
+    },
+    {
+     "id": "u8b.7",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "import pandas ___ pd",
+     "lacunas": [
+      "as"
+     ],
+     "extras": [
+      "from",
+      "="
+     ],
+     "explicacao": {
+      "pt": "as dá o apelido: depois é só escrever pd.",
+      "en": "as gives the nickname: after that you just write pd."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "d09",
+  "titulo": {
+   "pt": "Primeiro import",
+   "en": "First import"
+  },
+  "enunciado": {
+   "pt": "Importe o NumPy com o apelido np e mostre a raiz quadrada de 144 usando np.sqrt.",
+   "en": "Import NumPy with the nickname np and print the square root of 144 using np.sqrt."
+  },
+  "inicial": "# importe o numpy aqui\n",
+  "solucao": "import numpy as np\nprint(np.sqrt(144))",
+  "saida": "12.0"
+ }
+}

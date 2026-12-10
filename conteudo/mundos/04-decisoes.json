@@ -1,0 +1,253 @@
+{
+ "cor": "#e8603c",
+ "corTexto": "#fff",
+ "titulo": {
+  "pt": "Decisões",
+  "en": "Decisions"
+ },
+ "descricao": {
+  "pt": "comparações, if e else",
+  "en": "comparisons, if and else"
+ },
+ "licoes": [
+  {
+   "id": "u4a",
+   "titulo": {
+    "pt": "Comparações",
+    "en": "Comparisons"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Comparações respondem True ou False. == pergunta \"é igual?\", != pergunta \"é diferente?\", e há também > < >= <=. Para juntar condições: and, or e not.",
+      "en": "Comparisons answer True or False. == asks \"is it equal?\", != asks \"is it different?\", and there are also > < >= <=. To combine conditions: and, or and not."
+     },
+     "codigo": "print(5 > 3)   # True\nprint(5 == 3)  # False"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u4a.1",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "print(5 == 5.0)",
+     "opcoes": [
+      "True",
+      "False",
+      {
+       "pt": "Dá erro",
+       "en": "Error"
+      },
+      "5"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "O Python compara o valor: 5 e 5.0 valem o mesmo.",
+      "en": "Python compares the value: 5 and 5.0 are equal."
+     }
+    },
+    {
+     "id": "u4a.2",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "print(3 != 3)",
+     "opcoes": [
+      "False",
+      "True",
+      "3",
+      {
+       "pt": "Dá erro",
+       "en": "Error"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "3 não é diferente de 3, então False.",
+      "en": "3 is not different from 3, so False."
+     }
+    },
+    {
+     "id": "u4a.3",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "print(10 > 3 and 2 > 5)",
+     "resposta": "False",
+     "explicacao": {
+      "pt": "and só é True se os dois lados forem True.",
+      "en": "and is only True if both sides are True."
+     }
+    },
+    {
+     "id": "u4a.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual operador pergunta \"é igual?\"",
+      "en": "Which operator asks \"is it equal?\""
+     },
+     "opcoes": [
+      "==",
+      "=",
+      "===",
+      "=>"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Um = guarda valor; dois == comparam.",
+      "en": "One = stores a value; two == compare."
+     }
+    },
+    {
+     "id": "u4a.5",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "print(not True or False)",
+     "opcoes": [
+      "False",
+      "True",
+      {
+       "pt": "Dá erro",
+       "en": "Error"
+      },
+      "None"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "not True é False; False or False é False.",
+      "en": "not True is False; False or False is False."
+     }
+    }
+   ]
+  },
+  {
+   "id": "u4b",
+   "titulo": {
+    "pt": "if e else",
+    "en": "if and else"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "if roda um bloco só quando a condição é True. O bloco começa depois dos dois-pontos e é marcado pela indentação (4 espaços). elif testa outra condição; else pega o resto.",
+      "en": "if runs a block only when the condition is True. The block starts after the colon and is marked by indentation (4 spaces). elif tests another condition; else catches the rest."
+     },
+     "codigo": "idade = 20\nif idade >= 18:\n    print(\"Adulto\")\nelse:\n    print(\"Menor\")"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u4b.1",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "x = 7\nif x > 5:\n    print(\"grande\")\nelse:\n    print(\"pequeno\")",
+     "opcoes": [
+      "grande",
+      "pequeno",
+      "grande\npequeno",
+      {
+       "pt": "Nada",
+       "en": "Nothing"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "7 > 5 é True, então roda o bloco do if.",
+      "en": "7 > 5 is True, so the if block runs."
+     }
+    },
+    {
+     "id": "u4b.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O que falta neste código?",
+      "en": "What is missing in this code?"
+     },
+     "codigo": "if x > 5\n    print(x)",
+     "opcoes": [
+      ":",
+      ";",
+      "{",
+      "then"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Toda linha de if termina com dois-pontos.",
+      "en": "Every if line ends with a colon."
+     }
+    },
+    {
+     "id": "u4b.3",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte o if: se nota for 7 ou mais",
+      "en": "Build the if: when nota is 7 or more"
+     },
+     "blocos": [
+      "if",
+      "nota",
+      ">=",
+      "7",
+      ":"
+     ],
+     "extras": [
+      "=",
+      "then"
+     ],
+     "explicacao": {
+      "pt": "if, a condição e dois-pontos.",
+      "en": "if, the condition, and a colon."
+     }
+    },
+    {
+     "id": "u4b.4",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "t = 25\nif t > 30:\n    print(\"quente\")\nelif t > 20:\n    print(\"agradável\")\nelse:\n    print(\"frio\")",
+     "opcoes": [
+      "agradável",
+      "quente",
+      "frio",
+      "agradável\nfrio"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "25 não passa de 30, mas passa de 20. Só um bloco roda.",
+      "en": "25 is not above 30 but is above 20. Only one block runs."
+     }
+    },
+    {
+     "id": "u4b.5",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "nota = 7\nif nota ___ 6:\n    print(\"Passou\")\n___:\n    print(\"Recuperação\")",
+     "lacunas": [
+      ">=",
+      "else"
+     ],
+     "extras": [
+      "=",
+      "elif"
+     ],
+     "saida": "Passou",
+     "explicacao": {
+      "pt": ">= compara (maior ou igual); else pega todos os outros casos e não leva condição.",
+      "en": ">= compares (greater or equal); else catches every other case and takes no condition."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "d04",
+  "titulo": {
+   "pt": "Aprovado ou não",
+   "en": "Pass or not"
+  },
+  "enunciado": {
+   "pt": "Com if, elif e else, mostre aprovado se a nota for 7 ou mais, recuperação se for 5 ou mais, e reprovado nos outros casos. Teste com nota = 6.",
+   "en": "With if, elif and else, print aprovado if the grade is 7 or more, recuperação if it is 5 or more, and reprovado otherwise. Test with nota = 6."
+  },
+  "inicial": "nota = 6\n",
+  "solucao": "nota = 6\nif nota >= 7:\n    print(\"aprovado\")\nelif nota >= 5:\n    print(\"recuperação\")\nelse:\n    print(\"reprovado\")",
+  "saida": "recuperação"
+ }
+}

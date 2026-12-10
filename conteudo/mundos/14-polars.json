@@ -1,0 +1,280 @@
+{
+ "cor": "#8d5524",
+ "corTexto": "#fff",
+ "titulo": {
+  "pt": "Polars",
+  "en": "Polars"
+ },
+ "descricao": {
+  "pt": "tabelas grandes, rápido",
+  "en": "big tables, fast"
+ },
+ "artigo": "https://medium.com/@yucavalcante/introdu%C3%A7%C3%A3o-ao-polars-a-nova-fronteira-do-processamento-de-dados-em-python-892c8fc256de",
+ "licoes": [
+  {
+   "id": "u12a",
+   "titulo": {
+    "pt": "Primeiros passos no Polars",
+    "en": "First steps in Polars"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "O Polars faz o trabalho do pandas, só que muito mais rápido em tabelas grandes. O estilo é diferente: você encadeia passos, como filter() e group_by(), e usa pl.col(\"nome\") para falar de uma coluna.",
+      "en": "Polars does pandas’ job, only much faster on big tables. The style is different: you chain steps such as filter() and group_by(), and use pl.col(\"name\") to refer to a column."
+     },
+     "codigo": "import polars as pl\ndf = pl.read_csv(\"voos.csv\")\n(df.filter(pl.col(\"atraso\") > 30)\n   .group_by(\"uf\")\n   .agg(pl.len()))"
+    },
+    {
+     "texto": {
+      "pt": "Algumas diferenças para quem vem do pandas: agrupar se escreve group_by (com sublinhado), criar colunas é with_columns e cada resultado vira uma coluna com .alias(\"nome\").",
+      "en": "A few differences if you come from pandas: grouping is group_by (with an underscore), new columns use with_columns, and each result becomes a column with .alias(\"name\")."
+     },
+     "codigo": "df.with_columns((pl.col(\"atraso\") / 60).alias(\"atraso_horas\"))"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u12a.1",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Importe o Polars com o apelido pl",
+      "en": "Import Polars with the nickname pl"
+     },
+     "blocos": [
+      "import",
+      "polars",
+      "as",
+      "pl"
+     ],
+     "extras": [
+      "pd",
+      "from"
+     ],
+     "explicacao": {
+      "pt": "import, polars, as e pl.",
+      "en": "import, polars, as, and pl."
+     }
+    },
+    {
+     "id": "u12a.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual a principal vantagem do Polars sobre o pandas?",
+      "en": "What is the main advantage of Polars over pandas?"
+     },
+     "opcoes": [
+      {
+       "pt": "Velocidade em tabelas grandes",
+       "en": "Speed on large tables"
+      },
+      {
+       "pt": "Faz gráficos",
+       "en": "It draws charts"
+      },
+      {
+       "pt": "Não precisa instalar",
+       "en": "No install needed"
+      },
+      {
+       "pt": "Substitui o Python",
+       "en": "It replaces Python"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Ele usa todos os núcleos do processador e só calcula o necessário.",
+      "en": "It uses every CPU core and computes only what is needed."
+     }
+    },
+    {
+     "id": "u12a.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Como o Polars se refere a uma coluna dentro de filter()?",
+      "en": "How does Polars refer to a column inside filter()?"
+     },
+     "opcoes": [
+      "pl.col(\"atraso\")",
+      "col.atraso",
+      "atraso()",
+      "pl[\"atraso\"]"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "pl.col(\"nome\") aponta para a coluna.",
+      "en": "pl.col(\"name\") points to the column."
+     }
+    },
+    {
+     "id": "u12a.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "No Polars, agrupar se escreve:",
+      "en": "In Polars, grouping is written:"
+     },
+     "opcoes": [
+      "group_by(\"uf\")",
+      "groupby(\"uf\")",
+      "agrupar(\"uf\")",
+      "by.group(\"uf\")"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "No Polars é group_by, com sublinhado; no pandas é groupby, tudo junto.",
+      "en": "In Polars it is group_by, with an underscore; in pandas it is groupby, one word."
+     }
+    }
+   ]
+  },
+  {
+   "id": "u12b",
+   "titulo": {
+    "pt": "Modo preguiçoso",
+    "en": "Lazy mode"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "O Polars tem dois modos. No modo direto (eager), cada linha roda na hora, como no pandas. No modo preguiçoso (lazy), você descreve a consulta inteira primeiro e o Polars otimiza antes de rodar: lê só as colunas necessárias e aplica os filtros cedo.",
+      "en": "Polars has two modes. In eager mode, each line runs right away, like pandas. In lazy mode, you describe the whole query first and Polars optimises it before running: it reads only the needed columns and applies filters early."
+     },
+     "codigo": "df = pl.read_csv(\"historico-mensal.csv\")\nprint(df.filter(pl.col(\"export\") > 30e9).height)  # modo direto"
+    },
+    {
+     "texto": {
+      "pt": "Para entrar no modo preguiçoso, use .lazy(), encadeie os passos e chame .collect() no fim: é ele que manda executar. Aqui, as exportações somadas por ano, a partir dos dados mensais do Comex Stat.",
+      "en": "To go lazy, use .lazy(), chain the steps and call .collect() at the end: that is what runs it. Here, exports summed by year from the monthly Comex Stat data."
+     },
+     "codigo": "resultado = (\n    df.lazy()\n      .with_columns(pl.col(\"mes\").str.slice(0, 4).cast(pl.Int32).alias(\"ano\"))\n      .group_by(\"ano\")\n      .agg(pl.col(\"export\").sum() / 1e9)\n      .sort(\"ano\")\n      .collect()\n)"
+    },
+    {
+     "texto": {
+      "pt": "Em bases de milhões de linhas a diferença costuma ser grande. Para testar no seu computador: pip install polars. O Google Colab já vem com ele instalado.",
+      "en": "On datasets with millions of rows the difference is usually big. To try it on your computer: pip install polars. Google Colab already has it installed."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u12b.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O que .collect() faz no modo preguiçoso?",
+      "en": "What does .collect() do in lazy mode?"
+     },
+     "opcoes": [
+      {
+       "pt": "Executa a consulta",
+       "en": "Runs the query"
+      },
+      {
+       "pt": "Apaga a tabela",
+       "en": "Deletes the table"
+      },
+      {
+       "pt": "Lê o arquivo de novo",
+       "en": "Reads the file again"
+      },
+      {
+       "pt": "Faz um gráfico",
+       "en": "Draws a chart"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Até o collect, o Polars só anota o plano.",
+      "en": "Until collect, Polars only writes down the plan."
+     }
+    },
+    {
+     "id": "u12b.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Como entrar no modo preguiçoso?",
+      "en": "How do you switch to lazy mode?"
+     },
+     "opcoes": [
+      "df.lazy()",
+      "df.slow()",
+      "pl.wait(df)",
+      "df.later()"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": ".lazy() transforma a tabela num plano de consulta.",
+      "en": ".lazy() turns the table into a query plan."
+     }
+    },
+    {
+     "id": "u12b.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Por que o modo preguiçoso pode ser mais rápido?",
+      "en": "Why can lazy mode be faster?"
+     },
+     "opcoes": [
+      {
+       "pt": "Ele otimiza a consulta antes de rodar",
+       "en": "It optimises the query before running"
+      },
+      {
+       "pt": "Ele pula linhas",
+       "en": "It skips rows"
+      },
+      {
+       "pt": "Ele usa menos casas decimais",
+       "en": "It uses fewer decimals"
+      },
+      {
+       "pt": "Não é mais rápido",
+       "en": "It is not faster"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Lê só o necessário e filtra cedo.",
+      "en": "It reads only what is needed and filters early."
+     }
+    },
+    {
+     "id": "u12b.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "No Polars, qual método cria ou troca colunas?",
+      "en": "In Polars, which method creates or replaces columns?"
+     },
+     "opcoes": [
+      "with_columns",
+      "add_col",
+      "mutate",
+      "append"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "with_columns, com .alias() para dar o nome.",
+      "en": "with_columns, with .alias() for the name."
+     }
+    },
+    {
+     "id": "u12b.5",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "(df.___(pl.col(\"atraso\") > 30)\n   .___(\"uf\")\n   .agg(pl.len()))",
+     "lacunas": [
+      "filter",
+      "group_by"
+     ],
+     "extras": [
+      "where",
+      "groupby"
+     ],
+     "explicacao": {
+      "pt": "No Polars: filter para filtrar e group_by, com sublinhado, para agrupar.",
+      "en": "In Polars: filter to filter and group_by, with an underscore, to group."
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+# Uma vez por dia: confere se o banco responde (isso também impede o Supabase grátis de pausar
+# o projeto por inatividade) e falha, mandando e-mail do GitHub, se houver erros do jogo nas últimas 24 horas.
+name: Saúde do jogo
+on:
+  schedule:
+    - cron: "17 11 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  saude:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Perguntar ao banco
+        env:
+          URL_SB: https://mssudkzjvzbbdnlwnxso.supabase.co
+          CHAVE: sb_publishable_PSiSjHw3-xnuczAaKUvrOg_B0oe5wuR
+        run: |
+          set -e
+          resp=$(curl -sf -X POST "$URL_SB/rest/v1/rpc/saude" -H "apikey: $CHAVE" -H "Content-Type: application/json" -d '{}')
+          echo "$resp"
+          erros=$(echo "$resp" | jq '.erros_24h')
+          if [ "$erros" -gt 0 ]; then
+            echo "::error::$erros erros do jogo nas últimas 24 horas"
+            echo "$resp" | jq -r '.erros_recentes[]'
+            exit 1
+          fi
+      - name: Abrir o jogo
+        run: curl -sf -o /dev/null https://yucavalcante.com/coral-py/

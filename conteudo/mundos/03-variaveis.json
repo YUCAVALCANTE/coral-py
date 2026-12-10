@@ -1,0 +1,255 @@
+{
+ "cor": "#13958f",
+ "corTexto": "#fff",
+ "titulo": {
+  "pt": "Variáveis",
+  "en": "Variables"
+ },
+ "descricao": {
+  "pt": "guardar valores e brincar com texto",
+  "en": "store values and play with text"
+ },
+ "licoes": [
+  {
+   "id": "u3a",
+   "titulo": {
+    "pt": "Guardar valores",
+    "en": "Storing values"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Uma variável é um nome que guarda um valor. O sinal = guarda (atribui); ele não compara. Você pode trocar o valor depois.",
+      "en": "A variable is a name that holds a value. The = sign stores (assigns); it does not compare. You can change the value later."
+     },
+     "codigo": "idade = 30\nidade = idade + 1\nprint(idade)  # 31"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u3a.1",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Guarde 30 na variável idade",
+      "en": "Store 30 in the variable idade"
+     },
+     "blocos": [
+      "idade",
+      "=",
+      "30"
+     ],
+     "extras": [
+      "==",
+      "\"idade\""
+     ],
+     "explicacao": {
+      "pt": "Nome, depois =, depois o valor.",
+      "en": "Name, then =, then the value."
+     }
+    },
+    {
+     "id": "u3a.2",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "x = 5\nx = x + 1\nprint(x)",
+     "opcoes": [
+      "6",
+      "5",
+      "x + 1",
+      {
+       "pt": "Dá erro",
+       "en": "Error"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "x passa a valer 5 + 1.",
+      "en": "x becomes 5 + 1."
+     }
+    },
+    {
+     "id": "u3a.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual é um nome de variável válido?",
+      "en": "Which is a valid variable name?"
+     },
+     "opcoes": [
+      "minha_idade",
+      "2nome",
+      "minha-idade",
+      "minha idade"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Use letras, números e _; não comece com número; nada de espaço ou hífen.",
+      "en": "Use letters, numbers and _; do not start with a number; no spaces or hyphens."
+     }
+    },
+    {
+     "id": "u3a.4",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "a = 3\nb = 4\nprint(a * b)",
+     "resposta": "12",
+     "explicacao": {
+      "pt": "3 vezes 4.",
+      "en": "3 times 4."
+     }
+    },
+    {
+     "id": "u3a.5",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "a = 1\nb = a\na = 2\nprint(b)",
+     "opcoes": [
+      "1",
+      "2",
+      "a",
+      {
+       "pt": "Dá erro",
+       "en": "Error"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "b recebeu o valor que a tinha naquele momento: 1.",
+      "en": "b got the value a had at that moment: 1."
+     }
+    }
+   ]
+  },
+  {
+   "id": "u3b",
+   "titulo": {
+    "pt": "Brincando com texto",
+    "en": "Playing with text"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Strings têm superpoderes: len() conta os caracteres, .upper() deixa tudo maiúsculo e a f-string coloca variáveis dentro do texto com {chaves}.",
+      "en": "Strings have superpowers: len() counts characters, .upper() makes everything uppercase, and an f-string puts variables inside text with {braces}."
+     },
+     "codigo": "nome = \"Ana\"\nprint(f\"Oi, {nome}!\")  # Oi, Ana!"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u3b.1",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "nome = \"Ana\"\nprint(f\"Oi, {nome}\")",
+     "opcoes": [
+      "Oi, Ana",
+      "Oi, {nome}",
+      "Oi, nome",
+      "f\"Oi, Ana\""
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "O f antes das aspas troca {nome} pelo valor.",
+      "en": "The f before the quotes swaps {nome} for its value."
+     }
+    },
+    {
+     "id": "u3b.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "print(len(\"Python\"))",
+     "resposta": "6",
+     "explicacao": {
+      "pt": "P-y-t-h-o-n: 6 caracteres.",
+      "en": "P-y-t-h-o-n: 6 characters."
+     }
+    },
+    {
+     "id": "u3b.3",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "palavra = \"casa\"\nprint(palavra.upper())",
+     "opcoes": [
+      "CASA",
+      "casa",
+      "Casa",
+      "PALAVRA"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": ".upper() devolve tudo em maiúsculas.",
+      "en": ".upper() returns everything in uppercase."
+     }
+    },
+    {
+     "id": "u3b.4",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "print(\"Py\" * 3)",
+     "opcoes": [
+      "PyPyPy",
+      "Py3",
+      "Py * 3",
+      {
+       "pt": "Dá erro",
+       "en": "Error"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Texto vezes número repete o texto.",
+      "en": "Text times a number repeats the text."
+     }
+    },
+    {
+     "id": "u3b.5",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "s = \"Python\"\nprint(s[0])",
+     "opcoes": [
+      "P",
+      "y",
+      "n",
+      "Python"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "A contagem de posições começa no 0.",
+      "en": "Position counting starts at 0."
+     }
+    },
+    {
+     "id": "u3b.6",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "nome = \"Ana\"\nprint(___\"Oi, {nome}!\")",
+     "lacunas": [
+      "f"
+     ],
+     "extras": [
+      "s",
+      "r"
+     ],
+     "saida": "Oi, Ana!",
+     "explicacao": {
+      "pt": "O f antes das aspas cria uma f-string: o que está entre chaves vira o valor da variável.",
+      "en": "The f before the quotes makes an f-string: whatever is in braces becomes the variable’s value."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "d03",
+  "titulo": {
+   "pt": "Frase com variáveis",
+   "en": "Sentence with variables"
+  },
+  "enunciado": {
+   "pt": "Usando as variáveis e uma f-string, mostre: Coral tem 3 anos",
+   "en": "Using the variables and an f-string, print: Coral tem 3 anos"
+  },
+  "inicial": "nome = \"Coral\"\nidade = 3\n",
+  "solucao": "nome = \"Coral\"\nidade = 3\nprint(f\"{nome} tem {idade} anos\")",
+  "saida": "Coral tem 3 anos"
+ }
+}

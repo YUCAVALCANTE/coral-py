@@ -1,0 +1,20 @@
+{
+ "mundos": [
+  "01-primeiros-passos.json",
+  "02-tipos.json",
+  "03-variaveis.json",
+  "04-decisoes.json",
+  "05-listas.json",
+  "06-dicionarios.json",
+  "07-funcoes.json",
+  "08-erros-e-classes.json",
+  "09-pacotes.json",
+  "10-numpy.json",
+  "11-pandas.json",
+  "12-matplotlib.json",
+  "13-seaborn.json",
+  "14-polars.json",
+  "15-series-temporais.json",
+  "16-arvore-de-decisao.json"
+ ]
+}

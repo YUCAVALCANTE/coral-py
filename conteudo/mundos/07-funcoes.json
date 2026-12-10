@@ -1,0 +1,238 @@
+{
+ "cor": "#d14a8b",
+ "corTexto": "#fff",
+ "titulo": {
+  "pt": "Funções",
+  "en": "Functions"
+ },
+ "descricao": {
+  "pt": "def, return e parâmetros",
+  "en": "def, return and parameters"
+ },
+ "licoes": [
+  {
+   "id": "u7a",
+   "titulo": {
+    "pt": "def e return",
+    "en": "def and return"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Uma função é uma receita com nome: você escreve uma vez com def e usa quantas vezes quiser. return devolve o resultado para quem chamou.",
+      "en": "A function is a named recipe: write it once with def and use it as often as you like. return sends the result back to the caller."
+     },
+     "codigo": "def dobro(x):\n    return x * 2\n\nprint(dobro(4))  # 8"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u7a.1",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "def dobro(x):\n    return x * 2\nprint(dobro(5))",
+     "opcoes": [
+      "10",
+      "5",
+      "x * 2",
+      "dobro"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "A função recebe 5 e devolve 5 * 2.",
+      "en": "The function gets 5 and returns 5 * 2."
+     }
+    },
+    {
+     "id": "u7a.2",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte a primeira linha da função soma, que recebe a e b",
+      "en": "Build the first line of a function soma that takes a and b"
+     },
+     "blocos": [
+      "def",
+      "soma",
+      "(",
+      "a",
+      ",",
+      "b",
+      ")",
+      ":"
+     ],
+     "extras": [
+      "function",
+      "return"
+     ],
+     "explicacao": {
+      "pt": "def, nome, parâmetros entre parênteses e dois-pontos.",
+      "en": "def, the name, parameters in parentheses, and a colon."
+     }
+    },
+    {
+     "id": "u7a.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual palavra devolve um valor da função?",
+      "en": "Which word sends a value back from a function?"
+     },
+     "opcoes": [
+      "return",
+      "print",
+      "def",
+      "give"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "print só mostra na tela; return devolve o valor para ser usado depois.",
+      "en": "print only shows it; return hands the value back to be used."
+     }
+    },
+    {
+     "id": "u7a.4",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "def area(l, a):\n    return l * a\nprint(area(3, 4))",
+     "resposta": "12",
+     "explicacao": {
+      "pt": "3 vezes 4.",
+      "en": "3 times 4."
+     }
+    },
+    {
+     "id": "u7a.5",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "def oi():\n    print(\"oi\")\nx = oi()\nprint(x)",
+     "opcoes": [
+      "oi\nNone",
+      "oi",
+      "None",
+      "oi\noi"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "A função mostra \"oi\", mas sem return ela devolve None.",
+      "en": "The function prints \"oi\", but without return it gives back None."
+     }
+    }
+   ]
+  },
+  {
+   "id": "u7b",
+   "titulo": {
+    "pt": "Parâmetros",
+    "en": "Parameters"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Parâmetros podem ter valor padrão, usado quando ninguém passa nada. Você também pode passar pelo nome, o que deixa o código mais claro.",
+      "en": "Parameters can have a default value, used when nothing is passed. You can also pass them by name, which makes code clearer."
+     },
+     "codigo": "def saudar(nome, saudacao=\"Oi\"):\n    return f\"{saudacao}, {nome}!\"\n\nprint(saudar(\"Ana\"))         # Oi, Ana!\nprint(saudar(\"Ana\", \"Olá\"))  # Olá, Ana!"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u7b.1",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "def saudar(nome, s=\"Oi\"):\n    return f\"{s}, {nome}\"\nprint(saudar(\"Bia\"))",
+     "opcoes": [
+      "Oi, Bia",
+      "Bia, Oi",
+      ", Bia",
+      {
+       "pt": "Dá erro",
+       "en": "Error"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "s não foi passado, então vale o padrão \"Oi\".",
+      "en": "s was not passed, so the default \"Oi\" is used."
+     }
+    },
+    {
+     "id": "u7b.2",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "def potencia(b, e=2):\n    return b ** e\nprint(potencia(3, e=3))",
+     "opcoes": [
+      "27",
+      "9",
+      "6",
+      "3"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "** é potência: 3 elevado a 3.",
+      "en": "** is power: 3 to the 3rd."
+     }
+    },
+    {
+     "id": "u7b.3",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "def media(lista):\n    return sum(lista) / len(lista)\nprint(media([4, 6, 8]))",
+     "opcoes": [
+      "6.0",
+      "6",
+      "18",
+      "3"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "sum dá 18, len dá 3, e / sempre gera float.",
+      "en": "sum is 18, len is 3, and / always gives a float."
+     }
+    },
+    {
+     "id": "u7b.4",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "def maior(a, b):\n    if a > b:\n        return a\n    return b\nprint(maior(7, 9))",
+     "resposta": "9",
+     "explicacao": {
+      "pt": "7 não é maior que 9, então a função devolve b.",
+      "en": "7 is not greater than 9, so the function returns b."
+     }
+    },
+    {
+     "id": "u7b.5",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "___ dobro(x):\n    ___ x * 2\n\nprint(dobro(5))",
+     "lacunas": [
+      "def",
+      "return"
+     ],
+     "extras": [
+      "function",
+      "print"
+     ],
+     "saida": "10",
+     "explicacao": {
+      "pt": "def cria a função e return devolve o resultado para quem chamou.",
+      "en": "def creates the function and return sends the result back to the caller."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "d07",
+  "titulo": {
+   "pt": "Função de média",
+   "en": "Average function"
+  },
+  "enunciado": {
+   "pt": "Escreva a função media(lista), que devolve a média dos números. Depois mostre media([7, 8, 9]) e media([10, 5]).",
+   "en": "Write the function media(lista), which returns the average of the numbers. Then print media([7, 8, 9]) and media([10, 5])."
+  },
+  "inicial": "def media(lista):\n    ...\n\nprint(media([7, 8, 9]))\nprint(media([10, 5]))\n",
+  "solucao": "def media(lista):\n    return sum(lista) / len(lista)\n\nprint(media([7, 8, 9]))\nprint(media([10, 5]))",
+  "saida": "8.0\n7.5"
+ }
+}

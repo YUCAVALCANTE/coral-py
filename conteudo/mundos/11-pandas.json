@@ -1,0 +1,415 @@
+{
+ "cor": "#150458",
+ "corTexto": "#fff",
+ "titulo": {
+  "pt": "pandas",
+  "en": "pandas"
+ },
+ "descricao": {
+  "pt": "tabelas como planilhas, com dados reais",
+  "en": "spreadsheet-like tables, with real data"
+ },
+ "artigo": "https://medium.com/@yucavalcante/introdu%C3%A7%C3%A3o-%C3%A0-ci%C3%AAncia-de-dados-em-python-uma-vis%C3%A3o-profunda-sobre-numpy-e-pandas-babca0ffac32",
+ "licoes": [
+  {
+   "id": "u10a",
+   "titulo": {
+    "pt": "DataFrame",
+    "en": "DataFrame"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "No pandas, uma tabela é um DataFrame: linhas e colunas com nome, como uma planilha. Cada coluna sozinha é uma Series.",
+      "en": "In pandas, a table is a DataFrame: rows and named columns, like a spreadsheet. Each column on its own is a Series."
+     },
+     "codigo": "import pandas as pd\ndf = pd.DataFrame({\n    \"cidade\": [\"Recife\", \"Natal\"],\n    \"voos\": [120, 80]\n})\nprint(df[\"voos\"].sum())  # 200"
+    },
+    {
+     "texto": {
+      "pt": "Na vida real você lê um arquivo: pd.read_csv() para CSV, pd.read_excel() para Excel, pd.read_json() para JSON. Depois, .head() mostra as primeiras linhas e .shape diz quantas linhas e colunas há.",
+      "en": "In real life you read a file: pd.read_csv() for CSV, pd.read_excel() for Excel, pd.read_json() for JSON. Then .head() shows the first rows and .shape tells how many rows and columns there are."
+     },
+     "codigo": "df = pd.read_csv(\"dados.csv\")\nprint(df.shape)   # (linhas, colunas)\nprint(df.head())  # as 5 primeiras linhas"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u10a.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual função abre um arquivo CSV?",
+      "en": "Which function opens a CSV file?"
+     },
+     "opcoes": [
+      "pd.read_csv(\"dados.csv\")",
+      "pd.open(\"dados.csv\")",
+      "print(\"dados.csv\")",
+      "pd.csv()"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "read_csv lê o arquivo e devolve um DataFrame.",
+      "en": "read_csv reads the file and returns a DataFrame."
+     }
+    },
+    {
+     "id": "u10a.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Como pegar só a coluna cidade?",
+      "en": "How do you get just the cidade column?"
+     },
+     "opcoes": [
+      "df[\"cidade\"]",
+      "df(cidade)",
+      "df.get[cidade]",
+      "cidade.df"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Nome da coluna entre colchetes, como num dicionário.",
+      "en": "Column name in square brackets, like a dictionary."
+     }
+    },
+    {
+     "id": "u10a.3",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "df = pd.DataFrame({\"voos\": [120, 80]})\nprint(df[\"voos\"].sum())",
+     "opcoes": [
+      "200",
+      "120",
+      "[120, 80]",
+      "2"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": ".sum() soma a coluna inteira.",
+      "en": ".sum() adds up the whole column."
+     }
+    },
+    {
+     "id": "u10a.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O que df.head() mostra?",
+      "en": "What does df.head() show?"
+     },
+     "opcoes": [
+      {
+       "pt": "As primeiras linhas",
+       "en": "The first rows"
+      },
+      {
+       "pt": "Os nomes dos pacotes",
+       "en": "Package names"
+      },
+      {
+       "pt": "Só a última linha",
+       "en": "Only the last row"
+      },
+      {
+       "pt": "Um gráfico",
+       "en": "A chart"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "head mostra o começo da tabela (5 linhas por padrão).",
+      "en": "head shows the start of the table (5 rows by default)."
+     }
+    },
+    {
+     "id": "u10a.5",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "df = pd.DataFrame({\"x\": [1, 2, 3]})\nprint(len(df))",
+     "resposta": "3",
+     "explicacao": {
+      "pt": "len() conta as linhas.",
+      "en": "len() counts the rows."
+     }
+    }
+   ]
+  },
+  {
+   "id": "u10b",
+   "titulo": {
+    "pt": "Filtrar e agrupar",
+    "en": "Filter and group"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Para filtrar, escreva a condição dentro dos colchetes. Ela gera True ou False para cada linha, e o pandas fica só com as True.",
+      "en": "To filter, write the condition inside the brackets. It gives True or False for each row, and pandas keeps only the True ones."
+     },
+     "codigo": "grandes = df[df[\"voos\"] > 100]"
+    },
+    {
+     "texto": {
+      "pt": "Para resumir por grupo, use groupby: ele junta as linhas com o mesmo valor (por exemplo, o mesmo estado), escolhe a coluna e calcula algo para cada grupo, como soma ou média.",
+      "en": "To summarise by group, use groupby: it gathers rows with the same value (the same state, for example), picks the column and computes something for each group, like a sum or a mean."
+     },
+     "codigo": "por_uf = df.groupby(\"uf\")[\"voos\"].sum()"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u10b.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Como ficar só com as linhas em que atraso é maior que 30?",
+      "en": "How do you keep only rows where atraso is above 30?"
+     },
+     "opcoes": [
+      "df[df[\"atraso\"] > 30]",
+      "df[\"atraso\" > 30]",
+      "df.atraso(30)",
+      "if df > 30"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "A condição gera True ou False por linha e os colchetes ficam com as True.",
+      "en": "The condition gives True or False per row and the brackets keep the True ones."
+     }
+    },
+    {
+     "id": "u10b.2",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "df = pd.DataFrame({\"voos\": [50, 150, 200]})\nprint(len(df[df[\"voos\"] > 100]))",
+     "opcoes": [
+      "2",
+      "1",
+      "3",
+      "350"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "150 e 200 passam de 100.",
+      "en": "150 and 200 are above 100."
+     }
+    },
+    {
+     "id": "u10b.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Para somar voos por estado, use:",
+      "en": "To sum flights by state, use:"
+     },
+     "opcoes": [
+      "df.groupby(\"uf\")[\"voos\"].sum()",
+      "df.sum(\"uf\")",
+      "df[\"uf\"] + df[\"voos\"]",
+      "df.group(\"voos\")"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Agrupe por uf, escolha a coluna e diga o cálculo.",
+      "en": "Group by uf, pick the column, and name the calculation."
+     }
+    },
+    {
+     "id": "u10b.4",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "df = pd.DataFrame({\"uf\": [\"PE\", \"PE\", \"RN\"], \"voos\": [1, 2, 5]})\nprint(df.groupby(\"uf\")[\"voos\"].sum()[\"PE\"])",
+     "opcoes": [
+      "3",
+      "1",
+      "5",
+      "8"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "As duas linhas de PE somam 1 + 2.",
+      "en": "The two PE rows add up to 1 + 2."
+     }
+    }
+   ]
+  },
+  {
+   "id": "u10c",
+   "titulo": {
+    "pt": "Dados reais: voos",
+    "en": "Real data: flights"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Agora com dados reais da ANAC: os indicadores de atraso que alimentam o painel de voos deste site. Cada linha combina empresa, aeroporto e ano, com colunas como voos_realizados e taxa_atraso.",
+      "en": "Now with real data from ANAC, Brazil’s civil aviation agency: the delay indicators behind this site’s flights dashboard. Each row combines airline, airport and year, with columns such as voos_realizados and taxa_atraso."
+     },
+     "codigo": "voos = pd.read_json(\"https://yucavalcante.com/voos/dados/indicadores.json\")\nprint(voos.shape)\nprint(voos.head(3))"
+    },
+    {
+     "texto": {
+      "pt": "Para juntar condições, use & (e) e | (ou), cada condição entre parênteses. Depois, .nlargest(5, \"coluna\") pega as 5 linhas com os maiores valores.",
+      "en": "To combine conditions, use & (and) and | (or), each condition in parentheses. Then .nlargest(5, \"column\") takes the 5 rows with the largest values."
+     },
+     "codigo": "filtro = (voos[\"empresa\"] == \"Todas\") & (voos[\"aeroporto\"] != \"Todos\") & (voos[\"ano\"] == \"2024\")\ntop = voos[filtro].nlargest(5, \"taxa_atraso\")\nprint(top[[\"aeroporto_nome\", \"taxa_atraso\"]])"
+    },
+    {
+     "texto": {
+      "pt": "pivot_table monta uma tabela dinâmica, como no Excel: o que vai nas linhas, nas colunas e qual valor resumir. Para empilhar tabelas, use pd.concat. O antigo df.append, que aparece em tutoriais velhos, foi removido no pandas 2.",
+      "en": "pivot_table builds a pivot table, like in Excel: what goes in the rows, in the columns and which value to summarise. To stack tables, use pd.concat. The old df.append, still in old tutorials, was removed in pandas 2."
+     },
+     "codigo": "tabela = voos.pivot_table(index=\"empresa_nome\", columns=\"ano\", values=\"taxa_atraso\")\ntudo = pd.concat([tabela_a, tabela_b], ignore_index=True)"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u10c.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Como juntar duas condições com \"e\" no pandas?",
+      "en": "How do you combine two conditions with \"and\" in pandas?"
+     },
+     "opcoes": [
+      "(a) & (b)",
+      "a and b",
+      "a + b",
+      "a, b"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "No pandas use &, com cada condição entre parênteses.",
+      "en": "In pandas use &, with each condition in parentheses."
+     }
+    },
+    {
+     "id": "u10c.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O que .nlargest(5, \"taxa_atraso\") faz?",
+      "en": "What does .nlargest(5, \"taxa_atraso\") do?"
+     },
+     "opcoes": [
+      {
+       "pt": "Pega as 5 linhas com maior atraso",
+       "en": "Takes the 5 rows with the highest delay"
+      },
+      {
+       "pt": "Apaga 5 linhas",
+       "en": "Deletes 5 rows"
+      },
+      {
+       "pt": "Arredonda para 5 casas",
+       "en": "Rounds to 5 places"
+      },
+      {
+       "pt": "Conta 5 colunas",
+       "en": "Counts 5 columns"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "n maiores, pela coluna que você indicar.",
+      "en": "The n largest, by the column you choose."
+     }
+    },
+    {
+     "id": "u10c.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "df.append() deu erro no pandas 2. O que usar?",
+      "en": "df.append() fails in pandas 2. What do you use?"
+     },
+     "opcoes": [
+      "pd.concat([df, novo])",
+      "df.add(novo)",
+      "df + novo",
+      "pd.join(df)"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "pd.concat empilha uma lista de tabelas.",
+      "en": "pd.concat stacks a list of tables."
+     }
+    },
+    {
+     "id": "u10c.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "pivot_table é parecido com o quê do Excel?",
+      "en": "pivot_table is like what in Excel?"
+     },
+     "opcoes": [
+      {
+       "pt": "Tabela dinâmica",
+       "en": "Pivot table"
+      },
+      {
+       "pt": "Gráfico de pizza",
+       "en": "Pie chart"
+      },
+      {
+       "pt": "Corretor ortográfico",
+       "en": "Spell check"
+      },
+      {
+       "pt": "Macro",
+       "en": "Macro"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Linhas, colunas e um valor resumido.",
+      "en": "Rows, columns and a summarised value."
+     }
+    },
+    {
+     "id": "u10c.5",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "df = pd.DataFrame({\"a\": [1, 5, 3]})\nprint(df[\"a\"].max())",
+     "opcoes": [
+      "5",
+      "1",
+      "3",
+      "9"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": ".max() devolve o maior valor da coluna.",
+      "en": ".max() returns the largest value in the column."
+     }
+    },
+    {
+     "id": "u10c.6",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "df = pd.DataFrame({\"uf\": [\"PE\", \"PE\", \"RN\"], \"voos\": [1, 2, 5]})\nprint(df.___(\"uf\")[\"voos\"].sum()[\"RN\"])",
+     "lacunas": [
+      "groupby"
+     ],
+     "extras": [
+      "group_by",
+      "sort"
+     ],
+     "saida": "5",
+     "explicacao": {
+      "pt": "No pandas é groupby, tudo junto (no Polars é group_by).",
+      "en": "In pandas it is groupby, one word (in Polars it is group_by)."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "d11",
+  "titulo": {
+   "pt": "Atraso médio por empresa",
+   "en": "Average delay by airline"
+  },
+  "enunciado": {
+   "pt": "Calcule o atraso médio de cada empresa e mostre uma por linha, da maior média para a menor, no formato: LATAM 17.0",
+   "en": "Compute each airline’s average delay and print one per line, from the highest average to the lowest, in the format: LATAM 17.0"
+  },
+  "inicial": "import pandas as pd\ndf = pd.DataFrame({\n    \"empresa\": [\"Gol\", \"Gol\", \"LATAM\", \"LATAM\", \"Azul\", \"Azul\"],\n    \"atraso\": [10, 14, 16, 18, 15, 14]\n})\n",
+  "solucao": "import pandas as pd\ndf = pd.DataFrame({\n    \"empresa\": [\"Gol\", \"Gol\", \"LATAM\", \"LATAM\", \"Azul\", \"Azul\"],\n    \"atraso\": [10, 14, 16, 18, 15, 14]\n})\nmedias = df.groupby(\"empresa\")[\"atraso\"].mean().sort_values(ascending=False)\nfor empresa, valor in medias.items():\n    print(empresa, round(valor, 1))",
+  "saida": "LATAM 17.0\nAzul 14.5\nGol 12.0"
+ }
+}

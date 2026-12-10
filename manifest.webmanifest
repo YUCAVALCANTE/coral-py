@@ -1,0 +1,16 @@
+{
+  "name": "Coral.py: aprenda Python jogando",
+  "short_name": "Coral.py",
+  "description": "Jogo grátis e open source para aprender Python do zero, em português e inglês.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#140c28",
+  "theme_color": "#140c28",
+  "icons": [
+    { "src": "img/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icone-mascaravel.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

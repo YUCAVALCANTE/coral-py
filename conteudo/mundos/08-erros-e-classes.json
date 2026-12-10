@@ -1,0 +1,296 @@
+{
+ "cor": "#5b6cff",
+ "corTexto": "#fff",
+ "titulo": {
+  "pt": "Erros e classes",
+  "en": "Errors and classes"
+ },
+ "descricao": {
+  "pt": "try, except e moldes para objetos",
+  "en": "try, except and blueprints for objects"
+ },
+ "artigo": "https://medium.com/@yucavalcante/python-na-pr%C3%A1tica-da-manipula%C3%A7%C3%A3o-b%C3%A1sica-%C3%A0-an%C3%A1lise-de-dados-4ac658ff1c45",
+ "licoes": [
+  {
+   "id": "u13a",
+   "titulo": {
+    "pt": "try e except",
+    "en": "try and except"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Erros acontecem: um texto onde se esperava número, uma divisão por zero. Sem cuidado, o programa para na hora e mostra o erro, que o Python chama de exceção.",
+      "en": "Errors happen: text where a number was expected, a division by zero. Without care, the program stops right there and shows the error, which Python calls an exception."
+     },
+     "codigo": "print(10 / 0)\n# ZeroDivisionError: division by zero"
+    },
+    {
+     "texto": {
+      "pt": "Com try e except você combina com o Python: \"tente fazer isto; se der este erro, faça aquilo\". O programa trata o problema e continua rodando.",
+      "en": "With try and except you tell Python: \"try this; if this error happens, do that instead\". The program handles the problem and keeps running."
+     },
+     "codigo": "def dividir(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        print(\"Não dá para dividir por zero.\")\n        return None\n\nprint(dividir(10, 2))  # 5.0\nprint(dividir(10, 0))  # avisa e devolve None"
+    },
+    {
+     "texto": {
+      "pt": "Cada problema tem um nome. ValueError: o valor não serve, como float(\"abc\"). KeyError: a chave não existe no dicionário. TypeError: os tipos não combinam, como \"5\" + 5. Capture só o erro que você espera, para não esconder outros problemas.",
+      "en": "Each problem has a name. ValueError: the value is wrong, like float(\"abc\"). KeyError: the key is not in the dictionary. TypeError: the types do not match, like \"5\" + 5. Catch only the error you expect, so you do not hide other problems."
+     },
+     "codigo": "for texto in [\"42\", \"3,5\", \"abc\"]:\n    try:\n        print(float(texto.replace(\",\", \".\")))\n    except ValueError:\n        print(f\"'{texto}' não é um número\")"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u13a.1",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "try:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print(\"ops\")",
+     "opcoes": [
+      "ops",
+      "0",
+      {
+       "pt": "Dá erro",
+       "en": "Error"
+      },
+      "10"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "A divisão dá erro, então o Python pula para o except.",
+      "en": "The division fails, so Python jumps to the except."
+     }
+    },
+    {
+     "id": "u13a.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Que erro aparece em float(\"abc\")?",
+      "en": "Which error does float(\"abc\") raise?"
+     },
+     "opcoes": [
+      "ValueError",
+      "KeyError",
+      "TypeError",
+      "ZeroDivisionError"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "\"abc\" é texto, mas não é um número válido: o valor não serve.",
+      "en": "\"abc\" is text but not a valid number: the value is wrong."
+     }
+    },
+    {
+     "id": "u13a.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "E em {\"a\": 1}[\"b\"]?",
+      "en": "And in {\"a\": 1}[\"b\"]?"
+     },
+     "opcoes": [
+      "KeyError",
+      "ValueError",
+      "IndexError",
+      "None"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "A chave \"b\" não existe nesse dicionário.",
+      "en": "The key \"b\" is not in that dictionary."
+     }
+    },
+    {
+     "id": "u13a.4",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte o começo do bloco que tenta algo arriscado",
+      "en": "Build the start of the block that tries something risky"
+     },
+     "blocos": [
+      "try",
+      ":"
+     ],
+     "extras": [
+      "if",
+      "except",
+      "("
+     ],
+     "explicacao": {
+      "pt": "try e dois-pontos; o código arriscado vem indentado embaixo.",
+      "en": "try and a colon; the risky code goes indented below."
+     }
+    },
+    {
+     "id": "u13a.5",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "try:\n    n = int(\"7\")\nexcept ValueError:\n    n = 0\nprint(n + 1)",
+     "opcoes": [
+      "8",
+      "1",
+      "7",
+      {
+       "pt": "Dá erro",
+       "en": "Error"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "\"7\" vira 7 sem erro, então o except nem roda.",
+      "en": "\"7\" becomes 7 without error, so the except never runs."
+     }
+    }
+   ]
+  },
+  {
+   "id": "u13b",
+   "titulo": {
+    "pt": "Classes",
+    "en": "Classes"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Uma classe é um molde. Com ela você cria objetos que guardam dados (os atributos) e sabem fazer coisas (os métodos). Você já usa classes sem perceber: o DataFrame do pandas é uma.",
+      "en": "A class is a blueprint. With it you create objects that hold data (attributes) and know how to do things (methods). You already use classes without noticing: the pandas DataFrame is one."
+     },
+     "codigo": "class Pessoa:\n    def __init__(self, nome, idade):\n        self.nome = nome\n        self.idade = idade"
+    },
+    {
+     "texto": {
+      "pt": "O __init__ roda quando o objeto nasce e guarda os dados em self, que quer dizer \"o próprio objeto\". Um método é uma função dentro da classe e também recebe self, para poder usar os dados.",
+      "en": "__init__ runs when the object is born and stores the data in self, which means \"the object itself\". A method is a function inside the class and also takes self, so it can use the data."
+     },
+     "codigo": "class Pessoa:\n    def __init__(self, nome, idade):\n        self.nome = nome\n        self.idade = idade\n\n    def saudar(self):\n        return f\"Olá, eu sou {self.nome}.\"\n\nmaria = Pessoa(\"Maria\", 34)\nprint(maria.saudar())  # Olá, eu sou Maria.\nprint(maria.idade)     # 34"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u13b.1",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "class Gato:\n    def __init__(self, nome):\n        self.nome = nome\nmimi = Gato(\"Mimi\")\nprint(mimi.nome)",
+     "opcoes": [
+      "Mimi",
+      "nome",
+      "Gato",
+      {
+       "pt": "Dá erro",
+       "en": "Error"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "mimi.nome é o nome guardado quando o objeto foi criado.",
+      "en": "mimi.nome is the name stored when the object was created."
+     }
+    },
+    {
+     "id": "u13b.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Quando o __init__ roda?",
+      "en": "When does __init__ run?"
+     },
+     "opcoes": [
+      {
+       "pt": "Quando o objeto é criado",
+       "en": "When the object is created"
+      },
+      {
+       "pt": "Quando o programa termina",
+       "en": "When the program ends"
+      },
+      {
+       "pt": "Nunca, é só um comentário",
+       "en": "Never, it is a comment"
+      },
+      {
+       "pt": "A cada print",
+       "en": "On every print"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Pessoa(\"Maria\", 34) chama o __init__ na hora.",
+      "en": "Pessoa(\"Maria\", 34) calls __init__ right away."
+     }
+    },
+    {
+     "id": "u13b.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O que é self?",
+      "en": "What is self?"
+     },
+     "opcoes": [
+      {
+       "pt": "O próprio objeto",
+       "en": "The object itself"
+      },
+      {
+       "pt": "Um pacote",
+       "en": "A package"
+      },
+      {
+       "pt": "Um tipo de número",
+       "en": "A number type"
+      },
+      {
+       "pt": "O nome da classe",
+       "en": "The class name"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "self.nome quer dizer \"o nome deste objeto\".",
+      "en": "self.nome means \"this object’s name\"."
+     }
+    },
+    {
+     "id": "u13b.4",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "class Conta:\n    def __init__(self, saldo):\n        self.saldo = saldo\n    def depositar(self, v):\n        self.saldo = self.saldo + v\nc = Conta(100)\nc.depositar(50)\nprint(c.saldo)",
+     "resposta": "150",
+     "explicacao": {
+      "pt": "O método soma 50 ao saldo de 100.",
+      "en": "The method adds 50 to the balance of 100."
+     }
+    },
+    {
+     "id": "u13b.5",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "try:\n    print(10 / 0)\n___ ZeroDivisionError:\n    print(\"ops\")",
+     "lacunas": [
+      "except"
+     ],
+     "extras": [
+      "catch",
+      "else"
+     ],
+     "saida": "ops",
+     "explicacao": {
+      "pt": "No Python é except, não catch como em outras linguagens.",
+      "en": "In Python it is except, not catch as in other languages."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "d08",
+  "titulo": {
+   "pt": "Conta bancária",
+   "en": "Bank account"
+  },
+  "enunciado": {
+   "pt": "Complete a classe Conta: depositar soma ao saldo; sacar tira do saldo, mas se o valor for maior que o saldo mostra Saldo insuficiente e não tira nada.",
+   "en": "Complete the Conta class: depositar adds to the balance; sacar takes from it, but if the amount is larger than the balance it prints Saldo insuficiente and takes nothing."
+  },
+  "inicial": "class Conta:\n    def __init__(self, saldo):\n        self.saldo = saldo\n\n    def depositar(self, valor):\n        ...\n\n    def sacar(self, valor):\n        ...\n\nc = Conta(100)\nc.sacar(150)\nc.depositar(50)\nprint(c.saldo)\n",
+  "solucao": "class Conta:\n    def __init__(self, saldo):\n        self.saldo = saldo\n\n    def depositar(self, valor):\n        self.saldo = self.saldo + valor\n\n    def sacar(self, valor):\n        if valor > self.saldo:\n            print(\"Saldo insuficiente\")\n        else:\n            self.saldo = self.saldo - valor\n\nc = Conta(100)\nc.sacar(150)\nc.depositar(50)\nprint(c.saldo)",
+  "saida": "Saldo insuficiente\n150"
+ }
+}

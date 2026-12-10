@@ -1,0 +1,384 @@
+// Coral.py: o motor do jogo. O conteúdo das lições fica em conteudo/.
+{
+const L=(pt,en)=>[pt,en];
+const M=(p,code,opts,a,ex)=>({k:'mc',p,code,opts,a,ex});
+const T=(p,code,ans,ex)=>({k:'tx',p,code,ans,ex});
+const B=(p,ans,extra,ex)=>({k:'bd',p,ans,extra,ex});
+const P={gap:L('Complete as lacunas','Fill in the blanks'),out:L('O que aparece na tela?','What does this print?'),tp:L('Qual é o tipo deste valor?','What is the type of this value?'),pick:L('Qual opção está correta?','Which option is correct?'),typ:L('Digite o que aparece na tela','Type what gets printed')};
+const NADA=L('Nada','Nothing'),ERRO=L('Dá erro','Error');
+let UNITS=[],ALL=[];
+const UI={pt:{sub:'Do primeiro print aos pacotes de dados, uma lição por vez.',of:'de',lessons:'lições concluídas',unit:'Mundo',start:'Jogar',lock:'Termine a lição anterior para liberar esta.',newIdea:'Nova ideia',got:'Entendi',check:'Verificar',cont:'Continuar',right:['Isso aí!','Mandou bem!','Perfeito!','Boa!'],wrong:'Quase!',ans:'Resposta certa:',typeHere:'Digite aqui',tap:'Toque nos blocos na ordem certa',done:'Fase completa!',doneTx:'Cada lição feita deixa a próxima liberada.',fail:'Acabaram os corações',failTx:'Sem problema: revise a ideia e tente de novo.',retry:'Tentar de novo',back:'Voltar à trilha',xp:'XP',acc:'Acertos',streak:'Sequência',soon:'Para depois da trilha',fonte:'Fonte',fontePix:'pixelada',fonteLeg:'legível',cert:'Certificado',certT:'Seu certificado',certTx:'Você terminou as 33 lições! Escreva o nome que vai aparecer no certificado. Ele é criado aqui no seu aparelho e não é enviado para lugar nenhum.',certNome:'Nome',certBaixar:'Baixar certificado',certFechar:'Fechar',certL1:'Certificado de conclusão',certL2:'concluiu a trilha completa do Coral.py:',certL3:'16 mundos e 33 lições de Python, do print à árvore de decisão.',certData:'Em',legal:'Ao entrar, você concorda com os <a href="termos.html">termos de uso</a> e a <a href="privacidade.html">política de privacidade</a>.',privacidade:'Privacidade',termos:'Termos',creditos:'Créditos',numeros:'Números abertos',baixar:'Baixar meus dados',apagar:'Apagar minha conta',apagarT:'Apagar sua conta?',apagarTx:'Isso apaga sua conta e todo o progresso salvo na nuvem, na hora e de vez. Não dá para desfazer. O progresso guardado neste navegador também é apagado.',apagarSim:'Apagar de vez',apagarNao:'Cancelar',apagado:'Conta apagada. Obrigado por ter jogado!',apagarErro:'Não deu para apagar agora. Tente de novo em instantes.',metricas:'Métricas anônimas',ligadas:'ligadas',desligadas:'desligadas',ligar:'ligar',desligar:'desligar',gapTap:'Toque nos blocos para preencher as lacunas, na ordem.',treinar:'Treinar',treinarTx:'{n} para revisar',treinoFim:'Treino feito!',treinoTx:'Revisar o que você já viu é o que faz ficar na memória.',nivelBtn:'Já sei um pouco de Python',nivelFim:'Você pulou {n} mundos!',nivelZero:'Melhor começar do começo: o primeiro mundo é rapidinho.',nivelTx:'2 perguntas de cada um dos 8 primeiros mundos. Cada mundo acertado por inteiro, em sequência, fica concluído.',desafio:'Desafio',rodar:'▶ Rodar',conferir:'Conferir',verSol:'Ver solução',saidaT:'Saída',esperado:'Saída esperada',carregandoPy:'Carregando o Python (só na primeira vez; pode levar alguns segundos)…',rodando:'Rodando…',desafioOk:'Desafio concluído!',desafioQuase:'Ainda não: compare a sua saída com a esperada.',tempo:'O código demorou mais de 10 segundos e foi parado. Tem algum laço que nunca termina?',desafioLock:'Termine as lições deste mundo para liberar o desafio.',editorDica:'Escreva e rode Python de verdade. Tab indenta; para sair do editor pelo teclado, aperte Esc e depois Tab.',recomecar:'Recomeçar',artigo:'Ler o artigo completo no Medium',lkVoos:'Painel de atrasos de voos',lkComex:'Painel do comércio exterior',lkTruques:'10 truques de Python (em inglês)',soonTx:'Para praticar, instale o Python (ou abra o Google Colab, que é grátis e roda no navegador) e refaça as lições com os mesmos dados. Os painéis abaixo usam esses dados.',reset:'Apagar progresso',resetQ:'Toque de novo para apagar tudo',saved:'O progresso fica salvo neste navegador.',quit:'Sair da lição',all:'Trilha completa! Pratique de novo quando quiser.',cont2:'Continuar?',helpQ:'Opa! Vi que você errou essa. Quer que eu explique?',helpYes:'Sim, explica',helpNo:'Agora não',helpT:'A Coral explica',youSaid:'Você respondeu:',right2:'O certo é:',why:'Por quê:',recap:'Relembrando a ideia desta fase:',next:'próximo:',lessons2:'lições',som:'Som',welT:'Aprenda Python jogando, do zero',welTx:'Comece agora, sem cadastro: seu progresso fica salvo neste navegador. Se quiser, crie uma conta grátis para guardar tudo e continuar em qualquer aparelho.',semConta:'Jogar sem conta',ouConta:'ou entre para salvar na nuvem:',entrarCurto:'Entrar',convT:'Quer guardar seu progresso?',convTx:'Você já fez {n} lições! Se quiser, entre com um clique e seu progresso fica salvo na sua conta, em qualquer aparelho. É grátis e opcional.',convNao:'Agora não',salvarNuvem:'Entrar para salvar na nuvem',withGh:'Entrar com GitHub',withGo:'Entrar com Google',priv:'Guardamos só o seu progresso no jogo.',units:'mundos',loading:'Carregando sua trilha…',cloud:'Progresso salvo na sua conta',logout:'Sair',offline:'Sem conexão com a conta agora: o progresso fica neste aparelho e sobe quando voltar.'},
+en:{sub:'From your first print to the data packages, one lesson at a time.',of:'of',lessons:'lessons done',unit:'World',start:'Play',lock:'Finish the previous lesson to unlock this one.',newIdea:'New idea',got:'Got it',check:'Check',cont:'Continue',right:['Nice!','Well done!','Perfect!','Great!'],wrong:'Almost!',ans:'Correct answer:',typeHere:'Type here',tap:'Tap the blocks in the right order',done:'Level clear!',doneTx:'Every lesson you finish unlocks the next one.',fail:'Out of hearts',failTx:'No problem: review the idea and try again.',retry:'Try again',back:'Back to the trail',xp:'XP',acc:'Accuracy',streak:'Streak',soon:'After the trail',fonte:'Font',fontePix:'pixel',fonteLeg:'readable',cert:'Certificate',certT:'Your certificate',certTx:'You finished all 33 lessons! Type the name to show on the certificate. It is made here on your device and not sent anywhere.',certNome:'Name',certBaixar:'Download certificate',certFechar:'Close',certL1:'Certificate of completion',certL2:'completed the full Coral.py trail:',certL3:'16 worlds and 33 Python lessons, from print to decision trees.',certData:'On',legal:'By signing in, you agree to the <a href="termos.html#en">terms of use</a> and the <a href="privacidade.html#en">privacy policy</a>.',privacidade:'Privacy',termos:'Terms',creditos:'Credits',numeros:'Open numbers',baixar:'Download my data',apagar:'Delete my account',apagarT:'Delete your account?',apagarTx:'This deletes your account and all progress saved in the cloud, immediately and permanently. It cannot be undone. Progress stored in this browser is deleted too.',apagarSim:'Delete permanently',apagarNao:'Cancel',apagado:'Account deleted. Thanks for playing!',apagarErro:'Could not delete right now. Try again in a moment.',metricas:'Anonymous metrics',ligadas:'on',desligadas:'off',ligar:'turn on',desligar:'turn off',gapTap:'Tap the blocks to fill the blanks, in order.',treinar:'Practice',treinarTx:'{n} to review',treinoFim:'Practice done!',treinoTx:'Reviewing what you have already seen is what makes it stick.',nivelBtn:'I already know some Python',nivelFim:'You skipped {n} worlds!',nivelZero:'Better start from the beginning: the first world is quick.',nivelTx:'2 questions from each of the first 8 worlds. Each world you get fully right, in a row, is marked as done.',desafio:'Challenge',rodar:'▶ Run',conferir:'Check',verSol:'Show solution',saidaT:'Output',esperado:'Expected output',carregandoPy:'Loading Python (first time only; it may take a few seconds)…',rodando:'Running…',desafioOk:'Challenge complete!',desafioQuase:'Not yet: compare your output with the expected one.',tempo:'The code took more than 10 seconds and was stopped. Is there a loop that never ends?',desafioLock:'Finish this world’s lessons to unlock the challenge.',editorDica:'Write and run real Python. Tab indents; to leave the editor with the keyboard, press Esc, then Tab.',recomecar:'Start over',artigo:'Read the full article on Medium (Portuguese)',lkVoos:'Flight delays dashboard',lkComex:'Foreign trade dashboard',lkTruques:'10 Python tricks',soonTx:'To practise, install Python (or open Google Colab, which is free and runs in the browser) and redo the lessons with the same data. The dashboards below use it.',reset:'Reset progress',resetQ:'Tap again to erase everything',saved:'Progress is saved in this browser.',quit:'Leave lesson',all:'Trail complete! Practise again any time.',cont2:'Continue?',helpQ:'Oops! I saw that one slipped. Want me to explain?',helpYes:'Yes, explain',helpNo:'Not now',helpT:'Coral explains',youSaid:'You answered:',right2:'The right answer is:',why:'Why:',recap:'A reminder of this level’s idea:',next:'next:',lessons2:'lessons',som:'Sound',welT:'Learn Python by playing, from scratch',welTx:'Start now, no sign-up: your progress is saved in this browser. If you like, create a free account to keep everything and continue on any device.',semConta:'Play without an account',ouConta:'or sign in to save to the cloud:',entrarCurto:'Sign in',convT:'Want to keep your progress?',convTx:'You have finished {n} lessons! If you like, sign in with one click and your progress is saved to your account, on any device. Free and optional.',convNao:'Not now',salvarNuvem:'Sign in to save to the cloud',withGh:'Sign in with GitHub',withGo:'Sign in with Google',priv:'We only store your progress in the game.',units:'worlds',loading:'Loading your trail…',cloud:'Progress saved to your account',logout:'Sign out',offline:'Cannot reach your account right now: progress stays on this device and syncs when it is back.'}};
+const PX=(rows,pal,cls='ic')=>{let r='';rows.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch!=='.'){const f=pal[ch];r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${typeof f==='function'?f(x,y):f}"/>`}}));return `<svg viewBox="0 0 ${rows[0].length} ${rows.length}" class="${cls}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`};
+const CC={c:'currentColor'};
+const HEART=['.RR.RR.','RWRRRRR','RRRRRRR','.RRRRR.','..RRR..','...R...'];
+const I={heart:PX(HEART,{R:'#ff4d6d',W:'#ffd0da'}),heart0:PX(HEART,{R:'#3a2d5c',W:'#3a2d5c'}),
+star:PX(['...Y...','...Y...','YYYYYYY','.YYYYY.','..YYY..','.YY.YY.','YY...YY'],{Y:'#ffd43b'}),
+flame:PX(['..O...','..OO..','.OOO.O','.OYOOO','OOYYOO','OYYYYO','OYYYYO','.OOOO.'],{O:'#ff8a1f',Y:'#ffd43b'}),
+check:PX(['.......c','......cc','c....cc.','cc..cc..','.cccc...','..cc....'],CC),
+lock:PX(['..ccc..','.c...c.','.c...c.','ccccccc','ccc.ccc','ccc.ccc','ccccccc','ccccccc'],CC),
+play:PX(['cc....','cccc..','cccccc','cccccc','cccc..','cc....'],CC),
+trofeu:PX(['ccccccc','ccccccc','.ccccc.','..ccc..','...c...','..ccc..','.ccccc.'],CC),
+x:PX(['cc...cc','.cc.cc.','..ccc..','..ccc..','.cc.cc.','cc...cc'],CC),
+som:PX(['...c....','..cc..c.','cccc.c.c','cccc.c.c','cccc.c.c','..cc..c.','...c....'],CC),
+google:'<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>',
+mudo:PX(['...c....','..cc....','cccc.c.c','cccc..c.','cccc.c.c','..cc....','...c....'],CC),
+gh:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/></svg>'};
+const BANDS=['#e8322b','#e8322b','#e8322b','#1f1a26','#fff1c9','#1f1a26'];
+const SNK={H:'#1f1a26',C:'#fff1c9',W:'#ffffff',K:'#1f1a26',P:'#ff8fb0',R:'#e8322b',T:'#ff9fb2',B:(x,y)=>BANDS[(x+y)%6],S:'rgba(0,0,0,.4)'};
+const SNAKE_BODY=['....RRRR........','.....BBBB.......','......BBBBB.....','........BBBB....','.........BBBB...','....BBBBBBBBB...','..BBBBBBBBBB....','.BBB............','.SSSSSSSSSSSS...'];
+const HEAD={happy:['...HHHHHH.......','..HHHHHHHH......','.HHWWHHWWHH.....','.HHWKHHWKHH.....','.HPHHHHHHPH.....','.CCKCCCCKCC.....','..CCKKKKCC......','...RRRRRR.......'],
+  sad:['...HHHHHH.......','..HHHHHHHH......','.HHWWHHWWHH.....','.HHKWHHKWHH.....','.HPHHHHHHPH.....','.CCCKKKKCCC.....','..CKCCCCKC......','...RRRRRR.......']};
+const snakeRows=(mood,v)=>{const h=(mood==='sad'?HEAD.sad:HEAD.happy).slice();if(v==='blink'){h[2]='.HHHHHHHHHH.....';h[3]='.HHKKHHKKHH.....'}if(v==='tongue')h[7]='...RRTTRR.......';return h.concat(SNAKE_BODY)};
+const snake=(mood,cls)=>`<span class="sn${cls?' '+cls:''}" aria-hidden="true">${PX(snakeRows(mood),SNK,'snake')}${PX(snakeRows(mood,'blink'),SNK,'snake f-blink')}${mood==='sad'?'':PX(snakeRows(mood,'tongue'),SNK,'snake f-tongue')}</span>`;
+// Progressão: XP para chegar a cada nível e o título de cada um
+const LV=[0,25,60,110,180,270,380,520,700];
+const LVN={pt:['Ovo','Filhote','Aprendiz','Caça-bugs','Encanta-loops','Doma-dados','Fera dos gráficos','Lenda Python','Mestre Coral'],en:['Egg','Hatchling','Apprentice','Bug hunter','Loop charmer','Data tamer','Chart beast','Python legend','Coral master']};
+const nivel=xp=>{let i=0;while(i+1<LV.length&&xp>=LV[i+1])i++;return i};
+function scene(){
+  let r='',sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+  ['#140c28','#1a1033','#21143f','#29194d','#331f5c'].forEach((c,i)=>r+=`<rect x="0" y="${i*10}" width="160" height="10" fill="${c}"/>`);
+  for(let i=0;i<46;i++){const x=Math.floor(rnd()*160),y=Math.floor(rnd()*38);r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${rnd()>.7?'#ffd43b':'#e9e1ff'}"/>`}
+  ['..YYY..','.YYYYY.','YYYYYWY','YYYYYYY','YYYYYYY','.YYYYY.','..YYY..'].forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch!=='.')r+=`<rect x="${132+x}" y="${5+y}" width="1" height="1" fill="${ch==='W'?'#fff6c2':'#ffe27a'}"/>`}));
+  for(let x=0;x<160;x+=4){const h1=10+Math.round(6*Math.sin(x/19)+4*Math.sin(x/7)),h2=Math.max(2,5+Math.round(4*Math.sin(x/13+2)+2*Math.sin(x/5)));r+=`<rect x="${x}" y="${50-h1}" width="4" height="${h1}" fill="#3b2470"/><rect x="${x}" y="${50-h2}" width="4" height="${h2}" fill="#1d5c3f"/><rect x="${x}" y="${50-h2}" width="4" height="1" fill="#2f8a4c"/>`}
+  return `<svg class="scene" viewBox="0 0 160 50" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`}
+let ATIVOS=null;
+let SOM=true;try{SOM=localStorage.getItem('trilha-python-som')!=='0'}catch(e){}
+let AC=null;
+function sfx(k){if(!SOM)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const seq={ok:[[660,.07],[880,.07],[1320,.12]],bad:[[220,.12],[165,.22]],tap:[[520,.035],[780,.035]],go:[[392,.05],[523,.05],[659,.08]],win:[[523,.1],[659,.1],[784,.1],[1047,.28]],up:[[523,.08],[659,.08],[784,.08],[1047,.08],[784,.08],[1047,.36]],over:[[392,.18],[330,.18],[262,.18],[196,.45]]}[k];let t0=AC.currentTime+.01;seq.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.05,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g).connect(AC.destination);o.start(t0);o.stop(t0+d);t0+=d})}catch(e){}}
+// Conteúdo: cada mundo é um arquivo em conteudo/mundos/, listado em conteudo/indice.json.
+// Os textos vêm como {pt, en}; aqui viram [pt, en], o formato que o resto do jogo usa.
+const conv=x=>x&&typeof x==='object'&&!Array.isArray(x)&&'pt' in x?[x.pt,x.en]:x;
+function deJson(m){return {c:m.cor,f:m.corTexto,t:conv(m.titulo),d:conv(m.descricao),art:m.artigo,desafio:m.desafio&&Object.assign({},m.desafio,{titulo:conv(m.desafio.titulo),enunciado:conv(m.desafio.enunciado)}),ls:m.licoes.map(l=>({id:l.id,t:conv(l.titulo),
+  cards:l.cartoes.map(c=>({h:conv(c.titulo),tx:conv(c.texto),code:c.codigo,fig:c.grafico})),
+  qs:l.exercicios.map(e=>{const b={id:e.id,p:conv(e.pergunta),code:e.codigo,ex:conv(e.explicacao)};
+    if(e.tipo==='escolha')return Object.assign(b,{k:'mc',opts:e.opcoes.map(conv),a:e.certa});
+    if(e.tipo==='digitar')return Object.assign(b,{k:'tx',ans:e.resposta});
+    if(e.tipo==='lacuna')return Object.assign(b,{k:'gap',gaps:e.lacunas,extra:e.extras||[]});
+    return Object.assign(b,{k:'bd',ans:e.blocos,extra:e.extras||[]})})}))}}
+async function carregarConteudo(){
+  const pega=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
+  const [ind,dados]=await Promise.all([pega('conteudo/indice.json'),pega('conteudo/dados.json')]);
+  DADOS=dados;UNITS=(await Promise.all(ind.mundos.map(n=>pega('conteudo/mundos/'+n)))).map(deJson);
+  ALL=[];UNITS.forEach((u,ui)=>u.ls.forEach(l=>ALL.push(Object.assign(l,{u,ui,g:ALL.length}))));
+  ALL.forEach(l=>l.qs.forEach(q=>{QL[q.id]=l;QM[q.id]=l.ui}));
+}
+const QL={},QM={};
+// Gráficos das lições: estilo normal (não pixelado), com os dados reais embutidos em DADOS.
+let DADOS=null;
+const FC={grid:'#e5e7eb',axis:'#9ca3af',ink:'#1f2937',a:'#2563eb',b:'#f97316',ok:'#15803d',bad:'#b91c1c',emp:{Gol:'#f97316',LATAM:'#be123c',Azul:'#2563eb'}};
+const nf=(v,d=0)=>Number(v).toLocaleString(S.lang==='pt'?'pt-BR':'en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const MESES={pt:['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']};
+function eixos(W,H,m,x0,x1,y0,y1,xt,yt,xf,yf){
+  const sx=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),sy=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);let s='';
+  yt.forEach(v=>{s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${sy(v)}" y2="${sy(v)}" stroke="${FC.grid}"/><text x="${m.l-8}" y="${sy(v)+4}" text-anchor="end">${yf(v)}</text>`});
+  xt.forEach(v=>{s+=`<text x="${sx(v)}" y="${H-m.b+18}" text-anchor="middle">${xf(v)}</text>`});
+  s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}" stroke="${FC.axis}"/>`;return {sx,sy,s}}
+const fsvg=(W,H,body,cap)=>`<figure class="fig"><svg viewBox="0 0 ${W} ${H}" fill="#4b5563" role="img" aria-label="${esc(tr(cap))}">${body}</svg><figcaption>${esc(tr(cap))}</figcaption></figure>`;
+const legenda=(items,x,y)=>{let s='',cx=x;items.forEach(([c,n,tipo])=>{s+=tipo==='box'?`<rect x="${cx}" y="${y-9}" width="12" height="12" fill="${c}"/>`:`<line x1="${cx}" x2="${cx+18}" y1="${y-3}" y2="${y-3}" stroke="${c}" stroke-width="3"/>`;s+=`<text x="${cx+(tipo==='box'?17:24)}" y="${y+1}">${esc(n)}</text>`;cx+=(tipo==='box'?17:24)+n.length*7.4+18});return s};
+const linha=(pts,c,w=2.5)=>`<polyline fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}"/>`;
+const quart=(a,p)=>{const s=a.slice().sort((x,y)=>x-y),i=(s.length-1)*p,lo=Math.floor(i);return s[lo]+(s[Math.ceil(i)]-s[lo])*(i-lo)};
+const viridis=f=>{const st=[[68,1,84],[59,82,139],[33,145,140],[94,201,98],[253,231,37]],i=Math.min(3,Math.floor(f*4)),r=f*4-i;return `rgb(${st[i].map((v,k)=>Math.round(v+(st[i+1][k]-v)*r)).join(',')})`};
+const FIG={
+ anatomia(){const pt=S.lang==='pt';let s=`<rect x="10" y="10" width="620" height="300" fill="#f8fafc" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4"/><text x="22" y="32" font-weight="700" fill="#475569">fig ${pt?'(a figura: a tela inteira)':'(the figure: the whole canvas)'}</text>`;
+  s+=`<rect x="90" y="62" width="470" height="200" fill="#fff" stroke="${FC.ink}" stroke-width="1.5"/><text x="325" y="54" text-anchor="middle" font-weight="700" fill="${FC.ink}">ax.set_title("…")</text>`;
+  s+=linha([[100,240],[160,210],[220,220],[290,160],[360,175],[430,120],[550,90]],FC.a,3)+linha([[100,250],[160,235],[220,238],[290,200],[360,215],[430,170],[550,150]],FC.b,3);
+  s+=`<rect x="420" y="200" width="128" height="50" fill="#fff" stroke="#cbd5e1"/>`+legenda([[FC.a,'exp.']],430,218)+legenda([[FC.b,'imp.']],430,240)+`<text x="490" y="232" fill="#64748b">ax.legend()</text>`;
+  s+=`<text x="325" y="284" text-anchor="middle" fill="${FC.ink}">ax.set_xlabel("…")</text><text x="70" y="162" text-anchor="middle" transform="rotate(-90 70 162)" fill="${FC.ink}">ax.set_ylabel("…")</text>`;
+  s+=`<rect x="96" y="68" width="140" height="22" fill="#2563eb"/><text x="104" y="84" fill="#fff" font-weight="700">ax ${pt?'(os eixos)':'(the axes)'}</text><text x="200" y="150" fill="#64748b">ax.plot(x, y)</text>`;
+  return fsvg(640,320,s,L('As peças de um gráfico do Matplotlib','The pieces of a Matplotlib chart'))},
+ comex(){const W=640,H=330,A=DADOS.anual,e=eixos(W,H,{l:52,r:16,t:34,b:34},1997,2025,0,360,[2000,2005,2010,2015,2020,2025],[0,100,200,300],v=>v,v=>v);
+  return fsvg(W,H,e.s+linha(A.map(r=>[e.sx(r[0]),e.sy(r[2])]),FC.b)+linha(A.map(r=>[e.sx(r[0]),e.sy(r[1])]),FC.a)+legenda([[FC.a,tr(L('exportação','exports'))],[FC.b,tr(L('importação','imports'))]],60,18),L('Comércio exterior do Brasil, US$ bilhões por ano (Comex Stat, 1997–2025)','Brazil’s foreign trade, US$ billions per year (Comex Stat, 1997–2025)'))},
+ saldo(){const W=640,H=330,A=DADOS.anual,e=eixos(W,H,{l:52,r:16,t:20,b:34},1996.5,2025.5,-20,100,[2000,2005,2010,2015,2020,2025],[-20,0,20,40,60,80,100],v=>v,v=>v);let s=e.s;const bw=(e.sx(1)-e.sx(0))*.72;
+  A.forEach(([y,x,m])=>{const v=x-m,y0=e.sy(0),y1=e.sy(v);s+=`<rect x="${e.sx(y)-bw/2}" y="${Math.min(y0,y1)}" width="${bw}" height="${Math.abs(y1-y0)}" fill="${v>=0?FC.ok:FC.bad}"><title>${y}: ${nf(v,1)}</title></rect>`});
+  s+=`<line x1="52" x2="${W-16}" y1="${e.sy(0)}" y2="${e.sy(0)}" stroke="${FC.ink}"/>`;
+  return fsvg(W,H,s,L('Saldo comercial (exportação menos importação), US$ bilhões','Trade balance (exports minus imports), US$ billions'))},
+ dispersao(){const W=640,H=340,A=DADOS.anual,e=eixos(W,H,{l:52,r:20,t:20,b:44},40,300,40,360,[50,100,150,200,250,300],[100,200,300],v=>v,v=>v);let s=e.s;
+  A.forEach(([y,x,m])=>{s+=`<circle cx="${e.sx(m)}" cy="${e.sy(x)}" r="6" fill="${viridis((y-1997)/28)}" stroke="#fff"><title>${y}</title></circle>`});
+  [A[0],A[A.length-1]].forEach(([y,x,m])=>{s+=`<text x="${e.sx(m)+10}" y="${e.sy(x)+4}" fill="${FC.ink}" font-weight="700">${y}</text>`});
+  s+=linha([[e.sx(40),e.sy(40)],[e.sx(300),e.sy(300)]],'#94a3b8',1).replace('/>',' stroke-dasharray="5 4"/>')+`<text x="${e.sx(298)}" y="${e.sy(262)}" fill="#64748b" text-anchor="end">${esc(tr(L('exportação = importação','exports = imports')))}</text>`;
+  s+=`<text x="${(52+W-20)/2}" y="${H-6}" text-anchor="middle" fill="${FC.ink}">${esc(tr(L('importação (US$ bi)','imports (US$ bn)')))}</text><text x="14" y="${(20+H-44)/2}" text-anchor="middle" transform="rotate(-90 14 ${(20+H-44)/2})" fill="${FC.ink}">${esc(tr(L('exportação (US$ bi)','exports (US$ bn)')))}</text>`;
+  return fsvg(W,H,s,L('Cada ponto é um ano: importação × exportação, cor do roxo (1997) ao amarelo (2025)','Each dot is a year: imports × exports, colour from purple (1997) to yellow (2025)'))},
+ hist(){const W=640,H=320,V=DADOS.voos,bins=[];for(let b=6;b<34;b+=2)bins.push(b);const cnt={};let mx=0;
+  Object.keys(V).forEach(k=>{cnt[k]=bins.map(b=>V[k].filter(v=>v>=b&&v<b+2).length);mx=Math.max(mx,...cnt[k])});
+  const e=eixos(W,H,{l:44,r:16,t:34,b:40},6,34,0,Math.ceil(mx/2)*2,[6,10,14,18,22,26,30,34],[0,2,4,6,8,10].filter(v=>v<=Math.ceil(mx/2)*2),v=>v+'%',v=>v);let s=e.s;
+  Object.keys(V).forEach(k=>bins.forEach((b,i)=>{const n=cnt[k][i];if(n)s+=`<rect x="${e.sx(b)+.5}" y="${e.sy(n)}" width="${e.sx(b+2)-e.sx(b)-1}" height="${e.sy(0)-e.sy(n)}" fill="${FC.emp[k]}" fill-opacity=".45" stroke="${FC.emp[k]}"/>`}));
+  s+=legenda(Object.keys(V).map(k=>[FC.emp[k],k,'box']),52,18)+`<text x="${(44+W-16)/2}" y="${H-4}" text-anchor="middle" fill="${FC.ink}">${esc(tr(L('taxa de atraso no mês','monthly delay rate')))}</text>`;
+  return fsvg(W,H,s,L('Quantos meses caíram em cada faixa de atraso (ANAC, '+DADOS.voosMes.replace('..',' a ')+')','How many months fell in each delay range (ANAC, '+DADOS.voosMes.replace('..',' to ')+')'))},
+ box(){const W=640,H=330,V=DADOS.voos,ks=Object.keys(V),e=eixos(W,H,{l:48,r:16,t:20,b:34},0,ks.length,5,35,[],[5,10,15,20,25,30,35],v=>v,v=>v+'%');let s=e.s;
+  ks.forEach((k,i)=>{const a=V[k],q1=quart(a,.25),q2=quart(a,.5),q3=quart(a,.75),iq=q3-q1,lo=Math.min(...a.filter(v=>v>=q1-1.5*iq)),hi=Math.max(...a.filter(v=>v<=q3+1.5*iq)),cx=e.sx(i+.5),w=70,c=FC.emp[k];
+   s+=`<line x1="${cx}" x2="${cx}" y1="${e.sy(hi)}" y2="${e.sy(q3)}" stroke="${FC.ink}"/><line x1="${cx}" x2="${cx}" y1="${e.sy(q1)}" y2="${e.sy(lo)}" stroke="${FC.ink}"/><line x1="${cx-18}" x2="${cx+18}" y1="${e.sy(hi)}" y2="${e.sy(hi)}" stroke="${FC.ink}"/><line x1="${cx-18}" x2="${cx+18}" y1="${e.sy(lo)}" y2="${e.sy(lo)}" stroke="${FC.ink}"/>`;
+   s+=`<rect x="${cx-w/2}" y="${e.sy(q3)}" width="${w}" height="${e.sy(q1)-e.sy(q3)}" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width="2"/><line x1="${cx-w/2}" x2="${cx+w/2}" y1="${e.sy(q2)}" y2="${e.sy(q2)}" stroke="${FC.ink}" stroke-width="3"/>`;
+   a.filter(v=>v<lo||v>hi).forEach(v=>{s+=`<circle cx="${cx}" cy="${e.sy(v)}" r="4" fill="none" stroke="${FC.ink}"/>`});
+   s+=`<text x="${cx}" y="${H-12}" text-anchor="middle" fill="${FC.ink}" font-weight="700">${k}</text><text x="${cx+w/2+6}" y="${e.sy(q2)+4}" fill="${FC.ink}">${nf(q2,1)}%</text>`});
+  return fsvg(W,H,s,L('Taxa de atraso mensal por empresa: a linha grossa é a mediana','Monthly delay rate by airline: the thick line is the median'))},
+ calor(){const W=640,H=180,C=DADOS.calor,ks=Object.keys(C),all=[].concat(...ks.map(k=>C[k])),mn=Math.min(...all),mx=Math.max(...all),l=70,t=12,cw=(W-l-10)/12,ch=40;let s='';
+  const cor=v=>{const f=(v-mn)/(mx-mn),a=[254,224,210],b=[165,15,21];return `rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*f)).join(',')})`};
+  ks.forEach((k,r)=>{s+=`<text x="${l-8}" y="${t+r*ch+ch/2+4}" text-anchor="end" fill="${FC.ink}" font-weight="700">${k}</text>`;C[k].forEach((v,m)=>{s+=`<rect x="${l+m*cw}" y="${t+r*ch}" width="${cw-2}" height="${ch-2}" fill="${cor(v)}"/><text x="${l+m*cw+cw/2-1}" y="${t+r*ch+ch/2+4}" text-anchor="middle" fill="${(v-mn)/(mx-mn)>.5?'#fff':FC.ink}">${v}</text>`})});
+  MESES[S.lang].forEach((n,m)=>{s+=`<text x="${l+m*cw+cw/2-1}" y="${t+3*ch+16}" text-anchor="middle">${n}</text>`});
+  return fsvg(W,H,s,L('Atraso médio (%) por mês do ano: quanto mais escuro, pior','Average delay (%) by month of year: the darker, the worse'))},
+ mmovel(){const W=640,H=320,Mn=DADOS.mensal,x=Mn.map(r=>+r[0].slice(0,4)+(+r[0].slice(5,7)-1)/12),y=Mn.map(r=>r[1]),mx=Math.ceil(Math.max(...y)/10)*10;
+  const e=eixos(W,H,{l:44,r:16,t:34,b:34},x[0],x[x.length-1],0,mx,[2010,2014,2018,2022,2026],[0,10,20,30,40].filter(v=>v<=mx),v=>v,v=>v);
+  const mm=[];for(let i=11;i<y.length;i++)mm.push([e.sx(x[i]),e.sy(y.slice(i-11,i+1).reduce((a,b)=>a+b)/12)]);
+  return fsvg(W,H,e.s+linha(x.map((v,i)=>[e.sx(v),e.sy(y[i])]),'#9ca3af',1.2)+linha(mm,'#0a7d4f',3)+legenda([['#9ca3af',tr(L('mensal','monthly'))],['#0a7d4f',tr(L('média móvel 12 meses','12-month moving average'))]],52,18),L('Exportações do Brasil por mês, US$ bilhões (Comex Stat)','Brazil’s monthly exports, US$ billions (Comex Stat)'))},
+ saz(){const W=640,H=300,Z=DADOS.saz,e=eixos(W,H,{l:48,r:16,t:16,b:34},0,12,.75,1.15,[],[.8,.9,1,1.1],v=>v,v=>nf(v,1));let s=e.s;const bw=(e.sx(1)-e.sx(0))*.7;
+  Z.forEach((v,m)=>{const y0=e.sy(1),y1=e.sy(v);s+=`<rect x="${e.sx(m+.5)-bw/2}" y="${Math.min(y0,y1)}" width="${bw}" height="${Math.abs(y1-y0)}" fill="${v>=1?FC.a:FC.b}"/><text x="${e.sx(m+.5)}" y="${H-12}" text-anchor="middle">${MESES[S.lang][m]}</text><text x="${e.sx(m+.5)}" y="${v>=1?y1-5:y1+14}" text-anchor="middle" font-size="11" fill="${FC.ink}">${nf(v,2)}</text>`});
+  s+=`<line x1="48" x2="${W-16}" y1="${e.sy(1)}" y2="${e.sy(1)}" stroke="${FC.ink}"/>`;
+  return fsvg(W,H,s,L('Fator sazonal das exportações (2010 em diante): acima de 1, mês mais forte que o normal','Seasonal factor of exports (2010 onwards): above 1, a stronger month than usual'))},
+ gini(){const W=640,H=290,e=eixos(W,H,{l:48,r:20,t:20,b:44},0,1,0,.55,[0,.25,.5,.75,1],[0,.1,.2,.3,.4,.5],v=>nf(v,2),v=>nf(v,1));const p=[];for(let i=0;i<=50;i++){const f=i/50;p.push([e.sx(f),e.sy(2*f*(1-f))])}
+  let s=e.s+linha(p,'#7c3aed',3);[[0,0,L('puro','pure')],[.5,.5,L('meio a meio','half and half')],[1,0,L('puro','pure')]].forEach(([f,g,n])=>{s+=`<circle cx="${e.sx(f)}" cy="${e.sy(g)}" r="6" fill="#7c3aed"/><text x="${e.sx(f)+(f===1?-10:10)}" y="${e.sy(g)-10}" text-anchor="${f===1?'end':'start'}" fill="${FC.ink}" font-weight="700">${esc(tr(n))} (${nf(g,1)})</text>`});
+  s+=`<text x="${(48+W-20)/2}" y="${H-6}" text-anchor="middle" fill="${FC.ink}">${esc(tr(L('proporção de voos atrasados no grupo','share of late flights in the group')))}</text>`;
+  return fsvg(W,H,s,L('Índice de Gini para duas classes','Gini index for two classes'))},
+ arvore(){const W=640,H=300,pt=S.lang==='pt';const no=(x,y,w,tx,sub,c)=>`<rect x="${x-w/2}" y="${y}" width="${w}" height="${sub?50:36}" rx="8" fill="${c}" stroke="${FC.ink}" stroke-width="1.5"/><text x="${x}" y="${y+(sub?21:23)}" text-anchor="middle" font-weight="700" fill="${FC.ink}">${esc(tx)}</text>${sub?`<text x="${x}" y="${y+40}" text-anchor="middle" fill="#475569">${esc(sub)}</text>`:''}`;
+  const ar=(x1,y1,x2,y2,r)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${FC.ink}" stroke-width="1.5"/><text x="${(x1+x2)/2+(x2<x1?-8:8)}" y="${(y1+y2)/2}" text-anchor="${x2<x1?'end':'start'}" fill="#475569">${r}</text>`;
+  const ok='#dcfce7',bad='#fee2e2',q='#e0e7ff';let s='';
+  s+=ar(320,46,150,112,pt?'sim':'yes')+ar(320,46,460,112,pt?'não':'no')+ar(460,148,360,222,pt?'sim':'yes')+ar(460,148,560,222,pt?'não':'no');
+  s+=no(320,10,300,pt?'atraso na saída ≤ 8 min?':'departure delay ≤ 8 min?','',q)+no(460,112,240,pt?'atraso ≤ 20 min?':'delay ≤ 20 min?','',q);
+  s+=no(150,112,190,pt?'no horário':'on time',pt?'3 de 3 voos':'3 of 3 flights',ok)+no(360,222,170,pt?'atrasa':'late',pt?'2 de 3 voos':'2 of 3 flights',bad)+no(560,222,150,pt?'atrasa':'late',pt?'6 de 6 voos':'6 of 6 flights',bad);
+  return fsvg(W,H,s,L('A árvore aprendida com 12 voos de exemplo (profundidade máxima 2)','The tree learned from 12 example flights (max depth 2)'))}
+};
+const cardsOf=l=>l.cards||[l.intro];
+function cardAjuda(l,q){const cs=cardsOf(l),pal=s=>new Set(String(s||'').match(/[A-Za-z_][\w.]+/g)||[]),w=pal((q.code||'')+' '+answerText(q)+' '+tr(q.p));let best=cs[0],bs=-1;
+  cs.forEach(c=>{if(!c.code)return;const cw=pal(c.code);let n=0;w.forEach(x=>{if(cw.has(x))n++});if(n>bs){bs=n;best=c}});return best}
+// Cadastro e progresso na nuvem (Supabase). Vazio = o jogo funciona só com o progresso local.
+// A chave aqui é a "anon"/"publishable", feita para ficar no navegador. Nunca use a service_role.
+// Nome do jogo e da mascote: troque aqui.
+const JOGO={nome:'Coral.py',mascote:'Coral'};
+const NUVEM={url:'https://mssudkzjvzbbdnlwnxso.supabase.co',chave:'sb_publishable_PSiSjHw3-xnuczAaKUvrOg_B0oe5wuR',provedores:['google','github']};
+const usaNuvem=!!(NUVEM.url&&NUVEM.chave);
+// Login é opcional: quem preferir joga como visitante e o progresso fica no navegador.
+const KV='trilha-python-visitante',KC='trilha-python-convite';
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let convite=false;
+const feitas=()=>ALL.filter(l=>S.done[l.id]).length;
+const jaJoga=()=>lsGet(KV)==='1'||feitas()>0;
+const podeEntrar=()=>usaNuvem&&!!sb&&!U;
+// Convida depois da 2ª lição; se a pessoa disser "agora não", só volta a convidar 5 lições depois.
+const hojeConvida=()=>{if(!podeEntrar())return false;const n=feitas(),x=+(lsGet(KC)||0);return n>=2&&(!x||n>=x+5)};
+const botoesLogin=()=>(ATIVOS&&ATIVOS.length?ATIVOS:NUVEM.provedores.filter(p=>p==='github')).map(p=>p==='github'?`<button class="btn gh" data-act="entrar" data-v="github">${I.gh}${t('withGh')}</button>`:`<button class="btn alt" data-act="entrar" data-v="${esc(p)}">${p==='google'?I.google+t('withGo'):esc(p)}</button>`).join('');
+const caixaConvite=modal=>`<div class="${modal?'modal':'conv'}" role="dialog"${modal?' aria-modal="true"':''} aria-label="${t('convT')}"><div class="${modal?'mbox':'cbox'}"><div class="fbrow">${snake('','hop')}<h3>${t('convT')}</h3></div><p>${t('convTx').replace('{n}',feitas())}</p><div class="btns">${botoesLogin()}<button class="btn alt" data-act="conv-nao">${t('convNao')}</button></div><p class="small">${t('priv')} ${t('legal')}</p></div></div>`;
+const KEY='trilha-python-v1';
+// Métricas anônimas: nenhum nome, conta, IP guardado ou identificador; nada de cookies.
+// Respeitam Do Not Track, Global Privacy Control e o botão no rodapé do mapa.
+const KM='trilha-python-metricas',KF='trilha-python-fonte';
+const aplicarFonte=()=>document.documentElement.classList.toggle('legivel',lsGet(KF)==='1');aplicarFonte();
+// Certificado: desenhado num canvas, no próprio aparelho.
+let certAberto=false;
+const caixaCert=()=>`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="ceT"><div class="mbox"><div class="fbrow">${snake('','hop')}<h3 id="ceT">${t('certT')}</h3></div><p>${t('certTx')}</p><label class="hint" for="certNome">${t('certNome')}</label><input id="certNome" class="field cert-campo" maxlength="60" autocomplete="name" value="${esc(lsGet('trilha-python-cert-nome')||nomeU()||'')}"><div class="btns"><button class="btn ok" data-act="cert-baixar">${t('certBaixar')}</button><button class="btn alt" data-act="cert-fechar">${t('certFechar')}</button></div></div></div>`;
+function baixarCert(){const nome=(document.getElementById('certNome').value||'').trim().slice(0,60);if(!nome){document.getElementById('certNome').focus();return}lsSet('trilha-python-cert-nome',nome);
+  const W=1600,H=1130,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle='#140c28';x.fillRect(0,0,W,H);x.strokeStyle='#ffd43b';x.lineWidth=16;x.strokeRect(40,40,W-80,H-80);x.strokeStyle='#4b3680';x.lineWidth=6;x.strokeRect(76,76,W-152,H-152);
+  const px=14,linhas=snakeRows('happy');linhas.forEach((r,yy)=>[...r].forEach((ch,xx)=>{if(ch==='.')return;const v=SNK[ch];x.fillStyle=typeof v==='function'?v(xx,yy):v;x.fillRect(W/2-8*px+xx*px,140+yy*px,px,px)}));
+  x.textAlign='center';const F=(w,sz,f)=>`${w} ${sz}px ${f}`;
+  x.fillStyle='#ffd43b';x.font=F('700',40,'Segoe UI,Roboto,Arial,sans-serif');x.fillText('Coral.py',W/2,420);
+  x.fillStyle='#b8acd9';x.font=F('600',34,'Segoe UI,Roboto,Arial,sans-serif');x.fillText(t('certL1').toUpperCase(),W/2,490);
+  let sz=84;x.font=F('700',sz,'Georgia,serif');while(x.measureText(nome).width>W-260&&sz>36){sz-=4;x.font=F('700',sz,'Georgia,serif')}
+  x.fillStyle='#f6f0ff';x.fillText(nome,W/2,620);x.fillStyle='#ffd43b';x.fillRect(W/2-300,650,600,4);
+  x.fillStyle='#f6f0ff';x.font=F('400',36,'Segoe UI,Roboto,Arial,sans-serif');x.fillText(t('certL2'),W/2,730);x.fillText(t('certL3'),W/2,782);
+  const dt=new Date().toLocaleDateString(S.lang==='en'?'en-GB':'pt-BR',{day:'numeric',month:'long',year:'numeric'});
+  x.fillStyle='#b8acd9';x.font=F('400',30,'Segoe UI,Roboto,Arial,sans-serif');x.fillText(`${t('certData')} ${dt} · ${S.xp} XP`,W/2,880);x.fillText('yucavalcante.com/coral-py',W/2,1000);
+  c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='certificado-coral-py.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)},'image/png')}
+const metricasOk=()=>usaNuvem&&!/^(localhost|127.0.0.1)$/.test(location.hostname)&&lsGet(KM)!=='0'&&navigator.doNotTrack!=='1'&&!navigator.globalPrivacyControl;
+let filaEv=[],evT=null;
+function ev(tipo,o){if(!metricasOk())return;filaEv.push(Object.assign({tipo,idioma:S.lang==='en'?'en':'pt'},o||{}));clearTimeout(evT);evT=setTimeout(enviarEv,4000)}
+function enviarEv(){if(!filaEv.length)return;const corpo=JSON.stringify(filaEv.splice(0,50));try{fetch(NUVEM.url+'/rest/v1/eventos',{method:'POST',keepalive:true,headers:{apikey:NUVEM.chave,'Content-Type':'application/json',Prefer:'return=minimal'},body:corpo}).catch(()=>{})}catch(e){}}
+addEventListener('pagehide',enviarEv);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')enviarEv()});
+addEventListener('error',e=>ev('erro',{detalhe:(String(e.message||'erro')+' @'+String(e.filename||'').split('/').pop()+':'+(e.lineno||0)).slice(0,300)}));
+addEventListener('unhandledrejection',e=>ev('erro',{detalhe:String(e.reason&&e.reason.message||e.reason).slice(0,300)}));
+const novoS=()=>({lang:S?S.lang:'pt',done:{},xp:0,streak:0,last:'',rev:{},desafios:{}});
+let S=null;S=novoS();let DZ=null,R=null,resetArm=false,sb=null,U=null,auth=usaNuvem?'carregando':'off',nuvemT;
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const t=k=>UI[S.lang][k];
+const tr=x=>Array.isArray(x)?x[S.lang==='pt'?0:1]:(P[x]?tr(P[x]):x);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const dstr=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+const today=()=>dstr(new Date());
+const yest=()=>{const d=new Date();d.setDate(d.getDate()-1);return dstr(d)};
+const liveStreak=()=>(S.last===today()||S.last===yest())?S.streak:0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(sb&&U){clearTimeout(nuvemT);nuvemT=setTimeout(enviar,600)}};
+async function enviar(){if(!sb||!U)return;const {error}=await sb.from('progresso').upsert({user_id:U.id,dados:S,atualizado:new Date().toISOString()});if(error)toast(t('offline'))}
+const dnum=x=>{if(!x)return 0;const [y,m,d]=x.split('-').map(Number);return y*10000+m*100+d};
+// Junta o progresso do navegador com o da conta: nada que foi feito em um dos dois se perde.
+function juntar(a,b){if(!b||typeof b!=='object')return a;const done=Object.assign({},b.done||{},a.done||{});const na=dnum(a.last),nb=dnum(b.last);const w=na>nb?a:nb>na?b:((a.streak||0)>=(b.streak||0)?a:b);
+  const rev=Object.assign({},b.rev||{});Object.entries(a.rev||{}).forEach(([k,v])=>{if(!rev[k]||v.t>=rev[k].t)rev[k]=v});
+  return {lang:a.lang,done,xp:Math.max(a.xp||0,b.xp||0),streak:w.streak||0,last:w.last||'',rev,desafios:Object.assign({},b.desafios||{},a.desafios||{}),nivelFeito:!!(a.nivelFeito||b.nivelFeito)}}
+const carregarLib=()=>new Promise((ok,no)=>{if(window.supabase)return ok();const el=document.createElement('script');el.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js';el.integrity='sha384-7i/4BYWz4Mn+lJfg2HWfEPfZQ7tmFKF3CTSKlXBpxWjNlLjcg+T6smpHG4gLmU1u';el.crossOrigin='anonymous';el.onload=ok;el.onerror=no;document.head.appendChild(el)});
+async function conectar(){
+  try{await carregarLib();sb=window.supabase.createClient(NUVEM.url,NUVEM.chave);
+    try{const r=await fetch(NUVEM.url+'/auth/v1/settings',{headers:{apikey:NUVEM.chave}});const j=await r.json();ATIVOS=NUVEM.provedores.filter(p=>j.external&&j.external[p])}catch(e){ATIVOS=null}
+    const {data}=await sb.auth.getSession();await entrou(data.session);
+    sb.auth.onAuthStateChange((ev,ses)=>{if(ev==='SIGNED_OUT'){U=null;auth='fora';render()}else if(ses&&(!U||U.id!==ses.user.id))entrou(ses)});
+  }catch(e){sb=null;auth='off';render();toast(t('offline'))}
+}
+async function entrou(ses){
+  if(!ses){U=null;auth='fora';render();return}
+  U=ses.user;auth='dentro';
+  const {data,error}=await sb.from('progresso').select('dados').eq('user_id',U.id).maybeSingle();
+  if(error)toast(t('offline'));S=juntar(S,data&&data.dados);save();render();
+}
+function entrar(p){if(!sb)return;sb.auth.signInWithOAuth({provider:p,options:{redirectTo:location.origin+location.pathname}})}
+async function sair(){clearTimeout(nuvemT);if(sb&&U)await enviar();U=null;S=novoS();save();auth='fora';if(sb)await sb.auth.signOut();render()}
+function baixarDados(){const prov=U&&U.app_metadata&&U.app_metadata.provider;
+  const dados={jogo:'Coral.py',exportado:new Date().toISOString(),conta:U?{id:U.id,email:U.email||null,nome:nomeU()||null,provedor:prov||null,criada:U.created_at||null}:null,progresso:S};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(dados,null,2)],{type:'application/json'}));a.download='coral-py-meus-dados.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+let apagando=false;
+async function apagarConta(){if(!sb||!U)return;const {error}=await sb.rpc('apagar_minha_conta');if(error){apagando=false;render();toast(t('apagarErro'));return}
+  try{[KEY,KV,KC].forEach(k=>localStorage.removeItem(k));Object.keys(localStorage).filter(k=>k.startsWith(KR)).forEach(k=>localStorage.removeItem(k))}catch(e){}
+  clearTimeout(nuvemT);await sb.auth.signOut().catch(()=>{});U=null;auth='fora';apagando=false;S=novoS();render();toast(t('apagado'))}
+const caixaApagar=()=>`<div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="apT" aria-describedby="apTx"><div class="mbox"><div class="fbrow">${snake('sad')}<h3 id="apT">${t('apagarT')}</h3></div><p id="apTx">${t('apagarTx')}</p><div class="btns"><button class="btn bad" data-act="apagar-sim">${t('apagarSim')}</button><button class="btn alt" data-act="apagar-nao" autofocus>${t('apagarNao')}</button></div></div></div>`;
+const nomeU=()=>U?(U.user_metadata&&(U.user_metadata.user_name||U.user_metadata.name))||U.email||'':'';
+const cur=()=>ALL.findIndex(l=>!S.done[l.id]);
+const norm=s=>String(s).trim().replace(/\s+/g,' ').replace(/^['"](.*)['"]$/,'$1');
+function hl(src){const re=/(#.*$)|(f?"[^"\n]*"|'[^'\n]*')|\b(if|elif|else|for|in|and|or|not|is|True|False|None|while|def|return|import|as|from|try|except|finally|raise|class|self|lambda|with)\b|\b(print|type|len|int|float|str|range|list|dict|sum|max|min|round|abs|sorted|enumerate|zip)\b|\b(\d+(?:\.\d+)?)\b/gm;let out='',i=0;src.replace(re,(m,c,s,k,b,n,off)=>{out+=esc(src.slice(i,off));out+=`<span class="${c?'cm':s?'st':k?'kw':b?'bi':'nu'}">${esc(m)}</span>`;i=off+m.length;return m});return out+esc(src.slice(i))}
+const codeBlock=c=>c?`<pre class="code"><code>${hl(c)}</code></pre>`:'';
+const optHtml=o=>Array.isArray(o)?`<span>${esc(tr(o))}</span>`:`<code>${esc(o)}</code>`;
+
+function topBar(){const pt=S.lang==='pt';return `<header class="top"><div class="wrap"><a class="brand" href="./">${esc(JOGO.nome)}</a><div class="stat" title="${t('streak')}">${I.flame}${liveStreak()}</div><div class="stat" title="XP">${I.star}${S.xp}</div><button class="icbtn" data-act="som" aria-label="${t('som')}" aria-pressed="${SOM}">${SOM?I.som:I.mudo}</button><div class="lang" role="group" aria-label="Idioma / Language"><button data-act="lang" data-v="pt" aria-pressed="${pt}">PT</button><button data-act="lang" data-v="en" aria-pressed="${!pt}">EN</button></div>${podeEntrar()?`<button class="link entrar" data-act="convite">${t('entrarCurto')}</button>`:''}${U&&U.user_metadata&&U.user_metadata.avatar_url?`<img class="ava" src="${esc(U.user_metadata.avatar_url)}" alt="${esc(nomeU())}" title="${esc(nomeU())}">`:''}</div></header>`}
+
+function renderMap(){
+  const c=cur(),n=ALL.filter(l=>S.done[l.id]).length,OFF=[0,54,82,54,0,-54,-82,-54];
+  let h=topBar()+`<section class="hero">${scene()}<div class="wrap"><div><h1>${esc(JOGO.nome)}</h1><p>${t('sub')}</p>${(()=>{const lv=nivel(S.xp),lo=LV[lv],hi=LV[lv+1],pct=hi?(S.xp-lo)/(hi-lo)*100:100;return `<div class="lvl"><b>LV ${lv+1}</b><span>${esc(LVN[S.lang][lv])}</span></div><div class="meter"><i style="width:${pct}%"></i></div><div class="small">${hi?`${S.xp}/${hi} XP · ${t('next')} ${esc(LVN[S.lang][lv+1])}`:`${S.xp} XP`} · ${n}/${ALL.length} ${t('lessons2')}</div>`})()}${(()=>{const dv=n?devidas().length:0,niv=c!==-1&&ALL[c].ui<NIVEL_MUNDOS&&!S.nivelFeito;return n||niv?`<div class="acoes">${n===ALL.length?`<button class="btn mini ok" data-act="cert">${t('cert')}</button>`:''}${n?`<button class="btn mini" data-act="treinar">${t('treinar')}${dv?` · ${t('treinarTx').replace('{n}',dv)}`:''}</button>`:''}${niv?`<button class="btn mini alt" data-act="nivel" title="${t('nivelTx')}">${t('nivelBtn')}</button>`:''}</div>`:''})()}</div>${snake()}</div></section><main class="wrap">`;
+  if(c===-1)h+=`<p class="small" style="margin-top:20px">${t('all')}</p>`;
+  UNITS.forEach((u,ui)=>{
+    h+=`<div class="unit" style="--u:${u.c};background:${u.c};color:${u.f}"><small>${t('unit')} ${ui+1} · ${I.star} ${u.ls.filter(l=>S.done[l.id]).length}/${u.ls.length}</small><h2>${esc(tr(u.t))}</h2><p>${esc(tr(u.d))}</p>${u.art?`<a class="art" href="${u.art}" target="_blank" rel="noopener">${t('artigo')} ↗</a>`:''}</div><div class="path">`;
+    u.ls.forEach(l=>{const done=S.done[l.id],isCur=l.g===c,lock=!done&&c!==-1&&l.g>c;
+      h+=`<div class="stop${isCur?' cur':''}" style="transform:translateX(${OFF[l.g%8]}px)">${isCur?`<span class="bub">${t('start')}</span>`:''}<button class="node${done?' done':''}${lock?' lock':''}" style="--u:${u.c};--uf:${u.f}" data-act="open" data-g="${l.g}" aria-label="${esc(tr(l.t))}">${done?I.check:lock?I.lock:I.play}</button><span class="lbl">${esc(tr(l.t))}</span></div>`});
+    if(u.desafio){const ok=S.desafios[u.desafio.id],lib=u.ls.every(l=>S.done[l.id]);h+=`<div class="stop"><button class="node trofeu${ok?' done':''}${lib?'':' lock'}" style="--u:#ffd43b;--uf:#2b1a00" data-act="desafio" data-u="${ui}" aria-label="${t('desafio')}: ${esc(tr(u.desafio.titulo))}">${ok?I.check:lib?I.trofeu:I.lock}</button><span class="lbl">${t('desafio')}: ${esc(tr(u.desafio.titulo))}</span></div>`}
+    h+='</div>'});
+  h+=`<div class="soon"><div class="node" style="--u:#3776ab;--uf:#fff;width:64px;height:60px">${I.star}</div><div><h3>${t('soon')}</h3><div>${t('soonTx')}</div><div class="mais"><a href="/voos/">${t('lkVoos')}</a><a href="/comercio-exterior-brasileiro/">${t('lkComex')}</a><a href="https://medium.com/@yucavalcante/10-python-tricks-every-data-scientist-learns-too-late-0986f2b51efb" target="_blank" rel="noopener">${t('lkTruques')} ↗</a></div></div></div><div class="foot"><span>${U?`${t('cloud')} (${esc(nomeU())}) · <button class="link" data-act="sair">${t('logout')}</button>`:t('saved')+(podeEntrar()?` · <button class="link" data-act="convite">${t('salvarNuvem')}</button>`:'')}</span><button class="link" data-act="reset">${resetArm?t('resetQ'):t('reset')}</button></div><nav class="foot2" aria-label="${t('creditos')}">${U?`<button class="link" data-act="baixar">${t('baixar')}</button><button class="link" data-act="apagar">${t('apagar')}</button>`:''}${usaNuvem?`<span>${t('metricas')}: ${lsGet(KM)==='0'?t('desligadas'):t('ligadas')} · <button class="link" data-act="metricas">${lsGet(KM)==='0'?t('ligar'):t('desligar')}</button></span>`:''}<span>${t('fonte')}: <button class="link" data-act="fonte" aria-pressed="${lsGet(KF)==='1'}">${lsGet(KF)==='1'?t('fonteLeg'):t('fontePix')}</button></span><a href="privacidade.html${S.lang==='en'?'#en':''}">${t('privacidade')}</a><a href="termos.html${S.lang==='en'?'#en':''}">${t('termos')}</a><a href="creditos.html${S.lang==='en'?'#en':''}">${t('creditos')}</a><a href="numeros.html">${t('numeros')}</a><a href="https://github.com/YUCAVALCANTE/coral-py">GitHub</a></nav></main>`;
+  app.innerHTML=h;
+}
+
+// Revisão espaçada (caixas de Leitner): cada acerto empurra a pergunta para mais longe; um erro a traz de volta.
+const INTERV=[0,1,3,7,16,35],NIVEL_MUNDOS=8;
+const diaN=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+function registrar(q,ok){if(!q||!q.id)return;const r=S.rev[q.id]||{b:0,t:0,e:0};if(ok)r.b=Math.min(r.b+1,INTERV.length-1);else{r.b=0;r.e=(r.e||0)+1}r.t=diaN();S.rev[q.id]=r}
+const vistas=()=>ALL.filter(l=>S.done[l.id]).flatMap(l=>l.qs);
+const devidas=()=>{const h=diaN();return vistas().filter(q=>S.rev[q.id]&&h-S.rev[q.id].t>=INTERV[S.rev[q.id].b])};
+function marcarDia(){const d=today();if(S.last!==d){S.streak=S.last===yest()?S.streak+1:1;S.last=d}}
+function iniciar(l,modo){R={l,modo,q:l.qs.map(q=>({q})),total:l.qs.length,n:0,hearts:modo==='nivel'?Infinity:3,wrong:0,res:{}};prep();render();window.scrollTo(0,0)}
+function startTreino(){const dv=devidas().sort((a,b)=>S.rev[a.id].b-S.rev[b.id].b||S.rev[a.id].t-S.rev[b.id].t);let qs=dv.slice(0,10);
+  if(qs.length<6)qs=qs.concat(shuffle(vistas().filter(q=>!qs.includes(q))).slice(0,6-qs.length));
+  if(qs.length)iniciar({id:'__treino',t:L('Treino','Practice'),cards:[],qs:shuffle(qs)},'treino')}
+function startNivel(){const qs=[];UNITS.slice(0,NIVEL_MUNDOS).forEach(u=>qs.push(...shuffle(u.ls.flatMap(l=>l.qs).filter(q=>q.k==='mc'||q.k==='tx')).slice(0,2)));
+  iniciar({id:'__nivel',t:L('Teste de nivelamento','Placement test'),cards:[],qs},'nivel')}
+const repetir=()=>R.modo==='treino'?startTreino():R.modo==='nivel'?startNivel():startLesson(R.l.g);
+function startLesson(g){const l=ALL[g];ev('licao_inicio',{licao:l.id});R={modo:'licao',l,q:cardsOf(l).map((_,c)=>({intro:1,c})).concat(l.qs.map(q=>({q}))),total:l.qs.length+cardsOf(l).length,n:0,hearts:3,wrong:0};prep();render();window.scrollTo(0,0)}
+function prep(){const it=R.q[0];Object.assign(R,{sel:null,txt:'',built:[],phase:'ask',ok:null,help:null});if(it&&it.q){if(it.q.k==='mc')R.ord=shuffle(it.q.opts.map((_,i)=>i));if(it.q.k==='bd')R.bank=shuffle(it.q.ans.concat(it.q.extra));if(it.q.k==='gap')R.bank=shuffle(it.q.gaps.concat(it.q.extra))}}
+function canCheck(){const q=R.q[0].q;if(!q)return true;return q.k==='mc'?R.sel!==null:q.k==='tx'?R.txt.trim()!=='':q.k==='gap'?R.built.length===q.gaps.length:R.built.length>0}
+function answerText(q){return q.k==='mc'?(Array.isArray(q.opts[q.a])?tr(q.opts[q.a]):q.opts[q.a]):q.k==='tx'?q.ans:q.k==='gap'?q.gaps.join(' · '):q.ans.join(' ')}
+function check(){const q=R.q[0].q;let ok;if(q.k==='mc')ok=R.sel===q.a;else if(q.k==='tx')ok=norm(R.txt)===norm(q.ans);else if(q.k==='gap')ok=R.built.map(i=>R.bank[i]).join('\u0001')===q.gaps.join('\u0001');else ok=R.built.map(i=>R.bank[i]).join(' ')===q.ans.join(' ');R.phase='fb';R.ok=ok;R.praise=t('right')[Math.floor(Math.random()*4)];
+  registrar(q,ok);ev('resposta',{exercicio:q.id,acertou:ok});if(R.modo==='nivel')(R.res[QM[q.id]]=R.res[QM[q.id]]||[]).push(ok);
+  if(!ok){R.wrong++;if(R.modo!=='nivel'){R.hearts--;R.help='ask'}}sfx(ok?'ok':'bad');render()}
+function next(){const it=R.q[0];
+  if(it.intro||R.ok||R.modo==='nivel'){R.q.shift();R.n++}else if(R.hearts<=0){R.fail=true;sfx('over');render();return}else R.q.push(R.q.shift());
+  if(!R.q.length){finish();return}prep();render();window.scrollTo(0,0)}
+function finish(){const lv0=nivel(S.xp),nq=R.l.qs.length;let gain,pulou=null;
+  if(R.modo==='nivel'){let k=0;while(k<NIVEL_MUNDOS&&(R.res[k]||[]).length&&R.res[k].every(Boolean))k++;UNITS.slice(0,k).forEach(u=>u.ls.forEach(l=>{S.done[l.id]=true}));S.nivelFeito=true;pulou=k;gain=0;ev('nivel',{detalhe:String(k)})}
+  else if(R.modo==='treino'){gain=R.wrong?3:5;ev('treino',{acertou:!R.wrong})}
+  else{const first=!S.done[R.l.id];gain=first?10+(R.wrong?0:5):5;S.done[R.l.id]=true;ev('licao_fim',{licao:R.l.id,acertou:!R.wrong})}
+  S.xp+=gain;marcarDia();save();
+  const lv1=nivel(S.xp);R.end={gain,pulou,acc:Math.round(100*(R.modo==='nivel'?nq-R.wrong:nq)/(R.modo==='nivel'?nq:nq+R.wrong)),up:lv1>lv0?lv1:null,conv:hojeConvida()};render();confetti();sfx(R.end.up!==null?'up':'win')}
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('div');c.className='conf';const cols=['#4aa3ff','#ffd43b','#ff4d6d','#5ee06a','#b06cff'];
+  c.innerHTML=Array.from({length:36},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${Math.random()*.6}s;animation-duration:${1.6+Math.random()}s"></i>`).join('');document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}
+
+function userAns(q){return q.k==='mc'?(Array.isArray(q.opts[R.sel])?tr(q.opts[R.sel]):q.opts[R.sel]):q.k==='tx'?R.txt:R.built.map(i=>R.bank[i]).join(q.k==='gap'?' · ':' ')}
+function ajuda(){const q=R.q[0].q;
+  if(R.help==='ask')return `<div class="pop" role="dialog" aria-label="${t('helpT')}"><div class="popin fbrow">${snake('','hop')}<div><p class="bubble">${t('helpQ')}</p><div class="row2"><button class="btn" data-act="ajuda-sim">${t('helpYes')}</button><button class="btn alt" data-act="ajuda-nao">${t('helpNo')}</button></div></div></div></div>`;
+  const x=cardAjuda(QL[q.id]||R.l,q);return `<div class="modal" role="dialog" aria-modal="true" aria-label="${t('helpT')}"><div class="mbox"><div class="fbrow">${snake()}<h3>${t('helpT')}</h3></div><p>${t('youSaid')} <code>${esc(userAns(q))}</code></p><p>${t('right2')} <code>${esc(answerText(q))}</code></p><p>${t('why')} ${esc(tr(q.ex))}</p><p class="hint">${t('recap')}</p><div class="say">${esc(tr(x.tx))}</div>${codeBlock(x.code)}<button class="btn" data-act="ajuda-nao">${t('got')}</button></div></div>`}
+function renderLesson(){
+  const head=`<div class="wrap lhead"><button class="xbtn" data-act="quit" aria-label="${t('quit')}">${I.x}</button><div class="track"><i style="width:${R.n/R.total*100}%"></i></div>${R.modo==='nivel'?'':`<div class="hearts" aria-label="${R.hearts}/3">${[0,1,2].map(i=>i<R.hearts?I.heart:I.heart0).join('')}</div>`}</div>`;
+  if(R.end){app.innerHTML=`<div class="lesson"><div class="wrap center">${snake('','hop')}<h2>${R.modo==='treino'?t('treinoFim'):R.modo==='nivel'?(R.end.pulou?t('nivelFim').replace('{n}',R.end.pulou):t('nivelZero')):t('done')}</h2>${R.end.up!==null?`<div class="lvup"><span class="blink">LEVEL UP!</span><b>LV ${R.end.up+1} · ${esc(LVN[S.lang][R.end.up])}</b></div>`:''}<p>${R.modo==='treino'?t('treinoTx'):R.modo==='nivel'?'':t('doneTx')}</p><div class="tiles"><div class="tile"><b>${I.star}+${R.end.gain}</b><span>${t('xp')}</span></div><div class="tile"><b>${R.end.acc}%</b><span>${t('acc')}</span></div><div class="tile"><b>${I.flame}${liveStreak()}</b><span>${t('streak')}</span></div></div><div class="btns"><button class="btn" data-act="home" autofocus>${t('cont')}</button></div>${R.end.conv?caixaConvite(false):''}</div></div>`;return}
+  if(R.fail){app.innerHTML=`<div class="lesson">${head}<div class="wrap center"><div class="go">GAME<br>OVER</div>${snake('sad','shake')}<h2>${t('fail')}</h2><p>${t('failTx')}</p><p class="blink">${t('cont2')}</p><div class="btns"><button class="btn" data-act="retry">${t('retry')}</button><button class="btn alt" data-act="home">${t('back')}</button></div></div></div>`;return}
+  const it=R.q[0];let body='',main='',bar='';
+  if(it.intro){const cs=cardsOf(R.l),x=cs[it.c];body=`<span class="kicker">${I.star}${t('newIdea')}${cs.length>1?` · ${it.c+1}/${cs.length}`:''}</span><h2>${esc(tr(R.l.t))}</h2>${x.h?`<h3 class="ch">${esc(tr(x.h))}</h3>`:''}<div class="intro">${snake()}<div class="say">${esc(tr(x.tx))}</div></div>${codeBlock(x.code)}${x.fig?FIG[x.fig]():''}`;main=`<button class="btn" data-act="main">${t('got')}</button>`}
+  else{const q=it.q,fb=R.phase==='fb';body=`${R.modo!=='licao'&&QL[q.id]?`<span class="kicker">${esc(tr(R.l.t))} · ${esc(tr(QL[q.id].t))}</span>`:''}<h2>${esc(tr(q.p))}</h2>${q.k==='gap'?'':codeBlock(q.code)}`;
+    if(q.k==='gap'){const ps=q.code.split('___');body+=`<pre class="code"><code>${ps.map((pt,i)=>hl(pt)+(i<ps.length-1?(R.built[i]!==undefined?`<button class="slot cheio" data-act="unb" data-i="${i}" ${fb?'disabled':''}>${esc(R.bank[R.built[i]])}</button>`:`<span class="slot">___</span>`):'')).join('')}</code></pre><p class="hint">${t('gapTap')}</p><div class="bank">${R.bank.map((tk,i)=>{const used=R.built.includes(i);return `<button class="chip${used?' used':''}" data-act="bank" data-i="${i}" ${used||fb?'disabled':''}>${esc(tk)}</button>`}).join('')}</div>`}
+    if(q.k==='mc')body+=`<div class="opts">${R.ord.map((oi,n)=>{let cls='';if(fb){if(oi===q.a)cls=' right';else if(oi===R.sel)cls=' wrong'}else if(oi===R.sel)cls=' sel';return `<button class="opt${cls}" data-act="opt" data-i="${oi}" ${fb?'disabled':''}><span class="k">${n+1}</span>${optHtml(q.opts[oi])}</button>`}).join('')}</div>`;
+    if(q.k==='tx')body+=`<input class="field" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${t('typeHere')}" value="${esc(R.txt)}" ${fb?'disabled':''}>`;
+    if(q.k==='bd')body+=`<p class="hint">${t('tap')}</p><div class="line">${R.built.map((bi,n)=>`<button class="chip" data-act="unb" data-i="${n}" ${fb?'disabled':''}>${esc(R.bank[bi])}</button>`).join('')}</div><div class="bank">${R.bank.map((tk,i)=>{const used=R.built.includes(i);return `<button class="chip${used?' used':''}" data-act="bank" data-i="${i}" ${used||fb?'disabled':''}>${esc(tk)}</button>`}).join('')}</div>`;
+    if(fb){bar=R.ok?' ok':' bad';main=`<div class="fb fbrow">${snake(R.ok?'':'sad',R.ok?'hop':'shake')}<div><h3>${R.ok?I.check+R.praise:t('wrong')}</h3>${R.ok?'':`<p>${t('ans')} <code>${esc(answerText(q))}</code></p>`}<p>${esc(tr(q.ex))}</p></div></div><button class="btn${R.ok?' ok':' bad'}" data-act="main">${t('cont')}</button>`}
+    else main=`<button class="btn" data-act="main" id="go" ${canCheck()?'':'disabled'}>${t('check')}</button>`}
+  app.innerHTML=`<div class="lesson">${head}<div class="wrap lbody">${body}</div><div class="bar${bar}"><div class="wrap">${main}</div></div>${R.help&&R.q[0].q?ajuda():''}</div>`;
+  const f=document.getElementById('ans');if(f&&!f.disabled)f.focus();const hb=document.querySelector('.pop .btn,.mbox .btn');if(hb)hb.focus();
+}
+function renderBoasVindas(){
+  const pt=S.lang==='pt',lang=`<div class="lang" role="group" aria-label="Idioma / Language"><button data-act="lang" data-v="pt" aria-pressed="${pt}">PT</button><button data-act="lang" data-v="en" aria-pressed="${!pt}">EN</button></div>`;
+  const head=`<header class="top"><div class="wrap"><a class="brand" href="./">${esc(JOGO.nome)}</a>${lang}</div></header>`;
+  if(auth==='carregando'){app.innerHTML=head+`<main class="wrap center">${snake()}<p>${t('loading')}</p></main>`;return}
+  app.innerHTML=head+`<section class="hero">${scene()}<div class="wrap center">${snake()}<h1>${esc(JOGO.nome)}</h1><p class="blink">PRESS START</p></div></section><main class="wrap center"><h2>${t('welT')}</h2><p>${t('welTx')}</p><div class="pills">${UNITS.map(u=>`<span style="background:${u.c};color:${u.f}">${esc(tr(u.t))}</span>`).join('')}</div><p class="small">${UNITS.length} ${t('units')} · ${ALL.length} ${t('lessons2')}</p><div class="btns"><button class="btn" data-act="visitante" autofocus>${I.play}${t('semConta')}</button><button class="btn alt" data-act="nivel" title="${t('nivelTx')}">${t('nivelBtn')}</button></div>${sb?`<p class="small">${t('ouConta')}</p><div class="btns">${botoesLogin()}</div><p class="small">${t('priv')} ${t('legal')}</p>`:''}</main>`;
+}
+// Desafios: Python de verdade (Pyodide) roda num worker, para um laço infinito não travar a página.
+let PW=null,pwSeq=0,pyPronto=false;const pwEsp={};
+function pyWorker(){if(!PW){PW=new Worker('js/python-worker.js');PW.onmessage=e=>{const f=pwEsp[e.data.id];if(f)f(e.data)}}return PW}
+function rodarPy(code){return new Promise(fim=>{const id=++pwSeq;let tm=setTimeout(()=>parar(),180000);
+  const parar=()=>{delete pwEsp[id];if(PW){PW.terminate();PW=null}pyPronto=false;fim({ok:false,out:t('tempo')})};
+  pwEsp[id]=d=>{if(d.fase==='rodando'){pyPronto=true;clearTimeout(tm);tm=setTimeout(parar,10000);return}clearTimeout(tm);delete pwEsp[id];fim(d)};
+  pyWorker().postMessage({id,code})})}
+const normSaida=s=>String(s).replace(/\r/g,'').trim().split('\n').map(l=>l.trimEnd()).join('\n');
+const KR='trilha-python-rascunho-';
+function abrirDesafio(ui){const d=UNITS[ui].desafio;DZ={u:ui,d,code:lsGet(KR+d.id)||d.inicial,out:'',msg:'',status:'',tries:0,sol:false,running:false};render();window.scrollTo(0,0)}
+async function acaoRodar(conferir){if(DZ.running)return;const el=document.getElementById('cod');if(el)DZ.code=el.value;
+  DZ.running=true;DZ.status='';DZ.msg=pyPronto?t('rodando'):t('carregandoPy');DZ.out='';render();
+  const r=await rodarPy(DZ.code);if(!DZ)return;DZ.running=false;DZ.msg='';DZ.out=r.out.replace(/\n$/,'');
+  if(conferir){const ok=r.ok&&normSaida(r.out)===normSaida(DZ.d.saida);DZ.status=ok?'ok':'quase';
+    if(ok){ev('desafio_ok',{licao:DZ.d.id});if(!S.desafios[DZ.d.id]){S.desafios[DZ.d.id]=true;S.xp+=10;marcarDia();save()}confetti();sfx('win')}else{DZ.tries++;DZ.msg=t('desafioQuase');sfx('bad')}}
+  render();const b=document.querySelector(conferir?'[data-act=conferir]':'[data-act=rodar]');if(b)b.focus()}
+function renderDesafio(){const d=DZ.d,u=UNITS[DZ.u];
+  app.innerHTML=`<div class="lesson"><div class="wrap lhead"><button class="xbtn" data-act="fecha-desafio" aria-label="${t('quit')}">${I.x}</button><span class="kicker">${I.trofeu}${t('desafio')} · ${esc(tr(u.t))}</span></div><div class="wrap lbody desafio"><h2>${esc(tr(d.titulo))}</h2><div class="intro">${snake()}<div class="say">${esc(tr(d.enunciado))}</div></div><label class="hint" for="cod">${t('editorDica')}</label><textarea id="cod" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="${Math.max(8,DZ.code.split('\n').length+2)}">${esc(DZ.code)}</textarea><div class="btns esq"><button class="btn" data-act="rodar" ${DZ.running?'disabled':''}>${t('rodar')}</button><button class="btn ok" data-act="conferir" ${DZ.running?'disabled':''}>${t('conferir')}</button><button class="btn alt" data-act="recomecar">${t('recomecar')}</button>${DZ.tries>=2&&!DZ.sol?`<button class="btn alt" data-act="ver-sol">${t('verSol')}</button>`:''}</div>${DZ.msg?`<p class="aviso" role="status">${esc(DZ.msg)}</p>`:''}${DZ.status==='ok'?`<div class="fb fbrow" role="status">${snake('','hop')}<h3>${I.check}${t('desafioOk')}</h3></div>`:''}<h3 class="ch">${t('saidaT')}</h3><pre class="code saida" aria-live="polite">${esc(DZ.out)}</pre>${DZ.status==='quase'?`<h3 class="ch">${t('esperado')}</h3><pre class="code saida">${esc(d.saida)}</pre>`:''}${DZ.sol?`<h3 class="ch">${t('verSol')}</h3>${codeBlock(d.solucao)}`:''}</div></div>`}
+function render(){if(DZ)renderDesafio();else if(R)renderLesson();else if(!U&&!jaJoga()&&(auth==='carregando'||auth==='fora'))renderBoasVindas();else{renderMap();if(convite&&podeEntrar())app.insertAdjacentHTML('beforeend',caixaConvite(true));if(certAberto){app.insertAdjacentHTML('beforeend',caixaCert());const f=document.getElementById('certNome');if(f)f.focus()}if(apagando&&U){app.insertAdjacentHTML('beforeend',caixaApagar());const b=document.querySelector('[data-act=apagar-nao]');if(b)b.focus()}}document.documentElement.lang=S.lang==='pt'?'pt-BR':'en'}
+let toastT;function toast(m){let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';document.body.appendChild(el)}el.textContent=m;clearTimeout(toastT);toastT=setTimeout(()=>el.remove(),2200)}
+function main(){if(!R||R.end||R.fail)return;if(R.q[0].intro||R.phase==='fb')next();else if(canCheck())check()}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,i=+b.dataset.i;if(a!=='main'||R&&(R.q[0].intro||R.phase==='fb'))sfx(a==='open'?'go':'tap');
+  if(a==='lang'){S.lang=b.dataset.v;save();render()}
+  else if(a==='open'){const g=+b.dataset.g,c=cur();if(c!==-1&&g>c&&!S.done[ALL[g].id])toast(t('lock'));else startLesson(g)}
+  else if(a==='reset'){if(resetArm){S=novoS();save();resetArm=false}else{resetArm=true;setTimeout(()=>{if(resetArm){resetArm=false;if(!R)render()}},4000)}render()}
+  else if(a==='quit'||a==='home'){R=null;render();window.scrollTo(0,0)}
+  else if(a==='retry')repetir();
+  else if(a==='main')main();
+  else if(a==='ajuda-sim'){R.help='open';render()}
+  else if(a==='ajuda-nao'){R.help=null;render()}
+  else if(a==='entrar')entrar(b.dataset.v);
+  else if(a==='treinar')startTreino();
+  else if(a==='baixar')baixarDados();
+  else if(a==='fonte'){lsSet(KF,lsGet(KF)==='1'?'0':'1');aplicarFonte();render();const f=document.querySelector('[data-act=fonte]');if(f)f.focus()}
+  else if(a==='cert'){certAberto=true;render()}
+  else if(a==='cert-fechar'){certAberto=false;render()}
+  else if(a==='cert-baixar')baixarCert();
+  else if(a==='apagar'){apagando=true;render()}
+  else if(a==='apagar-nao'){apagando=false;render()}
+  else if(a==='apagar-sim'){b.disabled=true;apagarConta()}
+  else if(a==='metricas'){lsSet(KM,lsGet(KM)==='0'?'1':'0');if(lsGet(KM)==='0')filaEv=[];render()}
+  else if(a==='nivel'){lsSet(KV,'1');startNivel()}
+  else if(a==='desafio'){const ui=+b.dataset.u;if(UNITS[ui].ls.every(l=>S.done[l.id]))abrirDesafio(ui);else toast(t('desafioLock'))}
+  else if(a==='fecha-desafio'){DZ=null;render();window.scrollTo(0,0)}
+  else if(a==='rodar')acaoRodar(false);
+  else if(a==='conferir')acaoRodar(true);
+  else if(a==='recomecar'){DZ.code=DZ.d.inicial;lsSet(KR+DZ.d.id,DZ.code);DZ.out='';DZ.status='';render()}
+  else if(a==='ver-sol'){DZ.sol=true;render()}
+  else if(a==='visitante'){lsSet(KV,'1');render();window.scrollTo(0,0)}
+  else if(a==='convite'){convite=true;render()}
+  else if(a==='conv-nao'){lsSet(KC,String(feitas()));convite=false;if(R&&R.end)R.end.conv=false;render()}
+  else if(a==='sair')sair();
+  else if(a==='opt'){R.sel=i;render()}
+  else if(a==='bank'){const q=R.q[0].q;if(!(q.k==='gap'&&R.built.length>=q.gaps.length))R.built.push(i);render()}
+  else if(a==='som'){SOM=!SOM;try{localStorage.setItem('trilha-python-som',SOM?'1':'0')}catch(e){}render()}
+  else if(a==='unb'){R.built.splice(i,1);render()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='cod'&&DZ){DZ.code=e.target.value;lsSet(KR+DZ.d.id,DZ.code);return}if(e.target.id==='ans'&&R){R.txt=e.target.value;const g=document.getElementById('go');if(g)g.disabled=!canCheck()}});
+let escEditor=false;
+document.addEventListener('keydown',e=>{if(certAberto&&e.key==='Escape'){certAberto=false;render();return}if(certAberto&&e.key==='Enter'&&e.target.id==='certNome'){baixarCert();return}if(apagando&&e.key==='Escape'){apagando=false;render();return}if(convite&&e.key==='Escape'){convite=false;render();return}
+  if(DZ){const ed=e.target.id==='cod';
+    if(ed&&e.key==='Tab'&&!e.shiftKey&&!escEditor){e.preventDefault();e.target.setRangeText('    ',e.target.selectionStart,e.target.selectionEnd,'end');DZ.code=e.target.value;return}
+    escEditor=ed&&e.key==='Escape';if(ed&&(e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();acaoRodar(false)}
+    else if(!ed&&e.key==='Escape'){DZ=null;render()}return}
+  if(!R)return;if(R.help){if(e.key==='Escape'){R.help=null;render()}return}if(e.key==='Enter'){e.preventDefault();if(R.end||R.fail){R.end?(R=null,render()):repetir();return}main()}
+  else if(e.key==='Escape'){R=null;render()}
+  else if(/^[1-4]$/.test(e.key)&&R.phase==='ask'&&R.q[0].q&&R.q[0].q.k==='mc'&&document.activeElement.id!=='ans'){R.sel=R.ord[+e.key-1];render()}});
+
+async function start(d){try{await carregarConteudo()}catch(e){app.innerHTML=`<p class="wrap" style="padding-top:40px">${S.lang==='en'?'Could not load the lessons. Check your connection and reload the page.':'Não deu para carregar as lições. Confira a conexão e recarregue a página.'}</p>`;return}let x=d&&d.S;if(!x){try{x=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}}if(x&&typeof x==='object')S=Object.assign(S,x);S.rev=S.rev||{};S.desafios=S.desafios||{};render();ev('inicio');if(usaNuvem)conectar()}
+start({});
+}

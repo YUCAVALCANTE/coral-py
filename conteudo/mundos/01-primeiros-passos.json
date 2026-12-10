@@ -1,0 +1,257 @@
+{
+ "cor": "#3776ab",
+ "corTexto": "#fff",
+ "titulo": {
+  "pt": "Primeiros passos",
+  "en": "First steps"
+ },
+ "descricao": {
+  "pt": "print, textos e contas",
+  "en": "print, text and math"
+ },
+ "licoes": [
+  {
+   "id": "u1a",
+   "titulo": {
+    "pt": "Olá, mundo",
+    "en": "Hello, world"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "A função print() mostra coisas na tela. Texto vai sempre entre aspas: é assim que o Python sabe onde ele começa e termina.",
+      "en": "The print() function shows things on screen. Text always goes inside quotes: that is how Python knows where it starts and ends."
+     },
+     "codigo": "print(\"Olá, mundo!\")"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u1a.1",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "print(\"Olá\")",
+     "opcoes": [
+      "Olá",
+      "\"Olá\"",
+      "print",
+      {
+       "pt": "Dá erro",
+       "en": "Error"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "As aspas só marcam o texto; elas não aparecem na tela.",
+      "en": "Quotes only mark the text; they are not printed."
+     }
+    },
+    {
+     "id": "u1a.2",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte o código que mostra Oi",
+      "en": "Build the code that prints Oi"
+     },
+     "blocos": [
+      "print",
+      "(",
+      "\"Oi\"",
+      ")"
+     ],
+     "extras": [
+      "Print",
+      "Oi"
+     ],
+     "explicacao": {
+      "pt": "Nome da função, parênteses e o texto entre aspas.",
+      "en": "Function name, parentheses, and the text in quotes."
+     }
+    },
+    {
+     "id": "u1a.3",
+     "tipo": "escolha",
+     "pergunta": "pick",
+     "opcoes": [
+      "print(\"Python\")",
+      "print(Python\")",
+      "Print(\"Python\")",
+      "print \"Python\""
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Python diferencia maiúsculas de minúsculas, e aspas e parênteses precisam fechar.",
+      "en": "Python is case-sensitive, and quotes and parentheses must be closed."
+     }
+    },
+    {
+     "id": "u1a.4",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "print(2 + 3)",
+     "resposta": "5",
+     "explicacao": {
+      "pt": "Sem aspas, o Python faz a conta antes de mostrar.",
+      "en": "Without quotes, Python does the math before printing."
+     }
+    },
+    {
+     "id": "u1a.5",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "print(\"2 + 3\")",
+     "opcoes": [
+      "2 + 3",
+      "5",
+      "\"2 + 3\"",
+      "23"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Entre aspas é texto: o Python mostra exatamente como está.",
+      "en": "In quotes it is text: Python prints it exactly as written."
+     }
+    }
+   ]
+  },
+  {
+   "id": "u1b",
+   "titulo": {
+    "pt": "Contas e comentários",
+    "en": "Math and comments"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Tudo depois de # é comentário: o Python ignora, serve para explicar o código. E o Python é uma ótima calculadora: + - * /",
+      "en": "Everything after # is a comment: Python ignores it; it explains your code. Python is also a great calculator: + - * /"
+     },
+     "codigo": "# isto é um comentário\nprint(10 * 2)  # mostra 20"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u1b.1",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "# print(\"a\")\nprint(\"b\")",
+     "opcoes": [
+      "b",
+      "a\nb",
+      "a",
+      {
+       "pt": "Nada",
+       "en": "Nothing"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "A primeira linha é comentário, então só a segunda roda.",
+      "en": "The first line is a comment, so only the second runs."
+     }
+    },
+    {
+     "id": "u1b.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "print(10 - 4)",
+     "resposta": "6",
+     "explicacao": {
+      "pt": "10 menos 4 é 6.",
+      "en": "10 minus 4 is 6."
+     }
+    },
+    {
+     "id": "u1b.3",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "print(3 * 4)",
+     "opcoes": [
+      "12",
+      "34",
+      "7",
+      "3 * 4"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "O asterisco * é multiplicação.",
+      "en": "The asterisk * means multiplication."
+     }
+    },
+    {
+     "id": "u1b.4",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "print(2 + 3 * 4)",
+     "opcoes": [
+      "14",
+      "20",
+      "24",
+      "9"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Como na matemática: multiplicação antes da soma.",
+      "en": "Like in math: multiplication before addition."
+     }
+    },
+    {
+     "id": "u1b.5",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte o código que mostra o resultado de 7 + 1",
+      "en": "Build the code that prints the result of 7 + 1"
+     },
+     "blocos": [
+      "print",
+      "(",
+      "7",
+      "+",
+      "1",
+      ")"
+     ],
+     "extras": [
+      "\"",
+      "#"
+     ],
+     "explicacao": {
+      "pt": "Números sem aspas, para o Python calcular.",
+      "en": "Numbers without quotes, so Python calculates."
+     }
+    },
+    {
+     "id": "u1b.6",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "___(\"Olá, Coral!\")",
+     "lacunas": [
+      "print"
+     ],
+     "extras": [
+      "echo",
+      "say"
+     ],
+     "saida": "Olá, Coral!",
+     "explicacao": {
+      "pt": "print() é a função que mostra coisas na tela.",
+      "en": "print() is the function that shows things on screen."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "d01",
+  "titulo": {
+   "pt": "Primeiro programa",
+   "en": "First program"
+  },
+  "enunciado": {
+   "pt": "Mostre na tela, em duas linhas: o texto Olá, Python! e o resultado de 7 vezes 6.",
+   "en": "Print two lines: the text Olá, Python! and the result of 7 times 6."
+  },
+  "inicial": "# escreva seu código aqui\n",
+  "solucao": "print(\"Olá, Python!\")\nprint(7 * 6)",
+  "saida": "Olá, Python!\n42"
+ }
+}

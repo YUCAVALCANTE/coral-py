@@ -1,0 +1,265 @@
+{
+ "cor": "#2f8a4c",
+ "corTexto": "#fff",
+ "titulo": {
+  "pt": "Dicionários",
+  "en": "Dictionaries"
+ },
+ "descricao": {
+  "pt": "chaves, valores e consultas",
+  "en": "keys, values and lookups"
+ },
+ "licoes": [
+  {
+   "id": "u6a",
+   "titulo": {
+    "pt": "Chave e valor",
+    "en": "Key and value"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Um dicionário liga cada chave a um valor, como um contato na agenda. Usa chaves {} e dois-pontos. Para ler, coloque a chave entre colchetes.",
+      "en": "A dictionary links each key to a value, like a contact in a phone book. It uses braces {} and colons. To read a value, put the key in square brackets."
+     },
+     "codigo": "pessoa = {\"nome\": \"Ana\", \"idade\": 30}\nprint(pessoa[\"nome\"])  # Ana"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u6a.1",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "pessoa = {\"nome\": \"Ana\", \"idade\": 30}\nprint(pessoa[\"idade\"])",
+     "opcoes": [
+      "30",
+      "\"idade\"",
+      "Ana",
+      {
+       "pt": "Dá erro",
+       "en": "Error"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "A chave \"idade\" leva ao valor 30.",
+      "en": "The key \"idade\" leads to the value 30."
+     }
+    },
+    {
+     "id": "u6a.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual cria um dicionário corretamente?",
+      "en": "Which one creates a dictionary correctly?"
+     },
+     "opcoes": [
+      "{\"a\": 1}",
+      "[\"a\": 1]",
+      "(\"a\" = 1)",
+      "{\"a\" = 1}"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Chaves {} por fora e dois-pontos entre chave e valor.",
+      "en": "Braces {} outside and a colon between key and value."
+     }
+    },
+    {
+     "id": "u6a.3",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte o código que lê o nome de pessoa",
+      "en": "Build the code that reads the name from pessoa"
+     },
+     "blocos": [
+      "pessoa",
+      "[",
+      "\"nome\"",
+      "]"
+     ],
+     "extras": [
+      "(",
+      ".nome"
+     ],
+     "explicacao": {
+      "pt": "Variável, colchete, chave entre aspas, colchete.",
+      "en": "Variable, bracket, key in quotes, bracket."
+     }
+    },
+    {
+     "id": "u6a.4",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "pessoa = {\"nome\": \"Ana\", \"idade\": 30}\npessoa[\"cidade\"] = \"Recife\"\nprint(len(pessoa))",
+     "opcoes": [
+      "3",
+      "2",
+      "1",
+      {
+       "pt": "Dá erro",
+       "en": "Error"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Atribuir a uma chave nova adiciona um par.",
+      "en": "Assigning to a new key adds a pair."
+     }
+    },
+    {
+     "id": "u6a.5",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "d = {\"a\": 1}\nd[\"a\"] = 5\nprint(d)",
+     "opcoes": [
+      "{'a': 5}",
+      "{'a': 1}",
+      "{'a': 1, 'a': 5}",
+      "5"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Chaves não se repetem: a que já existe recebe o novo valor.",
+      "en": "Keys never repeat: the existing key gets the new value."
+     }
+    }
+   ]
+  },
+  {
+   "id": "u6b",
+   "titulo": {
+    "pt": "Explorar dicionários",
+    "en": "Exploring dictionaries"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Use in para saber se uma chave existe, .get() para ler sem erro quando ela falta e .items() no for para pegar chave e valor juntos.",
+      "en": "Use in to check whether a key exists, .get() to read without an error when it is missing, and .items() in a for to get key and value together."
+     },
+     "codigo": "estoque = {\"maçã\": 3, \"uva\": 0}\nfor fruta, qtd in estoque.items():\n    print(fruta, qtd)"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u6b.1",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "estoque = {\"maçã\": 3}\nestoque[\"maçã\"] += 2\nprint(estoque[\"maçã\"])",
+     "opcoes": [
+      "5",
+      "3",
+      "2",
+      "32"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "+= 2 soma 2 ao valor atual.",
+      "en": "+= 2 adds 2 to the current value."
+     }
+    },
+    {
+     "id": "u6b.2",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "print(\"uva\" in {\"maçã\": 3})",
+     "opcoes": [
+      "False",
+      "True",
+      "0",
+      {
+       "pt": "Dá erro",
+       "en": "Error"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "in procura entre as chaves.",
+      "en": "in looks among the keys."
+     }
+    },
+    {
+     "id": "u6b.3",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "d = {\"a\": 1, \"b\": 2}\nprint(d.get(\"c\", 0))",
+     "resposta": "0",
+     "explicacao": {
+      "pt": ".get() devolve o valor padrão quando a chave não existe.",
+      "en": ".get() returns the default when the key does not exist."
+     }
+    },
+    {
+     "id": "u6b.4",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "for k, v in {\"x\": 1, \"y\": 2}.items():\n    print(k, v)",
+     "opcoes": [
+      "x 1\ny 2",
+      "x\ny",
+      "1\n2",
+      "('x', 1)"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": ".items() entrega chave e valor a cada volta.",
+      "en": ".items() gives key and value on each loop."
+     }
+    },
+    {
+     "id": "u6b.5",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O que acontece aqui?",
+      "en": "What happens here?"
+     },
+     "codigo": "notas = {\"Ana\": 9}\nprint(notas[\"Zé\"])",
+     "opcoes": [
+      "KeyError",
+      "None",
+      "0",
+      "Zé"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Chave que não existe dá KeyError. Use .get() para evitar.",
+      "en": "A missing key raises KeyError. Use .get() to avoid it."
+     }
+    },
+    {
+     "id": "u6b.6",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "estoque = {\"maçã\": 3}\nprint(estoque.___(\"uva\", 0))",
+     "lacunas": [
+      "get"
+     ],
+     "extras": [
+      "find",
+      "index"
+     ],
+     "saida": "0",
+     "explicacao": {
+      "pt": ".get(chave, padrão) devolve o padrão quando a chave não existe, sem dar erro.",
+      "en": ".get(key, default) returns the default when the key is missing, with no error."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "d06",
+  "titulo": {
+   "pt": "Contando letras",
+   "en": "Counting letters"
+  },
+  "enunciado": {
+   "pt": "Conte quantas vezes cada letra aparece em \"banana\" usando um dicionário e mostre o dicionário.",
+   "en": "Count how many times each letter appears in \"banana\" using a dictionary and print the dictionary."
+  },
+  "inicial": "palavra = \"banana\"\ncontagem = {}\n",
+  "solucao": "palavra = \"banana\"\ncontagem = {}\nfor letra in palavra:\n    contagem[letra] = contagem.get(letra, 0) + 1\nprint(contagem)",
+  "saida": "{'b': 1, 'a': 3, 'n': 2}"
+ }
+}

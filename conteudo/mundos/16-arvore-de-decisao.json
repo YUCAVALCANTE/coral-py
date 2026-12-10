@@ -1,0 +1,321 @@
+{
+ "cor": "#3f7d20",
+ "corTexto": "#fff",
+ "titulo": {
+  "pt": "Árvore de decisão",
+  "en": "Decision tree"
+ },
+ "descricao": {
+  "pt": "o projeto final: um modelo por dentro",
+  "en": "the final project: a model from the inside"
+ },
+ "artigo": "https://medium.com/@yucavalcante/construindo-%C3%A1rvores-de-decis%C3%A3o-do-zero-usando-polars-cc5bd40d8f5b",
+ "licoes": [
+  {
+   "id": "u16a",
+   "titulo": {
+    "pt": "Índice de Gini",
+    "en": "Gini index"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Uma árvore de decisão aprende a classificar fazendo perguntas de sim ou não, como \"o voo saiu mais de 8 minutos atrasado?\". A cada passo, ela escolhe a pergunta que mais separa as classes: aqui, voo no horário ou atrasado na chegada.",
+      "en": "A decision tree learns to classify by asking yes-or-no questions, like \"did the flight leave more than 8 minutes late?\". At each step it picks the question that best separates the classes: here, on time or late on arrival."
+     }
+    },
+    {
+     "titulo": {
+      "pt": "Medindo a mistura",
+      "en": "Measuring the mix"
+     },
+     "texto": {
+      "pt": "Para medir a separação, usamos o índice de Gini: 0 quando o grupo é puro (só uma classe) e 0,5 quando está meio a meio. A conta é 1 menos a soma das proporções ao quadrado.",
+      "en": "To measure separation we use the Gini index: 0 when the group is pure (one class only) and 0.5 when it is half and half. The formula is 1 minus the sum of the squared proportions."
+     },
+     "codigo": "def gini(y):\n    p = np.bincount(y) / len(y)   # proporção de cada classe\n    return 1 - np.sum(p ** 2)\n\nprint(gini(np.array([0, 0, 0, 0])))  # 0.0: puro\nprint(gini(np.array([0, 0, 1, 1])))  # 0.5: meio a meio",
+     "grafico": "gini"
+    },
+    {
+     "texto": {
+      "pt": "A melhor divisão é a que deixa o Gini médio dos dois lados o mais baixo possível. O código testa cada corte possível e guarda o melhor.",
+      "en": "The best split is the one that leaves the average Gini of both sides as low as possible. The code tries every possible cut and keeps the best."
+     },
+     "codigo": "for corte in np.unique(x):\n    esq, dir_ = y[x <= corte], y[x > corte]\n    g = (len(esq) * gini(esq) + len(dir_) * gini(dir_)) / len(y)\n    if g < melhor_g:\n        melhor_corte, melhor_g = corte, g"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u16a.1",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "print(gini(np.array([1, 1, 1])))",
+     "opcoes": [
+      "0.0",
+      "0.5",
+      "1.0",
+      "3"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Grupo puro: Gini 0.",
+      "en": "Pure group: Gini 0."
+     }
+    },
+    {
+     "id": "u16a.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Gini 0,5 com duas classes quer dizer…",
+      "en": "Gini 0.5 with two classes means…"
+     },
+     "opcoes": [
+      {
+       "pt": "Meio a meio",
+       "en": "Half and half"
+      },
+      {
+       "pt": "Grupo puro",
+       "en": "Pure group"
+      },
+      {
+       "pt": "Metade dos dados sumiu",
+       "en": "Half the data is missing"
+      },
+      {
+       "pt": "Dá erro",
+       "en": "Error"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "É o ponto mais alto da curva.",
+      "en": "It is the top of the curve."
+     }
+    },
+    {
+     "id": "u16a.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "A árvore escolhe o corte que…",
+      "en": "The tree picks the split that…"
+     },
+     "opcoes": [
+      {
+       "pt": "Deixa o Gini médio mais baixo",
+       "en": "Gives the lowest average Gini"
+      },
+      {
+       "pt": "Deixa o Gini mais alto",
+       "en": "Gives the highest Gini"
+      },
+      {
+       "pt": "Divide sempre ao meio",
+       "en": "Always splits in half"
+      },
+      {
+       "pt": "Tem o maior número",
+       "en": "Has the biggest number"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Gini baixo é grupo mais puro.",
+      "en": "Low Gini means a purer group."
+     }
+    },
+    {
+     "id": "u16a.4",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "p = np.array([0.5, 0.5])\nprint(1 - np.sum(p ** 2))",
+     "resposta": "0.5",
+     "explicacao": {
+      "pt": "1 - (0,25 + 0,25) = 0,5.",
+      "en": "1 - (0.25 + 0.25) = 0.5."
+     }
+    }
+   ]
+  },
+  {
+   "id": "u16b",
+   "titulo": {
+    "pt": "Crescendo a árvore",
+    "en": "Growing the tree"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Para crescer a árvore inteira, repita a melhor divisão em cada lado. Pare quando o grupo ficar puro ou quando chegar à profundidade máxima. Uma função que chama a si mesma, como esta, se chama recursiva.",
+      "en": "To grow the whole tree, repeat the best split on each side. Stop when the group is pure or the maximum depth is reached. A function that calls itself, like this one, is called recursive."
+     },
+     "codigo": "def crescer(X, y, profundidade=0, maxima=2):\n    if profundidade == maxima or gini(y) == 0:\n        return  # folha: prevê a classe mais comum\n    # ...acha a melhor divisão e cresce cada lado:\n    crescer(X[esq], y[esq], profundidade + 1, maxima)\n    crescer(X[~esq], y[~esq], profundidade + 1, maxima)"
+    },
+    {
+     "titulo": {
+      "pt": "A árvore pronta",
+      "en": "The finished tree"
+     },
+     "texto": {
+      "pt": "Com 12 voos de exemplo (minutos de atraso na saída e se choveu), esta é a árvore que o código aprende. Cada caixa final é uma folha: ela prevê a classe mais comum do seu grupo.",
+      "en": "With 12 example flights (minutes of departure delay and whether it rained), this is the tree the code learns. Each final box is a leaf: it predicts the most common class in its group."
+     },
+     "grafico": "arvore"
+    },
+    {
+     "texto": {
+      "pt": "No dia a dia ninguém escreve isso à mão: o scikit-learn tem a árvore pronta. Escrever do zero serve para entender o que acontece por dentro.",
+      "en": "Day to day nobody writes this by hand: scikit-learn has the tree ready. Writing it from scratch is how you understand what happens inside."
+     },
+     "codigo": "from sklearn.tree import DecisionTreeClassifier, export_text\nmodelo = DecisionTreeClassifier(max_depth=2).fit(X, y)\nprint(export_text(modelo, feature_names=[\"atraso\", \"chuva\"]))"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u16b.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Uma função que chama a si mesma é…",
+      "en": "A function that calls itself is…"
+     },
+     "opcoes": [
+      {
+       "pt": "Recursiva",
+       "en": "Recursive"
+      },
+      {
+       "pt": "Um loop while",
+       "en": "A while loop"
+      },
+      {
+       "pt": "Uma classe",
+       "en": "A class"
+      },
+      {
+       "pt": "Dá erro",
+       "en": "Error"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "crescer() chama crescer() para cada lado.",
+      "en": "crescer() calls crescer() for each side."
+     }
+    },
+    {
+     "id": "u16b.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Quando a árvore para de crescer?",
+      "en": "When does the tree stop growing?"
+     },
+     "opcoes": [
+      {
+       "pt": "Grupo puro ou profundidade máxima",
+       "en": "Pure group or maximum depth"
+      },
+      {
+       "pt": "Depois de 100 perguntas",
+       "en": "After 100 questions"
+      },
+      {
+       "pt": "Nunca",
+       "en": "Never"
+      },
+      {
+       "pt": "Quando acaba a memória",
+       "en": "When memory runs out"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "São as duas condições do if no começo da função.",
+      "en": "Those are the two conditions in the if at the top."
+     }
+    },
+    {
+     "id": "u16b.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Pela árvore, um voo que saiu com 5 minutos de atraso é previsto como…",
+      "en": "By the tree, a flight that left 5 minutes late is predicted as…"
+     },
+     "opcoes": [
+      {
+       "pt": "No horário",
+       "en": "On time"
+      },
+      {
+       "pt": "Atrasado",
+       "en": "Late"
+      },
+      {
+       "pt": "Cancelado",
+       "en": "Cancelled"
+      },
+      {
+       "pt": "Não dá para saber",
+       "en": "Cannot tell"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "5 ≤ 8, então vai para o lado \"sim\": no horário.",
+      "en": "5 ≤ 8, so it goes to the \"yes\" side: on time."
+     }
+    },
+    {
+     "id": "u16b.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual pacote tem a árvore de decisão pronta?",
+      "en": "Which package has a ready-made decision tree?"
+     },
+     "opcoes": [
+      "scikit-learn",
+      "Seaborn",
+      "Matplotlib",
+      "pip"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "from sklearn.tree import DecisionTreeClassifier.",
+      "en": "from sklearn.tree import DecisionTreeClassifier."
+     }
+    },
+    {
+     "id": "u16b.5",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "def gini(y):\n    p = np.bincount(y) / len(y)\n    return 1 - np.sum(p ___ 2)\n\nprint(gini(np.array([0, 1])))",
+     "lacunas": [
+      "**"
+     ],
+     "extras": [
+      "*",
+      "//"
+     ],
+     "saida": "0.5",
+     "explicacao": {
+      "pt": "** é potência: o Gini soma as proporções ao quadrado.",
+      "en": "** is the power operator: Gini adds up the squared proportions."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "d16",
+  "titulo": {
+   "pt": "Gini do zero",
+   "en": "Gini from scratch"
+  },
+  "enunciado": {
+   "pt": "Escreva a função gini(y) (1 menos a soma das proporções ao quadrado) e mostre o Gini de [0, 0, 1, 1], de [0, 0, 0, 1] e de [1, 1, 1, 1], um por linha.",
+   "en": "Write the function gini(y) (1 minus the sum of the squared proportions) and print the Gini of [0, 0, 1, 1], [0, 0, 0, 1] and [1, 1, 1, 1], one per line."
+  },
+  "inicial": "import numpy as np\n\ndef gini(y):\n    ...\n",
+  "solucao": "import numpy as np\n\ndef gini(y):\n    p = np.bincount(y) / len(y)\n    return 1 - np.sum(p ** 2)\n\nprint(gini(np.array([0, 0, 1, 1])))\nprint(gini(np.array([0, 0, 0, 1])))\nprint(gini(np.array([1, 1, 1, 1])))",
+  "saida": "0.5\n0.375\n0.0"
+ }
+}

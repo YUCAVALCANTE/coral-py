@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Números abertos · Coral.py</title>
+<meta name="description" content="Quantas pessoas jogam o Coral.py, que lições terminam e que perguntas mais confundem. Tudo anônimo e agregado.">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/paginas.css">
+</head>
+<body>
+<header><a href="./">← Coral.py</a><a href="privacidade.html">Privacidade / Privacy</a></header>
+<main>
+<h1>Números abertos</h1>
+<p class="data" lang="en">Open numbers: how the game is used, anonymous and aggregated.</p>
+<p>Contagens anônimas dos últimos <span id="dias">30</span> dias. Nenhum dado aqui identifica alguém: veja a <a href="privacidade.html">política de privacidade</a>.</p>
+<div id="saida" aria-live="polite"><p>Carregando…</p></div>
+</main>
+<script>
+(async () => {
+  const URL_SB = 'https://mssudkzjvzbbdnlwnxso.supabase.co';
+  const CHAVE = 'sb_publishable_PSiSjHw3-xnuczAaKUvrOg_B0oe5wuR';
+  const saida = document.getElementById('saida');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const fmt = n => Number(n).toLocaleString('pt-BR');
+  try {
+    const r = await fetch(URL_SB + '/rest/v1/rpc/painel', {
+      method: 'POST',
+      headers: { apikey: CHAVE, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ dias: 30 })
+    });
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    document.getElementById('dias').textContent = d.dias;
+    const max = Math.max(1, ...d.licoes.map(l => l.comecaram));
+    let h = `<h2>Visitas</h2><p><strong>${fmt(d.visitas)}</strong> aberturas do jogo.</p>`;
+    h += '<h2>Lições: começaram e terminaram</h2>';
+    h += d.licoes.length ? `<table><thead><tr><th>Lição</th><th class="num">Começaram</th><th class="num">Terminaram</th><th class="num">%</th><th></th></tr></thead><tbody>${d.licoes.map(l => `<tr><td><code>${esc(l.licao)}</code></td><td class="num">${fmt(l.comecaram)}</td><td class="num">${fmt(l.terminaram)}</td><td class="num">${l.comecaram ? Math.round(100 * l.terminaram / l.comecaram) : 0}%</td><td><span class="barra" style="width:${Math.round(120 * l.comecaram / max)}px"></span></td></tr>`).join('')}</tbody></table>` : '<p>Ainda sem dados.</p>';
+    h += '<h2>Perguntas que mais confundem</h2><p>Só entram perguntas com pelo menos 5 respostas.</p>';
+    h += d.mais_erradas.length ? `<table><thead><tr><th>Pergunta</th><th class="num">Respostas</th><th class="num">% de erro</th></tr></thead><tbody>${d.mais_erradas.map(e => `<tr><td><code>${esc(e.exercicio)}</code></td><td class="num">${fmt(e.respostas)}</td><td class="num">${esc(e.pct_erro)}%</td></tr>`).join('')}</tbody></table>` : '<p>Ainda sem dados.</p>';
+    const ds = Object.entries(d.desafios || {});
+    h += '<h2>Desafios concluídos</h2>' + (ds.length ? `<table><tbody>${ds.sort().map(([k, n]) => `<tr><td><code>${esc(k)}</code></td><td class="num">${fmt(n)}</td></tr>`).join('')}</tbody></table>` : '<p>Ainda sem dados.</p>');
+    saida.innerHTML = h;
+  } catch (e) {
+    saida.innerHTML = '<p>Não deu para carregar os números agora.</p>';
+  }
+})();
+</script>
+</body>
+</html>
