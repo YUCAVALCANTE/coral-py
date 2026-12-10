@@ -112,7 +112,7 @@ h1,h2,h3{font-family:var(--pix);font-weight:400;line-height:1.4;margin:0;text-wr
 .track i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--ok) 0 14px,#2fa84a 14px 16px);transition:width .3s steps(6)}
 .hearts{display:flex;gap:4px}
 .hearts svg{width:24px;height:21px}
-.lbody{flex:1;padding:14px 0 230px}
+.lbody{flex:1;padding:14px 16px 230px}
 .lbody h2{font-size:clamp(14px,3.4vw,18px);margin:8px 0 18px;line-height:1.5}
 .kicker{display:inline-flex;align-items:center;gap:8px;font:11px var(--pix);color:var(--yel)}
 .intro{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start;margin:14px 0 18px}
