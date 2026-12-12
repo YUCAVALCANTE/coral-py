@@ -169,6 +169,38 @@
       "pt": "A média dilui os picos de cada mês.",
       "en": "The average smooths out each month’s peaks."
      }
+    },
+    {
+     "id": "u15a.5",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "s = pd.Series([100, 110])\nprint(round(s.pct_change().iloc[-1] * 100))",
+     "resposta": "10",
+     "explicacao": {
+      "pt": "De 100 para 110 a variação é de 10%.",
+      "en": "From 100 to 110 the change is 10%."
+     }
+    },
+    {
+     "id": "u15a.6",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte a média móvel de 12 meses",
+      "en": "Build the 12-month moving average"
+     },
+     "blocos": [
+      "serie",
+      ".rolling(12)",
+      ".mean()"
+     ],
+     "extras": [
+      ".shift(12)",
+      ".window(12)"
+     ],
+     "explicacao": {
+      "pt": "rolling(12) cria a janela que anda pela série e .mean() tira a média de cada janela.",
+      "en": "rolling(12) creates the window that slides along the series and .mean() averages each window."
+     }
     }
    ]
   },
@@ -345,7 +377,8 @@
      "explicacao": {
       "pt": "rolling(12) cria a janela de 12 meses que anda pela série.",
       "en": "rolling(12) creates the 12-month window that slides along the series."
-     }
+     },
+     "preparo": "serie = pd.Series(range(24), index=pd.date_range(\"2020-01-01\", periods=24, freq=\"MS\"))"
     }
    ]
   }

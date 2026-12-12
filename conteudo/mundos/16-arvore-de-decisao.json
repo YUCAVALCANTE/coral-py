@@ -134,6 +134,17 @@
       "pt": "1 - (0,25 + 0,25) = 0,5.",
       "en": "1 - (0.25 + 0.25) = 0.5."
      }
+    },
+    {
+     "id": "u16a.5",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "print(gini(np.array([1, 1, 1, 0])))",
+     "resposta": "0.375",
+     "explicacao": {
+      "pt": "Proporções 3/4 e 1/4: 1 − (0,5625 + 0,0625) = 0,375.",
+      "en": "Proportions 3/4 and 1/4: 1 − (0.5625 + 0.0625) = 0.375."
+     }
     }
    ]
   },
@@ -299,6 +310,28 @@
      "explicacao": {
       "pt": "** é potência: o Gini soma as proporções ao quadrado.",
       "en": "** is the power operator: Gini adds up the squared proportions."
+     }
+    },
+    {
+     "id": "u16b.6",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte a regra de parada da árvore",
+      "en": "Build the tree’s stopping rule"
+     },
+     "blocos": [
+      "if",
+      "profundidade == maxima",
+      "or",
+      "gini(y) == 0:"
+     ],
+     "extras": [
+      "and",
+      "gini(y) == 1:"
+     ],
+     "explicacao": {
+      "pt": "Para quando chega à profundidade máxima ou quando o grupo já é puro (Gini 0).",
+      "en": "Stop at the maximum depth or when the group is already pure (Gini 0)."
      }
     }
    ]

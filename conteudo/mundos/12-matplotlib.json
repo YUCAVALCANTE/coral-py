@@ -188,6 +188,28 @@
       "pt": "Em 2024 a linha azul (US$ 337 bi) está acima da laranja (US$ 263 bi).",
       "en": "In 2024 the blue line (US$ 337 bn) is above the orange one (US$ 263 bn)."
      }
+    },
+    {
+     "id": "u11a.6",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte a linha que cria a figura e os eixos",
+      "en": "Build the line that creates the figure and the axes"
+     },
+     "blocos": [
+      "fig,",
+      "ax",
+      "=",
+      "plt.subplots()"
+     ],
+     "extras": [
+      "plt.plot()",
+      "ax,"
+     ],
+     "explicacao": {
+      "pt": "plt.subplots() devolve duas coisas: a figura e os eixos.",
+      "en": "plt.subplots() returns two things: the figure and the axes."
+     }
     }
    ]
   },
@@ -372,6 +394,17 @@
      "explicacao": {
       "pt": "plt.subplots() cria a figura e os eixos; ax.plot desenha a linha.",
       "en": "plt.subplots() creates the figure and the axes; ax.plot draws the line."
+     }
+    },
+    {
+     "id": "u11b.7",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "fig, eixos = plt.subplots(2, 3)\nprint(eixos.shape)",
+     "resposta": "(2, 3)",
+     "explicacao": {
+      "pt": "Com 2 linhas e 3 colunas, os eixos vêm numa grade de 2 por 3.",
+      "en": "With 2 rows and 3 columns, the axes come in a 2-by-3 grid."
      }
     }
    ]

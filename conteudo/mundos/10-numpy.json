@@ -118,6 +118,39 @@
       "pt": "3 + 8 + 1.",
       "en": "3 + 8 + 1."
      }
+    },
+    {
+     "id": "u9a.6",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "v = np.array([2, 4, 6])\nprint(v.mean())",
+     "resposta": "4.0",
+     "explicacao": {
+      "pt": "A média de 2, 4 e 6 é 4. O NumPy mostra 4.0 porque a média é sempre um número decimal.",
+      "en": "The mean of 2, 4 and 6 is 4. NumPy prints 4.0 because a mean is always a decimal number."
+     }
+    },
+    {
+     "id": "u9a.7",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte o filtro que pega só as temperaturas acima de 28",
+      "en": "Build the filter that keeps only temperatures above 28"
+     },
+     "blocos": [
+      "celsius",
+      "[",
+      "celsius > 28",
+      "]"
+     ],
+     "extras": [
+      "(",
+      ")"
+     ],
+     "explicacao": {
+      "pt": "A condição vai entre colchetes, logo depois do nome do array.",
+      "en": "The condition goes inside square brackets, right after the array name."
+     }
     }
    ]
   },
@@ -224,6 +257,17 @@
      "explicacao": {
       "pt": ".sum() soma todos os itens do array.",
       "en": ".sum() adds up every item in the array."
+     }
+    },
+    {
+     "id": "u9b.6",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "m = np.array([[1, 2],\n              [3, 4]])\nprint(m[1, 0])",
+     "resposta": "3",
+     "explicacao": {
+      "pt": "Linha 1 é a segunda linha, [3, 4]. Coluna 0 é o primeiro item dela: 3.",
+      "en": "Row 1 is the second row, [3, 4]. Column 0 is its first item: 3."
      }
     }
    ]
