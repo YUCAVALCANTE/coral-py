@@ -69,7 +69,7 @@ h1,h2,h3{font-family:var(--pix);font-weight:400;line-height:1.4;margin:0;text-wr
 .small{font-size:20px;margin-top:6px}
 .hero .small{text-shadow:2px 2px 0 var(--edge)}
 .unit{margin:32px 0 8px;padding:16px 18px;border:4px solid var(--edge);box-shadow:inset 0 -6px 0 rgba(0,0,0,.3),inset 0 4px 0 rgba(255,255,255,.25)}
-.unit small{font:10px var(--pix);opacity:.9}
+.unit small{font:10px var(--pix)}
 .unit h2{font-size:18px;margin-top:8px}
 .unit p{margin:6px 0 0;font-size:20px}
 .path{display:flex;flex-direction:column;align-items:center;gap:32px;padding:32px 0 8px}
