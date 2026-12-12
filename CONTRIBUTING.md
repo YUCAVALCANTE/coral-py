@@ -44,6 +44,8 @@ Se você criou exercícios novos, registre os ids com `python testes/verificar_c
 
 Depois de mudar o conteúdo, rode `python ferramentas/gerar_paginas.py`: ele atualiza o texto que o Google lê no `index.html` e as páginas de cada mundo em `mundos/`. O CI confere se você esqueceu.
 
+Se o número de lições mudar, atualize o mínimo do certificado em `supabase/certificado.sql` e rode o arquivo de novo no Supabase. Sem isso, quem terminar a trilha não consegue emitir o certificado com código (o teste de conteúdo avisa).
+
 ## Mudar o código
 
 O jogo é HTML, CSS e JavaScript puros, sem etapa de build. Rode `python -m http.server 8000` e abra http://localhost:8000/. Teste no celular (ou com a tela estreita) e só com o teclado.
