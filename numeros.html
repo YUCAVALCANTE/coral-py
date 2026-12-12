@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Números abertos · Coral.py</title>
-<meta name="description" content="Quantas pessoas jogam o Coral.py, que lições terminam e que perguntas mais confundem. Tudo anônimo e agregado.">
+<meta name="description" content="Quantas pessoas jogam o Coral.py, em que mundo desistem, que lições terminam e que perguntas mais confundem. Tudo anônimo e agregado.">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/paginas.css">
 </head>
@@ -34,6 +34,24 @@
     document.getElementById('dias').textContent = d.dias;
     const max = Math.max(1, ...d.licoes.map(l => l.comecaram));
     let h = `<h2>Visitas</h2><p><strong>${fmt(d.visitas)}</strong> aberturas do jogo.</p>`;
+    // Por mundo: junta as lições de cada mundo (a ordem vem de conteudo/). "Chegam ao fim" compara quem começou a
+    // 1ª lição do mundo com quem terminou a última: onde esse número cai é onde as pessoas desistem.
+    try {
+      const idx = await (await fetch('conteudo/indice.json')).json();
+      const mundos = await Promise.all(idx.mundos.map(f => fetch('conteudo/mundos/' + f).then(r => r.json())));
+      const L = Object.fromEntries(d.licoes.map(l => [l.licao, l]));
+      const P = Object.fromEntries((d.primeira || []).map(x => [x.licao, x]));
+      const linhas = mundos.map((m, i) => {
+        const ids = m.licoes.map(l => l.id), ini = L[ids[0]], fim = L[ids[ids.length - 1]];
+        const p = ids.map(id => P[id]).filter(Boolean), resp = p.reduce((a, x) => a + x.respostas, 0);
+        const acerto = resp ? p.reduce((a, x) => a + x.pct_acerto * x.respostas, 0) / resp : null;
+        const c = ini ? ini.comecaram : 0, t = fim ? fim.terminaram : 0;
+        return `<tr><td>${i + 1}. ${esc(m.titulo.pt)}</td><td class="num">${fmt(c)}</td><td class="num">${fmt(t)}</td><td class="num">${c ? Math.round(100 * t / c) + '%' : '–'}</td><td class="num">${acerto === null ? '–' : Math.round(acerto) + '%'}</td></tr>`;
+      }).join('');
+      h += '<h2>Por mundo</h2><p>Quantas pessoas começam a primeira lição de cada mundo e quantas terminam a última. A queda mostra onde a trilha perde gente. O acerto de primeira considera só a primeira resposta a cada pergunta, dentro das lições.</p>';
+      h += `<table><thead><tr><th>Mundo</th><th class="num">Começaram</th><th class="num">Terminaram</th><th class="num">Chegam ao fim</th><th class="num">Acerto de primeira</th></tr></thead><tbody>${linhas}</tbody></table>`;
+    } catch (e) { /* sem o conteúdo, a página mostra só as tabelas por lição */ }
+    if (d.treino && d.treino.rodadas) h += `<h2>Treinar</h2><p><strong>${fmt(d.treino.rodadas)}</strong> rodadas de revisão, ${esc(d.treino.pct_sem_erro)}% sem nenhum erro.</p>`;
     h += '<h2>Lições: começaram e terminaram</h2>';
     h += d.licoes.length ? `<table><thead><tr><th>Lição</th><th class="num">Começaram</th><th class="num">Terminaram</th><th class="num">%</th><th></th></tr></thead><tbody>${d.licoes.map(l => `<tr><td><code>${esc(l.licao)}</code></td><td class="num">${fmt(l.comecaram)}</td><td class="num">${fmt(l.terminaram)}</td><td class="num">${l.comecaram ? Math.round(100 * l.terminaram / l.comecaram) : 0}%</td><td><span class="barra" style="width:${Math.round(120 * l.comecaram / max)}px"></span></td></tr>`).join('')}</tbody></table>` : '<p>Ainda sem dados.</p>';
     h += '<h2>Perguntas que mais confundem</h2><p>Só entram perguntas com pelo menos 5 respostas.</p>';

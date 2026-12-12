@@ -22,6 +22,9 @@ Tipos de exercício (`tipo`):
 | `digitar` | digita a resposta | `resposta` |
 | `montar` | monta o código com blocos | `blocos` (na ordem certa), `extras` |
 | `lacuna` | completa os `___` do código | `codigo` com `___`, `lacunas`, `extras`, `saida` |
+| `python` | mini desafio: escreve e roda Python de verdade dentro da lição | `inicial`, `solucao`, `saida` (a saída que a solução imprime) |
+
+Uma lacuna que depende de algo criado antes (um DataFrame, uma série) pode ter `preparo`: código que só o teste roda antes dela, para que ela também seja conferida.
 
 Regras importantes:
 

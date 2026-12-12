@@ -237,6 +237,118 @@
      }
     }
    ]
+  },
+  {
+   "id": "u5c",
+   "titulo": {
+    "pt": "Listas na prática",
+    "en": "Lists in practice"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "O Python já traz funções prontas para listas de números: sum() soma tudo, len() conta os itens, max() e min() acham o maior e o menor. Com elas, a média é sum(notas) / len(notas).",
+      "en": "Python ships ready-made functions for lists of numbers: sum() adds everything, len() counts the items, max() and min() find the largest and smallest. With them, the average is sum(grades) / len(grades)."
+     },
+     "codigo": "notas = [7, 9, 5, 8]\nprint(sum(notas))              # 29\nprint(max(notas), min(notas))  # 9 5\nprint(sum(notas) / len(notas)) # 7.25"
+    },
+    {
+     "texto": {
+      "pt": "Quando a conta não é pronta, use um acumulador: uma variável que começa em 0 e cresce dentro do for. É o mesmo raciocínio que o sum() faz por dentro.",
+      "en": "When there is no ready-made function, use an accumulator: a variable that starts at 0 and grows inside the for loop. It is the same idea sum() uses inside."
+     },
+     "codigo": "total = 0\nfor preco in [10, 25, 5]:\n    total = total + preco\nprint(total)  # 40"
+    },
+    {
+     "texto": {
+      "pt": "Para filtrar, junte for e if: comece com uma lista vazia e use .append() só nos itens que passam no teste. No fim, a lista nova tem só o que você quer.",
+      "en": "To filter, combine for and if: start with an empty list and .append() only the items that pass the test. At the end, the new list holds only what you want."
+     },
+     "codigo": "temperaturas = [22, 31, 28, 35, 19]\nquentes = []\nfor t in temperaturas:\n    if t > 30:\n        quentes.append(t)\nprint(quentes)  # [31, 35]"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u5c.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "notas = [6, 8, 10]\nprint(sum(notas) / len(notas))",
+     "resposta": "8.0",
+     "explicacao": {
+      "pt": "6 + 8 + 10 = 24, e 24 / 3 = 8.0. A divisão com / sempre dá decimal.",
+      "en": "6 + 8 + 10 = 24, and 24 / 3 = 8.0. Division with / always gives a decimal."
+     }
+    },
+    {
+     "id": "u5c.2",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "total = 0\nfor x in [1, 2, 3]:\n    total = total + x\nprint(total)",
+     "opcoes": [
+      "6",
+      "3",
+      "[1, 2, 3]",
+      "0"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "O total vai de 0 para 1, depois 3 e por fim 6. O print fica fora do for e roda uma vez só.",
+      "en": "The total goes from 0 to 1, then 3, and finally 6. The print is outside the loop and runs once."
+     }
+    },
+    {
+     "id": "u5c.3",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte a linha que guarda só os itens que passam no teste",
+      "en": "Build the line that keeps only the items that pass the test"
+     },
+     "blocos": [
+      "quentes",
+      ".append(",
+      "t",
+      ")"
+     ],
+     "extras": [
+      "quentes =",
+      "+ t"
+     ],
+     "explicacao": {
+      "pt": ".append(t) põe o item no fim da lista quentes.",
+      "en": ".append(t) puts the item at the end of the quentes list."
+     }
+    },
+    {
+     "id": "u5c.4",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: mostre a média dos gastos da semana",
+      "en": "Mini challenge: print the average of the week’s expenses"
+     },
+     "inicial": "gastos = [12, 30, 8, 25, 15]\n# mostre a média dos gastos\n",
+     "solucao": "gastos = [12, 30, 8, 25, 15]\nprint(sum(gastos) / len(gastos))",
+     "saida": "18.0",
+     "explicacao": {
+      "pt": "sum(gastos) dá 90 e len(gastos) dá 5: a média é 90 / 5 = 18.0.",
+      "en": "sum(gastos) is 90 and len(gastos) is 5: the average is 90 / 5 = 18.0."
+     }
+    },
+    {
+     "id": "u5c.5",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: monte a lista só com as notas de quem passou (7 ou mais) e mostre a lista",
+      "en": "Mini challenge: build the list with only the passing grades (7 or more) and print it"
+     },
+     "inicial": "notas = [5, 9, 7, 4, 10, 6]\naprovadas = []\n# percorra as notas e guarde as que forem 7 ou mais\n\nprint(aprovadas)\n",
+     "solucao": "notas = [5, 9, 7, 4, 10, 6]\naprovadas = []\nfor n in notas:\n    if n >= 7:\n        aprovadas.append(n)\nprint(aprovadas)",
+     "saida": "[9, 7, 10]",
+     "explicacao": {
+      "pt": "O for passa por cada nota, o if testa se ela é 7 ou mais e o .append() guarda as que passam. O 7 entra porque o teste usa >=.",
+      "en": "The for loop goes through each grade, the if checks whether it is 7 or more, and .append() keeps the ones that pass. The 7 counts because the test uses >=."
+     }
+    }
+   ]
   }
  ],
  "desafio": {
