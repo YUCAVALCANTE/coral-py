@@ -13,6 +13,7 @@ Jogo grátis e open source para aprender Python do zero, em português e inglês
 - **Desafios** no fim de cada mundo, com Python de verdade rodando no navegador (Pyodide).
 - **Treinar**: revisão espaçada das perguntas que você já viu, no momento certo para não esquecer.
 - **Teste de nivelamento** para quem já sabe um pouco e quer pular o começo.
+- **Para não desistir**: meta do dia, proteção da sequência (ganha a cada 7 dias seguidos), lembrete diário na sua agenda, corações que não obrigam a recomeçar a lição, dicas em degraus antes da solução e erros do Python explicados em português.
 - Jogue sem conta, ou entre com Google, Microsoft ou GitHub para guardar o progresso na nuvem.
 - Funciona offline depois da primeira visita, tem fonte legível opcional e certificado de conclusão.
 
