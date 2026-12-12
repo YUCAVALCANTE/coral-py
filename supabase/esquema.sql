@@ -1,6 +1,6 @@
 -- Coral.py: banco de dados no Supabase.
--- O Coral Web usa o mesmo projeto (tabela progresso_web); a parte compartilhada (seções 2 e 3)
--- é idêntica em coral-web/supabase/esquema.sql, então a ordem em que os dois rodam não importa.
+-- O Silk.web (antigo Coral Web) usa o mesmo projeto (tabela progresso_web); a parte compartilhada (seções 2 e 3)
+-- é idêntica em silk-web/supabase/esquema.sql, então a ordem em que os dois rodam não importa.
 -- Rode tudo de uma vez no SQL Editor (New query -> cole -> Run). Pode rodar de novo sem problema:
 -- cada comando só cria o que falta.
 
