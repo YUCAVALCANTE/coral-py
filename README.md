@@ -8,7 +8,7 @@ Jogo grátis e open source para aprender Python do zero, em português e inglês
 
 ## O que tem
 
-- 16 mundos e 34 lições: do `print` a pandas, gráficos e árvore de decisão, com dados reais (Comex Stat e ANAC).
+- 16 mundos e 48 lições: do `print` a pandas, gráficos e árvore de decisão, com dados reais (Comex Stat e ANAC).
 - Exercícios de escolher, digitar, montar o código com blocos, completar lacunas e **mini desafios** com Python de verdade dentro das lições.
 - **Desafios** no fim de cada mundo, com Python de verdade rodando no navegador (Pyodide).
 - **Treinar**: revisão espaçada das perguntas que você já viu, no momento certo para não esquecer.
@@ -84,7 +84,7 @@ Veja [CONTRIBUTING.md](CONTRIBUTING.md). Erros em lições, traduções e novos 
 
 ## English
 
-Free, open source game to learn Python from scratch, in Portuguese and English: 16 worlds, 34 lessons, real-Python challenges in the browser (Pyodide), spaced-repetition practice, a placement test, optional sign-in with Google, Microsoft or GitHub, offline play and a completion certificate.
+Free, open source game to learn Python from scratch, in Portuguese and English: 16 worlds, 48 lessons, real-Python challenges in the browser (Pyodide), spaced-repetition practice, a placement test, optional sign-in with Google, Microsoft or GitHub, offline play and a completion certificate.
 
 - Lessons live in `conteudo/` as JSON, with `{ "pt": ..., "en": ... }` texts.
 - `testes/verificar_respostas.py` runs every exercise’s code and checks the marked answer.

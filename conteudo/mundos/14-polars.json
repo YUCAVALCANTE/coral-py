@@ -309,6 +309,113 @@
      "preparo": "import polars as pl\ndf = pl.DataFrame({\"uf\": [\"PE\", \"RN\"], \"atraso\": [40, 50]})"
     }
    ]
+  },
+  {
+   "id": "u12c",
+   "titulo": {
+    "pt": "Na prática: colunas novas",
+    "en": "In practice: new columns"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "with_columns cria ou troca colunas. Você descreve a conta com pl.col e dá um nome com .alias(). Dá para criar várias de uma vez, separadas por vírgula.",
+      "en": "with_columns creates or replaces columns. You describe the math with pl.col and name it with .alias(). You can create several at once, separated by commas."
+     },
+     "codigo": "df = df.with_columns(\n    (pl.col(\"preco\") * pl.col(\"qtd\")).alias(\"total\")\n)"
+    },
+    {
+     "texto": {
+      "pt": "Para um if dentro da coluna, o Polars usa pl.when(...).then(...).otherwise(...). Cada linha recebe um valor conforme a condição.",
+      "en": "For an if inside a column, Polars uses pl.when(...).then(...).otherwise(...). Each row gets a value depending on the condition."
+     },
+     "codigo": "df.with_columns(\n    pl.when(pl.col(\"atraso\") > 15).then(pl.lit(\"atrasado\"))\n      .otherwise(pl.lit(\"no horário\")).alias(\"status\")\n)"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u12c.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual método cria uma coluna nova no Polars?",
+      "en": "Which method creates a new column in Polars?"
+     },
+     "opcoes": [
+      "with_columns",
+      "assign",
+      "add_column",
+      "df[\"nova\"] ="
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "No Polars é with_columns. assign é do pandas, e o Polars não aceita df[\"nova\"] = ...",
+      "en": "In Polars it is with_columns. assign is pandas, and Polars doesn't accept df[\"new\"] = ..."
+     }
+    },
+    {
+     "id": "u12c.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "import polars as pl\ndf = pl.DataFrame({\"a\": [1, 2, 3]})\ndf = df.with_columns((pl.col(\"a\") * 10).alias(\"b\"))\nprint(df[\"b\"].sum())",
+     "resposta": "60",
+     "explicacao": {
+      "pt": "A coluna b vale 10, 20 e 30. A soma é 60.",
+      "en": "Column b is 10, 20 and 30. The sum is 60."
+     }
+    },
+    {
+     "id": "u12c.3",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte a expressão que dá o nome total à coluna preco vezes qtd",
+      "en": "Build the expression that names preco times qtd as total"
+     },
+     "blocos": [
+      "(pl.col(\"preco\")",
+      "*",
+      "pl.col(\"qtd\"))",
+      ".alias(\"total\")"
+     ],
+     "extras": [
+      ".rename(\"total\")",
+      "+"
+     ],
+     "explicacao": {
+      "pt": ".alias() dá nome ao resultado de uma expressão.",
+      "en": ".alias() names the result of an expression."
+     }
+    },
+    {
+     "id": "u12c.4",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: crie a coluna total (preco × qtd) e mostre a soma dela",
+      "en": "Mini challenge: create the total column (preco × qtd) and print its sum"
+     },
+     "inicial": "import polars as pl\ndf = pl.DataFrame({\n    \"produto\": [\"café\", \"pão\", \"leite\"],\n    \"preco\": [12.0, 0.5, 4.5],\n    \"qtd\": [2, 10, 3],\n})\n",
+     "solucao": "import polars as pl\ndf = pl.DataFrame({\n    \"produto\": [\"café\", \"pão\", \"leite\"],\n    \"preco\": [12.0, 0.5, 4.5],\n    \"qtd\": [2, 10, 3],\n})\ndf = df.with_columns((pl.col(\"preco\") * pl.col(\"qtd\")).alias(\"total\"))\nprint(df[\"total\"].sum())",
+     "saida": "42.5",
+     "explicacao": {
+      "pt": "24 + 5 + 13.5 = 42.5. Também dava para fazer tudo numa linha com df.select((pl.col(\"preco\") * pl.col(\"qtd\")).sum()).",
+      "en": "24 + 5 + 13.5 = 42.5. You could also do it in one line with df.select((pl.col(\"preco\") * pl.col(\"qtd\")).sum())."
+     }
+    },
+    {
+     "id": "u12c.5",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: crie a coluna status (atrasado quando o atraso passa de 15, senão no horário) e mostre quantos voos ficaram atrasados",
+      "en": "Mini challenge: create the status column (atrasado when the delay is over 15, otherwise no horário) and print how many flights were late"
+     },
+     "inicial": "import polars as pl\ndf = pl.DataFrame({\"voo\": [\"A1\", \"B2\", \"C3\", \"D4\", \"E5\"], \"atraso\": [5, 22, 15, 40, 0]})\n",
+     "solucao": "import polars as pl\ndf = pl.DataFrame({\"voo\": [\"A1\", \"B2\", \"C3\", \"D4\", \"E5\"], \"atraso\": [5, 22, 15, 40, 0]})\ndf = df.with_columns(\n    pl.when(pl.col(\"atraso\") > 15).then(pl.lit(\"atrasado\"))\n      .otherwise(pl.lit(\"no horário\")).alias(\"status\")\n)\nprint(df.filter(pl.col(\"status\") == \"atrasado\").height)",
+     "saida": "2",
+     "explicacao": {
+      "pt": "Só 22 e 40 passam de 15 (15 não passa, porque é > e não >=). .height é o número de linhas.",
+      "en": "Only 22 and 40 are over 15 (15 isn't, because it is > not >=). .height is the number of rows."
+     }
+    }
+   ]
   }
  ],
  "desafio": {

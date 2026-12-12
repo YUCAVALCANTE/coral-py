@@ -277,6 +277,110 @@
      }
     }
    ]
+  },
+  {
+   "id": "u13c",
+   "titulo": {
+    "pt": "Na prática: objetos que se protegem",
+    "en": "In practice: objects that protect themselves"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Uma classe pode ter vários métodos que mudam os próprios atributos. Cada objeto guarda os seus dados: mexer em um não muda o outro.",
+      "en": "A class can have several methods that change its own attributes. Each object keeps its own data: changing one does not change the other."
+     },
+     "codigo": "class Contador:\n    def __init__(self):\n        self.valor = 0\n\n    def somar(self):\n        self.valor += 1\n\na = Contador()\nb = Contador()\na.somar()\na.somar()\nprint(a.valor, b.valor)  # 2 0"
+    },
+    {
+     "texto": {
+      "pt": "Ler dados de fora pede cuidado: um item ruim não pode derrubar o programa inteiro. Coloque o try dentro do for, e só a linha com problema é pulada.",
+      "en": "Reading outside data needs care: one bad item must not crash the whole program. Put the try inside the loop, and only the bad line is skipped."
+     },
+     "codigo": "total = 0\nfor texto in [\"10\", \"x\", \"5\"]:\n    try:\n        total += int(texto)\n    except ValueError:\n        print(\"ignorado:\", texto)\nprint(total)  # 15"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u13c.1",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "try:\n    print(int(\"abc\"))\nexcept ValueError:\n    print(\"não é número\")",
+     "opcoes": [
+      "não é número",
+      "abc",
+      "Dá erro",
+      "0"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "int(\"abc\") gera ValueError, e o except mostra a mensagem em vez de parar.",
+      "en": "int(\"abc\") raises ValueError, and except prints the message instead of stopping."
+     }
+    },
+    {
+     "id": "u13c.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "class Caixa:\n    def __init__(self, itens):\n        self.itens = itens\n\nc = Caixa(4)\nc.itens += 2\nprint(c.itens)",
+     "resposta": "6",
+     "explicacao": {
+      "pt": "O objeto começa com 4 itens e ganha mais 2.",
+      "en": "The object starts with 4 items and gets 2 more."
+     }
+    },
+    {
+     "id": "u13c.3",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte a linha que captura só o erro de divisão por zero",
+      "en": "Build the line that catches only the division-by-zero error"
+     },
+     "blocos": [
+      "except",
+      "ZeroDivisionError",
+      ":"
+     ],
+     "extras": [
+      "ValueError",
+      "catch"
+     ],
+     "explicacao": {
+      "pt": "except seguido do nome do erro e dos dois-pontos.",
+      "en": "except followed by the error name and a colon."
+     }
+    },
+    {
+     "id": "u13c.4",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: some só os valores que são números e mostre o total",
+      "en": "Mini challenge: add only the values that are numbers and print the total"
+     },
+     "inicial": "valores = [\"12\", \"abc\", \"8\", \"\", \"5\"]\ntotal = 0\n# use try e except ValueError dentro do for\n\nprint(total)\n",
+     "solucao": "valores = [\"12\", \"abc\", \"8\", \"\", \"5\"]\ntotal = 0\nfor v in valores:\n    try:\n        total += int(v)\n    except ValueError:\n        pass\nprint(total)",
+     "saida": "25",
+     "explicacao": {
+      "pt": "int(\"abc\") e int(\"\") dão ValueError e são pulados: 12 + 8 + 5 = 25.",
+      "en": "int(\"abc\") and int(\"\") raise ValueError and are skipped: 12 + 8 + 5 = 25."
+     }
+    },
+    {
+     "id": "u13c.5",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: complete a classe Termometro: o método subir(graus) soma à temperatura. Os testes já estão prontos",
+      "en": "Mini challenge: complete the Termometro class: the method subir(graus) adds to the temperature. The tests are ready"
+     },
+     "inicial": "class Termometro:\n    def __init__(self, temp):\n        self.temp = temp\n\n    # escreva o método subir\n\nt = Termometro(20)\nt.subir(5)\nt.subir(3)\nprint(t.temp)\n",
+     "solucao": "class Termometro:\n    def __init__(self, temp):\n        self.temp = temp\n\n    def subir(self, graus):\n        self.temp += graus\n\nt = Termometro(20)\nt.subir(5)\nt.subir(3)\nprint(t.temp)",
+     "saida": "28",
+     "explicacao": {
+      "pt": "O método recebe self e graus e soma em self.temp: 20 + 5 + 3 = 28.",
+      "en": "The method takes self and graus and adds to self.temp: 20 + 5 + 3 = 28."
+     }
+    }
+   ]
   }
  ],
  "desafio": {

@@ -246,6 +246,111 @@
      }
     }
    ]
+  },
+  {
+   "id": "u6c",
+   "titulo": {
+    "pt": "Na prática: contar e somar",
+    "en": "In practice: counting and adding up"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Para atualizar um valor, leia e grave na mesma chave. Se a chave ainda não existe, .get(chave, 0) devolve 0 em vez de dar erro, e é a receita clássica para contar.",
+      "en": "To update a value, read and write the same key. If the key does not exist yet, .get(key, 0) returns 0 instead of an error, which is the classic recipe for counting."
+     },
+     "codigo": "votos = {}\nfor v in [\"sim\", \"não\", \"sim\"]:\n    votos[v] = votos.get(v, 0) + 1\nprint(votos)  # {'sim': 2, 'não': 1}"
+    },
+    {
+     "texto": {
+      "pt": "Dicionário também resume dados: some valores por categoria percorrendo uma lista de pares. No fim, max() com key=dic.get acha a chave com o maior valor.",
+      "en": "A dictionary also summarises data: add values per category by looping over a list of pairs. At the end, max() with key=dic.get finds the key with the largest value."
+     },
+     "codigo": "gastos = {\"mercado\": 120, \"lazer\": 80, \"transporte\": 45}\nprint(max(gastos, key=gastos.get))  # mercado"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u6c.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "estoque = {\"uva\": 3}\nprint(estoque.get(\"kiwi\", 0))",
+     "resposta": "0",
+     "explicacao": {
+      "pt": "kiwi não está no dicionário, então .get devolve o valor padrão, 0.",
+      "en": "kiwi is not in the dictionary, so .get returns the default value, 0."
+     }
+    },
+    {
+     "id": "u6c.2",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "d = {\"a\": 1}\nd[\"a\"] = d[\"a\"] + 5\nprint(d)",
+     "opcoes": [
+      "{'a': 6}",
+      "{'a': 1}",
+      "{'a': 15}",
+      "Dá erro"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Lê 1, soma 5 e grava 6 na mesma chave.",
+      "en": "Reads 1, adds 5 and stores 6 under the same key."
+     }
+    },
+    {
+     "id": "u6c.3",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte a linha que conta mais um voto para v",
+      "en": "Build the line that counts one more vote for v"
+     },
+     "blocos": [
+      "votos[v]",
+      "=",
+      "votos.get(v, 0)",
+      "+ 1"
+     ],
+     "extras": [
+      "votos(v)",
+      "+= 0"
+     ],
+     "explicacao": {
+      "pt": ".get(v, 0) começa do zero na primeira vez.",
+      "en": ".get(v, 0) starts from zero the first time."
+     }
+    },
+    {
+     "id": "u6c.4",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: some os gastos de cada categoria e mostre o dicionário",
+      "en": "Mini challenge: add up the spending of each category and print the dictionary"
+     },
+     "inicial": "compras = [(\"mercado\", 50), (\"lazer\", 30), (\"mercado\", 20), (\"lazer\", 15)]\ntotal = {}\n# percorra as compras e some por categoria\n\nprint(total)\n",
+     "solucao": "compras = [(\"mercado\", 50), (\"lazer\", 30), (\"mercado\", 20), (\"lazer\", 15)]\ntotal = {}\nfor categoria, valor in compras:\n    total[categoria] = total.get(categoria, 0) + valor\nprint(total)",
+     "saida": "{'mercado': 70, 'lazer': 45}",
+     "explicacao": {
+      "pt": "Cada par vira categoria e valor no for; .get(categoria, 0) começa do zero.",
+      "en": "Each pair becomes category and value in the loop; .get(category, 0) starts from zero."
+     }
+    },
+    {
+     "id": "u6c.5",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: mostre o nome do produto mais vendido",
+      "en": "Mini challenge: print the name of the best-selling product"
+     },
+     "inicial": "vendas = {\"café\": 42, \"chá\": 17, \"suco\": 29}\n# use max com key\n",
+     "solucao": "vendas = {\"café\": 42, \"chá\": 17, \"suco\": 29}\nprint(max(vendas, key=vendas.get))",
+     "saida": "café",
+     "explicacao": {
+      "pt": "max percorre as chaves e compara pelos valores que vendas.get devolve.",
+      "en": "max goes through the keys and compares them by the values vendas.get returns."
+     }
+    }
+   ]
   }
  ],
  "desafio": {

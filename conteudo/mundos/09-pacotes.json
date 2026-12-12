@@ -332,6 +332,111 @@
      }
     }
    ]
+  },
+  {
+   "id": "u8c",
+   "titulo": {
+    "pt": "Na prática: a biblioteca padrão",
+    "en": "In practice: the standard library"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Nem tudo precisa de pip install: o Python já vem com a biblioteca padrão. math tem funções matemáticas, statistics faz estatística simples e datetime trabalha com datas.",
+      "en": "Not everything needs pip install: Python ships with the standard library. math has math functions, statistics does simple statistics and datetime handles dates."
+     },
+     "codigo": "import math\nimport statistics\nprint(math.sqrt(81))                     # 9.0\nprint(statistics.median([3, 1, 4, 1, 5]))  # 3"
+    },
+    {
+     "texto": {
+      "pt": "Com from você traz só o que vai usar e escreve sem o nome do pacote na frente. É útil quando a função aparece muitas vezes.",
+      "en": "With from you bring only what you need and write it without the package name in front. Handy when the function appears many times."
+     },
+     "codigo": "from math import pi, ceil\nprint(round(pi, 2))  # 3.14\nprint(ceil(4.1))     # 5 (arredonda para cima)"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u8c.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "import math\nprint(math.ceil(2.3))",
+     "resposta": "3",
+     "explicacao": {
+      "pt": "ceil arredonda sempre para cima: 2.3 vira 3.",
+      "en": "ceil always rounds up: 2.3 becomes 3."
+     }
+    },
+    {
+     "id": "u8c.2",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "import statistics\nprint(statistics.mean([2, 4, 9]))",
+     "opcoes": [
+      "5",
+      "5.0",
+      "15",
+      "4"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "(2 + 4 + 9) / 3 = 5. statistics.mean devolve um inteiro quando os números são inteiros e a divisão é exata.",
+      "en": "(2 + 4 + 9) / 3 = 5. statistics.mean returns an integer when the numbers are integers and the division is exact."
+     }
+    },
+    {
+     "id": "u8c.3",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte a linha que traz só a função sqrt do pacote math",
+      "en": "Build the line that brings only the sqrt function from math"
+     },
+     "blocos": [
+      "from",
+      "math",
+      "import",
+      "sqrt"
+     ],
+     "extras": [
+      "as",
+      "pip"
+     ],
+     "explicacao": {
+      "pt": "from pacote import nome.",
+      "en": "from package import name."
+     }
+    },
+    {
+     "id": "u8c.4",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: uma pizza tem raio 15 cm. Mostre a área arredondada para 1 casa decimal (área = pi × raio²)",
+      "en": "Mini challenge: a pizza has a 15 cm radius. Print the area rounded to 1 decimal place (area = pi × radius²)"
+     },
+     "inicial": "import math\nraio = 15\n# use math.pi e round\n",
+     "solucao": "import math\nraio = 15\nprint(round(math.pi * raio ** 2, 1))",
+     "saida": "706.9",
+     "explicacao": {
+      "pt": "pi × 15² = 706.858..., que arredonda para 706.9.",
+      "en": "pi × 15² = 706.858..., which rounds to 706.9."
+     }
+    },
+    {
+     "id": "u8c.5",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: mostre a mediana e depois a média dos tempos de entrega",
+      "en": "Mini challenge: print the median and then the mean of the delivery times"
+     },
+     "inicial": "import statistics\ntempos = [30, 25, 40, 35, 120]\n# a mediana sofre menos com o 120\n",
+     "solucao": "import statistics\ntempos = [30, 25, 40, 35, 120]\nprint(statistics.median(tempos))\nprint(statistics.mean(tempos))",
+     "saida": "35\n50",
+     "explicacao": {
+      "pt": "Ordenados: 25, 30, 35, 40, 120: a mediana é 35. A média puxa para 50 por causa do 120. Por isso a mediana é melhor com valores extremos.",
+      "en": "Sorted: 25, 30, 35, 40, 120: the median is 35. The mean jumps to 50 because of the 120. That is why the median is better with extreme values."
+     }
+    }
+   ]
   }
  ],
  "desafio": {

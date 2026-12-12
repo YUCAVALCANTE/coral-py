@@ -384,6 +384,112 @@
      "preparo": "import seaborn as sns\ndf = pd.DataFrame({\"empresa\": [\"Gol\", \"Azul\"], \"atraso\": [10, 20]})"
     }
    ]
+  },
+  {
+   "id": "u14c",
+   "titulo": {
+    "pt": "Na prática: dados no formato longo",
+    "en": "In practice: long-format data"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "O Seaborn gosta de tabelas no formato longo: uma linha por medida, com uma coluna dizendo a que grupo ela pertence. É isso que deixa você escrever hue=\"empresa\".",
+      "en": "Seaborn likes tables in long format: one row per measure, with a column saying which group it belongs to. That is what lets you write hue=\"airline\"."
+     },
+     "codigo": "df = pd.DataFrame({\n    \"mes\": [\"jan\", \"jan\", \"fev\", \"fev\"],\n    \"empresa\": [\"Gol\", \"Azul\", \"Gol\", \"Azul\"],\n    \"atraso\": [12, 15, 10, 14],\n})\nsns.barplot(data=df, x=\"mes\", y=\"atraso\", hue=\"empresa\")"
+    },
+    {
+     "texto": {
+      "pt": "Se a tabela vier larga (uma coluna por empresa), o pandas.melt transforma em longa. id_vars é o que fica fixo; o resto vira duas colunas: o nome (var_name) e o valor (value_name).",
+      "en": "If the table comes wide (one column per airline), pandas.melt turns it long. id_vars is what stays fixed; the rest becomes two columns: the name (var_name) and the value (value_name)."
+     },
+     "codigo": "larga = pd.DataFrame({\"mes\": [\"jan\", \"fev\"], \"Gol\": [12, 10], \"Azul\": [15, 14]})\nlonga = larga.melt(id_vars=\"mes\", var_name=\"empresa\", value_name=\"atraso\")"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u14c.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "import pandas as pd\nlarga = pd.DataFrame({\"mes\": [\"jan\", \"fev\"], \"Gol\": [12, 10], \"Azul\": [15, 14]})\nprint(len(larga.melt(id_vars=\"mes\")))",
+     "resposta": "4",
+     "explicacao": {
+      "pt": "2 meses × 2 empresas = 4 linhas no formato longo.",
+      "en": "2 months × 2 airlines = 4 rows in long format."
+     }
+    },
+    {
+     "id": "u14c.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Você quer uma cor por empresa no sns.lineplot. Qual argumento usa?",
+      "en": "You want one color per airline in sns.lineplot. Which argument do you use?"
+     },
+     "opcoes": [
+      "hue=\"empresa\"",
+      "color=\"empresa\"",
+      "x=\"empresa\"",
+      "legend=\"empresa\""
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "hue= separa as cores pela coluna escolhida e já cria a legenda.",
+      "en": "hue= splits colors by the chosen column and creates the legend."
+     }
+    },
+    {
+     "id": "u14c.3",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte a linha que passa a tabela larga para o formato longo, mantendo a coluna mes",
+      "en": "Build the line that turns the wide table long, keeping the mes column"
+     },
+     "blocos": [
+      "larga.melt(",
+      "id_vars=\"mes\"",
+      ")"
+     ],
+     "extras": [
+      "pivot(",
+      "value_vars=\"mes\""
+     ],
+     "explicacao": {
+      "pt": "melt derrete as colunas; id_vars é o que não derrete.",
+      "en": "melt melts the columns; id_vars is what doesn't melt."
+     }
+    },
+    {
+     "id": "u14c.4",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: transforme a tabela larga em longa (colunas mes, empresa e atraso) e mostre quantas linhas ela tem",
+      "en": "Mini challenge: turn the wide table long (columns mes, empresa and atraso) and print how many rows it has"
+     },
+     "inicial": "import pandas as pd\nlarga = pd.DataFrame({\n    \"mes\": [\"jan\", \"fev\", \"mar\"],\n    \"Gol\": [12, 10, 11],\n    \"Azul\": [15, 14, 13],\n    \"LATAM\": [18, 16, 17],\n})\n",
+     "solucao": "import pandas as pd\nlarga = pd.DataFrame({\n    \"mes\": [\"jan\", \"fev\", \"mar\"],\n    \"Gol\": [12, 10, 11],\n    \"Azul\": [15, 14, 13],\n    \"LATAM\": [18, 16, 17],\n})\nlonga = larga.melt(id_vars=\"mes\", var_name=\"empresa\", value_name=\"atraso\")\nprint(len(longa))",
+     "saida": "9",
+     "explicacao": {
+      "pt": "3 meses × 3 empresas = 9 linhas. Essa tabela vai direto para sns.lineplot(data=longa, x=\"mes\", y=\"atraso\", hue=\"empresa\").",
+      "en": "3 months × 3 airlines = 9 rows. This table goes straight into sns.lineplot(data=longa, x=\"mes\", y=\"atraso\", hue=\"empresa\")."
+     }
+    },
+    {
+     "id": "u14c.5",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: o sns.barplot mostra a média de cada grupo. Calcule essa média por empresa, no formato Azul: 14.0 (em ordem alfabética)",
+      "en": "Mini challenge: sns.barplot shows each group's mean. Compute that mean per airline, in the format Azul: 14.0 (alphabetical order)"
+     },
+     "inicial": "import pandas as pd\ndf = pd.DataFrame({\n    \"empresa\": [\"Gol\", \"Azul\", \"Gol\", \"Azul\", \"Gol\", \"Azul\"],\n    \"atraso\": [12, 15, 10, 14, 11, 13],\n})\n",
+     "solucao": "import pandas as pd\ndf = pd.DataFrame({\n    \"empresa\": [\"Gol\", \"Azul\", \"Gol\", \"Azul\", \"Gol\", \"Azul\"],\n    \"atraso\": [12, 15, 10, 14, 11, 13],\n})\nmedias = df.groupby(\"empresa\")[\"atraso\"].mean()\nfor empresa, m in medias.items():\n    print(f\"{empresa}: {m}\")",
+     "saida": "Azul: 14.0\nGol: 11.0",
+     "explicacao": {
+      "pt": "groupby já devolve os grupos em ordem alfabética. A altura de cada barra do barplot é exatamente esse número.",
+      "en": "groupby already returns the groups in alphabetical order. Each barplot bar's height is exactly this number."
+     }
+    }
+   ]
   }
  ],
  "desafio": {

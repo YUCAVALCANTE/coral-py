@@ -236,6 +236,110 @@
      }
     }
    ]
+  },
+  {
+   "id": "u3c",
+   "titulo": {
+    "pt": "Na prática: contas com variáveis",
+    "en": "In practice: math with variables"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Atualizar uma variável é tão comum que tem atalho: x += 5 é o mesmo que x = x + 5. Também existem -=, *= e /=.",
+      "en": "Updating a variable is so common that it has a shortcut: x += 5 is the same as x = x + 5. There are also -=, *= and /=."
+     },
+     "codigo": "saldo = 100\nsaldo -= 30\nsaldo += 10\nprint(saldo)  # 80"
+    },
+    {
+     "texto": {
+      "pt": "Na f-string, dá para formatar números: {valor:.2f} mostra duas casas decimais. É o jeito certo de mostrar dinheiro e porcentagens.",
+      "en": "Inside an f-string you can format numbers: {value:.2f} shows two decimal places. It is the right way to show money and percentages."
+     },
+     "codigo": "preco = 7.5\nprint(f\"R$ {preco:.2f}\")  # R$ 7.50"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u3c.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "pontos = 10\npontos += 5\npontos *= 2\nprint(pontos)",
+     "resposta": "30",
+     "explicacao": {
+      "pt": "10 + 5 = 15, e 15 × 2 = 30.",
+      "en": "10 + 5 = 15, and 15 × 2 = 30."
+     }
+    },
+    {
+     "id": "u3c.2",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "x = 3.14159\nprint(f\"{x:.2f}\")",
+     "opcoes": [
+      "3.14",
+      "3.14159",
+      "3.1",
+      "3"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": ":.2f arredonda para duas casas decimais.",
+      "en": ":.2f rounds to two decimal places."
+     }
+    },
+    {
+     "id": "u3c.3",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte a linha que tira 20 do saldo",
+      "en": "Build the line that takes 20 from the balance"
+     },
+     "blocos": [
+      "saldo",
+      "-=",
+      "20"
+     ],
+     "extras": [
+      "=-",
+      "- ="
+     ],
+     "explicacao": {
+      "pt": "-= tira o valor e guarda o resultado na própria variável.",
+      "en": "-= subtracts the value and stores the result in the same variable."
+     }
+    },
+    {
+     "id": "u3c.4",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: a conta deu 87.5 e a gorjeta é de 10%. Mostre Total: R$ 96.25",
+      "en": "Mini challenge: the bill is 87.5 and the tip is 10%. Print Total: R$ 96.25"
+     },
+     "inicial": "conta = 87.5\n# some 10% de gorjeta e mostre com duas casas\n",
+     "solucao": "conta = 87.5\ntotal = conta * 1.1\nprint(f\"Total: R$ {total:.2f}\")",
+     "saida": "Total: R$ 96.25",
+     "explicacao": {
+      "pt": "Somar 10% é multiplicar por 1.1: 87.5 × 1.1 = 96.25. O :.2f garante as duas casas.",
+      "en": "Adding 10% means multiplying by 1.1: 87.5 × 1.1 = 96.25. :.2f ensures two decimals."
+     }
+    },
+    {
+     "id": "u3c.5",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: troque os valores de a e b e mostre a e b na mesma linha",
+      "en": "Mini challenge: swap the values of a and b and print a and b on the same line"
+     },
+     "inicial": "a = 1\nb = 2\n# troque os valores\n\nprint(a, b)\n",
+     "solucao": "a = 1\nb = 2\na, b = b, a\nprint(a, b)",
+     "saida": "2 1",
+     "explicacao": {
+      "pt": "No Python dá para trocar numa linha: a, b = b, a. Outra forma é usar uma variável auxiliar.",
+      "en": "In Python you can swap in one line: a, b = b, a. Another way is a helper variable."
+     }
+    }
+   ]
   }
  ],
  "desafio": {

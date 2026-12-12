@@ -427,6 +427,36 @@
       "pt": "No pandas é groupby, tudo junto (no Polars é group_by).",
       "en": "In pandas it is groupby, one word (in Polars it is group_by)."
      }
+    },
+    {
+     "id": "u10c.7",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: mostre quantos voos de cada empresa atrasaram mais de 20 minutos, no formato Gol: 2 (em ordem alfabética)",
+      "en": "Mini challenge: print how many flights of each airline were more than 20 minutes late, in the format Gol: 2 (alphabetical order)"
+     },
+     "inicial": "import pandas as pd\nvoos = pd.DataFrame({\n    \"empresa\": [\"Gol\", \"Azul\", \"Gol\", \"LATAM\", \"Azul\", \"Gol\"],\n    \"atraso\": [12, 45, 30, 8, 22, 50],\n})\n",
+     "solucao": "import pandas as pd\nvoos = pd.DataFrame({\n    \"empresa\": [\"Gol\", \"Azul\", \"Gol\", \"LATAM\", \"Azul\", \"Gol\"],\n    \"atraso\": [12, 45, 30, 8, 22, 50],\n})\natrasados = voos[voos[\"atraso\"] > 20]\nfor empresa, n in atrasados.groupby(\"empresa\").size().items():\n    print(f\"{empresa}: {n}\")",
+     "saida": "Azul: 2\nGol: 2",
+     "explicacao": {
+      "pt": "Primeiro o filtro, depois o groupby com .size(). A LATAM some porque nenhum voo dela passou de 20.",
+      "en": "First the filter, then groupby with .size(). LATAM disappears because none of its flights went over 20."
+     }
+    },
+    {
+     "id": "u10c.8",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: mostre a empresa com o maior atraso médio e esse atraso com 1 casa, no formato Gol: 30.7",
+      "en": "Mini challenge: print the airline with the highest average delay and that delay with 1 decimal, in the format Gol: 30.7"
+     },
+     "inicial": "import pandas as pd\nvoos = pd.DataFrame({\n    \"empresa\": [\"Gol\", \"Azul\", \"Gol\", \"LATAM\", \"Azul\", \"Gol\"],\n    \"atraso\": [12, 45, 30, 8, 22, 50],\n})\n",
+     "solucao": "import pandas as pd\nvoos = pd.DataFrame({\n    \"empresa\": [\"Gol\", \"Azul\", \"Gol\", \"LATAM\", \"Azul\", \"Gol\"],\n    \"atraso\": [12, 45, 30, 8, 22, 50],\n})\nmedias = voos.groupby(\"empresa\")[\"atraso\"].mean()\nprint(f\"{medias.idxmax()}: {medias.max():.1f}\")",
+     "saida": "Azul: 33.5",
+     "explicacao": {
+      "pt": "Azul: (45 + 22) / 2 = 33.5; Gol: (12 + 30 + 50) / 3 = 30.7; LATAM: 8. idxmax() devolve o nome do maior.",
+      "en": "Azul: (45 + 22) / 2 = 33.5; Gol: (12 + 30 + 50) / 3 = 30.7; LATAM: 8. idxmax() returns the name of the largest."
+     }
     }
    ]
   }

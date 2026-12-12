@@ -219,6 +219,112 @@
      }
     }
    ]
+  },
+  {
+   "id": "u7c",
+   "titulo": {
+    "pt": "Na prática: funções que decidem",
+    "en": "In practice: functions that decide"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Uma função pode ter if dentro e vários return. O primeiro return que rodar encerra a função na hora.",
+      "en": "A function can have an if inside and several returns. The first return that runs ends the function immediately."
+     },
+     "codigo": "def sinal(n):\n    if n > 0:\n        return \"positivo\"\n    if n < 0:\n        return \"negativo\"\n    return \"zero\"\n\nprint(sinal(-3))  # negativo"
+    },
+    {
+     "texto": {
+      "pt": "Funções combinam com listas: passe a lista como parâmetro e devolva um resultado novo. Assim a mesma regra serve para qualquer lista.",
+      "en": "Functions go well with lists: pass the list as a parameter and return a new result. That way the same rule works for any list."
+     },
+     "codigo": "def pares(numeros):\n    resultado = []\n    for n in numeros:\n        if n % 2 == 0:\n            resultado.append(n)\n    return resultado\n\nprint(pares([1, 2, 3, 4]))  # [2, 4]"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u7c.1",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "def f(x):\n    if x > 10:\n        return \"grande\"\n    return \"pequeno\"\n\nprint(f(10))",
+     "opcoes": [
+      "pequeno",
+      "grande",
+      "None",
+      "Dá erro"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "10 não é maior que 10, então o primeiro return não roda e a função devolve pequeno.",
+      "en": "10 is not greater than 10, so the first return does not run and the function returns pequeno."
+     }
+    },
+    {
+     "id": "u7c.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "def area(b, h):\n    return b * h / 2\n\nprint(area(6, 4))",
+     "resposta": "12.0",
+     "explicacao": {
+      "pt": "6 × 4 / 2 = 12.0. Com / o resultado é decimal.",
+      "en": "6 × 4 / 2 = 12.0. With / the result is a decimal."
+     }
+    },
+    {
+     "id": "u7c.3",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte a primeira linha da função desconto, que recebe preco e pct",
+      "en": "Build the first line of the function desconto, which takes preco and pct"
+     },
+     "blocos": [
+      "def",
+      "desconto(",
+      "preco, pct",
+      ")",
+      ":"
+     ],
+     "extras": [
+      "return",
+      "function"
+     ],
+     "explicacao": {
+      "pt": "def, o nome, os parâmetros entre parênteses e os dois-pontos.",
+      "en": "def, the name, the parameters in parentheses and the colon."
+     }
+    },
+    {
+     "id": "u7c.4",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: escreva a função conceito(nota): 9 ou mais devolve A, 7 ou mais devolve B, abaixo disso devolve C. Os prints já estão prontos",
+      "en": "Mini challenge: write the function conceito(nota): 9 or more returns A, 7 or more returns B, below that returns C. The prints are ready"
+     },
+     "inicial": "def conceito(nota):\n    # escreva aqui\n    pass\n\nprint(conceito(9.5))\nprint(conceito(7))\nprint(conceito(4))\n",
+     "solucao": "def conceito(nota):\n    if nota >= 9:\n        return \"A\"\n    if nota >= 7:\n        return \"B\"\n    return \"C\"\n\nprint(conceito(9.5))\nprint(conceito(7))\nprint(conceito(4))",
+     "saida": "A\nB\nC",
+     "explicacao": {
+      "pt": "Teste do maior para o menor; cada return encerra a função.",
+      "en": "Test from highest to lowest; each return ends the function."
+     }
+    },
+    {
+     "id": "u7c.5",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: escreva contar_acima(lista, limite), que devolve quantos números passam do limite",
+      "en": "Mini challenge: write contar_acima(lista, limite), which returns how many numbers are above the limit"
+     },
+     "inicial": "def contar_acima(lista, limite):\n    # escreva aqui\n    pass\n\nprint(contar_acima([3, 8, 12, 5, 20], 6))\n",
+     "solucao": "def contar_acima(lista, limite):\n    total = 0\n    for n in lista:\n        if n > limite:\n            total += 1\n    return total\n\nprint(contar_acima([3, 8, 12, 5, 20], 6))",
+     "saida": "3",
+     "explicacao": {
+      "pt": "8, 12 e 20 passam de 6: o acumulador conta 3.",
+      "en": "8, 12 and 20 are above 6: the counter reaches 3."
+     }
+    }
+   ]
   }
  ],
  "desafio": {
