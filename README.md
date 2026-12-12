@@ -72,8 +72,10 @@ Veja [CONTRIBUTING.md](CONTRIBUTING.md). Erros em lições, traduções e novos 
 
 ## Licenças
 
-- Código: [MIT](LICENSE).
-- Conteúdo das lições (`conteudo/`): [CC BY 4.0](conteudo/LICENSE).
+- Código: [AGPL-3.0](LICENSE). Pode estudar, modificar e redistribuir, mas quem publicar uma cópia ou versão modificada, mesmo só hospedando num site, precisa manter o código aberto sob a mesma licença.
+- Conteúdo (`conteudo/`) e arte original (`img/`): [CC BY-NC-SA 4.0](conteudo/LICENSE). Use em aulas e projetos sem fins lucrativos, citando a fonte. Uso comercial não é permitido.
+- Nomes e logos da Code Fauna e do Coral.py: [política de marca](https://github.com/YUCAVALCANTE/code-fauna/blob/main/MARCA.md).
+- Versões publicadas até 12/12/2026 seguem sob MIT e CC BY 4.0 ([decisão 0009](https://github.com/YUCAVALCANTE/code-fauna/blob/main/decisoes/0009-licencas-da-colecao.md)).
 - Créditos de dados, fontes e bibliotecas: [creditos.html](creditos.html).
 
 "Python" é marca registrada da Python Software Foundation; o Coral.py é um projeto independente.
@@ -86,4 +88,4 @@ Free, open source game to learn Python from scratch, in Portuguese and English: 
 
 - Lessons live in `conteudo/` as JSON, with `{ "pt": ..., "en": ... }` texts.
 - `testes/verificar_respostas.py` runs every exercise’s code and checks the marked answer.
-- Code is MIT; lesson content is CC BY 4.0. See [CONTRIBUTING.md](CONTRIBUTING.md) to help.
+- Code is AGPL-3.0; content and art are CC BY-NC-SA 4.0 (no commercial use); names and logos follow the [trademark policy](https://github.com/YUCAVALCANTE/code-fauna/blob/main/MARCA.md). See [CONTRIBUTING.md](CONTRIBUTING.md) to help.

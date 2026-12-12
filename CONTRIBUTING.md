@@ -45,8 +45,8 @@ O jogo é HTML, CSS e JavaScript puros, sem etapa de build. Rode `python -m http
 
 ## Licença das contribuições
 
-Ao contribuir, você concorda que o código entra sob a licença MIT e o conteúdo das lições sob CC BY 4.0, como o resto do projeto.
+Ao contribuir, você concorda que o código entra sob a licença AGPL-3.0 e o conteúdo e a arte sob CC BY-NC-SA 4.0, como o resto do projeto.
 
 ---
 
-**English.** Lessons are JSON files in `conteudo/mundos/`, with `{ "pt", "en" }` texts. Never change or remove a published exercise `id` (it stores people’s progress). Run both scripts in `testes/` before opening a pull request. Code contributions are MIT; content contributions are CC BY 4.0.
+**English.** Lessons are JSON files in `conteudo/mundos/`, with `{ "pt", "en" }` texts. Never change or remove a published exercise `id` (it stores people’s progress). Run both scripts in `testes/` before opening a pull request. Code contributions are AGPL-3.0; content and art contributions are CC BY-NC-SA 4.0.
