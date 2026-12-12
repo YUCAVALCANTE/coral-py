@@ -31,10 +31,16 @@ h1,h2,h3{font-family:var(--pix);font-weight:400;line-height:1.4;margin:0;text-wr
 .hero .center{display:flex;min-height:0;padding-block:36px 44px}
 .hero h1{font-size:clamp(20px,4.6vw,30px);color:var(--yel);text-shadow:3px 3px 0 #c2410c,6px 6px 0 var(--edge)}
 .hero p{margin:12px 0 14px;text-shadow:2px 2px 0 var(--edge)}
-.hero .sn{width:clamp(96px,20vw,128px)}
+.hero .sn{width:clamp(96px,20vw,120px)}
 .sn{position:relative;display:block;width:100%}
 .sn .snake{display:block;width:100%;height:auto}
 .sn .f-blink,.sn .f-tongue{position:absolute;inset:0;opacity:0}
+/* corpo em 5 quadros: só a ponta da cauda balança; a cabeça fica numa camada por cima */
+.sn .sb,.sn .sh{position:absolute;inset:0}
+.sn .sb:first-child{position:relative}
+.sn .sb{opacity:0;animation:slither 2s steps(1) infinite}
+.sn .sb:nth-child(2){animation-delay:-.4s}.sn .sb:nth-child(3){animation-delay:-.8s}.sn .sb:nth-child(4){animation-delay:-1.2s}.sn .sb:nth-child(5){animation-delay:-1.6s}
+@keyframes slither{0%,19.9%{opacity:1}20%,100%{opacity:0}}
 .sn .f-blink{animation:fblink 5s steps(1) infinite}
 .sn .f-tongue{animation:ftongue 9s steps(1) 2s infinite}
 @keyframes fblink{0%,93%{opacity:0}94%,97%{opacity:1}98%,100%{opacity:0}}
@@ -50,12 +56,12 @@ h1,h2,h3{font-family:var(--pix);font-weight:400;line-height:1.4;margin:0;text-wr
 .unit small svg{width:12px;height:12px;vertical-align:-1px}
 .pop,.modal{position:fixed;inset:0;z-index:12;background:rgba(7,4,15,.6);display:flex;align-items:center;justify-content:center;padding:16px}
 .popin{width:100%;max-width:520px;background:var(--panel);border:4px solid var(--yel);padding:16px}
-.popin .sn{width:64px}
+.popin .sn{width:72px}
 .bubble{margin:0 0 12px;font-size:24px}
 .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 .row2 .btn{font-size:11px;min-height:50px;padding:0 10px}
 .mbox{width:100%;max-width:600px;max-height:88vh;overflow:auto;background:var(--panel);border:4px solid var(--yel);padding:18px;display:grid;gap:12px}
-.mbox .fbrow .sn,.cbox .fbrow .sn{width:64px}
+.mbox .fbrow .sn,.cbox .fbrow .sn{width:72px}
 .cbox .fbrow{display:flex;gap:12px;align-items:center}
 .mbox h3{font-size:14px;color:var(--yel)}
 .mbox p{margin:0}
@@ -63,7 +69,7 @@ h1,h2,h3{font-family:var(--pix);font-weight:400;line-height:1.4;margin:0;text-wr
 .mbox .code{margin:0}
 .lvup{display:flex;flex-direction:column;gap:12px;align-items:center;padding:14px 18px;background:var(--panel);border:4px solid var(--yel)}
 .lvup b{font:12px/1.5 var(--pix);font-weight:400;color:var(--ink)}
-.snake{filter:drop-shadow(2px 0 0 #fff1c9) drop-shadow(-2px 0 0 #fff1c9) drop-shadow(0 2px 0 #fff1c9) drop-shadow(0 -2px 0 #fff1c9)}
+.sn{filter:drop-shadow(2px 0 0 #fff1c9) drop-shadow(-2px 0 0 #fff1c9) drop-shadow(0 2px 0 #fff1c9) drop-shadow(0 -2px 0 #fff1c9)}
 .meter{height:24px;background:var(--edge);border:4px solid var(--edge)}
 .meter i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--ok) 0 10px,#2fa84a 10px 12px);transition:width .5s steps(8)}
 .small{font-size:20px;margin-top:6px}
@@ -145,7 +151,7 @@ h1,h2,h3{font-family:var(--pix);font-weight:400;line-height:1.4;margin:0;text-wr
 .fb p{margin:4px 0 0}
 .fb code{font:22px var(--txt);color:var(--yel);white-space:pre-wrap}
 .center{text-align:center;padding:40px 0 60px;display:flex;flex-direction:column;align-items:center;gap:16px}
-.center .sn{width:150px}
+.center .sn{width:144px}
 .center h2{font-size:clamp(16px,4.2vw,24px);color:var(--yel);text-shadow:3px 3px 0 #c2410c}
 .center p{margin:0;color:var(--mute);max-width:30em}
 .go{font:clamp(36px,11vw,68px)/1.15 var(--pix);background:linear-gradient(#ffd43b,#ff7a3d 40%,#ff4d6d 60%,#8a3ffc);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(5px 5px 0 var(--edge))}
@@ -164,8 +170,8 @@ h1,h2,h3{font-family:var(--pix);font-weight:400;line-height:1.4;margin:0;text-wr
 .conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:8}
 .conf i{position:absolute;top:-20px;width:12px;height:12px;animation:fall 2.2s steps(14) forwards}
 @keyframes fall{to{transform:translateY(110vh)}}
-@media(prefers-reduced-motion:reduce){.bub,.blink,.hop,.shake,.sn .f-blink,.sn .f-tongue{animation:none}.conf{display:none}.meter i,.track i{transition:none}}
-@media(max-width:600px){.top .wrap{gap:8px}.brand span{display:none}.intro{grid-template-columns:64px minmax(0,1fr)}.code{font-size:20px}.hero .wrap{min-height:230px}}
+@media(prefers-reduced-motion:reduce){.bub,.blink,.hop,.shake,.sn .f-blink,.sn .f-tongue,.sn .sb{animation:none}.sn .sb:first-child{opacity:1}.conf{display:none}.meter i,.track i{transition:none}}
+@media(max-width:600px){.top .wrap{gap:8px}.brand span{display:none}.intro{grid-template-columns:72px minmax(0,1fr)}.code{font-size:20px}.hero .wrap{min-height:230px}}
 /* Treinar, nivelamento, lacunas e desafios */
 .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .btn.mini{min-height:44px;padding:0 14px;font-size:10px}
