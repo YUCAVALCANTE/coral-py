@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Gerado por ferramentas/gerar_paginas.py a partir de conteudo/. Não edite à mão. -->
+<title>Pacotes e pip em Python: aula grátis com exercícios · Coral.py</title>
+<meta name="description" content="Aula grátis de pacotes e pip em Python: o que são e o que cada um faz. 3 lições com exercícios e Python de verdade no navegador, do zero.">
+<meta name="theme-color" content="#140c28">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="canonical" href="https://yucavalcante.com/coral-py/mundos/pacotes/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Coral.py">
+<meta property="og:title" content="Pacotes e pip em Python: aula grátis com exercícios · Coral.py">
+<meta property="og:description" content="Aula grátis de pacotes e pip em Python: o que são e o que cada um faz. 3 lições com exercícios e Python de verdade no navegador, do zero.">
+<meta property="og:url" content="https://yucavalcante.com/coral-py/mundos/pacotes/">
+<meta property="og:image" content="https://yucavalcante.com/coral-py/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/jogo.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Pacotes e pip em Python: aula grátis com exercícios",
+ "description": "Aula grátis de pacotes e pip em Python: o que são e o que cada um faz. 3 lições com exercícios e Python de verdade no navegador, do zero.",
+ "url": "https://yucavalcante.com/coral-py/mundos/pacotes/",
+ "inLanguage": "pt-BR",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Lição interativa",
+ "educationalLevel": "Iniciante",
+ "isPartOf": {
+  "@type": "Course",
+  "name": "Curso de Python grátis e jogando · Coral.py",
+  "url": "https://yucavalcante.com/coral-py/"
+ }
+}
+</script>
+</head>
+<body>
+<main class="wrap seo" style="padding:32px 16px 60px">
+<p class="small"><a href="../../">Coral.py</a> · Mundo 9 de 16</p>
+<h1>Pacotes e pip em Python</h1>
+<p>O que são e o que cada um faz. Esta é a aula do mundo 9 do Coral.py, um curso de Python grátis em forma de jogo: leia as ideias abaixo e depois pratique com exercícios e Python de verdade no navegador, sem instalar nada.</p>
+<p><a class="btn" href="../../#mundo-9">Jogar este mundo</a></p>
+<h2>pip e import</h2>
+<p>Pacotes são código pronto que outras pessoas escreveram e deixaram de graça. Em vez de programar do zero uma tabela ou um gráfico, você instala um pacote que já faz isso muito bem.</p>
+<p>Você instala uma vez, no terminal, com pip install. Depois, em cada programa, traz o pacote com import. Quase todos ganham um apelido curto com as, e todo mundo usa os mesmos: np, pd, plt, sns e pl.</p>
+<pre class="code"><code># no terminal (uma vez só):
+# pip install numpy pandas matplotlib seaborn polars
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import polars as pl</code></pre>
+<p class="small">4 exercícios nesta lição.</p>
+<h2>Mapa dos pacotes</h2>
+<h3>NumPy: números</h3>
+<p>NumPy (Numerical Python) é a base de quase tudo em dados. Ele guarda números em arrays: blocos em que todos os itens têm o mesmo tipo. Por isso faz uma conta em um milhão de números de uma vez, muito mais rápido que um for. Use para estatísticas, matrizes, sorteios e álgebra linear.</p>
+<pre class="code"><code>import numpy as np
+notas = np.array([7, 8.5, 6, 9])
+print(notas.mean())  # 7.625</code></pre>
+<h3>pandas: tabelas</h3>
+<p>pandas traz tabelas para o Python: o DataFrame, com linhas, colunas com nome e um índice, como uma planilha. Lê CSV, Excel, JSON e bancos de dados, e tem tudo para limpar, filtrar, agrupar, juntar e resumir. Por baixo, usa o NumPy. Use para qualquer análise de planilhas.</p>
+<pre class="code"><code>import pandas as pd
+df = pd.read_csv(&quot;voos.csv&quot;)
+print(df.groupby(&quot;empresa&quot;)[&quot;atraso&quot;].mean())</code></pre>
+<h3>Matplotlib: gráficos</h3>
+<p>Matplotlib é o pacote de gráficos mais antigo e completo do Python. Você controla cada peça: a figura, os eixos, as linhas, as cores e os textos. Dá mais trabalho, mas faz qualquer gráfico. Use para linhas, barras, dispersão e painéis com vários gráficos.</p>
+<pre class="code"><code>import matplotlib.pyplot as plt
+plt.plot([2022, 2023, 2024], [10, 14, 12])
+plt.show()</code></pre>
+<h3>Seaborn: gráficos estatísticos</h3>
+<p>Seaborn é construído em cima do Matplotlib e já entende DataFrames: você diz qual coluna vai em cada eixo e ele faz o resto, com cores e estatística prontas (médias, distribuições, comparações entre grupos). Use para histogramas, boxplots e mapas de calor.</p>
+<pre class="code"><code>import seaborn as sns
+sns.boxplot(data=df, x=&quot;empresa&quot;, y=&quot;atraso&quot;)</code></pre>
+<h3>Polars: tabelas rápidas</h3>
+<p>Polars faz o papel do pandas, mas foi escrito em Rust, usa todos os núcleos do processador e pode planejar a consulta inteira antes de rodar. Em tabelas de milhões de linhas costuma ser várias vezes mais rápido. Use para bases grandes e consultas pesadas.</p>
+<pre class="code"><code>import polars as pl
+df = pl.read_csv(&quot;voos.csv&quot;)
+df.group_by(&quot;empresa&quot;).agg(pl.col(&quot;atraso&quot;).mean())</code></pre>
+<h3>E mais dois</h3>
+<p>scikit-learn tem modelos de machine learning prontos, como árvores de decisão e regressões. statsmodels tem estatística e séries temporais, como separar tendência e sazonalidade. Os dois aparecem no fim do jogo.</p>
+<pre class="code"><code>from sklearn.tree import DecisionTreeClassifier
+from statsmodels.tsa.seasonal import seasonal_decompose</code></pre>
+<p class="small">7 exercícios nesta lição.</p>
+<h2>Na prática: a biblioteca padrão</h2>
+<p>Nem tudo precisa de pip install: o Python já vem com a biblioteca padrão. math tem funções matemáticas, statistics faz estatística simples e datetime trabalha com datas.</p>
+<pre class="code"><code>import math
+import statistics
+print(math.sqrt(81))                     # 9.0
+print(statistics.median([3, 1, 4, 1, 5]))  # 3</code></pre>
+<p>Com from você traz só o que vai usar e escreve sem o nome do pacote na frente. É útil quando a função aparece muitas vezes.</p>
+<pre class="code"><code>from math import pi, ceil
+print(round(pi, 2))  # 3.14
+print(ceil(4.1))     # 5 (arredonda para cima)</code></pre>
+<p class="small">5 exercícios nesta lição.</p>
+<h2>Desafio: Primeiro import</h2><p>Importe o NumPy com o apelido np e mostre a raiz quadrada de 144 usando np.sqrt.</p>
+<p><a class="btn" href="../../#mundo-9">Praticar no jogo</a></p>
+<nav class="small" aria-label="Outros mundos"><a href="../erros-e-classes/">← Mundo 8: Erros e classes</a> · <a href="../../">Todos os mundos</a> · <a href="../numpy/">Mundo 10: NumPy →</a></nav>
+</main>
+</body>
+</html>

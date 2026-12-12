@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Gerado por ferramentas/gerar_paginas.py a partir de conteudo/. Não edite à mão. -->
+<title>Funções em Python: aula grátis com exercícios · Coral.py</title>
+<meta name="description" content="Aula grátis de funções em Python: def, return e parâmetros. 3 lições com exercícios e Python de verdade no navegador, do zero.">
+<meta name="theme-color" content="#140c28">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="canonical" href="https://yucavalcante.com/coral-py/mundos/funcoes/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Coral.py">
+<meta property="og:title" content="Funções em Python: aula grátis com exercícios · Coral.py">
+<meta property="og:description" content="Aula grátis de funções em Python: def, return e parâmetros. 3 lições com exercícios e Python de verdade no navegador, do zero.">
+<meta property="og:url" content="https://yucavalcante.com/coral-py/mundos/funcoes/">
+<meta property="og:image" content="https://yucavalcante.com/coral-py/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/jogo.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Funções em Python: aula grátis com exercícios",
+ "description": "Aula grátis de funções em Python: def, return e parâmetros. 3 lições com exercícios e Python de verdade no navegador, do zero.",
+ "url": "https://yucavalcante.com/coral-py/mundos/funcoes/",
+ "inLanguage": "pt-BR",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Lição interativa",
+ "educationalLevel": "Iniciante",
+ "isPartOf": {
+  "@type": "Course",
+  "name": "Curso de Python grátis e jogando · Coral.py",
+  "url": "https://yucavalcante.com/coral-py/"
+ }
+}
+</script>
+</head>
+<body>
+<main class="wrap seo" style="padding:32px 16px 60px">
+<p class="small"><a href="../../">Coral.py</a> · Mundo 7 de 16</p>
+<h1>Funções em Python</h1>
+<p>Def, return e parâmetros. Esta é a aula do mundo 7 do Coral.py, um curso de Python grátis em forma de jogo: leia as ideias abaixo e depois pratique com exercícios e Python de verdade no navegador, sem instalar nada.</p>
+<p><a class="btn" href="../../#mundo-7">Jogar este mundo</a></p>
+<h2>def e return</h2>
+<p>Uma função é uma receita com nome: você escreve uma vez com def e usa quantas vezes quiser. return devolve o resultado para quem chamou.</p>
+<pre class="code"><code>def dobro(x):
+    return x * 2
+
+print(dobro(4))  # 8</code></pre>
+<p class="small">5 exercícios nesta lição.</p>
+<h2>Parâmetros</h2>
+<p>Parâmetros podem ter valor padrão, usado quando ninguém passa nada. Você também pode passar pelo nome, o que deixa o código mais claro.</p>
+<pre class="code"><code>def saudar(nome, saudacao=&quot;Oi&quot;):
+    return f&quot;{saudacao}, {nome}!&quot;
+
+print(saudar(&quot;Ana&quot;))         # Oi, Ana!
+print(saudar(&quot;Ana&quot;, &quot;Olá&quot;))  # Olá, Ana!</code></pre>
+<p class="small">5 exercícios nesta lição.</p>
+<h2>Na prática: funções que decidem</h2>
+<p>Uma função pode ter if dentro e vários return. O primeiro return que rodar encerra a função na hora.</p>
+<pre class="code"><code>def sinal(n):
+    if n &gt; 0:
+        return &quot;positivo&quot;
+    if n &lt; 0:
+        return &quot;negativo&quot;
+    return &quot;zero&quot;
+
+print(sinal(-3))  # negativo</code></pre>
+<p>Funções combinam com listas: passe a lista como parâmetro e devolva um resultado novo. Assim a mesma regra serve para qualquer lista.</p>
+<pre class="code"><code>def pares(numeros):
+    resultado = []
+    for n in numeros:
+        if n % 2 == 0:
+            resultado.append(n)
+    return resultado
+
+print(pares([1, 2, 3, 4]))  # [2, 4]</code></pre>
+<p class="small">5 exercícios nesta lição.</p>
+<h2>Desafio: Função de média</h2><p>Escreva a função media(lista), que devolve a média dos números. Depois mostre media([7, 8, 9]) e media([10, 5]).</p>
+<p><a class="btn" href="../../#mundo-7">Praticar no jogo</a></p>
+<nav class="small" aria-label="Outros mundos"><a href="../dicionarios/">← Mundo 6: Dicionários</a> · <a href="../../">Todos os mundos</a> · <a href="../erros-e-classes/">Mundo 8: Erros e classes →</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Gerado por ferramentas/gerar_paginas.py a partir de conteudo/. Não edite à mão. -->
+<title>Árvore de decisão em Python: aula grátis com exercícios · Coral.py</title>
+<meta name="description" content="Aula grátis de árvore de decisão em Python: o projeto final: um modelo por dentro. 3 lições com exercícios e Python de verdade no navegador, do zero.">
+<meta name="theme-color" content="#140c28">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="canonical" href="https://yucavalcante.com/coral-py/mundos/arvore-de-decisao/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Coral.py">
+<meta property="og:title" content="Árvore de decisão em Python: aula grátis com exercícios · Coral.py">
+<meta property="og:description" content="Aula grátis de árvore de decisão em Python: o projeto final: um modelo por dentro. 3 lições com exercícios e Python de verdade no navegador, do zero.">
+<meta property="og:url" content="https://yucavalcante.com/coral-py/mundos/arvore-de-decisao/">
+<meta property="og:image" content="https://yucavalcante.com/coral-py/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/jogo.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Árvore de decisão em Python: aula grátis com exercícios",
+ "description": "Aula grátis de árvore de decisão em Python: o projeto final: um modelo por dentro. 3 lições com exercícios e Python de verdade no navegador, do zero.",
+ "url": "https://yucavalcante.com/coral-py/mundos/arvore-de-decisao/",
+ "inLanguage": "pt-BR",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Lição interativa",
+ "educationalLevel": "Iniciante",
+ "isPartOf": {
+  "@type": "Course",
+  "name": "Curso de Python grátis e jogando · Coral.py",
+  "url": "https://yucavalcante.com/coral-py/"
+ }
+}
+</script>
+</head>
+<body>
+<main class="wrap seo" style="padding:32px 16px 60px">
+<p class="small"><a href="../../">Coral.py</a> · Mundo 16 de 16</p>
+<h1>Árvore de decisão em Python</h1>
+<p>O projeto final: um modelo por dentro. Esta é a aula do mundo 16 do Coral.py, um curso de Python grátis em forma de jogo: leia as ideias abaixo e depois pratique com exercícios e Python de verdade no navegador, sem instalar nada.</p>
+<p><a class="btn" href="../../#mundo-16">Jogar este mundo</a></p>
+<h2>Índice de Gini</h2>
+<p>Uma árvore de decisão aprende a classificar fazendo perguntas de sim ou não, como &quot;o voo saiu mais de 8 minutos atrasado?&quot;. A cada passo, ela escolhe a pergunta que mais separa as classes: aqui, voo no horário ou atrasado na chegada.</p>
+<h3>Medindo a mistura</h3>
+<p>Para medir a separação, usamos o índice de Gini: 0 quando o grupo é puro (só uma classe) e 0,5 quando está meio a meio. A conta é 1 menos a soma das proporções ao quadrado.</p>
+<pre class="code"><code>def gini(y):
+    p = np.bincount(y) / len(y)   # proporção de cada classe
+    return 1 - np.sum(p ** 2)
+
+print(gini(np.array([0, 0, 0, 0])))  # 0.0: puro
+print(gini(np.array([0, 0, 1, 1])))  # 0.5: meio a meio</code></pre>
+<p>A melhor divisão é a que deixa o Gini médio dos dois lados o mais baixo possível. O código testa cada corte possível e guarda o melhor.</p>
+<pre class="code"><code>for corte in np.unique(x):
+    esq, dir_ = y[x &lt;= corte], y[x &gt; corte]
+    g = (len(esq) * gini(esq) + len(dir_) * gini(dir_)) / len(y)
+    if g &lt; melhor_g:
+        melhor_corte, melhor_g = corte, g</code></pre>
+<p class="small">5 exercícios nesta lição.</p>
+<h2>Crescendo a árvore</h2>
+<p>Para crescer a árvore inteira, repita a melhor divisão em cada lado. Pare quando o grupo ficar puro ou quando chegar à profundidade máxima. Uma função que chama a si mesma, como esta, se chama recursiva.</p>
+<pre class="code"><code>def crescer(X, y, profundidade=0, maxima=2):
+    if profundidade == maxima or gini(y) == 0:
+        return  # folha: prevê a classe mais comum
+    # ...acha a melhor divisão e cresce cada lado:
+    crescer(X[esq], y[esq], profundidade + 1, maxima)
+    crescer(X[~esq], y[~esq], profundidade + 1, maxima)</code></pre>
+<h3>A árvore pronta</h3>
+<p>Com 12 voos de exemplo (minutos de atraso na saída e se choveu), esta é a árvore que o código aprende. Cada caixa final é uma folha: ela prevê a classe mais comum do seu grupo.</p>
+<p>No dia a dia ninguém escreve isso à mão: o scikit-learn tem a árvore pronta. Escrever do zero serve para entender o que acontece por dentro.</p>
+<pre class="code"><code>from sklearn.tree import DecisionTreeClassifier, export_text
+modelo = DecisionTreeClassifier(max_depth=2).fit(X, y)
+print(export_text(modelo, feature_names=[&quot;atraso&quot;, &quot;chuva&quot;]))</code></pre>
+<p class="small">6 exercícios nesta lição.</p>
+<h2>Na prática: avaliar o modelo</h2>
+<p>Uma árvore que acerta 100% nos dados em que aprendeu pode só ter decorado. Por isso separamos uma parte dos dados para teste e medimos a acurácia ali: acertos divididos pelo total.</p>
+<pre class="code"><code>real =     [1, 0, 1, 1, 0]
+previsto = [1, 0, 0, 1, 0]
+acertos = sum(r == p for r, p in zip(real, previsto))
+print(acertos / len(real))  # 0.8</code></pre>
+<p>Uma árvore pronta é só uma sequência de if. Escrever as regras como função ajuda a ver o que ela aprendeu e a usar o modelo em qualquer lugar.</p>
+<pre class="code"><code>def prever(atraso_saida, choveu):
+    if atraso_saida &gt; 8:
+        return 1  # vai atrasar na chegada
+    if choveu:
+        return 1
+    return 0</code></pre>
+<p class="small">5 exercícios nesta lição.</p>
+<h2>Desafio: Gini do zero</h2><p>Escreva a função gini(y) (1 menos a soma das proporções ao quadrado) e mostre o Gini de [0, 0, 1, 1], de [0, 0, 0, 1] e de [1, 1, 1, 1], um por linha.</p>
+<p><a class="btn" href="../../#mundo-16">Praticar no jogo</a></p>
+<nav class="small" aria-label="Outros mundos"><a href="../series-temporais/">← Mundo 15: Séries temporais</a> · <a href="../../">Todos os mundos</a></nav>
+</main>
+</body>
+</html>

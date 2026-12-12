@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Gerado por ferramentas/gerar_paginas.py a partir de conteudo/. Não edite à mão. -->
+<title>try, except e classes em Python: aula grátis com exercícios · Coral.py</title>
+<meta name="description" content="Aula grátis de try, except e classes em Python: try, except e moldes para objetos. 3 lições com exercícios e Python de verdade no navegador, do zero.">
+<meta name="theme-color" content="#140c28">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="canonical" href="https://yucavalcante.com/coral-py/mundos/erros-e-classes/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Coral.py">
+<meta property="og:title" content="try, except e classes em Python: aula grátis com exercícios · Coral.py">
+<meta property="og:description" content="Aula grátis de try, except e classes em Python: try, except e moldes para objetos. 3 lições com exercícios e Python de verdade no navegador, do zero.">
+<meta property="og:url" content="https://yucavalcante.com/coral-py/mundos/erros-e-classes/">
+<meta property="og:image" content="https://yucavalcante.com/coral-py/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/jogo.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "try, except e classes em Python: aula grátis com exercícios",
+ "description": "Aula grátis de try, except e classes em Python: try, except e moldes para objetos. 3 lições com exercícios e Python de verdade no navegador, do zero.",
+ "url": "https://yucavalcante.com/coral-py/mundos/erros-e-classes/",
+ "inLanguage": "pt-BR",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Lição interativa",
+ "educationalLevel": "Iniciante",
+ "isPartOf": {
+  "@type": "Course",
+  "name": "Curso de Python grátis e jogando · Coral.py",
+  "url": "https://yucavalcante.com/coral-py/"
+ }
+}
+</script>
+</head>
+<body>
+<main class="wrap seo" style="padding:32px 16px 60px">
+<p class="small"><a href="../../">Coral.py</a> · Mundo 8 de 16</p>
+<h1>try, except e classes em Python</h1>
+<p>Try, except e moldes para objetos. Esta é a aula do mundo 8 do Coral.py, um curso de Python grátis em forma de jogo: leia as ideias abaixo e depois pratique com exercícios e Python de verdade no navegador, sem instalar nada.</p>
+<p><a class="btn" href="../../#mundo-8">Jogar este mundo</a></p>
+<h2>try e except</h2>
+<p>Erros acontecem: um texto onde se esperava número, uma divisão por zero. Sem cuidado, o programa para na hora e mostra o erro, que o Python chama de exceção.</p>
+<pre class="code"><code>print(10 / 0)
+# ZeroDivisionError: division by zero</code></pre>
+<p>Com try e except você combina com o Python: &quot;tente fazer isto; se der este erro, faça aquilo&quot;. O programa trata o problema e continua rodando.</p>
+<pre class="code"><code>def dividir(a, b):
+    try:
+        return a / b
+    except ZeroDivisionError:
+        print(&quot;Não dá para dividir por zero.&quot;)
+        return None
+
+print(dividir(10, 2))  # 5.0
+print(dividir(10, 0))  # avisa e devolve None</code></pre>
+<p>Cada problema tem um nome. ValueError: o valor não serve, como float(&quot;abc&quot;). KeyError: a chave não existe no dicionário. TypeError: os tipos não combinam, como &quot;5&quot; + 5. Capture só o erro que você espera, para não esconder outros problemas.</p>
+<pre class="code"><code>for texto in [&quot;42&quot;, &quot;3,5&quot;, &quot;abc&quot;]:
+    try:
+        print(float(texto.replace(&quot;,&quot;, &quot;.&quot;)))
+    except ValueError:
+        print(f&quot;&#x27;{texto}&#x27; não é um número&quot;)</code></pre>
+<p class="small">5 exercícios nesta lição.</p>
+<h2>Classes</h2>
+<p>Uma classe é um molde. Com ela você cria objetos que guardam dados (os atributos) e sabem fazer coisas (os métodos). Você já usa classes sem perceber: o DataFrame do pandas é uma.</p>
+<pre class="code"><code>class Pessoa:
+    def __init__(self, nome, idade):
+        self.nome = nome
+        self.idade = idade</code></pre>
+<p>O __init__ roda quando o objeto nasce e guarda os dados em self, que quer dizer &quot;o próprio objeto&quot;. Um método é uma função dentro da classe e também recebe self, para poder usar os dados.</p>
+<pre class="code"><code>class Pessoa:
+    def __init__(self, nome, idade):
+        self.nome = nome
+        self.idade = idade
+
+    def saudar(self):
+        return f&quot;Olá, eu sou {self.nome}.&quot;
+
+maria = Pessoa(&quot;Maria&quot;, 34)
+print(maria.saudar())  # Olá, eu sou Maria.
+print(maria.idade)     # 34</code></pre>
+<p class="small">5 exercícios nesta lição.</p>
+<h2>Na prática: objetos que se protegem</h2>
+<p>Uma classe pode ter vários métodos que mudam os próprios atributos. Cada objeto guarda os seus dados: mexer em um não muda o outro.</p>
+<pre class="code"><code>class Contador:
+    def __init__(self):
+        self.valor = 0
+
+    def somar(self):
+        self.valor += 1
+
+a = Contador()
+b = Contador()
+a.somar()
+a.somar()
+print(a.valor, b.valor)  # 2 0</code></pre>
+<p>Ler dados de fora pede cuidado: um item ruim não pode derrubar o programa inteiro. Coloque o try dentro do for, e só a linha com problema é pulada.</p>
+<pre class="code"><code>total = 0
+for texto in [&quot;10&quot;, &quot;x&quot;, &quot;5&quot;]:
+    try:
+        total += int(texto)
+    except ValueError:
+        print(&quot;ignorado:&quot;, texto)
+print(total)  # 15</code></pre>
+<p class="small">5 exercícios nesta lição.</p>
+<h2>Desafio: Conta bancária</h2><p>Complete a classe Conta: depositar soma ao saldo; sacar tira do saldo, mas se o valor for maior que o saldo mostra Saldo insuficiente e não tira nada.</p>
+<p><a class="btn" href="../../#mundo-8">Praticar no jogo</a></p>
+<nav class="small" aria-label="Outros mundos"><a href="../funcoes/">← Mundo 7: Funções</a> · <a href="../../">Todos os mundos</a> · <a href="../pacotes/">Mundo 9: Pacotes →</a></nav>
+</main>
+</body>
+</html>

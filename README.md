@@ -47,10 +47,11 @@ e abra http://localhost:8000/. O login só funciona no endereço publicado; joga
 ```
 pip install -r testes/requisitos.txt
 python testes/verificar_conteudo.py     # estrutura, traduções, ids
+python ferramentas/gerar_paginas.py     # texto para buscadores e páginas por mundo (mundos/)
 python testes/verificar_respostas.py    # roda o código de cada exercício e confere a resposta
 ```
 
-O segundo roda de verdade cada pergunta do tipo "o que aparece na tela?", cada lacuna e a solução de cada desafio, e compara com a resposta marcada como certa.
+O `verificar_respostas.py` roda de verdade cada pergunta do tipo "o que aparece na tela?", cada lacuna e a solução de cada desafio, e compara com a resposta marcada como certa.
 
 ## Banco de dados (Supabase)
 
