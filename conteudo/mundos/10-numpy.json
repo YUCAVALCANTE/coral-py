@@ -271,6 +271,111 @@
      }
     }
    ]
+  },
+  {
+   "id": "u9c",
+   "titulo": {
+    "pt": "Na prática: notas da turma",
+    "en": "In practice: class grades"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "np.where(condição, se_sim, se_não) decide item por item, sem for. É o if do NumPy para o array inteiro.",
+      "en": "np.where(condition, if_yes, if_no) decides item by item, with no for. It is NumPy's if for the whole array."
+     },
+     "codigo": "import numpy as np\nnotas = np.array([4.5, 7.0, 8.5, 5.5])\nprint(np.where(notas >= 6, \"passou\", \"recuperação\"))"
+    },
+    {
+     "texto": {
+      "pt": "Duas contas úteis: np.round(array, 1) arredonda todos de uma vez, e (condição).sum() conta quantos itens são True, porque True vale 1 e False vale 0.",
+      "en": "Two handy tricks: np.round(array, 1) rounds everything at once, and (condition).sum() counts how many items are True, because True is 1 and False is 0."
+     },
+     "codigo": "import numpy as np\nnotas = np.array([4.5, 7.0, 8.5, 5.5])\nprint((notas >= 6).sum())  # 2"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u9c.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "import numpy as np\na = np.array([3, 8, 1, 9])\nprint((a > 2).sum())",
+     "resposta": "3",
+     "explicacao": {
+      "pt": "3, 8 e 9 são maiores que 2. Cada True conta 1.",
+      "en": "3, 8 and 9 are greater than 2. Each True counts as 1."
+     }
+    },
+    {
+     "id": "u9c.2",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "import numpy as np\na = np.array([5, -2, 7])\nprint(np.where(a < 0, 0, a))",
+     "opcoes": [
+      "[5 0 7]",
+      "[5 -2 7]",
+      "[0 1 0]",
+      "[False True False]"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Onde o valor é negativo entra 0; nos outros fica o próprio valor.",
+      "en": "Where the value is negative it becomes 0; elsewhere the value stays."
+     }
+    },
+    {
+     "id": "u9c.3",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte a linha que troca as notas abaixo de 6 por 0",
+      "en": "Build the line that replaces grades below 6 with 0"
+     },
+     "blocos": [
+      "np.where(",
+      "notas < 6,",
+      "0,",
+      "notas)"
+     ],
+     "extras": [
+      "if",
+      "notas > 6,"
+     ],
+     "explicacao": {
+      "pt": "np.where(condição, valor_se_sim, valor_se_não).",
+      "en": "np.where(condition, value_if_yes, value_if_no)."
+     }
+    },
+    {
+     "id": "u9c.4",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: cada aluno ganha 0.5 de bônus, mas a nota máxima é 10. Mostre as notas novas",
+      "en": "Mini challenge: every student gets a 0.5 bonus, but the top grade is 10. Print the new grades"
+     },
+     "inicial": "import numpy as np\nnotas = np.array([6.0, 9.8, 7.5, 10.0])\n# some o bônus e limite em 10 (np.minimum ajuda)\n",
+     "solucao": "import numpy as np\nnotas = np.array([6.0, 9.8, 7.5, 10.0])\nprint(np.minimum(notas + 0.5, 10))",
+     "saida": "[ 6.5 10.   8.  10. ]",
+     "explicacao": {
+      "pt": "notas + 0.5 soma em todos; np.minimum compara com 10 e fica com o menor. Também dava com np.where(notas + 0.5 > 10, 10, notas + 0.5).",
+      "en": "notas + 0.5 adds to all; np.minimum compares with 10 and keeps the smaller. np.where(notas + 0.5 > 10, 10, notas + 0.5) works too."
+     }
+    },
+    {
+     "id": "u9c.5",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: mostre a média da turma com 1 casa e, na linha de baixo, quantos alunos ficaram acima da média",
+      "en": "Mini challenge: print the class average with 1 decimal and, on the next line, how many students are above it"
+     },
+     "inicial": "import numpy as np\nnotas = np.array([5.0, 8.0, 6.5, 9.0, 4.5])\n",
+     "solucao": "import numpy as np\nnotas = np.array([5.0, 8.0, 6.5, 9.0, 4.5])\nmedia = notas.mean()\nprint(round(media, 1))\nprint((notas > media).sum())",
+     "saida": "6.6\n2",
+     "explicacao": {
+      "pt": "A soma é 33 e 33 / 5 = 6.6. Só 8.0 e 9.0 passam disso.",
+      "en": "The sum is 33 and 33 / 5 = 6.6. Only 8.0 and 9.0 are above it."
+     }
+    }
+   ]
   }
  ],
  "desafio": {

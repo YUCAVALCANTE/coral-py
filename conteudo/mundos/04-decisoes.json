@@ -234,6 +234,111 @@
      }
     }
    ]
+  },
+  {
+   "id": "u4c",
+   "titulo": {
+    "pt": "Na prática: regras de negócio",
+    "en": "In practice: business rules"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Com elif você testa várias faixas em ordem. O Python para no primeiro teste verdadeiro, por isso comece pelo caso mais restrito.",
+      "en": "With elif you test several ranges in order. Python stops at the first true test, so start with the narrowest case."
+     },
+     "codigo": "temp = 32\nif temp >= 30:\n    print(\"quente\")\nelif temp >= 20:\n    print(\"agradável\")\nelse:\n    print(\"frio\")"
+    },
+    {
+     "texto": {
+      "pt": "and exige que as duas condições sejam verdadeiras; or aceita uma só. Assim uma regra cabe num if só.",
+      "en": "and requires both conditions to be true; or accepts just one. That way a rule fits in a single if."
+     },
+     "codigo": "idade = 16\ncom_responsavel = True\nif idade >= 18 or com_responsavel:\n    print(\"pode entrar\")"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u4c.1",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "x = 15\nif x > 10:\n    print(\"A\")\nelif x > 5:\n    print(\"B\")\nelse:\n    print(\"C\")",
+     "opcoes": [
+      "A",
+      "B",
+      "A e B",
+      "C"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "15 > 10 já é verdadeiro, então o Python mostra A e pula o resto.",
+      "en": "15 > 10 is already true, so Python prints A and skips the rest."
+     }
+    },
+    {
+     "id": "u4c.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "print(5 > 3 and 2 > 4)",
+     "resposta": "False",
+     "explicacao": {
+      "pt": "5 > 3 é True, mas 2 > 4 é False. Com and, basta um falso para dar False.",
+      "en": "5 > 3 is True, but 2 > 4 is False. With and, one false makes it False."
+     }
+    },
+    {
+     "id": "u4c.3",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte o teste: idade maior ou igual a 18 ou com responsável",
+      "en": "Build the test: age 18 or more, or with a guardian"
+     },
+     "blocos": [
+      "if",
+      "idade >= 18",
+      "or",
+      "com_responsavel:"
+     ],
+     "extras": [
+      "and",
+      "idade > 18"
+     ],
+     "explicacao": {
+      "pt": "or aceita qualquer uma das duas condições.",
+      "en": "or accepts either of the two conditions."
+     }
+    },
+    {
+     "id": "u4c.4",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: compras de 100 ou mais têm frete grátis; abaixo disso o frete é 15. Mostre o total a pagar",
+      "en": "Mini challenge: orders of 100 or more ship free; below that shipping is 15. Print the total to pay"
+     },
+     "inicial": "compra = 80\n# some o frete se precisar e mostre o total\n",
+     "solucao": "compra = 80\nif compra >= 100:\n    total = compra\nelse:\n    total = compra + 15\nprint(total)",
+     "saida": "95",
+     "explicacao": {
+      "pt": "80 é menor que 100, então paga o frete: 80 + 15 = 95.",
+      "en": "80 is less than 100, so shipping applies: 80 + 15 = 95."
+     }
+    },
+    {
+     "id": "u4c.5",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: classifique o IMC: abaixo de 18.5 mostre baixo, até 24.9 mostre normal, acima disso mostre alto",
+      "en": "Mini challenge: classify the BMI: below 18.5 print baixo, up to 24.9 print normal, above that print alto"
+     },
+     "inicial": "imc = 27.3\n# use if, elif e else\n",
+     "solucao": "imc = 27.3\nif imc < 18.5:\n    print(\"baixo\")\nelif imc <= 24.9:\n    print(\"normal\")\nelse:\n    print(\"alto\")",
+     "saida": "alto",
+     "explicacao": {
+      "pt": "27.3 não é menor que 18.5 nem até 24.9, então cai no else.",
+      "en": "27.3 is neither below 18.5 nor up to 24.9, so it falls into else."
+     }
+    }
+   ]
   }
  ],
  "desafio": {

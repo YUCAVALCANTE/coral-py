@@ -265,6 +265,110 @@
      }
     }
    ]
+  },
+  {
+   "id": "u2c",
+   "titulo": {
+    "pt": "Na prática: converter tipos",
+    "en": "In practice: converting types"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Tudo o que vem de um formulário ou de um arquivo chega como texto. Para fazer conta, converta: int() para inteiro e float() para decimal. Para juntar um número a um texto, converta com str().",
+      "en": "Everything that comes from a form or a file arrives as text. To do math, convert it: int() for whole numbers and float() for decimals. To join a number to text, convert it with str()."
+     },
+     "codigo": "idade = \"30\"\nprint(int(idade) + 1)            # 31\nprint(\"Tenho \" + str(31) + \" anos\")"
+    },
+    {
+     "texto": {
+      "pt": "Cuidado com os tipos misturados: \"5\" + 5 dá erro, porque o Python não adivinha se você quer somar ou juntar texto. E int(\"3.5\") também dá erro: primeiro float(), depois int().",
+      "en": "Watch out for mixed types: \"5\" + 5 raises an error, because Python won't guess whether you want to add or join text. And int(\"3.5\") also fails: first float(), then int()."
+     },
+     "codigo": "print(\"5\" + \"5\")        # 55 (junta textos)\nprint(int(\"5\") + 5)     # 10\nprint(int(float(\"3.5\"))) # 3"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u2c.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "print(\"5\" + \"5\")",
+     "resposta": "55",
+     "explicacao": {
+      "pt": "Os dois são textos, então o + junta um ao outro em vez de somar.",
+      "en": "Both are text, so + joins them instead of adding."
+     }
+    },
+    {
+     "id": "u2c.2",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "print(int(\"7\") * 2)",
+     "opcoes": [
+      "14",
+      "77",
+      "Dá erro",
+      "7 * 2"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "int(\"7\") vira o número 7, e 7 * 2 = 14.",
+      "en": "int(\"7\") becomes the number 7, and 7 * 2 = 14."
+     }
+    },
+    {
+     "id": "u2c.3",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte o código que transforma o texto \"2.5\" em decimal",
+      "en": "Build the code that turns the text \"2.5\" into a decimal"
+     },
+     "blocos": [
+      "float(",
+      "\"2.5\"",
+      ")"
+     ],
+     "extras": [
+      "int(",
+      "str("
+     ],
+     "explicacao": {
+      "pt": "float() converte texto com ponto em número decimal.",
+      "en": "float() converts text with a dot into a decimal number."
+     }
+    },
+    {
+     "id": "u2c.4",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: os preços chegaram como texto. Some os dois e mostre o total",
+      "en": "Mini challenge: the prices arrived as text. Add them up and print the total"
+     },
+     "inicial": "preco1 = \"12.5\"\npreco2 = \"7.5\"\n# converta antes de somar\n",
+     "solucao": "preco1 = \"12.5\"\npreco2 = \"7.5\"\nprint(float(preco1) + float(preco2))",
+     "saida": "20.0",
+     "explicacao": {
+      "pt": "Sem converter, o + juntaria os textos (12.57.5). Com float() vira 12.5 + 7.5 = 20.0.",
+      "en": "Without converting, + would join the texts (12.57.5). With float() it becomes 12.5 + 7.5 = 20.0."
+     }
+    },
+    {
+     "id": "u2c.5",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: mostre a frase Você tem 3 mensagens juntando os textos com +",
+      "en": "Mini challenge: print the sentence Você tem 3 mensagens by joining texts with +"
+     },
+     "inicial": "n = 3\n# junte \"Você tem \", o número e \" mensagens\"\n",
+     "solucao": "n = 3\nprint(\"Você tem \" + str(n) + \" mensagens\")",
+     "saida": "Você tem 3 mensagens",
+     "explicacao": {
+      "pt": "str(n) transforma o 3 em texto, e aí o + consegue juntar tudo.",
+      "en": "str(n) turns 3 into text, and then + can join everything."
+     }
+    }
+   ]
   }
  ],
  "desafio": {

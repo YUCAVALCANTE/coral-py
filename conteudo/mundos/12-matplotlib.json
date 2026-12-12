@@ -408,6 +408,118 @@
      }
     }
    ]
+  },
+  {
+   "id": "u11c",
+   "titulo": {
+    "pt": "Na prática: preparar o gráfico",
+    "en": "In practice: preparing the chart"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Metade do trabalho de um gráfico é preparar os dados antes do ax.plot: calcular, ordenar e escolher o que mostrar. Um gráfico de barras fica mais fácil de ler com as barras em ordem.",
+      "en": "Half the work of a chart is preparing the data before ax.plot: computing, sorting and choosing what to show. A bar chart is easier to read with the bars in order."
+     },
+     "codigo": "vendas = {\"Norte\": 12, \"Sul\": 30, \"Leste\": 21}\nordem = sorted(vendas, key=vendas.get, reverse=True)\nprint(ordem)  # ['Sul', 'Leste', 'Norte']\n# ax.bar(ordem, [vendas[r] for r in ordem])"
+    },
+    {
+     "texto": {
+      "pt": "ax.barh desenha barras deitadas, boas para nomes compridos. ax.axhline(valor) traça uma linha de referência, como a meta ou a média. E fig.savefig(\"grafico.png\") salva a imagem num arquivo.",
+      "en": "ax.barh draws horizontal bars, good for long names. ax.axhline(value) draws a reference line, like a target or the average. And fig.savefig(\"chart.png\") saves the image to a file."
+     },
+     "codigo": "fig, ax = plt.subplots()\nax.bar(meses, vendas)\nax.axhline(20, color=\"red\")  # meta\nfig.savefig(\"vendas.png\")"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u11c.1",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "v = {\"A\": 5, \"B\": 9, \"C\": 2}\nprint(sorted(v, key=v.get))",
+     "opcoes": [
+      "['C', 'A', 'B']",
+      "['A', 'B', 'C']",
+      "['B', 'A', 'C']",
+      "[2, 5, 9]"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "key=v.get ordena as chaves pelo valor: 2, 5, 9, ou seja C, A, B.",
+      "en": "key=v.get sorts the keys by value: 2, 5, 9, so C, A, B."
+     }
+    },
+    {
+     "id": "u11c.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual linha desenha uma linha horizontal de meta no valor 50?",
+      "en": "Which line draws a horizontal target line at 50?"
+     },
+     "opcoes": [
+      "ax.axhline(50)",
+      "ax.plot(50)",
+      "ax.bar(50)",
+      "plt.meta(50)"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "axhline = linha horizontal atravessando o eixo (ax). Para vertical, axvline.",
+      "en": "axhline = horizontal line across the axes. For vertical, axvline."
+     }
+    },
+    {
+     "id": "u11c.3",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte a linha que salva a figura no arquivo grafico.png",
+      "en": "Build the line that saves the figure to grafico.png"
+     },
+     "blocos": [
+      "fig.savefig(",
+      "\"grafico.png\"",
+      ")"
+     ],
+     "extras": [
+      "plt.show(",
+      "ax.save("
+     ],
+     "explicacao": {
+      "pt": "savefig grava a figura num arquivo; plt.show() só mostra na tela.",
+      "en": "savefig writes the figure to a file; plt.show() only shows it on screen."
+     }
+    },
+    {
+     "id": "u11c.4",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: antes do gráfico de pizza, calcule a fatia de cada produto em porcentagem, sem casas decimais, no formato Café: 50%",
+      "en": "Mini challenge: before the pie chart, compute each product's slice as a percentage, no decimals, in the format Café: 50%"
+     },
+     "inicial": "vendas = {\"Café\": 50, \"Chá\": 30, \"Suco\": 20}\n",
+     "solucao": "vendas = {\"Café\": 50, \"Chá\": 30, \"Suco\": 20}\ntotal = sum(vendas.values())\nfor produto, v in vendas.items():\n    print(f\"{produto}: {v / total * 100:.0f}%\")",
+     "saida": "Café: 50%\nChá: 30%\nSuco: 20%",
+     "explicacao": {
+      "pt": "Cada fatia é o valor dividido pelo total (100), vezes 100. O ax.pie faz essa conta sozinho; aqui você vê o que ele calcula.",
+      "en": "Each slice is the value divided by the total (100), times 100. ax.pie does this math by itself; here you see what it computes."
+     }
+    },
+    {
+     "id": "u11c.5",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: as barras vão ficar da maior para a menor. Mostre as cidades nessa ordem, uma por linha",
+      "en": "Mini challenge: the bars will go from largest to smallest. Print the cities in that order, one per line"
+     },
+     "inicial": "chuva = {\"Recife\": 2400, \"Natal\": 1600, \"Salvador\": 2100, \"Fortaleza\": 1500}\n",
+     "solucao": "chuva = {\"Recife\": 2400, \"Natal\": 1600, \"Salvador\": 2100, \"Fortaleza\": 1500}\nfor cidade in sorted(chuva, key=chuva.get, reverse=True):\n    print(cidade)",
+     "saida": "Recife\nSalvador\nNatal\nFortaleza",
+     "explicacao": {
+      "pt": "sorted com key=chuva.get ordena pelo valor, e reverse=True põe o maior primeiro. Essa lista iria direto para ax.bar.",
+      "en": "sorted with key=chuva.get orders by value, and reverse=True puts the largest first. This list would go straight into ax.bar."
+     }
+    }
+   ]
   }
  ],
  "desafio": {

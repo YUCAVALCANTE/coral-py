@@ -238,6 +238,112 @@
      }
     }
    ]
+  },
+  {
+   "id": "u1c",
+   "titulo": {
+    "pt": "Na prática: recibo",
+    "en": "In practice: a receipt"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "print() aceita várias coisas separadas por vírgula e põe um espaço entre elas. Assim dá para juntar texto e conta na mesma linha.",
+      "en": "print() accepts several things separated by commas and puts a space between them. That way you can mix text and math on one line."
+     },
+     "codigo": "print(\"Total:\", 3 * 12)  # Total: 36"
+    },
+    {
+     "texto": {
+      "pt": "Além de + - * /, o Python tem // (divisão inteira, sem as casas decimais), % (o resto da divisão) e ** (potência). Os parênteses mandam fazer primeiro, como na escola.",
+      "en": "Besides + - * /, Python has // (whole division, no decimals), % (the remainder) and ** (power). Parentheses go first, just like at school."
+     },
+     "codigo": "print(17 // 5)     # 3\nprint(17 % 5)      # 2\nprint(2 ** 3)      # 8\nprint((2 + 3) * 4) # 20"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u1c.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "print(17 % 5)",
+     "resposta": "2",
+     "explicacao": {
+      "pt": "17 dividido por 5 dá 3 e sobra 2. O % mostra o que sobra.",
+      "en": "17 divided by 5 is 3 with 2 left over. % shows the leftover."
+     }
+    },
+    {
+     "id": "u1c.2",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "print(\"Pão:\", 2 * 3)",
+     "opcoes": [
+      "Pão: 6",
+      "Pão:6",
+      "Pão: 2 * 3",
+      "Dá erro"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "A vírgula separa as duas coisas e o print põe um espaço entre elas. A conta é feita antes de mostrar.",
+      "en": "The comma separates the two things and print adds a space. The math is done before printing."
+     }
+    },
+    {
+     "id": "u1c.3",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte o código que mostra 2 elevado a 10",
+      "en": "Build the code that prints 2 to the power of 10"
+     },
+     "blocos": [
+      "print(",
+      "2",
+      "**",
+      "10",
+      ")"
+     ],
+     "extras": [
+      "^",
+      "*"
+     ],
+     "explicacao": {
+      "pt": "No Python, potência é **. O ^ é outra coisa.",
+      "en": "In Python, power is **. ^ means something else."
+     }
+    },
+    {
+     "id": "u1c.4",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: mostre o recibo em duas linhas: Pães: 6 e depois Total: 4.5 (cada pão custa 0.75)",
+      "en": "Mini challenge: print the receipt on two lines: Pães: 6 and then Total: 4.5 (each bread costs 0.75)"
+     },
+     "inicial": "# 6 pães, cada um custa 0.75\n",
+     "solucao": "print(\"Pães:\", 6)\nprint(\"Total:\", 6 * 0.75)",
+     "saida": "Pães: 6\nTotal: 4.5",
+     "explicacao": {
+      "pt": "Dois print, cada um com um texto e um valor separados por vírgula. 6 * 0.75 = 4.5.",
+      "en": "Two prints, each with a text and a value separated by a comma. 6 * 0.75 = 4.5."
+     }
+    },
+    {
+     "id": "u1c.5",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: 100 balas vão ser divididas entre 7 crianças. Mostre quantas cada uma ganha e, na linha de baixo, quantas sobram",
+      "en": "Mini challenge: 100 sweets are shared among 7 children. Print how many each one gets and, on the next line, how many are left"
+     },
+     "inicial": "# use // para a divisão inteira e % para o resto\n",
+     "solucao": "print(100 // 7)\nprint(100 % 7)",
+     "saida": "14\n2",
+     "explicacao": {
+      "pt": "100 // 7 = 14 balas para cada uma; 7 × 14 = 98, então sobram 100 % 7 = 2.",
+      "en": "100 // 7 = 14 sweets each; 7 × 14 = 98, so 100 % 7 = 2 are left."
+     }
+    }
+   ]
   }
  ],
  "desafio": {

@@ -381,6 +381,110 @@
      "preparo": "serie = pd.Series(range(24), index=pd.date_range(\"2020-01-01\", periods=24, freq=\"MS\"))"
     }
    ]
+  },
+  {
+   "id": "u15c",
+   "titulo": {
+    "pt": "Na prática: vendas por mês",
+    "en": "In practice: monthly sales"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Com as datas no índice, resample junta o tempo em períodos: resample(\"ME\").sum() soma por mês, resample(\"W\").mean() faz a média por semana. É o groupby do tempo.",
+      "en": "With dates in the index, resample groups time into periods: resample(\"ME\").sum() adds up by month, resample(\"W\").mean() averages by week. It is groupby for time."
+     },
+     "codigo": "datas = pd.date_range(\"2024-01-01\", periods=60, freq=\"D\")\nvendas = pd.Series(1, index=datas)\nprint(vendas.resample(\"ME\").sum())  # 31, 29"
+    },
+    {
+     "texto": {
+      "pt": "diff() mostra quanto mudou de um período para o anterior, e shift(1) empurra a série um passo, para comparar cada mês com o de antes. O primeiro valor fica vazio (NaN), porque não tem anterior.",
+      "en": "diff() shows how much changed from the previous period, and shift(1) pushes the series one step, to compare each month with the one before. The first value is empty (NaN), because there is no previous one."
+     },
+     "codigo": "s = pd.Series([10, 13, 12])\nprint(s.diff().tolist())  # [nan, 3.0, -1.0]"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u15c.1",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "import pandas as pd\ns = pd.Series([5, 8, 6])\nprint(s.diff().tolist())",
+     "opcoes": [
+      "[nan, 3.0, -2.0]",
+      "[3, -2]",
+      "[5, 3, -2]",
+      "[nan, 8, 6]"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "8 − 5 = 3 e 6 − 8 = −2. O primeiro não tem anterior, então fica nan.",
+      "en": "8 − 5 = 3 and 6 − 8 = −2. The first has no previous value, so it is nan."
+     }
+    },
+    {
+     "id": "u15c.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "import pandas as pd\nd = pd.date_range(\"2024-03-01\", periods=45, freq=\"D\")\ns = pd.Series(2, index=d)\nprint(s.resample(\"ME\").sum().iloc[0])",
+     "resposta": "62",
+     "explicacao": {
+      "pt": "Março tem 31 dias, e cada dia vale 2: 31 × 2 = 62.",
+      "en": "March has 31 days, and each day is worth 2: 31 × 2 = 62."
+     }
+    },
+    {
+     "id": "u15c.3",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte a linha que soma as vendas por mês",
+      "en": "Build the line that adds up sales by month"
+     },
+     "blocos": [
+      "vendas",
+      ".resample(\"ME\")",
+      ".sum()"
+     ],
+     "extras": [
+      ".groupby(\"ME\")",
+      ".rolling(\"ME\")"
+     ],
+     "explicacao": {
+      "pt": "resample troca a frequência da série; .sum() diz como juntar.",
+      "en": "resample changes the series frequency; .sum() says how to combine."
+     }
+    },
+    {
+     "id": "u15c.4",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: some as vendas diárias por mês e mostre o resultado como lista (.tolist())",
+      "en": "Mini challenge: add up daily sales by month and print the result as a list (.tolist())"
+     },
+     "inicial": "import pandas as pd\ndatas = pd.date_range(\"2024-01-01\", \"2024-03-31\", freq=\"D\")\nvendas = pd.Series(10, index=datas)\n",
+     "solucao": "import pandas as pd\ndatas = pd.date_range(\"2024-01-01\", \"2024-03-31\", freq=\"D\")\nvendas = pd.Series(10, index=datas)\nprint(vendas.resample(\"ME\").sum().tolist())",
+     "saida": "[310, 290, 310]",
+     "explicacao": {
+      "pt": "2024 é bissexto: fevereiro tem 29 dias. Então 31 × 10, 29 × 10 e 31 × 10.",
+      "en": "2024 is a leap year: February has 29 days. So 31 × 10, 29 × 10 and 31 × 10."
+     }
+    },
+    {
+     "id": "u15c.5",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: mostre o crescimento de cada mês contra o anterior, em %, arredondado a 1 casa, sem o vazio do começo, como lista",
+      "en": "Mini challenge: print each month's growth against the previous one, in %, rounded to 1 decimal, without the empty first value, as a list"
+     },
+     "inicial": "import pandas as pd\nvendas = pd.Series([200, 220, 198, 250])\n# pct_change() dá a variação em fração (0.1 = 10%)\n",
+     "solucao": "import pandas as pd\nvendas = pd.Series([200, 220, 198, 250])\nprint((vendas.pct_change() * 100).dropna().round(1).tolist())",
+     "saida": "[10.0, -10.0, 26.3]",
+     "explicacao": {
+      "pt": "200 → 220 é +10%, 220 → 198 é −10%, e 198 → 250 é +26.3%. dropna() tira o primeiro, que não tem anterior.",
+      "en": "200 → 220 is +10%, 220 → 198 is −10%, and 198 → 250 is +26.3%. dropna() drops the first, which has no previous value."
+     }
+    }
+   ]
   }
  ],
  "desafio": {

@@ -335,6 +335,124 @@
      }
     }
    ]
+  },
+  {
+   "id": "u16c",
+   "titulo": {
+    "pt": "Na prática: avaliar o modelo",
+    "en": "In practice: evaluating the model"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Uma árvore que acerta 100% nos dados em que aprendeu pode só ter decorado. Por isso separamos uma parte dos dados para teste e medimos a acurácia ali: acertos divididos pelo total.",
+      "en": "A tree that gets 100% right on the data it learned from may have just memorized it. That is why we hold out part of the data for testing and measure accuracy there: correct answers divided by the total."
+     },
+     "codigo": "real =     [1, 0, 1, 1, 0]\nprevisto = [1, 0, 0, 1, 0]\nacertos = sum(r == p for r, p in zip(real, previsto))\nprint(acertos / len(real))  # 0.8"
+    },
+    {
+     "texto": {
+      "pt": "Uma árvore pronta é só uma sequência de if. Escrever as regras como função ajuda a ver o que ela aprendeu e a usar o modelo em qualquer lugar.",
+      "en": "A trained tree is just a chain of ifs. Writing the rules as a function helps you see what it learned and use the model anywhere."
+     },
+     "codigo": "def prever(atraso_saida, choveu):\n    if atraso_saida > 8:\n        return 1  # vai atrasar na chegada\n    if choveu:\n        return 1\n    return 0"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "u16c.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "real = [1, 1, 0, 0]\nprev = [1, 0, 0, 0]\nprint(sum(r == p for r, p in zip(real, prev)) / len(real))",
+     "resposta": "0.75",
+     "explicacao": {
+      "pt": "Acertou 3 de 4: 3 / 4 = 0.75.",
+      "en": "It got 3 out of 4 right: 3 / 4 = 0.75."
+     }
+    },
+    {
+     "id": "u16c.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "A árvore acerta 100% no treino e 60% no teste. O que isso indica?",
+      "en": "The tree scores 100% on training and 60% on test. What does that mean?"
+     },
+     "opcoes": [
+      {
+       "pt": "Decorou o treino (overfitting)",
+       "en": "It memorized the training data (overfitting)"
+      },
+      {
+       "pt": "Está ótima",
+       "en": "It is great"
+      },
+      {
+       "pt": "Precisa de mais profundidade",
+       "en": "It needs more depth"
+      },
+      {
+       "pt": "Os dados de teste estão errados",
+       "en": "The test data is wrong"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Diferença grande entre treino e teste é sinal de que ela decorou. Limitar a profundidade costuma ajudar.",
+      "en": "A big gap between training and test means it memorized. Limiting the depth usually helps."
+     }
+    },
+    {
+     "id": "u16c.3",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte a regra: se o atraso na saída passar de 8, prever 1",
+      "en": "Build the rule: if the departure delay is over 8, predict 1"
+     },
+     "blocos": [
+      "if",
+      "atraso_saida > 8:",
+      "return 1"
+     ],
+     "extras": [
+      "elif",
+      "print(1)"
+     ],
+     "explicacao": {
+      "pt": "Cada caixinha da árvore vira um if que devolve a classe.",
+      "en": "Each box of the tree becomes an if that returns the class."
+     }
+    },
+    {
+     "id": "u16c.4",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: calcule a acurácia do modelo no teste e mostre como porcentagem, no formato 80%",
+      "en": "Mini challenge: compute the model's test accuracy and print it as a percentage, in the format 80%"
+     },
+     "inicial": "real =     [1, 0, 1, 1, 0, 0, 1, 0]\nprevisto = [1, 0, 0, 1, 0, 1, 1, 0]\n",
+     "solucao": "real =     [1, 0, 1, 1, 0, 0, 1, 0]\nprevisto = [1, 0, 0, 1, 0, 1, 1, 0]\nacertos = sum(r == p for r, p in zip(real, previsto))\nprint(f\"{acertos / len(real) * 100:.0f}%\")",
+     "saida": "75%",
+     "explicacao": {
+      "pt": "Errou a 3ª e a 6ª posição: 6 acertos em 8, ou seja 75%.",
+      "en": "It missed the 3rd and 6th positions: 6 right out of 8, which is 75%."
+     }
+    },
+    {
+     "id": "u16c.5",
+     "tipo": "python",
+     "pergunta": {
+      "pt": "Mini desafio: escreva a função prever com as regras da árvore (atraso na saída acima de 8 → 1; senão, se choveu → 1; senão 0) e mostre a previsão de cada voo numa lista",
+      "en": "Mini challenge: write the prever function with the tree's rules (departure delay above 8 → 1; otherwise, if it rained → 1; otherwise 0) and print each flight's prediction in a list"
+     },
+     "inicial": "voos = [(12, False), (3, True), (5, False), (9, True)]\n\ndef prever(atraso_saida, choveu):\n    ...\n",
+     "solucao": "voos = [(12, False), (3, True), (5, False), (9, True)]\n\ndef prever(atraso_saida, choveu):\n    if atraso_saida > 8:\n        return 1\n    if choveu:\n        return 1\n    return 0\n\nprint([prever(a, c) for a, c in voos])",
+     "saida": "[1, 1, 0, 1]",
+     "explicacao": {
+      "pt": "12 > 8 → 1; 3 com chuva → 1; 5 sem chuva → 0; 9 > 8 → 1.",
+      "en": "12 > 8 → 1; 3 with rain → 1; 5 without rain → 0; 9 > 8 → 1."
+     }
+    }
+   ]
   }
  ],
  "desafio": {
