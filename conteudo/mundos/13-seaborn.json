@@ -1,5 +1,5 @@
 {
- "cor": "#e76f51",
+ "cor": "#d1411d",
  "corTexto": "#fff",
  "titulo": {
   "pt": "Seaborn",
@@ -179,6 +179,39 @@
       "pt": "histplot, com kde=True se quiser a curva.",
       "en": "histplot, with kde=True for the curve."
      }
+    },
+    {
+     "id": "u14a.6",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte o histograma da coluna atraso_pct",
+      "en": "Build the histogram of the atraso_pct column"
+     },
+     "blocos": [
+      "sns.histplot(",
+      "data=d,",
+      "x=\"atraso_pct\"",
+      ")"
+     ],
+     "extras": [
+      "sns.distplot(",
+      "y=d"
+     ],
+     "explicacao": {
+      "pt": "A tabela vai em data= e a coluna em x=. O distplot foi descontinuado.",
+      "en": "The table goes in data= and the column in x=. distplot was deprecated."
+     }
+    },
+    {
+     "id": "u14a.7",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "d = pd.DataFrame({\"empresa\": [\"Gol\", \"Gol\", \"Gol\"],\n                  \"atraso\": [10, 30, 14]})\nprint(d[\"atraso\"].median())",
+     "resposta": "14.0",
+     "explicacao": {
+      "pt": "A mediana, a linha grossa do boxplot, é o valor do meio depois de ordenar: 10, 14, 30.",
+      "en": "The median, the boxplot’s thick line, is the middle value after sorting: 10, 14, 30."
+     }
     }
    ]
   },
@@ -347,7 +380,8 @@
      "explicacao": {
       "pt": "sns.boxplot recebe a tabela e as colunas de cada eixo.",
       "en": "sns.boxplot takes the table and the column for each axis."
-     }
+     },
+     "preparo": "import seaborn as sns\ndf = pd.DataFrame({\"empresa\": [\"Gol\", \"Azul\"], \"atraso\": [10, 20]})"
     }
    ]
   }
