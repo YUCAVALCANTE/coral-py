@@ -227,6 +227,39 @@
       "pt": "As duas linhas de PE somam 1 + 2.",
       "en": "The two PE rows add up to 1 + 2."
      }
+    },
+    {
+     "id": "u10b.5",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "df = pd.DataFrame({\"voos\": [120, 80, 40]})\nprint(len(df[df[\"voos\"] > 50]))",
+     "resposta": "2",
+     "explicacao": {
+      "pt": "O filtro fica com 120 e 80. len() conta as linhas que sobraram: 2.",
+      "en": "The filter keeps 120 and 80. len() counts the rows left: 2."
+     }
+    },
+    {
+     "id": "u10b.6",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte o código que soma os voos de cada estado",
+      "en": "Build the code that sums the flights of each state"
+     },
+     "blocos": [
+      "df",
+      ".groupby(\"uf\")",
+      "[\"voos\"]",
+      ".sum()"
+     ],
+     "extras": [
+      ".group_by(\"uf\")",
+      ".count()"
+     ],
+     "explicacao": {
+      "pt": "Agrupa por estado, escolhe a coluna e soma. No pandas é groupby, tudo junto.",
+      "en": "Group by state, pick the column, then sum. In pandas it is groupby, one word."
+     }
     }
    ]
   },

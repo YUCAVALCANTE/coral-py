@@ -13,7 +13,7 @@ Jogo grátis e open source para aprender Python do zero, em português e inglês
 - **Desafios** no fim de cada mundo, com Python de verdade rodando no navegador (Pyodide).
 - **Treinar**: revisão espaçada das perguntas que você já viu, no momento certo para não esquecer.
 - **Teste de nivelamento** para quem já sabe um pouco e quer pular o começo.
-- Jogue sem conta, ou entre com Google ou GitHub para guardar o progresso na nuvem.
+- Jogue sem conta, ou entre com Google, Microsoft ou GitHub para guardar o progresso na nuvem.
 - Funciona offline depois da primeira visita, tem fonte legível opcional e certificado de conclusão.
 
 ## Como está organizado
@@ -82,7 +82,7 @@ Veja [CONTRIBUTING.md](CONTRIBUTING.md). Erros em lições, traduções e novos 
 
 ## English
 
-Free, open source game to learn Python from scratch, in Portuguese and English: 16 worlds, 33 lessons, real-Python challenges in the browser (Pyodide), spaced-repetition practice, a placement test, optional sign-in with Google or GitHub, offline play and a completion certificate.
+Free, open source game to learn Python from scratch, in Portuguese and English: 16 worlds, 33 lessons, real-Python challenges in the browser (Pyodide), spaced-repetition practice, a placement test, optional sign-in with Google, Microsoft or GitHub, offline play and a completion certificate.
 
 - Lessons live in `conteudo/` as JSON, with `{ "pt": ..., "en": ... }` texts.
 - `testes/verificar_respostas.py` runs every exercise’s code and checks the marked answer.

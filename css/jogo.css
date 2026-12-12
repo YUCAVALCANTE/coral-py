@@ -18,6 +18,8 @@ h1,h2,h3{font-family:var(--pix);font-weight:400;line-height:1.4;margin:0;text-wr
 .top{position:sticky;top:0;z-index:5;background:var(--edge);border-bottom:4px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:14px;height:60px}
 .brand{font:12px/1.4 var(--pix);color:var(--yel);margin-right:auto;text-decoration:none;white-space:nowrap}
+.voltar{font:10px/1.4 var(--pix);color:var(--mute);text-decoration:none;white-space:nowrap;padding:6px 8px;border:2px solid var(--line)}
+.voltar:hover{color:var(--ink);border-color:var(--mute)}
 .stat{display:flex;align-items:center;gap:6px;font:12px var(--pix);white-space:nowrap}
 .icbtn{width:40px;height:40px;display:grid;place-items:center;color:var(--mute)}
 .icbtn svg{width:22px;height:20px}
@@ -75,7 +77,7 @@ h1,h2,h3{font-family:var(--pix);font-weight:400;line-height:1.4;margin:0;text-wr
 .small{font-size:20px;margin-top:6px}
 .hero .small{text-shadow:2px 2px 0 var(--edge)}
 .unit{margin:32px 0 8px;padding:16px 18px;border:4px solid var(--edge);box-shadow:inset 0 -6px 0 rgba(0,0,0,.3),inset 0 4px 0 rgba(255,255,255,.25)}
-.unit small{font:10px var(--pix);opacity:.9}
+.unit small{font:10px var(--pix)}
 .unit h2{font-size:18px;margin-top:8px}
 .unit p{margin:6px 0 0;font-size:20px}
 .path{display:flex;flex-direction:column;align-items:center;gap:32px;padding:32px 0 8px}
@@ -171,7 +173,7 @@ h1,h2,h3{font-family:var(--pix);font-weight:400;line-height:1.4;margin:0;text-wr
 .conf i{position:absolute;top:-20px;width:12px;height:12px;animation:fall 2.2s steps(14) forwards}
 @keyframes fall{to{transform:translateY(110vh)}}
 @media(prefers-reduced-motion:reduce){.bub,.blink,.hop,.shake,.sn .f-blink,.sn .f-tongue,.sn .sb{animation:none}.sn .sb:first-child{opacity:1}.conf{display:none}.meter i,.track i{transition:none}}
-@media(max-width:600px){.top .wrap{gap:8px}.brand span{display:none}.intro{grid-template-columns:72px minmax(0,1fr)}.code{font-size:20px}.hero .wrap{min-height:230px}}
+@media(max-width:600px){.top .wrap{gap:8px}.voltar .vt{display:none}.brand span{display:none}.intro{grid-template-columns:72px minmax(0,1fr)}.code{font-size:20px}.hero .wrap{min-height:230px}}
 /* Treinar, nivelamento, lacunas e desafios */
 .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .btn.mini{min-height:44px;padding:0 14px;font-size:10px}

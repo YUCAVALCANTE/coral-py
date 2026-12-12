@@ -5,7 +5,8 @@ o código roda num processo separado, a saída é comparada com a resposta certa
 erradas (uma opção errada que também bate com a saída deixaria a pergunta ambígua).
 
 Exercícios cujo código depende de algo de fora (um arquivo, um DataFrame criado antes)
-ficam como "não verificável" e não reprovam. Se a resposta certa for "Dá erro", o código
+ficam como "não verificável" e não reprovam. Numa lacuna, o campo "preparo" pode criar
+esse contexto (só o teste usa; o jogo não mostra), e aí ela passa a ser conferida. Se a resposta certa for "Dá erro", o código
 precisa dar erro de verdade.
 
 Uso: python testes/verificar_respostas.py      (sai com código 1 se algo estiver errado)
@@ -110,7 +111,8 @@ def main():
             codigo = ex["codigo"]
             for v in ex["lacunas"]:
                 codigo = codigo.replace("___", v, 1)
-            out, erro = rodar(codigo)
+            # "preparo": o que o trecho supõe que já existe (um DataFrame, uma série). Só o teste usa.
+            out, erro = rodar(ex.get("preparo", "") + "\n" + codigo)
             if erro and erro.startswith(("NameError", "ModuleNotFoundError")):
                 nao_verif.append(f"{onde}: lacuna depende de contexto ({erro})")
             elif erro:

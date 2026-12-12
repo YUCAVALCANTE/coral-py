@@ -124,6 +124,39 @@
       "pt": "No Polars é group_by, com sublinhado; no pandas é groupby, tudo junto.",
       "en": "In Polars it is group_by, with an underscore; in pandas it is groupby, one word."
      }
+    },
+    {
+     "id": "u12a.5",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "import polars as pl\ndf = pl.DataFrame({\"uf\": [\"PE\", \"PE\", \"RN\"],\n                   \"atraso\": [40, 10, 50]})\nprint(df.filter(pl.col(\"atraso\") > 30).height)",
+     "resposta": "2",
+     "explicacao": {
+      "pt": "Só 40 e 50 passam do filtro. .height é o número de linhas: 2.",
+      "en": "Only 40 and 50 pass the filter. .height is the number of rows: 2."
+     }
+    },
+    {
+     "id": "u12a.6",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte o código que cria a coluna atraso_horas",
+      "en": "Build the code that creates the atraso_horas column"
+     },
+     "blocos": [
+      "df.with_columns(",
+      "(pl.col(\"atraso\") / 60)",
+      ".alias(\"atraso_horas\")",
+      ")"
+     ],
+     "extras": [
+      "df.assign(",
+      ".rename(\"atraso_horas\")"
+     ],
+     "explicacao": {
+      "pt": "No Polars, with_columns cria colunas e .alias dá o nome.",
+      "en": "In Polars, with_columns creates columns and .alias names them."
+     }
     }
    ]
   },
@@ -272,9 +305,24 @@
      "explicacao": {
       "pt": "No Polars: filter para filtrar e group_by, com sublinhado, para agrupar.",
       "en": "In Polars: filter to filter and group_by, with an underscore, to group."
-     }
+     },
+     "preparo": "import polars as pl\ndf = pl.DataFrame({\"uf\": [\"PE\", \"RN\"], \"atraso\": [40, 50]})"
     }
    ]
   }
- ]
+ ],
+ "desafio": {
+  "id": "d14",
+  "titulo": {
+   "pt": "Atrasos por estado, no Polars",
+   "en": "Delays by state, in Polars"
+  },
+  "enunciado": {
+   "pt": "Use o Polars para contar, em cada estado, quantos voos atrasaram mais de 30 minutos. Mostre em ordem alfabética, no formato: PE: 2",
+   "en": "Use Polars to count, in each state, how many flights were more than 30 minutes late. Show them in alphabetical order, in the format: PE: 2"
+  },
+  "inicial": "import polars as pl\ndf = pl.DataFrame({\n    \"uf\": [\"PE\", \"RN\", \"PE\", \"BA\", \"RN\", \"PE\", \"BA\"],\n    \"atraso\": [45, 12, 33, 50, 8, 5, 61],\n})\n",
+  "solucao": "import polars as pl\ndf = pl.DataFrame({\n    \"uf\": [\"PE\", \"RN\", \"PE\", \"BA\", \"RN\", \"PE\", \"BA\"],\n    \"atraso\": [45, 12, 33, 50, 8, 5, 61],\n})\nr = (df.filter(pl.col(\"atraso\") > 30)\n       .group_by(\"uf\")\n       .agg(pl.len())\n       .sort(\"uf\"))\nfor uf, n in r.iter_rows():\n    print(f\"{uf}: {n}\")",
+  "saida": "BA: 2\nPE: 2"
+ }
 }
