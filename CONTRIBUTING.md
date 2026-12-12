@@ -42,6 +42,8 @@ python testes/verificar_respostas.py
 
 Se você criou exercícios novos, registre os ids com `python testes/verificar_conteudo.py --atualizar`.
 
+Depois de mudar o conteúdo, rode `python ferramentas/gerar_paginas.py`: ele atualiza o texto que o Google lê no `index.html` e as páginas de cada mundo em `mundos/`. O CI confere se você esqueceu.
+
 ## Mudar o código
 
 O jogo é HTML, CSS e JavaScript puros, sem etapa de build. Rode `python -m http.server 8000` e abra http://localhost:8000/. Teste no celular (ou com a tela estreita) e só com o teclado.

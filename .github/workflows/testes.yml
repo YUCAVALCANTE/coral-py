@@ -28,3 +28,5 @@ jobs:
         run: python testes/verificar_conteudo.py
       - name: Respostas conferidas rodando o código
         run: python testes/verificar_respostas.py
+      - name: Páginas para os buscadores em dia com o conteúdo
+        run: python ferramentas/gerar_paginas.py && git diff --exit-code -- index.html mundos/

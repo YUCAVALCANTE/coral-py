@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Gerado por ferramentas/gerar_paginas.py a partir de conteudo/. Não edite à mão. -->
+<title>Gráficos com Seaborn: aula grátis com exercícios · Coral.py</title>
+<meta name="description" content="Aula grátis de gráficos com Seaborn: distribuições e mapas de calor. 3 lições com exercícios e Python de verdade no navegador, do zero.">
+<meta name="theme-color" content="#140c28">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="canonical" href="https://yucavalcante.com/coral-py/mundos/seaborn/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Coral.py">
+<meta property="og:title" content="Gráficos com Seaborn: aula grátis com exercícios · Coral.py">
+<meta property="og:description" content="Aula grátis de gráficos com Seaborn: distribuições e mapas de calor. 3 lições com exercícios e Python de verdade no navegador, do zero.">
+<meta property="og:url" content="https://yucavalcante.com/coral-py/mundos/seaborn/">
+<meta property="og:image" content="https://yucavalcante.com/coral-py/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/jogo.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Gráficos com Seaborn: aula grátis com exercícios",
+ "description": "Aula grátis de gráficos com Seaborn: distribuições e mapas de calor. 3 lições com exercícios e Python de verdade no navegador, do zero.",
+ "url": "https://yucavalcante.com/coral-py/mundos/seaborn/",
+ "inLanguage": "pt-BR",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Lição interativa",
+ "educationalLevel": "Iniciante",
+ "isPartOf": {
+  "@type": "Course",
+  "name": "Curso de Python grátis e jogando · Coral.py",
+  "url": "https://yucavalcante.com/coral-py/"
+ }
+}
+</script>
+</head>
+<body>
+<main class="wrap seo" style="padding:32px 16px 60px">
+<p class="small"><a href="../../">Coral.py</a> · Mundo 13 de 16</p>
+<h1>Gráficos com Seaborn</h1>
+<p>Distribuições e mapas de calor. Esta é a aula do mundo 13 do Coral.py, um curso de Python grátis em forma de jogo: leia as ideias abaixo e depois pratique com exercícios e Python de verdade no navegador, sem instalar nada.</p>
+<p><a class="btn" href="../../#mundo-13">Jogar este mundo</a></p>
+<h2>Distribuições</h2>
+<p>O Seaborn entende DataFrames: em vez de listas, você passa a tabela em data= e o nome das colunas em x= e y=. sns.set_theme() aplica um visual limpo a todos os gráficos. Os dados aqui são reais: a taxa de atraso de cada mês de Gol, LATAM e Azul, de 2024 a 2026 (ANAC).</p>
+<pre class="code"><code>import seaborn as sns
+import matplotlib.pyplot as plt
+mensal = pd.read_json(&quot;https://yucavalcante.com/voos/dados/mensal.json&quot;)
+sns.set_theme(style=&quot;whitegrid&quot;)</code></pre>
+<h3>Histograma</h3>
+<p>Um histograma mostra a distribuição: em quantos meses o atraso ficou em cada faixa. hue= separa as cores por empresa. Barras mais à direita são meses piores.</p>
+<pre class="code"><code>sns.histplot(data=d, x=&quot;atraso_pct&quot;, hue=&quot;empresa&quot;)
+plt.title(&quot;Distribuição da taxa de atraso mensal (%)&quot;)
+plt.show()</code></pre>
+<h3>Boxplot</h3>
+<p>O boxplot resume a distribuição numa caixa. A linha grossa do meio é a mediana. A caixa vai do 1º ao 3º quartil: metade dos meses está ali dentro. As hastes mostram o resto, e as bolinhas são meses fora do padrão. Assim dá para comparar as empresas lado a lado.</p>
+<pre class="code"><code>sns.boxplot(data=d, x=&quot;empresa&quot;, y=&quot;atraso_pct&quot;)
+plt.show()</code></pre>
+<p>Atenção a tutoriais antigos: sns.distplot foi descontinuado. Use sns.histplot (com kde=True, se quiser a curva suavizada) ou sns.kdeplot. E sns.violinplot mostra a forma inteira da distribuição, não só os quartis.</p>
+<pre class="code"><code>sns.histplot(data=d, x=&quot;atraso_pct&quot;, kde=True)
+sns.violinplot(data=d, x=&quot;empresa&quot;, y=&quot;atraso_pct&quot;)</code></pre>
+<p class="small">7 exercícios nesta lição.</p>
+<h2>Mapa de calor</h2>
+<p>Um mapa de calor pinta cada célula de uma tabela conforme o valor: quanto mais escuro, maior. Primeiro monte a tabela com pivot_table: empresas nas linhas, meses do ano nas colunas e o atraso médio nas células.</p>
+<pre class="code"><code>d[&quot;mes_do_ano&quot;] = d[&quot;mes&quot;].str[5:7]
+tabela = d.pivot_table(index=&quot;empresa&quot;, columns=&quot;mes_do_ano&quot;, values=&quot;atraso_pct&quot;)</code></pre>
+<p>Depois, sns.heatmap desenha a tabela. annot=True escreve o número em cada célula, fmt=&quot;.0f&quot; mostra sem casas decimais e cmap=&quot;Reds&quot; usa a escala de vermelhos.</p>
+<pre class="code"><code>plt.figure(figsize=(11, 2.8))
+sns.heatmap(tabela, annot=True, fmt=&quot;.0f&quot;, cmap=&quot;Reds&quot;)
+plt.title(&quot;Atraso médio por mês do ano (%)&quot;)
+plt.show()</code></pre>
+<h3>Lendo o mapa</h3>
+<p>Dezembro é o pior mês para as três empresas: férias e fim de ano lotam os aeroportos. Entre março e agosto o atraso costuma ser menor. A LATAM fica mais escura que a Gol em todos os meses.</p>
+<p class="small">5 exercícios nesta lição.</p>
+<h2>Na prática: dados no formato longo</h2>
+<p>O Seaborn gosta de tabelas no formato longo: uma linha por medida, com uma coluna dizendo a que grupo ela pertence. É isso que deixa você escrever hue=&quot;empresa&quot;.</p>
+<pre class="code"><code>df = pd.DataFrame({
+    &quot;mes&quot;: [&quot;jan&quot;, &quot;jan&quot;, &quot;fev&quot;, &quot;fev&quot;],
+    &quot;empresa&quot;: [&quot;Gol&quot;, &quot;Azul&quot;, &quot;Gol&quot;, &quot;Azul&quot;],
+    &quot;atraso&quot;: [12, 15, 10, 14],
+})
+sns.barplot(data=df, x=&quot;mes&quot;, y=&quot;atraso&quot;, hue=&quot;empresa&quot;)</code></pre>
+<p>Se a tabela vier larga (uma coluna por empresa), o pandas.melt transforma em longa. id_vars é o que fica fixo; o resto vira duas colunas: o nome (var_name) e o valor (value_name).</p>
+<pre class="code"><code>larga = pd.DataFrame({&quot;mes&quot;: [&quot;jan&quot;, &quot;fev&quot;], &quot;Gol&quot;: [12, 10], &quot;Azul&quot;: [15, 14]})
+longa = larga.melt(id_vars=&quot;mes&quot;, var_name=&quot;empresa&quot;, value_name=&quot;atraso&quot;)</code></pre>
+<p class="small">5 exercícios nesta lição.</p>
+<h2>Desafio: A linha do meio do boxplot</h2><p>A linha grossa do boxplot é a mediana. Calcule a mediana de atraso de cada empresa com np.median e mostre no formato: Gol: 12.0</p>
+<p><a class="btn" href="../../#mundo-13">Praticar no jogo</a></p>
+<nav class="small" aria-label="Outros mundos"><a href="../matplotlib/">← Mundo 12: Matplotlib</a> · <a href="../../">Todos os mundos</a> · <a href="../polars/">Mundo 14: Polars →</a></nav>
+</main>
+</body>
+</html>
