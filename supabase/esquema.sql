@@ -97,7 +97,17 @@ returns json language sql security definer set search_path = '' stable as $$
         from e where tipo = 'resposta' and exercicio is not null group by exercicio
         having count(*) >= 5 order by avg((not acertou)::int) desc, count(*) desc limit 15) y),
     'desafios', (select coalesce(json_object_agg(licao, n), '{}') from (
-        select licao, count(*) as n from e where tipo = 'desafio_ok' group by licao) z)
+        select licao, count(*) as n from e where tipo = 'desafio_ok' group by licao) z),
+    -- acerto na 1ª tentativa, por lição (o id do exercício começa com o id da lição: u5c.4 -> u5c).
+    -- Só respostas dadas dentro das lições (detalhe 'licao:1'); o painel junta as lições por mundo.
+    'primeira', (select coalesce(json_agg(w order by w.licao), '[]') from (
+        select split_part(exercicio, '.', 1) as licao, count(*) as respostas,
+               round(100.0 * avg(acertou::int), 1) as pct_acerto
+        from e where tipo = 'resposta' and detalhe = 'licao:1' and exercicio is not null
+        group by split_part(exercicio, '.', 1)) w),
+    -- Treinar (revisão espaçada): quantas rodadas e em quantas a pessoa não errou nada
+    'treino', (select json_build_object('rodadas', count(*), 'pct_sem_erro', round(100.0 * avg(acertou::int), 1))
+               from e where tipo = 'treino')
   );
 $$;
 grant execute on function public.painel(int, text) to anon, authenticated;

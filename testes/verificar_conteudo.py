@@ -19,7 +19,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 CONTEUDO = RAIZ / "conteudo"
 PUBLICADOS = CONTEUDO / "ids-publicados.txt"
 PERGUNTAS_PADRAO = {"out", "tp", "pick", "typ", "gap"}
-TIPOS = {"escolha", "digitar", "montar", "lacuna"}
+TIPOS = {"escolha", "digitar", "montar", "lacuna", "python"}
 
 
 def texto_ok(x):
@@ -75,6 +75,10 @@ def main():
                     erros.append(f"{o}: falta a resposta")
                 elif e["tipo"] == "montar" and not e.get("blocos"):
                     erros.append(f"{o}: faltam os blocos")
+                elif e["tipo"] == "python":
+                    for campo in ("inicial", "solucao", "saida"):
+                        if not str(e.get(campo, "")).strip():
+                            erros.append(f"{o}: mini desafio sem {campo}")
                 elif e["tipo"] == "lacuna":
                     lac = e.get("lacunas", [])
                     if not lac or e.get("codigo", "").count("___") != len(lac):

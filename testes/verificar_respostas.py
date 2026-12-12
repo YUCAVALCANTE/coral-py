@@ -121,6 +121,17 @@ def main():
                 falhas.append(f"{onde}: com as lacunas certas sai {norm(out)!r}, esperado {ex['saida']!r}")
             else:
                 ok += 1
+        # mini desafios dentro das lições: a solução precisa dar a saída esperada, e o código inicial não
+        for ex in (e for l in mundo["licoes"] for e in l["exercicios"] if e["tipo"] == "python"):
+            onde = f'{arq.name} {ex["id"]}'
+            out, erro = rodar(ex["solucao"])
+            if erro or norm(out) != norm(ex["saida"]):
+                falhas.append(f"{onde}: a solução mostra {norm(out)!r} {erro} em vez de {ex['saida']!r}")
+            else:
+                ok += 1
+            out0, _ = rodar(ex["inicial"])
+            if norm(out0) == norm(ex["saida"]):
+                falhas.append(f"{onde}: o código inicial já resolve o mini desafio")
         d = mundo.get("desafio")
         if d:
             onde = f'{arq.name} desafio {d["id"]}'
