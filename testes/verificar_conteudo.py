@@ -95,6 +95,13 @@ def main():
     repetidos = sorted({i for i in ids if ids.count(i) > 1})
     if repetidos:
         erros.append(f"ids repetidos: {repetidos}")
+    # O certificado com código exige no banco o mesmo número de lições que o jogo tem.
+    sql = PUBLICADOS.parent.parent / "supabase" / "certificado.sql"
+    n_licoes = sum(1 for i in ids if "." not in i and not i.startswith("d"))
+    if sql.exists():
+        m = re.search(r"'done',\s*null,\s*(\d+)\)", sql.read_text(encoding="utf-8"))
+        if not m or int(m.group(1)) != n_licoes:
+            erros.append(f"supabase/certificado.sql: o mínimo do certificado precisa ser {n_licoes} (o número de lições)")
     publicados = PUBLICADOS.read_text(encoding="utf-8").split() if PUBLICADOS.exists() else []
     sumiram = [i for i in publicados if i not in ids]
     if sumiram:

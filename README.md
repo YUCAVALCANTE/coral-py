@@ -15,7 +15,7 @@ Jogo grátis e open source para aprender Python do zero, em português e inglês
 - **Teste de nivelamento** para quem já sabe um pouco e quer pular o começo.
 - **Para não desistir**: meta do dia, proteção da sequência (ganha a cada 7 dias seguidos), lembrete diário na sua agenda, corações que não obrigam a recomeçar a lição, dicas em degraus antes da solução e erros do Python explicados em português.
 - Jogue sem conta, ou entre com Google, Microsoft ou GitHub para guardar o progresso na nuvem.
-- Funciona offline depois da primeira visita, tem fonte legível opcional e certificado de conclusão.
+- Funciona offline depois da primeira visita, tem fonte legível opcional e certificado de conclusão. Com a conta, o certificado sai com código de validação e QR code, que qualquer pessoa confere em [yucavalcante.com/code-fauna/validar/](https://yucavalcante.com/code-fauna/validar/).
 
 ## Como está organizado
 
