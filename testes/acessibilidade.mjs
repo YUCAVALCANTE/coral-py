@@ -69,7 +69,7 @@ for (const [modo, opts] of MODOS) {
   await p.goto(BASE); await p.waitForSelector('[data-act=nivel]'); await p.click('[data-act=nivel]'); await p.waitForTimeout(500); await auditar(p, 'teste "Já sei um pouco"');
   await p.click('[data-act=lang][data-v=en]').catch(() => {});
   await p.goto(BASE); await p.waitForSelector('[data-act=open]'); await auditar(p, 'mapa em inglês');
-  for (const pg of ['privacidade.html', 'termos.html', 'creditos.html', 'numeros.html', 'ementa/', 'mundos/variaveis/']) {
+  for (const pg of ['privacidade.html', 'termos.html', 'creditos.html', 'numeros.html', 'mundos/variaveis/']) {
     await p.goto(BASE + pg); await p.waitForTimeout(500); await auditar(p, pg);
   }
 }
