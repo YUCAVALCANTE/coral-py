@@ -49,25 +49,25 @@
 <p><a class="btn" href="../../#mundo-10">Jogar este mundo</a></p>
 <h2>Arrays</h2>
 <p>O NumPy guarda números num array. Parece uma lista, mas todos os itens são do mesmo tipo, e isso deixa as contas muito mais rápidas.</p>
-<pre class="code"><code>import numpy as np
+<pre class="code" tabindex="0"><code>import numpy as np
 v = np.array([1, 2, 3])
 print(v * 10)  # [10 20 30]</code></pre>
 <p>A conta vale para o array inteiro, sem for. Isso se chama vetorização. Exemplo: converter várias temperaturas de Celsius para Fahrenheit numa linha só.</p>
-<pre class="code"><code>celsius = np.array([0, 25, 30, 35, 40])
+<pre class="code" tabindex="0"><code>celsius = np.array([0, 25, 30, 35, 40])
 fahrenheit = celsius * 9 / 5 + 32
 print(fahrenheit)  # [ 32.  77.  86.  95. 104.]</code></pre>
 <p>Arrays já vêm com estatísticas: .mean() (média), .max(), .min(), .sum() e .std() (desvio padrão). E você filtra escrevendo a condição entre colchetes.</p>
-<pre class="code"><code>print(celsius.mean())          # 26.0
+<pre class="code" tabindex="0"><code>print(celsius.mean())          # 26.0
 print(celsius[celsius &gt; 28])   # [30 35 40]</code></pre>
 <p class="small">7 exercícios nesta lição.</p>
 <h2>Matrizes</h2>
 <p>Um array pode ter duas dimensões: uma matriz, com linhas e colunas. .shape diz o tamanho, (linhas, colunas). Para pegar um item, passe a linha e a coluna, contando do zero.</p>
-<pre class="code"><code>m = np.array([[1, 2, 3],
+<pre class="code" tabindex="0"><code>m = np.array([[1, 2, 3],
               [4, 5, 6]])
 print(m.shape)  # (2, 3)
 print(m[1, 2])  # 6: linha 1, coluna 2</code></pre>
 <p>O NumPy também resolve sistemas de equações com np.linalg.solve. Você passa a matriz com os números que multiplicam x, y e z (A) e os resultados (B), e ele devolve os valores de x, y e z.</p>
-<pre class="code"><code># 3x + 2y - z = 1
+<pre class="code" tabindex="0"><code># 3x + 2y - z = 1
 # 2x + 2y + 2z = 2
 # -x + y + 2z = 3
 A = np.array([[3, 2, -1], [2, 2, 2], [-1, 1, 2]])
@@ -76,11 +76,11 @@ print(np.linalg.solve(A, B))</code></pre>
 <p class="small">6 exercícios nesta lição.</p>
 <h2>Na prática: notas da turma</h2>
 <p>np.where(condição, se_sim, se_não) decide item por item, sem for. É o if do NumPy para o array inteiro.</p>
-<pre class="code"><code>import numpy as np
+<pre class="code" tabindex="0"><code>import numpy as np
 notas = np.array([4.5, 7.0, 8.5, 5.5])
 print(np.where(notas &gt;= 6, &quot;passou&quot;, &quot;recuperação&quot;))</code></pre>
 <p>Duas contas úteis: np.round(array, 1) arredonda todos de uma vez, e (condição).sum() conta quantos itens são True, porque True vale 1 e False vale 0.</p>
-<pre class="code"><code>import numpy as np
+<pre class="code" tabindex="0"><code>import numpy as np
 notas = np.array([4.5, 7.0, 8.5, 5.5])
 print((notas &gt;= 6).sum())  # 2</code></pre>
 <p class="small">5 exercícios nesta lição.</p>

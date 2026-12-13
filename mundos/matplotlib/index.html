@@ -50,16 +50,16 @@
 <h2>Figura e eixos</h2>
 <h3>A anatomia de um gráfico</h3>
 <p>Todo gráfico do Matplotlib tem duas peças. A figura (fig) é a tela inteira, como uma folha de papel. Os eixos (ax) são a área onde o desenho acontece, com a régua de x e de y. Uma figura pode ter vários eixos, um ao lado do outro.</p>
-<pre class="code"><code>import matplotlib.pyplot as plt
+<pre class="code" tabindex="0"><code>import matplotlib.pyplot as plt
 fig, ax = plt.subplots()  # cria a figura e um par de eixos</code></pre>
 <h3>Desenhando a linha</h3>
 <p>Para desenhar uma linha, passe os valores de x e depois os de y para ax.plot. Cada chamada desenha uma linha nova no mesmo eixo. label dá o nome que vai aparecer na legenda.</p>
-<pre class="code"><code>anual = comex.groupby(&quot;ano&quot;)[[&quot;export&quot;, &quot;import&quot;]].sum() / 1e9
+<pre class="code" tabindex="0"><code>anual = comex.groupby(&quot;ano&quot;)[[&quot;export&quot;, &quot;import&quot;]].sum() / 1e9
 ax.plot(anual.index, anual[&quot;export&quot;], label=&quot;exportação&quot;)
 ax.plot(anual.index, anual[&quot;import&quot;], label=&quot;importação&quot;)</code></pre>
 <h3>Título, eixos e legenda</h3>
 <p>Depois vêm os ajustes que deixam o gráfico legível: título, nome de cada eixo e a legenda. plt.show() mostra o resultado. Este é o gráfico de verdade, com 29 anos de comércio exterior do Brasil.</p>
-<pre class="code"><code>ax.set_title(&quot;Comércio exterior do Brasil (US$ bi por ano)&quot;)
+<pre class="code" tabindex="0"><code>ax.set_title(&quot;Comércio exterior do Brasil (US$ bi por ano)&quot;)
 ax.set_xlabel(&quot;ano&quot;)
 ax.set_ylabel(&quot;US$ bilhões&quot;)
 ax.legend()
@@ -69,16 +69,16 @@ plt.show()</code></pre>
 <p class="small">6 exercícios nesta lição.</p>
 <h2>Vários gráficos numa figura</h2>
 <p>plt.subplots(1, 2) cria uma figura com 1 linha e 2 colunas de eixos. Você recebe os dois eixos e desenha em cada um separadamente. figsize=(11, 4) define a largura e a altura, em polegadas.</p>
-<pre class="code"><code>fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4))</code></pre>
+<pre class="code" tabindex="0"><code>fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4))</code></pre>
 <h3>Barras: o saldo</h3>
 <p>No primeiro eixo, barras com o saldo comercial (exportação menos importação). Uma lista de cores pinta de verde os anos positivos e de vermelho os negativos.</p>
-<pre class="code"><code>saldo = anual[&quot;export&quot;] - anual[&quot;import&quot;]
+<pre class="code" tabindex="0"><code>saldo = anual[&quot;export&quot;] - anual[&quot;import&quot;]
 cores = [&quot;#15803d&quot; if v &gt;= 0 else &quot;#b91c1c&quot; for v in saldo]
 a1.bar(anual.index, saldo, color=cores)
 a1.set_title(&quot;Saldo comercial (US$ bi)&quot;)</code></pre>
 <h3>Dispersão: cada ponto é um ano</h3>
 <p>No segundo, um gráfico de dispersão: a importação no eixo x e a exportação no y. c= pinta cada ponto conforme o ano e cmap escolhe a escala de cores (viridis vai do roxo ao amarelo). fig.tight_layout() acerta os espaços para nada se sobrepor.</p>
-<pre class="code"><code>a2.scatter(anual[&quot;import&quot;], anual[&quot;export&quot;], c=anual.index, cmap=&quot;viridis&quot;)
+<pre class="code" tabindex="0"><code>a2.scatter(anual[&quot;import&quot;], anual[&quot;export&quot;], c=anual.index, cmap=&quot;viridis&quot;)
 a2.set_xlabel(&quot;importação&quot;)
 a2.set_ylabel(&quot;exportação&quot;)
 fig.tight_layout()
@@ -86,12 +86,12 @@ plt.show()</code></pre>
 <p class="small">7 exercícios nesta lição.</p>
 <h2>Na prática: preparar o gráfico</h2>
 <p>Metade do trabalho de um gráfico é preparar os dados antes do ax.plot: calcular, ordenar e escolher o que mostrar. Um gráfico de barras fica mais fácil de ler com as barras em ordem.</p>
-<pre class="code"><code>vendas = {&quot;Norte&quot;: 12, &quot;Sul&quot;: 30, &quot;Leste&quot;: 21}
+<pre class="code" tabindex="0"><code>vendas = {&quot;Norte&quot;: 12, &quot;Sul&quot;: 30, &quot;Leste&quot;: 21}
 ordem = sorted(vendas, key=vendas.get, reverse=True)
 print(ordem)  # [&#x27;Sul&#x27;, &#x27;Leste&#x27;, &#x27;Norte&#x27;]
 # ax.bar(ordem, [vendas[r] for r in ordem])</code></pre>
 <p>ax.barh desenha barras deitadas, boas para nomes compridos. ax.axhline(valor) traça uma linha de referência, como a meta ou a média. E fig.savefig(&quot;grafico.png&quot;) salva a imagem num arquivo.</p>
-<pre class="code"><code>fig, ax = plt.subplots()
+<pre class="code" tabindex="0"><code>fig, ax = plt.subplots()
 ax.bar(meses, vendas)
 ax.axhline(20, color=&quot;red&quot;)  # meta
 fig.savefig(&quot;vendas.png&quot;)</code></pre>

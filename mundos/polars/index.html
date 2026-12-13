@@ -49,20 +49,20 @@
 <p><a class="btn" href="../../#mundo-14">Jogar este mundo</a></p>
 <h2>Primeiros passos no Polars</h2>
 <p>O Polars faz o trabalho do pandas, só que muito mais rápido em tabelas grandes. O estilo é diferente: você encadeia passos, como filter() e group_by(), e usa pl.col(&quot;nome&quot;) para falar de uma coluna.</p>
-<pre class="code"><code>import polars as pl
+<pre class="code" tabindex="0"><code>import polars as pl
 df = pl.read_csv(&quot;voos.csv&quot;)
 (df.filter(pl.col(&quot;atraso&quot;) &gt; 30)
    .group_by(&quot;uf&quot;)
    .agg(pl.len()))</code></pre>
 <p>Algumas diferenças para quem vem do pandas: agrupar se escreve group_by (com sublinhado), criar colunas é with_columns e cada resultado vira uma coluna com .alias(&quot;nome&quot;).</p>
-<pre class="code"><code>df.with_columns((pl.col(&quot;atraso&quot;) / 60).alias(&quot;atraso_horas&quot;))</code></pre>
+<pre class="code" tabindex="0"><code>df.with_columns((pl.col(&quot;atraso&quot;) / 60).alias(&quot;atraso_horas&quot;))</code></pre>
 <p class="small">6 exercícios nesta lição.</p>
 <h2>Modo preguiçoso</h2>
 <p>O Polars tem dois modos. No modo direto (eager), cada linha roda na hora, como no pandas. No modo preguiçoso (lazy), você descreve a consulta inteira primeiro e o Polars otimiza antes de rodar: lê só as colunas necessárias e aplica os filtros cedo.</p>
-<pre class="code"><code>df = pl.read_csv(&quot;historico-mensal.csv&quot;)
+<pre class="code" tabindex="0"><code>df = pl.read_csv(&quot;historico-mensal.csv&quot;)
 print(df.filter(pl.col(&quot;export&quot;) &gt; 30e9).height)  # modo direto</code></pre>
 <p>Para entrar no modo preguiçoso, use .lazy(), encadeie os passos e chame .collect() no fim: é ele que manda executar. Aqui, as exportações somadas por ano, a partir dos dados mensais do Comex Stat.</p>
-<pre class="code"><code>resultado = (
+<pre class="code" tabindex="0"><code>resultado = (
     df.lazy()
       .with_columns(pl.col(&quot;mes&quot;).str.slice(0, 4).cast(pl.Int32).alias(&quot;ano&quot;))
       .group_by(&quot;ano&quot;)
@@ -74,11 +74,11 @@ print(df.filter(pl.col(&quot;export&quot;) &gt; 30e9).height)  # modo direto</co
 <p class="small">5 exercícios nesta lição.</p>
 <h2>Na prática: colunas novas</h2>
 <p>with_columns cria ou troca colunas. Você descreve a conta com pl.col e dá um nome com .alias(). Dá para criar várias de uma vez, separadas por vírgula.</p>
-<pre class="code"><code>df = df.with_columns(
+<pre class="code" tabindex="0"><code>df = df.with_columns(
     (pl.col(&quot;preco&quot;) * pl.col(&quot;qtd&quot;)).alias(&quot;total&quot;)
 )</code></pre>
 <p>Para um if dentro da coluna, o Polars usa pl.when(...).then(...).otherwise(...). Cada linha recebe um valor conforme a condição.</p>
-<pre class="code"><code>df.with_columns(
+<pre class="code" tabindex="0"><code>df.with_columns(
     pl.when(pl.col(&quot;atraso&quot;) &gt; 15).then(pl.lit(&quot;atrasado&quot;))
       .otherwise(pl.lit(&quot;no horário&quot;)).alias(&quot;status&quot;)
 )</code></pre>

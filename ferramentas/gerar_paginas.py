@@ -111,7 +111,7 @@ def pagina_mundo(m, ms):
                 corpo.append(f"<h3>{e(c['titulo']['pt'])}</h3>")
             corpo.append(f"<p>{e(c['texto']['pt'])}</p>")
             if c.get("codigo"):
-                corpo.append(f'<pre class="code"><code>{e(c["codigo"])}</code></pre>')
+                corpo.append(f'<pre class="code" tabindex="0"><code>{e(c["codigo"])}</code></pre>')
         corpo.append(f"<p class=\"small\">{len(l['exercicios'])} exercícios nesta lição.</p>")
     if m.get("desafio"):
         d = m["desafio"]

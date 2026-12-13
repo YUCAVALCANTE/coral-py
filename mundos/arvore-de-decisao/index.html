@@ -51,14 +51,14 @@
 <p>Uma árvore de decisão aprende a classificar fazendo perguntas de sim ou não, como &quot;o voo saiu mais de 8 minutos atrasado?&quot;. A cada passo, ela escolhe a pergunta que mais separa as classes: aqui, voo no horário ou atrasado na chegada.</p>
 <h3>Medindo a mistura</h3>
 <p>Para medir a separação, usamos o índice de Gini: 0 quando o grupo é puro (só uma classe) e 0,5 quando está meio a meio. A conta é 1 menos a soma das proporções ao quadrado.</p>
-<pre class="code"><code>def gini(y):
+<pre class="code" tabindex="0"><code>def gini(y):
     p = np.bincount(y) / len(y)   # proporção de cada classe
     return 1 - np.sum(p ** 2)
 
 print(gini(np.array([0, 0, 0, 0])))  # 0.0: puro
 print(gini(np.array([0, 0, 1, 1])))  # 0.5: meio a meio</code></pre>
 <p>A melhor divisão é a que deixa o Gini médio dos dois lados o mais baixo possível. O código testa cada corte possível e guarda o melhor.</p>
-<pre class="code"><code>for corte in np.unique(x):
+<pre class="code" tabindex="0"><code>for corte in np.unique(x):
     esq, dir_ = y[x &lt;= corte], y[x &gt; corte]
     g = (len(esq) * gini(esq) + len(dir_) * gini(dir_)) / len(y)
     if g &lt; melhor_g:
@@ -66,7 +66,7 @@ print(gini(np.array([0, 0, 1, 1])))  # 0.5: meio a meio</code></pre>
 <p class="small">5 exercícios nesta lição.</p>
 <h2>Crescendo a árvore</h2>
 <p>Para crescer a árvore inteira, repita a melhor divisão em cada lado. Pare quando o grupo ficar puro ou quando chegar à profundidade máxima. Uma função que chama a si mesma, como esta, se chama recursiva.</p>
-<pre class="code"><code>def crescer(X, y, profundidade=0, maxima=2):
+<pre class="code" tabindex="0"><code>def crescer(X, y, profundidade=0, maxima=2):
     if profundidade == maxima or gini(y) == 0:
         return  # folha: prevê a classe mais comum
     # ...acha a melhor divisão e cresce cada lado:
@@ -75,18 +75,18 @@ print(gini(np.array([0, 0, 1, 1])))  # 0.5: meio a meio</code></pre>
 <h3>A árvore pronta</h3>
 <p>Com 12 voos de exemplo (minutos de atraso na saída e se choveu), esta é a árvore que o código aprende. Cada caixa final é uma folha: ela prevê a classe mais comum do seu grupo.</p>
 <p>No dia a dia ninguém escreve isso à mão: o scikit-learn tem a árvore pronta. Escrever do zero serve para entender o que acontece por dentro.</p>
-<pre class="code"><code>from sklearn.tree import DecisionTreeClassifier, export_text
+<pre class="code" tabindex="0"><code>from sklearn.tree import DecisionTreeClassifier, export_text
 modelo = DecisionTreeClassifier(max_depth=2).fit(X, y)
 print(export_text(modelo, feature_names=[&quot;atraso&quot;, &quot;chuva&quot;]))</code></pre>
 <p class="small">6 exercícios nesta lição.</p>
 <h2>Na prática: avaliar o modelo</h2>
 <p>Uma árvore que acerta 100% nos dados em que aprendeu pode só ter decorado. Por isso separamos uma parte dos dados para teste e medimos a acurácia ali: acertos divididos pelo total.</p>
-<pre class="code"><code>real =     [1, 0, 1, 1, 0]
+<pre class="code" tabindex="0"><code>real =     [1, 0, 1, 1, 0]
 previsto = [1, 0, 0, 1, 0]
 acertos = sum(r == p for r, p in zip(real, previsto))
 print(acertos / len(real))  # 0.8</code></pre>
 <p>Uma árvore pronta é só uma sequência de if. Escrever as regras como função ajuda a ver o que ela aprendeu e a usar o modelo em qualquer lugar.</p>
-<pre class="code"><code>def prever(atraso_saida, choveu):
+<pre class="code" tabindex="0"><code>def prever(atraso_saida, choveu):
     if atraso_saida &gt; 8:
         return 1  # vai atrasar na chegada
     if choveu:

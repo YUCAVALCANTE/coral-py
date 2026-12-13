@@ -49,23 +49,23 @@
 <p><a class="btn" href="../../#mundo-6">Jogar este mundo</a></p>
 <h2>Chave e valor</h2>
 <p>Um dicionário liga cada chave a um valor, como um contato na agenda. Usa chaves {} e dois-pontos. Para ler, coloque a chave entre colchetes.</p>
-<pre class="code"><code>pessoa = {&quot;nome&quot;: &quot;Ana&quot;, &quot;idade&quot;: 30}
+<pre class="code" tabindex="0"><code>pessoa = {&quot;nome&quot;: &quot;Ana&quot;, &quot;idade&quot;: 30}
 print(pessoa[&quot;nome&quot;])  # Ana</code></pre>
 <p class="small">5 exercícios nesta lição.</p>
 <h2>Explorar dicionários</h2>
 <p>Use in para saber se uma chave existe, .get() para ler sem erro quando ela falta e .items() no for para pegar chave e valor juntos.</p>
-<pre class="code"><code>estoque = {&quot;maçã&quot;: 3, &quot;uva&quot;: 0}
+<pre class="code" tabindex="0"><code>estoque = {&quot;maçã&quot;: 3, &quot;uva&quot;: 0}
 for fruta, qtd in estoque.items():
     print(fruta, qtd)</code></pre>
 <p class="small">6 exercícios nesta lição.</p>
 <h2>Na prática: contar e somar</h2>
 <p>Para atualizar um valor, leia e grave na mesma chave. Se a chave ainda não existe, .get(chave, 0) devolve 0 em vez de dar erro, e é a receita clássica para contar.</p>
-<pre class="code"><code>votos = {}
+<pre class="code" tabindex="0"><code>votos = {}
 for v in [&quot;sim&quot;, &quot;não&quot;, &quot;sim&quot;]:
     votos[v] = votos.get(v, 0) + 1
 print(votos)  # {&#x27;sim&#x27;: 2, &#x27;não&#x27;: 1}</code></pre>
 <p>Dicionário também resume dados: some valores por categoria percorrendo uma lista de pares. No fim, max() com key=dic.get acha a chave com o maior valor.</p>
-<pre class="code"><code>gastos = {&quot;mercado&quot;: 120, &quot;lazer&quot;: 80, &quot;transporte&quot;: 45}
+<pre class="code" tabindex="0"><code>gastos = {&quot;mercado&quot;: 120, &quot;lazer&quot;: 80, &quot;transporte&quot;: 45}
 print(max(gastos, key=gastos.get))  # mercado</code></pre>
 <p class="small">5 exercícios nesta lição.</p>
 <h2>Desafio: Contando letras</h2><p>Conte quantas vezes cada letra aparece em &quot;banana&quot; usando um dicionário e mostre o dicionário.</p>

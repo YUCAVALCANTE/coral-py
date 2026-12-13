@@ -49,21 +49,21 @@
 <p><a class="btn" href="../../#mundo-2">Jogar este mundo</a></p>
 <h2>int e float</h2>
 <p>Todo valor tem um tipo. int é número inteiro (7). float é número com casas decimais (7.5). Atenção: no Python o decimal usa ponto, não vírgula! A função type() conta o tipo.</p>
-<pre class="code"><code>print(type(7))    # &lt;class &#x27;int&#x27;&gt;
+<pre class="code" tabindex="0"><code>print(type(7))    # &lt;class &#x27;int&#x27;&gt;
 print(type(7.5))  # &lt;class &#x27;float&#x27;&gt;</code></pre>
 <p class="small">6 exercícios nesta lição.</p>
 <h2>str e bool</h2>
 <p>str é texto, sempre entre aspas: &quot;42&quot; é texto, não número. bool tem só dois valores, True e False, com a primeira letra maiúscula.</p>
-<pre class="code"><code>nome = &quot;Ana&quot;   # str
+<pre class="code" tabindex="0"><code>nome = &quot;Ana&quot;   # str
 ativo = True   # bool</code></pre>
 <p class="small">7 exercícios nesta lição.</p>
 <h2>Na prática: converter tipos</h2>
 <p>Tudo o que vem de um formulário ou de um arquivo chega como texto. Para fazer conta, converta: int() para inteiro e float() para decimal. Para juntar um número a um texto, converta com str().</p>
-<pre class="code"><code>idade = &quot;30&quot;
+<pre class="code" tabindex="0"><code>idade = &quot;30&quot;
 print(int(idade) + 1)            # 31
 print(&quot;Tenho &quot; + str(31) + &quot; anos&quot;)</code></pre>
 <p>Cuidado com os tipos misturados: &quot;5&quot; + 5 dá erro, porque o Python não adivinha se você quer somar ou juntar texto. E int(&quot;3.5&quot;) também dá erro: primeiro float(), depois int().</p>
-<pre class="code"><code>print(&quot;5&quot; + &quot;5&quot;)        # 55 (junta textos)
+<pre class="code" tabindex="0"><code>print(&quot;5&quot; + &quot;5&quot;)        # 55 (junta textos)
 print(int(&quot;5&quot;) + 5)     # 10
 print(int(float(&quot;3.5&quot;))) # 3</code></pre>
 <p class="small">5 exercícios nesta lição.</p>
