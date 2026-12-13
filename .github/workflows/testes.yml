@@ -29,7 +29,7 @@ jobs:
       - name: Respostas conferidas rodando o código
         run: python testes/verificar_respostas.py
       - name: Páginas para os buscadores em dia com o conteúdo
-        run: python ferramentas/gerar_paginas.py && git diff --exit-code -- index.html mundos/
+        run: python ferramentas/gerar_paginas.py && git diff --exit-code -- index.html mundos/ ementa/
 
   acessibilidade:
     # Abre o jogo no navegador e roda a auditoria de acessibilidade (axe-core WCAG 2.2 AA, reflow em 320 px,
