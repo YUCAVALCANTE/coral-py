@@ -49,34 +49,34 @@
 <p><a class="btn" href="../../#mundo-11">Jogar este mundo</a></p>
 <h2>DataFrame</h2>
 <p>No pandas, uma tabela é um DataFrame: linhas e colunas com nome, como uma planilha. Cada coluna sozinha é uma Series.</p>
-<pre class="code"><code>import pandas as pd
+<pre class="code" tabindex="0"><code>import pandas as pd
 df = pd.DataFrame({
     &quot;cidade&quot;: [&quot;Recife&quot;, &quot;Natal&quot;],
     &quot;voos&quot;: [120, 80]
 })
 print(df[&quot;voos&quot;].sum())  # 200</code></pre>
 <p>Na vida real você lê um arquivo: pd.read_csv() para CSV, pd.read_excel() para Excel, pd.read_json() para JSON. Depois, .head() mostra as primeiras linhas e .shape diz quantas linhas e colunas há.</p>
-<pre class="code"><code>df = pd.read_csv(&quot;dados.csv&quot;)
+<pre class="code" tabindex="0"><code>df = pd.read_csv(&quot;dados.csv&quot;)
 print(df.shape)   # (linhas, colunas)
 print(df.head())  # as 5 primeiras linhas</code></pre>
 <p class="small">5 exercícios nesta lição.</p>
 <h2>Filtrar e agrupar</h2>
 <p>Para filtrar, escreva a condição dentro dos colchetes. Ela gera True ou False para cada linha, e o pandas fica só com as True.</p>
-<pre class="code"><code>grandes = df[df[&quot;voos&quot;] &gt; 100]</code></pre>
+<pre class="code" tabindex="0"><code>grandes = df[df[&quot;voos&quot;] &gt; 100]</code></pre>
 <p>Para resumir por grupo, use groupby: ele junta as linhas com o mesmo valor (por exemplo, o mesmo estado), escolhe a coluna e calcula algo para cada grupo, como soma ou média.</p>
-<pre class="code"><code>por_uf = df.groupby(&quot;uf&quot;)[&quot;voos&quot;].sum()</code></pre>
+<pre class="code" tabindex="0"><code>por_uf = df.groupby(&quot;uf&quot;)[&quot;voos&quot;].sum()</code></pre>
 <p class="small">6 exercícios nesta lição.</p>
 <h2>Dados reais: voos</h2>
 <p>Agora com dados reais da ANAC: os indicadores de atraso que alimentam o painel de voos deste site. Cada linha combina empresa, aeroporto e ano, com colunas como voos_realizados e taxa_atraso.</p>
-<pre class="code"><code>voos = pd.read_json(&quot;https://yucavalcante.com/voos/dados/indicadores.json&quot;)
+<pre class="code" tabindex="0"><code>voos = pd.read_json(&quot;https://yucavalcante.com/voos/dados/indicadores.json&quot;)
 print(voos.shape)
 print(voos.head(3))</code></pre>
 <p>Para juntar condições, use &amp; (e) e | (ou), cada condição entre parênteses. Depois, .nlargest(5, &quot;coluna&quot;) pega as 5 linhas com os maiores valores.</p>
-<pre class="code"><code>filtro = (voos[&quot;empresa&quot;] == &quot;Todas&quot;) &amp; (voos[&quot;aeroporto&quot;] != &quot;Todos&quot;) &amp; (voos[&quot;ano&quot;] == &quot;2024&quot;)
+<pre class="code" tabindex="0"><code>filtro = (voos[&quot;empresa&quot;] == &quot;Todas&quot;) &amp; (voos[&quot;aeroporto&quot;] != &quot;Todos&quot;) &amp; (voos[&quot;ano&quot;] == &quot;2024&quot;)
 top = voos[filtro].nlargest(5, &quot;taxa_atraso&quot;)
 print(top[[&quot;aeroporto_nome&quot;, &quot;taxa_atraso&quot;]])</code></pre>
 <p>pivot_table monta uma tabela dinâmica, como no Excel: o que vai nas linhas, nas colunas e qual valor resumir. Para empilhar tabelas, use pd.concat. O antigo df.append, que aparece em tutoriais velhos, foi removido no pandas 2.</p>
-<pre class="code"><code>tabela = voos.pivot_table(index=&quot;empresa_nome&quot;, columns=&quot;ano&quot;, values=&quot;taxa_atraso&quot;)
+<pre class="code" tabindex="0"><code>tabela = voos.pivot_table(index=&quot;empresa_nome&quot;, columns=&quot;ano&quot;, values=&quot;taxa_atraso&quot;)
 tudo = pd.concat([tabela_a, tabela_b], ignore_index=True)</code></pre>
 <p class="small">8 exercícios nesta lição.</p>
 <h2>Desafio: Atraso médio por empresa</h2><p>Calcule o atraso médio de cada empresa e mostre uma por linha, da maior média para a menor, no formato: LATAM 17.0</p>

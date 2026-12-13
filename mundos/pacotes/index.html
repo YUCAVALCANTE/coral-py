@@ -50,7 +50,7 @@
 <h2>pip e import</h2>
 <p>Pacotes são código pronto que outras pessoas escreveram e deixaram de graça. Em vez de programar do zero uma tabela ou um gráfico, você instala um pacote que já faz isso muito bem.</p>
 <p>Você instala uma vez, no terminal, com pip install. Depois, em cada programa, traz o pacote com import. Quase todos ganham um apelido curto com as, e todo mundo usa os mesmos: np, pd, plt, sns e pl.</p>
-<pre class="code"><code># no terminal (uma vez só):
+<pre class="code" tabindex="0"><code># no terminal (uma vez só):
 # pip install numpy pandas matplotlib seaborn polars
 
 import numpy as np
@@ -62,41 +62,41 @@ import polars as pl</code></pre>
 <h2>Mapa dos pacotes</h2>
 <h3>NumPy: números</h3>
 <p>NumPy (Numerical Python) é a base de quase tudo em dados. Ele guarda números em arrays: blocos em que todos os itens têm o mesmo tipo. Por isso faz uma conta em um milhão de números de uma vez, muito mais rápido que um for. Use para estatísticas, matrizes, sorteios e álgebra linear.</p>
-<pre class="code"><code>import numpy as np
+<pre class="code" tabindex="0"><code>import numpy as np
 notas = np.array([7, 8.5, 6, 9])
 print(notas.mean())  # 7.625</code></pre>
 <h3>pandas: tabelas</h3>
 <p>pandas traz tabelas para o Python: o DataFrame, com linhas, colunas com nome e um índice, como uma planilha. Lê CSV, Excel, JSON e bancos de dados, e tem tudo para limpar, filtrar, agrupar, juntar e resumir. Por baixo, usa o NumPy. Use para qualquer análise de planilhas.</p>
-<pre class="code"><code>import pandas as pd
+<pre class="code" tabindex="0"><code>import pandas as pd
 df = pd.read_csv(&quot;voos.csv&quot;)
 print(df.groupby(&quot;empresa&quot;)[&quot;atraso&quot;].mean())</code></pre>
 <h3>Matplotlib: gráficos</h3>
 <p>Matplotlib é o pacote de gráficos mais antigo e completo do Python. Você controla cada peça: a figura, os eixos, as linhas, as cores e os textos. Dá mais trabalho, mas faz qualquer gráfico. Use para linhas, barras, dispersão e painéis com vários gráficos.</p>
-<pre class="code"><code>import matplotlib.pyplot as plt
+<pre class="code" tabindex="0"><code>import matplotlib.pyplot as plt
 plt.plot([2022, 2023, 2024], [10, 14, 12])
 plt.show()</code></pre>
 <h3>Seaborn: gráficos estatísticos</h3>
 <p>Seaborn é construído em cima do Matplotlib e já entende DataFrames: você diz qual coluna vai em cada eixo e ele faz o resto, com cores e estatística prontas (médias, distribuições, comparações entre grupos). Use para histogramas, boxplots e mapas de calor.</p>
-<pre class="code"><code>import seaborn as sns
+<pre class="code" tabindex="0"><code>import seaborn as sns
 sns.boxplot(data=df, x=&quot;empresa&quot;, y=&quot;atraso&quot;)</code></pre>
 <h3>Polars: tabelas rápidas</h3>
 <p>Polars faz o papel do pandas, mas foi escrito em Rust, usa todos os núcleos do processador e pode planejar a consulta inteira antes de rodar. Em tabelas de milhões de linhas costuma ser várias vezes mais rápido. Use para bases grandes e consultas pesadas.</p>
-<pre class="code"><code>import polars as pl
+<pre class="code" tabindex="0"><code>import polars as pl
 df = pl.read_csv(&quot;voos.csv&quot;)
 df.group_by(&quot;empresa&quot;).agg(pl.col(&quot;atraso&quot;).mean())</code></pre>
 <h3>E mais dois</h3>
 <p>scikit-learn tem modelos de machine learning prontos, como árvores de decisão e regressões. statsmodels tem estatística e séries temporais, como separar tendência e sazonalidade. Os dois aparecem no fim do jogo.</p>
-<pre class="code"><code>from sklearn.tree import DecisionTreeClassifier
+<pre class="code" tabindex="0"><code>from sklearn.tree import DecisionTreeClassifier
 from statsmodels.tsa.seasonal import seasonal_decompose</code></pre>
 <p class="small">7 exercícios nesta lição.</p>
 <h2>Na prática: a biblioteca padrão</h2>
 <p>Nem tudo precisa de pip install: o Python já vem com a biblioteca padrão. math tem funções matemáticas, statistics faz estatística simples e datetime trabalha com datas.</p>
-<pre class="code"><code>import math
+<pre class="code" tabindex="0"><code>import math
 import statistics
 print(math.sqrt(81))                     # 9.0
 print(statistics.median([3, 1, 4, 1, 5]))  # 3</code></pre>
 <p>Com from você traz só o que vai usar e escreve sem o nome do pacote na frente. É útil quando a função aparece muitas vezes.</p>
-<pre class="code"><code>from math import pi, ceil
+<pre class="code" tabindex="0"><code>from math import pi, ceil
 print(round(pi, 2))  # 3.14
 print(ceil(4.1))     # 5 (arredonda para cima)</code></pre>
 <p class="small">5 exercícios nesta lição.</p>

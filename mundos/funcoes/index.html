@@ -49,14 +49,14 @@
 <p><a class="btn" href="../../#mundo-7">Jogar este mundo</a></p>
 <h2>def e return</h2>
 <p>Uma função é uma receita com nome: você escreve uma vez com def e usa quantas vezes quiser. return devolve o resultado para quem chamou.</p>
-<pre class="code"><code>def dobro(x):
+<pre class="code" tabindex="0"><code>def dobro(x):
     return x * 2
 
 print(dobro(4))  # 8</code></pre>
 <p class="small">5 exercícios nesta lição.</p>
 <h2>Parâmetros</h2>
 <p>Parâmetros podem ter valor padrão, usado quando ninguém passa nada. Você também pode passar pelo nome, o que deixa o código mais claro.</p>
-<pre class="code"><code>def saudar(nome, saudacao=&quot;Oi&quot;):
+<pre class="code" tabindex="0"><code>def saudar(nome, saudacao=&quot;Oi&quot;):
     return f&quot;{saudacao}, {nome}!&quot;
 
 print(saudar(&quot;Ana&quot;))         # Oi, Ana!
@@ -64,7 +64,7 @@ print(saudar(&quot;Ana&quot;, &quot;Olá&quot;))  # Olá, Ana!</code></pre>
 <p class="small">5 exercícios nesta lição.</p>
 <h2>Na prática: funções que decidem</h2>
 <p>Uma função pode ter if dentro e vários return. O primeiro return que rodar encerra a função na hora.</p>
-<pre class="code"><code>def sinal(n):
+<pre class="code" tabindex="0"><code>def sinal(n):
     if n &gt; 0:
         return &quot;positivo&quot;
     if n &lt; 0:
@@ -73,7 +73,7 @@ print(saudar(&quot;Ana&quot;, &quot;Olá&quot;))  # Olá, Ana!</code></pre>
 
 print(sinal(-3))  # negativo</code></pre>
 <p>Funções combinam com listas: passe a lista como parâmetro e devolva um resultado novo. Assim a mesma regra serve para qualquer lista.</p>
-<pre class="code"><code>def pares(numeros):
+<pre class="code" tabindex="0"><code>def pares(numeros):
     resultado = []
     for n in numeros:
         if n % 2 == 0:

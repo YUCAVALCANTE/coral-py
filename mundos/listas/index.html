@@ -49,27 +49,27 @@
 <p><a class="btn" href="../../#mundo-5">Jogar este mundo</a></p>
 <h2>Criar listas</h2>
 <p>Uma lista guarda vários valores em ordem, entre colchetes. O primeiro item fica na posição 0 e o -1 é o último. .append() adiciona no fim.</p>
-<pre class="code"><code>frutas = [&quot;maçã&quot;, &quot;uva&quot;, &quot;kiwi&quot;]
+<pre class="code" tabindex="0"><code>frutas = [&quot;maçã&quot;, &quot;uva&quot;, &quot;kiwi&quot;]
 print(frutas[0])  # maçã</code></pre>
 <p class="small">5 exercícios nesta lição.</p>
 <h2>Repetir com for</h2>
 <p>for passa por cada item, um de cada vez. range(3) gera 0, 1 e 2 (para antes do 3). Assim você repete tarefas sem copiar código.</p>
-<pre class="code"><code>for fruta in [&quot;maçã&quot;, &quot;uva&quot;]:
+<pre class="code" tabindex="0"><code>for fruta in [&quot;maçã&quot;, &quot;uva&quot;]:
     print(fruta)</code></pre>
 <p class="small">6 exercícios nesta lição.</p>
 <h2>Listas na prática</h2>
 <p>O Python já traz funções prontas para listas de números: sum() soma tudo, len() conta os itens, max() e min() acham o maior e o menor. Com elas, a média é sum(notas) / len(notas).</p>
-<pre class="code"><code>notas = [7, 9, 5, 8]
+<pre class="code" tabindex="0"><code>notas = [7, 9, 5, 8]
 print(sum(notas))              # 29
 print(max(notas), min(notas))  # 9 5
 print(sum(notas) / len(notas)) # 7.25</code></pre>
 <p>Quando a conta não é pronta, use um acumulador: uma variável que começa em 0 e cresce dentro do for. É o mesmo raciocínio que o sum() faz por dentro.</p>
-<pre class="code"><code>total = 0
+<pre class="code" tabindex="0"><code>total = 0
 for preco in [10, 25, 5]:
     total = total + preco
 print(total)  # 40</code></pre>
 <p>Para filtrar, junte for e if: comece com uma lista vazia e use .append() só nos itens que passam no teste. No fim, a lista nova tem só o que você quer.</p>
-<pre class="code"><code>temperaturas = [22, 31, 28, 35, 19]
+<pre class="code" tabindex="0"><code>temperaturas = [22, 31, 28, 35, 19]
 quentes = []
 for t in temperaturas:
     if t &gt; 30:

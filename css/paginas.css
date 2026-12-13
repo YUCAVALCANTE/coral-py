@@ -17,3 +17,5 @@ th{color:var(--mute);font-weight:600}
 .num{text-align:right;font-variant-numeric:tabular-nums}
 .barra{display:inline-block;height:10px;background:var(--yel);vertical-align:middle}
 code{background:var(--panel);padding:1px 5px;border-radius:4px}
+header a{display:inline-flex;align-items:center;min-height:24px}
+pre:focus-visible{outline:3px solid var(--yel);outline-offset:2px}

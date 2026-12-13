@@ -49,10 +49,10 @@
 <p><a class="btn" href="../../#mundo-8">Jogar este mundo</a></p>
 <h2>try e except</h2>
 <p>Erros acontecem: um texto onde se esperava número, uma divisão por zero. Sem cuidado, o programa para na hora e mostra o erro, que o Python chama de exceção.</p>
-<pre class="code"><code>print(10 / 0)
+<pre class="code" tabindex="0"><code>print(10 / 0)
 # ZeroDivisionError: division by zero</code></pre>
 <p>Com try e except você combina com o Python: &quot;tente fazer isto; se der este erro, faça aquilo&quot;. O programa trata o problema e continua rodando.</p>
-<pre class="code"><code>def dividir(a, b):
+<pre class="code" tabindex="0"><code>def dividir(a, b):
     try:
         return a / b
     except ZeroDivisionError:
@@ -62,7 +62,7 @@
 print(dividir(10, 2))  # 5.0
 print(dividir(10, 0))  # avisa e devolve None</code></pre>
 <p>Cada problema tem um nome. ValueError: o valor não serve, como float(&quot;abc&quot;). KeyError: a chave não existe no dicionário. TypeError: os tipos não combinam, como &quot;5&quot; + 5. Capture só o erro que você espera, para não esconder outros problemas.</p>
-<pre class="code"><code>for texto in [&quot;42&quot;, &quot;3,5&quot;, &quot;abc&quot;]:
+<pre class="code" tabindex="0"><code>for texto in [&quot;42&quot;, &quot;3,5&quot;, &quot;abc&quot;]:
     try:
         print(float(texto.replace(&quot;,&quot;, &quot;.&quot;)))
     except ValueError:
@@ -70,12 +70,12 @@ print(dividir(10, 0))  # avisa e devolve None</code></pre>
 <p class="small">5 exercícios nesta lição.</p>
 <h2>Classes</h2>
 <p>Uma classe é um molde. Com ela você cria objetos que guardam dados (os atributos) e sabem fazer coisas (os métodos). Você já usa classes sem perceber: o DataFrame do pandas é uma.</p>
-<pre class="code"><code>class Pessoa:
+<pre class="code" tabindex="0"><code>class Pessoa:
     def __init__(self, nome, idade):
         self.nome = nome
         self.idade = idade</code></pre>
 <p>O __init__ roda quando o objeto nasce e guarda os dados em self, que quer dizer &quot;o próprio objeto&quot;. Um método é uma função dentro da classe e também recebe self, para poder usar os dados.</p>
-<pre class="code"><code>class Pessoa:
+<pre class="code" tabindex="0"><code>class Pessoa:
     def __init__(self, nome, idade):
         self.nome = nome
         self.idade = idade
@@ -89,7 +89,7 @@ print(maria.idade)     # 34</code></pre>
 <p class="small">5 exercícios nesta lição.</p>
 <h2>Na prática: objetos que se protegem</h2>
 <p>Uma classe pode ter vários métodos que mudam os próprios atributos. Cada objeto guarda os seus dados: mexer em um não muda o outro.</p>
-<pre class="code"><code>class Contador:
+<pre class="code" tabindex="0"><code>class Contador:
     def __init__(self):
         self.valor = 0
 
@@ -102,7 +102,7 @@ a.somar()
 a.somar()
 print(a.valor, b.valor)  # 2 0</code></pre>
 <p>Ler dados de fora pede cuidado: um item ruim não pode derrubar o programa inteiro. Coloque o try dentro do for, e só a linha com problema é pulada.</p>
-<pre class="code"><code>total = 0
+<pre class="code" tabindex="0"><code>total = 0
 for texto in [&quot;10&quot;, &quot;x&quot;, &quot;5&quot;]:
     try:
         total += int(texto)

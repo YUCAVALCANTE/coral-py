@@ -49,41 +49,41 @@
 <p><a class="btn" href="../../#mundo-15">Jogar este mundo</a></p>
 <h2>Datas e médias móveis</h2>
 <p>Uma série temporal é uma sequência de medidas no tempo, como as exportações de cada mês. A ordem importa, por isso as datas viram o índice da tabela. pd.to_datetime transforma o texto &quot;2024-05&quot; numa data de verdade.</p>
-<pre class="code"><code>comex = pd.read_csv(&quot;historico-mensal.csv&quot;)
+<pre class="code" tabindex="0"><code>comex = pd.read_csv(&quot;historico-mensal.csv&quot;)
 serie = (comex.assign(data=pd.to_datetime(comex[&quot;mes&quot;]))
               .set_index(&quot;data&quot;)[&quot;export&quot;] / 1e9)</code></pre>
 <h3>Média móvel</h3>
 <p>Os meses sobem e descem muito. A média móvel de 12 meses, rolling(12).mean(), faz em cada ponto a média dos últimos 12 meses e mostra a tendência sem esse vai e vem. No gráfico, o cinza é o mês a mês e o verde é a média móvel.</p>
-<pre class="code"><code>media_12m = serie.rolling(12).mean()
+<pre class="code" tabindex="0"><code>media_12m = serie.rolling(12).mean()
 fig, ax = plt.subplots(figsize=(10, 3.8))
 ax.plot(serie.index, serie, color=&quot;#9ca3af&quot;, lw=1, label=&quot;mensal&quot;)
 ax.plot(media_12m.index, media_12m, color=&quot;#0a7d4f&quot;, lw=2.5, label=&quot;média móvel 12 meses&quot;)
 ax.legend()
 plt.show()</code></pre>
 <p>Para comparar com o mesmo mês do ano anterior, use pct_change(12): a variação percentual contra 12 meses antes. Assim você tira o efeito da época do ano.</p>
-<pre class="code"><code>crescimento = serie.pct_change(12) * 100
+<pre class="code" tabindex="0"><code>crescimento = serie.pct_change(12) * 100
 print(crescimento.tail(6).round(1))</code></pre>
 <p class="small">6 exercícios nesta lição.</p>
 <h2>Tendência e sazonalidade</h2>
 <p>Antes de prever, separe a série em três partes. A tendência é para onde ela vai no longo prazo. A sazonalidade é o padrão que se repete todo ano. O resíduo é o que sobra: o imprevisto.</p>
 <p>O statsmodels faz isso com seasonal_decompose. model=&quot;multiplicative&quot; trata a sazonalidade como porcentagem (exportar 8% a mais em maio, por exemplo) e period=12 avisa que o ciclo é anual.</p>
-<pre class="code"><code>from statsmodels.tsa.seasonal import seasonal_decompose
+<pre class="code" tabindex="0"><code>from statsmodels.tsa.seasonal import seasonal_decompose
 serie = serie[&quot;2010&quot;:].asfreq(&quot;MS&quot;)
 partes = seasonal_decompose(serie, model=&quot;multiplicative&quot;, period=12)
 partes.plot()
 plt.show()</code></pre>
 <h3>O fator sazonal</h3>
 <p>O fator sazonal compara cada mês com um mês típico (1 = normal). Nas exportações brasileiras, janeiro e fevereiro ficam quase 20% abaixo, e de maio a agosto ficam acima: é a época da safra e dos embarques mais fortes.</p>
-<pre class="code"><code>sazonal = partes.seasonal.groupby(partes.seasonal.index.month).mean()
+<pre class="code" tabindex="0"><code>sazonal = partes.seasonal.groupby(partes.seasonal.index.month).mean()
 print(sazonal.round(3))</code></pre>
 <p class="small">5 exercícios nesta lição.</p>
 <h2>Na prática: vendas por mês</h2>
 <p>Com as datas no índice, resample junta o tempo em períodos: resample(&quot;ME&quot;).sum() soma por mês, resample(&quot;W&quot;).mean() faz a média por semana. É o groupby do tempo.</p>
-<pre class="code"><code>datas = pd.date_range(&quot;2024-01-01&quot;, periods=60, freq=&quot;D&quot;)
+<pre class="code" tabindex="0"><code>datas = pd.date_range(&quot;2024-01-01&quot;, periods=60, freq=&quot;D&quot;)
 vendas = pd.Series(1, index=datas)
 print(vendas.resample(&quot;ME&quot;).sum())  # 31, 29</code></pre>
 <p>diff() mostra quanto mudou de um período para o anterior, e shift(1) empurra a série um passo, para comparar cada mês com o de antes. O primeiro valor fica vazio (NaN), porque não tem anterior.</p>
-<pre class="code"><code>s = pd.Series([10, 13, 12])
+<pre class="code" tabindex="0"><code>s = pd.Series([10, 13, 12])
 print(s.diff().tolist())  # [nan, 3.0, -1.0]</code></pre>
 <p class="small">5 exercícios nesta lição.</p>
 <h2>Desafio: Média móvel</h2><p>Calcule a média móvel de 3 meses da série, tire os valores vazios do começo, arredonde a 1 casa e mostre como lista (.tolist()).</p>
