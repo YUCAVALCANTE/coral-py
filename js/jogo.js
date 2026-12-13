@@ -250,7 +250,7 @@ async function desenharCert(nome,cert){
   c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=cert?`certificado-coral-py-${cert.codigo}.png`:'certificado-coral-py.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)},'image/png')}
 const metricasOk=()=>usaNuvem&&!/^(localhost|127.0.0.1)$/.test(location.hostname)&&lsGet(KM)!=='0'&&navigator.doNotTrack!=='1'&&!navigator.globalPrivacyControl;
 let filaEv=[],evT=null;
-function ev(tipo,o){if(!metricasOk())return;filaEv.push(Object.assign({tipo,idioma:S.lang==='en'?'en':'pt'},o||{}));clearTimeout(evT);evT=setTimeout(enviarEv,4000)}
+function ev(tipo,o){if(!metricasOk())return;if(/^(licao_inicio|licao_fim|desafio_ok)$/.test(tipo)&&window.CodeFaunaMedicao)window.CodeFaunaMedicao.evento('coral-py',tipo,o&&o.licao);/* contagem de visitas da Code Fauna */filaEv.push(Object.assign({tipo,idioma:S.lang==='en'?'en':'pt'},o||{}));clearTimeout(evT);evT=setTimeout(enviarEv,4000)}
 function enviarEv(){if(!filaEv.length)return;const corpo=JSON.stringify(filaEv.splice(0,50));try{fetch(NUVEM.url+'/rest/v1/eventos',{method:'POST',keepalive:true,headers:{apikey:NUVEM.chave,'Content-Type':'application/json',Prefer:'return=minimal'},body:corpo}).catch(()=>{})}catch(e){}}
 addEventListener('pagehide',enviarEv);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')enviarEv()});

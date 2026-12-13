@@ -152,6 +152,7 @@ def pagina_mundo(m, ms):
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=1)}
 </script>
+<script src="/code-fauna/js/medicao.js" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="voltar" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a><a class="brand" href="../../">Coral.py</a></div></header>
