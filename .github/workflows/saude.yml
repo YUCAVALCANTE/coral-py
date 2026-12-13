@@ -17,7 +17,7 @@ jobs:
           CHAVE: sb_publishable_PSiSjHw3-xnuczAaKUvrOg_B0oe5wuR
         run: |
           set -e
-          resp=$(curl -sf -X POST "$URL_SB/rest/v1/rpc/saude" -H "apikey: $CHAVE" -H "Content-Type: application/json" -d '{}')
+          resp=$(curl -sf --retry 3 --retry-delay 15 --retry-all-errors -X POST "$URL_SB/rest/v1/rpc/saude" -H "apikey: $CHAVE" -H "Content-Type: application/json" -d '{}')
           echo "$resp"
           erros=$(echo "$resp" | jq '.erros_24h')
           if [ "$erros" -gt 0 ]; then
@@ -26,4 +26,4 @@ jobs:
             exit 1
           fi
       - name: Abrir o jogo
-        run: curl -sf -o /dev/null https://yucavalcante.com/coral-py/
+        run: curl -sf --retry 3 --retry-delay 15 --retry-all-errors -o /dev/null https://yucavalcante.com/coral-py/
