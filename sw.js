@@ -1,11 +1,12 @@
 // Deixa o Coral.py jogável sem internet depois da primeira visita.
 // Arquivos do próprio jogo: tenta a rede primeiro (para as atualizações chegarem) e usa a cópia guardada se estiver offline.
 // Fontes e bibliotecas do jsDelivr: usa a cópia guardada e atualiza por trás. O banco (Supabase) nunca é guardado.
-const VERSAO = 'coral-v1';
+const VERSAO = 'coral-v2';
 const BASICO = [
   "./",
   "index.html",
   "css/jogo.css",
+  "js/cenarios.js",
   "js/jogo.js",
   "manifest.webmanifest",
   "img/icone.svg",

@@ -22,6 +22,7 @@ Jogo grátis e open source para aprender Python do zero, em português e inglês
 ```
 index.html            a página do jogo
 css/jogo.css          visual do jogo
+js/cenarios.js        os cenários em pixel de cada mundo, desenhados por código
 js/jogo.js            o motor (telas, exercícios, progresso, login)
 js/python-worker.js   roda o Python dos desafios fora da página
 conteudo/             as lições, em JSON (é aqui que se escreve conteúdo)
