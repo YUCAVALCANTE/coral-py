@@ -23,7 +23,7 @@ jobs:
       - name: Instalar os pacotes usados nos exercícios
         run: pip install -r testes/requisitos.txt
       - name: Sintaxe do JavaScript
-        run: node --check js/jogo.js && node --check sw.js
+        run: node --check js/cenarios.js && node --check js/jogo.js && node --check sw.js
       - name: Estrutura do conteúdo
         run: python testes/verificar_conteudo.py
       - name: Respostas conferidas rodando o código
