@@ -26,30 +26,32 @@ ms:'<svg viewBox="0 0 23 23" aria-hidden="true"><path fill="#f35325" d="M1 1h10v
 google:'<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>',
 mudo:PX(['...c....','..cc....','cccc.c.c','cccc..c.','cccc.c.c','..cc....','...c....'],CC),
 gh:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/></svg>'};
-const SNK={H:'#1f1a26',C:'#fff1c9',W:'#ffffff',K:'#1f1a26',P:'#ff8fb0',R:'#e8322b',T:'#ff9fb2',a:'#ff6a4d',r:'#a81f1d',k:'#4a4058',c:'#fffbe8',d:'#d9c48f'};
-// Corpo da cobra: desenhado a partir de uma linha central, com anéis sempre de través ao corpo
-// (vermelho, preto, creme, preto). Cada quadro muda só a ponta da cauda, que balança.
-const SNAKE_W=24,SNAKE_FR=5;
+// Cobra-coral-verdadeira da mata atlântica (Micrurus corallinus): focinho preto, faixa creme atrás do olho
+// e anéis vermelhos largos separados por um preto entre dois cremes finos. Cada quadro muda a ponta da cauda e a onda do corpo.
+const SNK={R:'#d92b26',a:'#ff6a4d',r:'#96191f',K:'#241c33',k:'#5a4d78',q:'#120c1f',C:'#f7e6bd',c:'#fffbe8',d:'#c9a873',A:'#ffc53d',W:'#ffffff',O:'#120c1f',T:'#ff7a9a',S:'#07040f88'};
+const SNAKE_W=46,SNAKE_H=36,SNAKE_FR=5;
+// linha central em curvas suaves; o corpo afina na cauda. O trecho da frente é pintado por cima do de trás.
 function snakeBody(ph){
-  const sn=Math.sin(ph),c=[[6.5,8],[6.5,11],[6.5,14.5],[8.2,17.6],[11.5,18.5],[15.5,18.5],[18.8,17.4],[20.3,14.6+.3*sn],[20.3+.9*sn,11.8],[19.3+1.4*sn,9.6]],p=[];
+  const on=(k,a=.5)=>a*Math.sin(ph+k),c=[[31,9.5],[26.6,11.6],[24.4,15.8],[26.4,20.4],[29.4,24.4],[28.6,29],[22,31.4+on(0,.3)],[14.4,30.4],[7.4,28.4+on(1,.3)],[4.6,24.4],[9,20.8+on(2,.3)],[16,20.6],[22.5,22.6],[30,23.2+on(3,.3)],[37,21.8],[41.8,23.8],[42.8,27.6],[40.4,30.8+on(0,.3)],[36.6,32.6+on(1,.4)],[33.4,33+on(2,.9)]],p=[];
   for(let i=0;i<c.length-1;i++){const a=c[Math.max(i-1,0)],b=c[i],e=c[i+1],f=c[Math.min(i+2,c.length-1)];
-    for(let t=0;t<1;t+=.02){const q=(u,v,w,z)=>.5*(2*v+(w-u)*t+(2*u-5*v+4*w-z)*t*t+(3*v-u-3*w+z)*t*t*t);p.push([q(a[0],b[0],e[0],f[0]),q(a[1],b[1],e[1],f[1])])}}
-  p.push(c[c.length-1]);const L=[0];for(let i=1;i<p.length;i++)L.push(L[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));
-  const tot=L[L.length-1],ring=[['R',3.6],['K',1.3],['C',1.2],['K',1.3]],per=7.4,cor=l=>{let m=(l+1.5)%per;for(const[k,w]of ring){if(m<w)return k;m-=w}return 'R'};
-  const g=[];for(let y=0;y<SNAKE_W;y++){g.push([]);for(let x=0;x<SNAKE_W;x++){let best=null;
-    p.forEach((pt,i)=>{const s=L[i]/tot,r=s<.7?2.6:2.6-(s-.7)/.3*2,dd=Math.hypot(x+.5-pt[0],y+.5-pt[1]);if(dd<=r&&(!best||dd-r<best.v))best={v:dd-r,l:L[i]}});
-    g[y].push(best?cor(best.l):null)}}
-  // luz por cima, sombra por baixo: dá volume sem sair do 8-bit
-  const lit={R:'a',K:'k',C:'c'},dark={R:'r',K:'K',C:'d'};
-  return g.map((row,y)=>row.map((k,x)=>!k?'.':(!g[y-1]||!g[y-1][x])?lit[k]:(!g[y+1]||!g[y+1][x])?dark[k]:k).join(''));
-}
+    for(let t=0;t<1;t+=.04){const q=(u,v,w,z)=>.5*(2*v+(w-u)*t+(2*u-5*v+4*w-z)*t*t+(3*v-u-3*w+z)*t*t*t);p.push([q(a[0],b[0],e[0],f[0]),q(a[1],b[1],e[1],f[1]),i])}}
+  const L=[0];for(let i=1;i<p.length;i++)L.push(L[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));
+  const tot=L[L.length-1],raio=s=>s<.62?2.75:2.75-(s-.62)/.38*1.75,anel=[['K',2.2],['C',1.2],['R',5.4],['C',1.2]],per=10,cor=l=>{if(l>tot-14.6)return (tot-l)%3.6<2.3?'K':'C';let m=l%per;for(const[k,w]of anel){if(m<w)return k;m-=w}return 'C'};
+  const g=Array.from({length:SNAKE_H},()=>Array(SNAKE_W).fill('.')),onde=g.map(l=>l.map(()=>-1)),TOM={R:'aRr',K:'kKq',C:'cCd'};
+  // primeiro o arco do fundo e a cauda; depois, por cima, o pescoço e o laço da frente
+  [[9,20],[0,9.01]].forEach(([i0,i1])=>{const n=[];p.forEach((pt,i)=>{if(pt[2]>=i0&&pt[2]<i1)n.push(i)});
+    for(let y=0;y<SNAKE_H;y++)for(let x=0;x<SNAKE_W;x++){let b=null;n.forEach(i=>{const dx=x+.5-p[i][0],dy=y+.5-p[i][1],r=raio(L[i]/tot),v=Math.hypot(dx,dy);if(v<=r+1&&(!b||v-r<b.v))b={v:v-r,l:L[i],s:(dx*-.45+dy*-.9)/r}});
+      if(!b)continue;if(b.v>0){if(onde[y][x]>=0&&Math.abs(onde[y][x]-b.l)>12)g[y][x]='q';continue}onde[y][x]=b.l;g[y][x]=TOM[cor(b.l)][b.s>.42?0:b.s<-.45?2:1]}});
+  return g.map(l=>l.join(''))}
+const CABECA={x:28,y:2,
+ feliz:['....kkkkkkk......','..cckKKKKKKkk....','.cCCKKAAAAKKKkk..','kcCCKAOWWOAKKKKk.','KCCCKAOWOOAKKKKk.','KCCCKAOOOOAKKKKK.','KCqdKKAAAAKKKKKK.','.qCqKKKKKKKKKqq..','..dCqqqqqqqqqC...','....dCCCCCCdd....'],
+ triste:['....kkkkkkk......','..cckKKKKKKkk....','.cCCKKKKKKKKKkk..','kcCCKqqqqKKKKKKk.','KCCCKAAAAqqKKKKk.','KCCCKAOWWOAKKKKK.','KCCdKKAAAAKKKKKK.','.qCCKKKKKqqqqqq..','..dCqqqqqCCCCq...','....dCCCCCCdd....']};
+const snakeHead=(mood,v)=>{const h=(mood==='sad'?CABECA.triste:CABECA.feliz).slice();
+  if(v==='blink'){h[2]='.cCCKKKKKKKKKkk..';h[3]='kcCCKKKKKKKKKKKk.';h[4]='KCCCKAKKKKAKKKKk.';h[5]='KCCCKKAAAAKKKKKK.';h[6]='KCqdKKKKKKKKKKKK.'}
+  if(v==='tongue'){h[6]=h[6]+'T';h[7]='.qCqKKKKKKKKKqqT.';h[8]='..dCqqqqqqqqqC..T'}
+  const o='.'.repeat(SNAKE_W);return Array.from({length:SNAKE_H},(_,y)=>{const l=h[y-CABECA.y];return l?('.'.repeat(CABECA.x)+l+o).slice(0,SNAKE_W):o})};
 let SNAKE_FRAMES=null;
 const snakeFrames=()=>SNAKE_FRAMES||(SNAKE_FRAMES=Array.from({length:SNAKE_FR},(_,i)=>PX(snakeBody(i/SNAKE_FR*2*Math.PI),SNK,'snake sb')));
-const HEAD={happy:['...HHHHHH.......','..HHHHHHHH......','.HHWWHHWWHH.....','.HHWKHHWKHH.....','.HPHHHHHHPH.....','.CCKCCCCKCC.....','..CCKKKKCC......','...RRRRRR.......'],
-  sad:['...HHHHHH.......','..HHHHHHHH......','.HHWWHHWWHH.....','.HHKWHHKWHH.....','.HPHHHHHHPH.....','.CCCKKKKCCC.....','..CKCCCCKC......','...RRRRRR.......']};
-// A cabeça fica numa camada própria, em cima do corpo, na mesma grade de 24x24
-const snakeHead=(mood,v)=>{const h=(mood==='sad'?HEAD.sad:HEAD.happy).slice();if(v==='blink'){h[2]='.HHHHHHHHHH.....';h[3]='.HHKKHHKKHH.....'}if(v==='tongue')h[7]='...RRTTRR.......';
-  const pad='.'.repeat(SNAKE_W);return [pad,...h.map(r=>'.'+r+'.'.repeat(SNAKE_W-17)),...Array(SNAKE_W-9).fill(pad)]};
 // Cobra inteira parada (quadro 0 + cabeça), para o certificado
 const snakeRows=mood=>{const b=snakeBody(0),h=snakeHead(mood);return b.map((r,y)=>[...r].map((ch,x)=>h[y][x]!=='.'?h[y][x]:ch).join(''))};
 const CEN=window.CoralCenarios;CEN.preparar();
@@ -58,13 +60,7 @@ const snake=(mood,cls)=>`<span class="sn${cls?' '+cls:''}" aria-hidden="true">${
 const LV=[0,25,60,110,180,270,380,520,700];
 const LVN={pt:['Ovo','Filhote','Aprendiz','Caça-bugs','Encanta-loops','Doma-dados','Fera dos gráficos','Lenda Python','Mestre Coral'],en:['Egg','Hatchling','Apprentice','Bug hunter','Loop charmer','Data tamer','Chart beast','Python legend','Coral master']};
 const nivel=xp=>{let i=0;while(i+1<LV.length&&xp>=LV[i+1])i++;return i};
-function scene(){
-  let r='',sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
-  ['#140c28','#1a1033','#21143f','#29194d','#331f5c'].forEach((c,i)=>r+=`<rect x="0" y="${i*10}" width="160" height="10" fill="${c}"/>`);
-  for(let i=0;i<46;i++){const x=Math.floor(rnd()*160),y=Math.floor(rnd()*38);r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${rnd()>.7?'#ffd43b':'#e9e1ff'}"/>`}
-  ['..YYY..','.YYYYY.','YYYYYWY','YYYYYYY','YYYYYYY','.YYYYY.','..YYY..'].forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch!=='.')r+=`<rect x="${132+x}" y="${5+y}" width="1" height="1" fill="${ch==='W'?'#fff6c2':'#ffe27a'}"/>`}));
-  for(let x=0;x<160;x+=4){const h1=10+Math.round(6*Math.sin(x/19)+4*Math.sin(x/7)),h2=Math.max(2,5+Math.round(4*Math.sin(x/13+2)+2*Math.sin(x/5)));r+=`<rect x="${x}" y="${50-h1}" width="4" height="${h1}" fill="#3b2470"/><rect x="${x}" y="${50-h2}" width="4" height="${h2}" fill="#1d5c3f"/><rect x="${x}" y="${50-h2}" width="4" height="1" fill="#2f8a4c"/>`}
-  return `<svg class="scene" viewBox="0 0 160 50" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`}
+const scene=()=>'<div class="scene" aria-hidden="true"></div>';
 let ATIVOS=null;
 let SOM=true;try{SOM=localStorage.getItem('trilha-python-som')!=='0'}catch(e){}
 // Sons: continuam 8-bit (onda de pulso, como nos consoles antigos), mas com ataque suave para não estalar,
@@ -235,7 +231,7 @@ function baixarCert(){const nome=lerNomeCert();if(nome)desenharCert(nome,null)}
 async function desenharCert(nome,cert){
   const W=1600,H=1130,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   x.fillStyle='#140c28';x.fillRect(0,0,W,H);x.strokeStyle='#ffd43b';x.lineWidth=16;x.strokeRect(40,40,W-80,H-80);x.strokeStyle='#4b3680';x.lineWidth=6;x.strokeRect(76,76,W-152,H-152);
-  const px=10,linhas=snakeRows('happy');linhas.forEach((r,yy)=>[...r].forEach((ch,xx)=>{if(ch==='.')return;const v=SNK[ch];x.fillStyle=typeof v==='function'?v(xx,yy):v;x.fillRect(W/2-12*px+xx*px,140+yy*px,px,px)}));
+  const px=7,linhas=snakeRows('happy');linhas.forEach((r,yy)=>[...r].forEach((ch,xx)=>{if(ch==='.')return;const v=SNK[ch];x.fillStyle=typeof v==='function'?v(xx,yy):v;x.fillRect(W/2-SNAKE_W/2*px+xx*px,140+yy*px,px,px)}));
   x.textAlign='center';const F=(w,sz,f)=>`${w} ${sz}px ${f}`;
   x.fillStyle='#ffd43b';x.font=F('700',40,'Segoe UI,Roboto,Arial,sans-serif');x.fillText('Coral.py',W/2,420);
   x.fillStyle='#b8acd9';x.font=F('600',34,'Segoe UI,Roboto,Arial,sans-serif');x.fillText(t('certL1').toUpperCase(),W/2,490);
