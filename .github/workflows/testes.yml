@@ -4,6 +4,7 @@ name: Testes
 # Python de verdade o código de cada exercício, para nenhuma resposta errada ir ao ar.
 on:
   push:
+    branches: [main]  # nas outras branches, os testes rodam no pull request
   pull_request:
 
 permissions:
