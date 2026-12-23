@@ -87,7 +87,7 @@ print(export_text(modelo, feature_names=[&quot;atraso&quot;, &quot;chuva&quot;])
 previsto = [1, 0, 0, 1, 0]
 acertos = sum(r == p for r, p in zip(real, previsto))
 print(acertos / len(real))  # 0.8</code></pre>
-<p>Uma árvore pronta é só uma sequência de if. Escrever as regras como função ajuda a ver o que ela aprendeu e a usar o modelo em qualquer lugar.</p>
+<p>Agora outra árvore, treinada com mais voos. Com outros dados ela aprendeu outras regras: um corte só, em 8 minutos, e depois a chuva. Uma árvore pronta é só uma sequência de if. Escrever as regras como função ajuda a ver o que ela aprendeu e a usar o modelo em qualquer lugar.</p>
 <pre class="code" tabindex="0"><code>def prever(atraso_saida, choveu):
     if atraso_saida &gt; 8:
         return 1  # vai atrasar na chegada
