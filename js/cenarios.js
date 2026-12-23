@@ -27,22 +27,25 @@ const arvore=(x,k,c,t='#5b3a29')=>{const y=CHAO;R(x-1,y-5*k,3,5*k,t);disco(x,y-7
 const pinheiro=(x,h,c)=>{R(x-1,CHAO-4,2,4,'#4a2f22');for(let i=0;i<3;i++)tri(x,CHAO-4-h+i*h/4,h/2,i%2?cla(c,.08):c,.62,esc(c,.25))};
 const moita=(x,c)=>{disco(x,CHAO-2,3,esc(c,.2));disco(x+4,CHAO-1,2,c);R(x-2,CHAO-4,2,1,cla(c,.3))};
 const casa=(x,w,h,c,telha,luz=LUZ)=>{const y=CHAO-h;caixa(x,y,w,h,c);for(let i=0;i<5;i++)R(x-2+i,y-i,w+4-2*i,1,i===0?esc(telha):telha);R(x+Math.floor(w/2)-2,CHAO-7,5,7,PRETO);R(x+Math.floor(w/2)-1,CHAO-6,3,6,esc(c,.5));R(x+3,y+4,3,3,luz);R(x+w-6,y+4,3,3,luz)};
+// samambaia: folhas em arco com pinas dos dois lados; palmeira-juçara: tronco fino e folhas caídas
+const sam=(x,h,cor)=>[-1,1,-.55,.55,0].forEach((d,i)=>{const q=i%2?cor:esc(cor,.18);for(let t=0;t<=1;t+=1/h){const a=x+d*h*1.05*t,b=CHAO+1-h*(1.5*t-.95*t*t*Math.abs(d)-.25*t*t);R(a,b,1,1,cla(q,.15));const m=Math.round(3*(1-t)+.4);R(a-m,b+1,m,1,q);R(a+1,b+1,m,1,q)}});
+const jucara=(x,h,cor)=>{for(let y=0;y<h;y++)R(x+Math.round(Math.sin(y/h*2)*1.5),CHAO-y,2,1,y%5?'#8a7a68':'#6a5a4e');const a=x+2,b=CHAO-h;R(a-1,b,3,4,'#6f9a4a');[[-1,1],[1,1],[-.8,.25],[.8,.25],[-.35,-.35],[.4,-.3]].forEach(([d,q],i)=>{for(let k=0;k<=12;k++){const X=a+d*k,Y=b-Math.sin(k/12*2.2)*5+q*k*.55;R(X,Y,1,1,cla(cor,.2));R(X,Y+1,1,k<2?1:3-(k>9),i%2?cor:esc(cor,.2))}})};
 const placa=(x,y,w,h,c=CREME)=>{R(x+w/2-1,y+h,2,CHAO-y-h,'#7a4e33');caixa(x,y,w,h,c)};
 const PANDA=['..KK....KK..','.KKWWWWWWKK.','..WWWWWWWW..','.WWKKWWKKWW.','.WWKLWWLKWW.','.WWWWKKWWWW.','..WWWWWWWW..','.KKKWWWWKKK.','KKKWWWWWWKKK','KKKWWWWWWKKK','.KKWWWWWWKK.','..KKKWWKKK..','..KKKWWKKK..'];
 const URSO=['....................WW..','..................WWWWW.','....WWWWWWWWWWWW.WWWKWWK','..WWWWWWWWWWWWWWWWWWWWWs','.WWWWWWWWWWWWWWWWWWWWW..','.WWWWWWWWWWWWWWWWWWs....','.WWWWWWWWWWWWWWWWWs.....','.sWWWWWWWWWWWWWWWs......','.sWWWsssssssssWWWs......','.sWWs.WWs..WWs.WWs......','.WWW..WWW..WWW.WWW......'];
 const INSETO=['.k..k.','..kk..','kBBBBk','.BLBB.','kBBBBk','.BBBB.','k....k'];
 // [cor do horizonte, chão, grama, desenho]
 const MUNDOS=[
-['#2f5f9e','#17402f','#2f8a4c',()=>{lua(380,18);morros(26,7,26,'#26386e');morros(12,5,17,'#1d4f49',2);chao('#17402f','#2f8a4c');
-  [40,92,150,350,402,446].forEach((x,i)=>arvore(x,2+i%2,'#2f8a4c'));[70,120,190,330,425].forEach(x=>moita(x,'#3f9a58'));casa(108,24,15,'#8a5a44','#c2410c');casa(368,22,14,'#6a5a9e','#3776ab');
+['#2f5f9e','#17402f','#2f8a4c',()=>{lua(184,21);morros(26,7,26,'#26386e');morros(12,5,17,'#1d4f49',2);chao('#17402f','#2f8a4c');
+  [[34,30],[52,22],[150,34],[164,24],[338,32],[356,24],[446,30]].forEach(([x,h])=>jucara(x,h,'#2f8a4c'));[[14,12],[92,11],[206,10],[318,11],[404,13]].forEach(([x,h])=>sam(x,h,'#3a9a55'));[70,120,190,330,425].forEach(x=>moita(x,'#3f9a58'));casa(108,24,15,'#8a5a44','#c2410c');casa(368,22,14,'#6a5a9e','#3776ab');
   // o computador antigo da primeira linha de código, com o ovo de onde sai a cobra
   caixa(226,42,42,28,'#c9bfa8');caixa(230,45,34,20,'#0b2a1c');texto(233,49,'>print',"#5ee06a");texto(233,56,'"!"_','#5ee06a');R(232,70,30,2,PRETO);caixa(222,71,50,6,'#a99f88');for(let i=0;i<10;i++)R(226+i*4,73,2,1,PRETO);R(262,67,3,1,'#ff4d6d');
-  disco(292,CHAO-5,4,CREME);R(289,CHAO-10,7,3,CREME);R(290,CHAO-7,2,2,'#e8322b');R(294,CHAO-4,2,2,'#e8322b');R(288,CHAO-1,10,1,'#7a4e33')}],
+  disco(292,CHAO-5,4,CREME);R(289,CHAO-10,7,2,CREME);R(290,CHAO-11,5,1,CREME);R(291,CHAO-12,3,1,CREME);R(290,CHAO-10,1,3,'#fffbe8');R(290,CHAO-7,2,2,'#e8322b');R(294,CHAO-4,2,2,'#e8322b');R(288,CHAO-1,10,1,'#7a4e33')}],
 ['#8a5a1f','#3d2a14','#8a6420',()=>{lua(110,16);morros(20,6,30,'#4a2f3a');chao('#3d2a14','#8a6420');
   // a feira: cada barraca vende um tipo de valor
   [[60,'#e8322b','"a"'],[126,'#4aa3ff','10'],[196,'#4aa3ff','10'],[250,'#5ee06a','1.5'],[304,'#ff7ab0','"a"'],[358,'#ffd43b','T?'],[420,'#5ee06a','1.5']].forEach(([x,c,s])=>{R(x,CHAO-26,2,26,'#7a4e33');R(x+38,CHAO-26,2,26,'#7a4e33');for(let i=0;i<10;i++){R(x-2+i*4.4,CHAO-34,5,8,i%2?CREME:c);R(x-2+i*4.4,CHAO-26,4,2,i%2?CREME:c)}caixa(x+2,CHAO-12,36,12,'#a8703f');R(x+4,CHAO-24,32,1,'#fff1c955');caixa(x+20-s.length*2-2,CHAO-11,s.length*4+4,9,PRETO);texto(x+20-s.length*2+.5,CHAO-9,s,c);[8,16,24,31].forEach(k=>{disco(x+k,CHAO-14,2,c);R(x+k-1,CHAO-15,1,1,'#ffffff')})});
   for(let x=0;x<W;x+=12){const y=30+Math.round(3*Math.sin(x/19));R(x,y,12,1,'#5b3a29');R(x+4,y+1,2,3,x%24?LUZ:'#ff9e64')}}],
-['#14756f','#123a3b','#1f7f72',()=>{lua(350,17);morros(24,8,28,'#17455a');chao('#123a3b','#1f7f72');
+['#14756f','#123a3b','#1f7f72',()=>{lua(172,13);morros(24,8,28,'#17455a');chao('#123a3b','#1f7f72');
   // o depósito: cada caixa tem um nome e guarda um valor
   caixa(186,34,112,42,'#5b3a29');for(let i=0;i<14;i++)R(180+i*2,33-i,124-i*4,1,i%3?'#8a3f2a':'#b3552f');for(let x=190;x<296;x+=8)R(x,36,1,38,'#432a1e');caixa(214,48,58,28,PRETO);
   [[220,60,'x'],[236,60,'y'],[252,60,'a'],[228,46,'b'],[244,46,'n']].forEach(([x,y,s],i)=>{caixa(x,y+(y<50?1:0),15,15,['#d9a05b','#4aa3ff','#ff7ab0','#5ee06a','#ffd43b'][i]);R(x+4,y+4,7,8,CREME);letra(x+6,y+5,s,PRETO)});
@@ -58,7 +61,7 @@ const MUNDOS=[
   R(0,CHAO-2,W,1,'#b8acd9');for(let x=0;x<W;x+=6)R(x,CHAO-1,3,2,'#7a4e33');
   caixa(300,CHAO-24,20,20,'#e8322b');R(303,CHAO-20,8,7,LUZ);caixa(319,CHAO-16,20,12,'#e8322b');R(330,CHAO-24,5,8,PRETO);R(329,CHAO-26,7,2,'#4a4058');R(339,CHAO-7,4,3,AMA);nuvem(334,34,'#cfc4ee');nuvem(352,24,'#8f82bd');[304,313,324,333].forEach(x=>{disco(x,CHAO-4,2,PRETO);R(x,CHAO-4,1,1,CREME)});
   ['0','1','2','3'].forEach((n,i)=>{const x=272-i*28,c=['#ffd43b','#4aa3ff','#5ee06a','#ff7ab0'][i];caixa(x,CHAO-20,25,16,c);caixa(x+8,CHAO-17,9,10,PRETO);letra(x+11,CHAO-15,n,CREME);R(x+25,CHAO-8,3,2,'#b8acd9');[5,19].forEach(k=>{disco(x+k,CHAO-4,2,PRETO);R(x+k,CHAO-4,1,1,CREME)})})}],
-['#246e4a','#1a3326','#3a8a52',()=>{lua(370,15);chao('#1a3326','#3a8a52');
+['#246e4a','#1a3326','#3a8a52',()=>{lua(176,10);chao('#1a3326','#3a8a52');
   // a biblioteca das chaves: cada livro só abre com a palavra certa
   caixa(150,22,180,54,'#4a2f22');[24,41,58].forEach((y,l)=>{R(153,y+15,174,2,'#8a5a3a');let x=155;while(x<322){const w=3+Math.floor(rnd()*4),h=9+Math.floor(rnd()*5);if(Math.abs(x-240)<22&&l>0){x+=w+1;continue}const c=['#e8322b','#4aa3ff','#ffd43b','#5ee06a','#c58ae0','#ff9e64'][Math.floor(rnd()*6)];R(x,y+15-h,w,h,c);R(x,y+15-h,1,h,cla(c,.4));R(x+1,y+18-h,w-1,1,esc(c));x+=w+1}});
   caixa(219,42,43,34,'#7a4e33');caixa(223,46,17,30,'#5b3a29');caixa(241,46,17,30,'#5b3a29');disco(240,57,5,AMA);R(239,56,3,3,PRETO);R(240,58,1,4,PRETO);
@@ -69,7 +72,7 @@ const MUNDOS=[
   caixa(222,48,40,20,PRETO);texto(226,54,'f(x)',AMA);R(226,63,30,2,'#5ee06a');[200,212,266,276].forEach(x=>R(x,46,6,6,LUZ));
   R(60,CHAO-8,136,3,'#4a4058');R(288,CHAO-8,140,3,'#4a4058');for(let x=60;x<428;x+=10)if(x<196||x>286){disco(x+3,CHAO-3,2,'#8a7bb8');R(x,CHAO-8,4,1,'#8a7bb8')}
   [74,106,138,170].forEach((x,i)=>{caixa(x,CHAO-19,11,11,'#4aa3ff');letra(x+4,CHAO-17,'x',CREME)});[300,332,364,396].forEach(x=>{caixa(x,CHAO-19,11,11,'#5ee06a');letra(x+4,CHAO-17,'y',PRETO)})}],
-['#3a49b8','#1a2040','#3f4fae',()=>{lua(400,20,8,'#cfd6ff');morros(30,10,35,'#262a6a');chao('#1a2040','#3f4fae');
+['#3a49b8','#1a2040','#3f4fae',()=>{lua(178,16,7,'#cfd6ff');morros(30,10,35,'#262a6a');chao('#1a2040','#3f4fae');
   // a torre em construção pela planta (classe) e os bugs que aparecem no caminho
   caixa(222,30,40,46,'#7a86d8');for(let y=34;y<74;y+=6)for(let x=224+(y/6%2)*4;x<258;x+=8)R(x,y,6,1,'#5561b8');for(let i=0;i<5;i++)caixa(220+i*9,24,7,8,'#7a86d8');caixa(235,56,14,20,PRETO);R(228,40,6,8,LUZ);R(250,40,6,8,PRETO);
   R(268,22,2,54,'#ffd43b');R(276,22,2,54,'#ffd43b');for(let y=24;y<76;y+=8){R(268,y,10,1,'#ffd43b');R(270+(y%16?0:3),y+3,3,3,'#c2410c')}R(240,18,38,2,'#ffd43b');R(246,20,1,8,CREME);
@@ -81,7 +84,7 @@ const MUNDOS=[
   const cs=['#e8322b','#4aa3ff','#5ee06a','#ffd43b','#c58ae0','#ff9e64'];let k=0;[[196,0],[224,0],[252,0],[210,1],[238,1],[224,2]].forEach(([x,l])=>{const y=CHAO-18-l*12,c=cs[k++];caixa(x,y,27,12,c);for(let i=3;i<24;i+=4)R(x+i,y+2,1,8,esc(c,.25))});
   R(296,16,4,CHAO-22,'#ffd43b');R(306,16,3,CHAO-22,'#d9a020');for(let y=20;y<66;y+=8)R(296,y,12,1,'#d9a020');R(232,14,96,3,'#ffd43b');for(let x=236;x<326;x+=7)R(x,17,3,1,'#d9a020');R(300,8,2,6,'#ffd43b');R(250,17,1,12,CREME);R(312,17,14,6,'#8a5a1f');caixa(240,29,22,8,'#4aa3ff');
   [[60,'#e8322b'],[392,'#5ee06a']].forEach(([x,c])=>{for(let i=0;i<8;i++)R(x-28+i,CHAO-6+i,60-i*2,1,i<2?CREME:c);caixa(x+8,CHAO-20,14,14,CREME);R(x+11,CHAO-17,3,3,'#4aa3ff');R(x+17,CHAO-17,3,3,'#4aa3ff');caixa(x-20,CHAO-13,12,8,'#ffd43b');caixa(x-7,CHAO-13,12,8,'#c58ae0')})}],
-['#7a5a4a','#4a3524','#a8845a',()=>{lua(370,17,7);morros(10,4,40,'#5a4444');chao('#4a3524','#a8845a');
+['#7a5a4a','#4a3524','#a8845a',()=>{lua(180,16,7);morros(10,4,40,'#5a4444');chao('#4a3524','#a8845a');
   // as pirâmides são grades de blocos: a mesma ideia do array
   const pir=(cx,n,b,c)=>{for(let l=0;l<n;l++){const q=n-l;for(let i=0;i<q;i++){const x=cx-q*b/2+i*b,y=CHAO-(l+1)*b;R(x,y,b,b,i<q/2?c:esc(c,.22));R(x,y,b,1,cla(c,.35));R(x+b-1,y,1,b,esc(c,.4))}}};
   pir(96,5,6,'#8a6a4a');pir(410,6,6,'#8a6a4a');pir(330,4,6,'#a07c54');pir(240,8,7,'#d9b06a');
@@ -124,13 +127,36 @@ const MUNDOS=[
   [30,76,156,330,390,440].forEach((x,i)=>arvore(x,2+i%3,'#4f8a2f'));[180,300,360].forEach(x=>moita(x,'#5fa03a'))}]];
 const pronto=[];
 function imagem(i){if(pronto[i])return pronto[i];const c=document.createElement('canvas');c.width=W;c.height=H;g=c.getContext('2d');semear(i+1);const [cor,,,f]=MUNDOS[i];ceu(cor);f();return pronto[i]=c.toDataURL()}
+// A mata atlântica à noite, onde a cobra-coral vive de verdade: serrapilheira, samambaias, bromélias e vaga-lumes.
+// O meio fica escuro e calmo, porque o título do jogo aparece por cima.
+const COPA='#0c1a1f';
+function mata(){const c=document.createElement('canvas'),A=44;c.width=W;c.height=H+A;g=c.getContext('2d');g.translate(0,A);semear(41);
+  const n=16;for(let i=0;i<n;i++)R(0,-A+i*(CHAO+A)/n,W,(CHAO+A)/n+1,mix(COPA,'#1d5a50',(i/(n-1))**2));
+  // três fileiras de troncos: quanto mais longe, mais perto da cor da névoa
+  [['#17403f',26,3],['#123334',17,5],['#16393f',9,8]].forEach(([cor,q,w],f)=>{for(let i=0;i<q;i++){const x=(i+rnd()*.7)*W/q,l=w+Math.floor(rnd()*2);if(f===2&&x>150&&x<345)continue;for(let y=-A;y<CHAO;y+=2){const k=mix(COPA,cor,Math.min(1,Math.max(0,(y+36-f*3)/50)));R(x,y,l,2,k);if(y>-14)R(x+l-1,y,1,2,cla(k,.1*Math.min(1,(y+14)/60)))}R(x-1,CHAO-4,l+2,4,cor);R(x-2,CHAO-2,l+4,2,cor);
+    if(f===2){for(let y=30;y<CHAO-6;y+=5+Math.floor(rnd()*6))R(x+1,y,2,1,esc(cor,.35));
+      // bromélia no tronco: roseta de folhas em arco, com a flor vermelha no meio
+      if(i%2===0){const y=26+Math.floor(rnd()*22),bx=x+Math.floor(l/2);[[-1,9,0],[1,9,0],[-1,7,.45],[1,7,.45],[-1,4,1],[1,4,1]].forEach(([d,k,q],m)=>{for(let t=0;t<=k;t++)R(bx+d*t,y-2-Math.sin(t/k*2.3)*(3+q*5)-t*(.15+q*.5),2,2,m<2?'#2a7a4c':m<4?'#3f9a58':'#58b868')});R(bx,y-13,2,11,'#ff4d6d');R(bx-1,y-12,4,1,'#ff7a5a');R(bx-1,y-9,4,1,'#ff7a5a');R(bx-2,y-1,6,3,'#2a7a4c')}}}});
+  // cipós e a copa fechada lá em cima
+  [[58,96,34],[352,402,30],[430,476,40],[2,44,28]].forEach(([a,b,q])=>{for(let x=a;x<=b;x++){const t=(x-a)/(b-a),y=-A+12+q*4*t*(1-t)*.8;R(x,y,1,2,'#1f4a3a');if(x%7===0)R(x-1,y+2,2,1,'#3f8a55')}});
+  [['#0e2024',0,9],['#11292b',-7,7]].forEach(([cor,y,k],f)=>{for(let x=-6;x<W+8;x+=5){const r=4+Math.floor(rnd()*4),yy=-A+k+y+rnd()*7;disco(x,yy,r,cor);R(x-9,-A,18,Math.max(1,yy+A),cor);if(!f)for(let q=0;q<3;q++)R(x-r+rnd()*r*2,yy+rnd()*r,2,1,'#1f4a40')}});
+  // chão de folhas secas
+  chao('#2a1d1a','#4a3324');for(let i=0;i<230;i++){const x=rnd()*W,y=CHAO+1+rnd()*13,k=['#6a4326','#8a5a2e','#4f3524','#a8703f','#3a4a2a'][Math.floor(rnd()*5)];R(x,y,3,1,k);R(x+1,y-1,1,1,cla(k,.2))}
+  // samambaias: folhas em arco com pinas dos dois lados
+  [[18,17,'#2f8a4c'],[86,13,'#2a7a50'],[136,16,'#3a9a55'],[346,15,'#2f8a4c'],[398,18,'#3a9a55'],[452,14,'#2a7a50']].forEach(a=>sam(...a));
+  // cogumelos e tronco caído com musgo
+  [[106,CHAO],[111,CHAO+1],[372,CHAO]].forEach(([x,y])=>{R(x,y-3,2,3,CREME);R(x-2,y-5,6,2,'#ff9e64');R(x-1,y-6,4,1,'#ffc08a')});
+  for(let i=0;i<17;i++){const x=rnd()*W,y=-10+rnd()*78;R(x-1,y,3,1,'#ffe27a30');R(x,y-1,1,3,'#ffe27a30');R(x,y,1,1,'#fff3a8')}
+  return c.toDataURL()}
 // Pedrinhas e capim que se repetem no chão da trilha, em tons que servem a todos os mundos.
 function tufos(){const c=document.createElement('canvas');c.width=160;c.height=96;g=c.getContext('2d');semear(99);
   for(let i=0;i<46;i++)R(rnd()*156,rnd()*92,2+rnd()*3,1,rnd()>.5?'#ffffff12':'#00000038');
   for(let i=0;i<11;i++){const x=4+rnd()*150,y=6+rnd()*84;R(x,y,1,3,'#ffffff2e');R(x+2,y-1,1,4,'#ffffff22');R(x+4,y+1,1,2,'#ffffff2e')}return c.toDataURL()}
+// Estrelas que se repetem no céu acima do cenário, nas telas largas.
+function estrelas(){const c=document.createElement('canvas');c.width=240;c.height=120;g=c.getContext('2d');semear(17);for(let i=0;i<34;i++){const x=rnd()*238,y=rnd()*118;R(x,y,1,1,rnd()>.75?AMA:'#b8acd9');if(rnd()>.9){R(x-1,y,3,1,'#b8acd9');R(x,y-1,1,3,'#b8acd9')}}return c.toDataURL()}
 // Põe os cenários em variáveis do CSS (--cen1 a --cen16), uma vez só, para as telas usarem como fundo.
 let postos=false;
-function preparar(){if(postos)return;postos=true;MUNDOS.forEach((m,i)=>document.documentElement.style.setProperty('--cen'+(i+1),`url(${imagem(i)})`));document.documentElement.style.setProperty('--tufos',`url(${tufos()})`)}
+function preparar(){if(postos)return;postos=true;MUNDOS.forEach((m,i)=>document.documentElement.style.setProperty('--cen'+(i+1),`url(${imagem(i)})`));document.documentElement.style.setProperty('--estrelas',`url(${estrelas()})`);document.documentElement.style.setProperty('--mata',`url(${mata()})`);document.documentElement.style.setProperty('--tufos',`url(${tufos()})`)}
 // Cores de cada mundo para o CSS: o horizonte e o chão escurecido, onde vai o texto.
 const estilo=i=>{const [cor,c,c2]=MUNDOS[i],b=i===13?'#1f3a5a':c;return `--cen:var(--cen${i+1});--chao:${esc(b,.42)};--chao2:${esc(b,.15)};--grama:${c2}`};
 return {preparar,estilo,imagem,total:MUNDOS.length,W,H,CHAO};
