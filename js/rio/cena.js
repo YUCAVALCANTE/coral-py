@@ -246,14 +246,21 @@ function trilha(canvas, pl, estados, lugares, estreita) {
     if (prox) corrente(v.rio, prox.rio, v.chao, pl.larg); else { R(0, v.chao + 1, pl.w, SOLO, '#1f6f92'); for (let i = 0; i < pl.w * .8; i++) R(P.sorte() * pl.w, v.chao + 2 + P.sorte() * (SOLO - 3), 3 + P.sorte() * 5, 1, i % 3 ? '#2f8aa8' : '#7ad0dc'); } }));
   pl.niveis.forEach(v => v.lugares.forEach((l, i) => { lugar(ctx, lugares[l.id], l.x, v.chao + (v.k === 4 ? 1 : 0), estados[l.id], 7 + v.n * 3 + i); if (v.k === 4) { ctx.setTransform(1, 0, 0, 1, 0, 0); P.com(ctx, 3, () => { for (let x = 0; x < pl.w; x += 3) R(x, v.chao + Math.round(Math.sin(x / 6)), 3, 2, '#e6f7ff'); }); } ctx.setTransform(1, 0, 0, 1, 0, v.chao - G); P.com(ctx, 1, () => lanterna(l.x + (l.x < pl.w / 2 && !estreita ? 40 : -46), estados[l.id])); ctx.setTransform(1, 0, 0, 1, 0, 0); }));
 }
-// Uma faixa com um lugar só, para o alto da missão e para a entrada no mapa.
-function faixa(canvas, w, h, k, nome, est, n, x) {
-  canvas.width = w; canvas.height = h; const ctx = canvas.getContext('2d'), chao = h - 10, cx = x === undefined ? w / 2 : x, v = { k, topo: chao, chao, n, primeiro: false, rio: cx + (w < 200 ? 200 : 78), lugares: [{ x: cx }] };
-  nivel(ctx, v, null, w, 0, {}, {}, w < 200);
-  if (k < 4 && w >= 200) { ctx.setTransform(1, 0, 0, 1, 0, 0); P.com(ctx, 9, () => { queda(v.rio, 0, chao + 2, 18); corrente(v.rio, w + 20, chao, 18); }); }
-  if (nome) { lugar(ctx, nome, cx, chao, est, 7 + n); ctx.setTransform(1, 0, 0, 1, 0, chao - G); P.com(ctx, 1, () => lanterna(cx - 48, est)); }
+// O lugar sozinho, na mesma tela de 480×90 dos cenários do curso: vai para o fundo da missão e para a entrada no mapa.
+const prontos = {};
+function cenario(k, nome, est) {
+  const chave = [k, nome, est].join(); if (prontos[chave]) return prontos[chave];
+  const w = 480, h = 90, cx = 240, c = tela(w, h), ctx = c.getContext('2d'), v = { k, topo: G, chao: G, n: Object.keys(LUGAR).indexOf(nome) + 3, primeiro: false, rio: cx + 60, lugares: [{ x: cx }] };
+  nivel(ctx, v, null, w, 0, {}, {}, false);
+  if (k < 4) P.com(ctx, 9, () => { queda(v.rio, -2, G + 2, 14); corrente(v.rio, w + 20, G, 14); });
+  else P.com(ctx, 9, () => { R(0, G + 1, w, 14, '#1f6f92'); for (let i = 0; i < 160; i++) R(P.sorte() * w, G + 2 + P.sorte() * 12, 3 + P.sorte() * 5, 1, i % 3 ? '#2f8aa8' : '#7ad0dc'); });
+  for (let y = 0; y < 26; y++) { ctx.fillStyle = `rgba(20,12,40,${(1 - y / 26) ** 1.4})`; ctx.fillRect(0, y, w, 1); } // some na noite que fica por trás
+  lugar(ctx, nome, cx, G, est, 7 + v.n); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  if (k === 4) P.com(ctx, 3, () => { for (let x = 0; x < w; x += 3) R(x, G + Math.round(Math.sin(x / 6)), 3, 2, '#e6f7ff'); });
+  P.com(ctx, 1, () => lanterna(cx + 40, est));
+  return prontos[chave] = c.toDataURL();
 }
 // O risco de água que corre por cima das quedas (textura que se repete)
 function riscos() { const c = tela(22, 24), x = c.getContext('2d'); P.com(x, 5, () => { for (let i = 0; i < 16; i++) R(P.sorte() * 22, P.sorte() * 24, 1, 4, i % 2 ? '#ffffffcc' : '#e6f7ff88'); }); return c.toDataURL(); }
-return { planta, trilha, faixa, riscos, ALTO, SOLO, FAIXA, TRECHO, LUGARES: Object.keys(LUGAR) };
+return { planta, trilha, cenario, riscos, ALTO, SOLO, FAIXA, TRECHO, LUGARES: Object.keys(LUGAR) };
 })();
