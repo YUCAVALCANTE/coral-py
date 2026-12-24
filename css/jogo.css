@@ -369,7 +369,7 @@ html.legivel .code,html.legivel .editor{font-family:Consolas,"Cascadia Mono",Men
 .ed-abas button:focus-visible{outline-offset:-4px}
 .ed-abas .fixo{margin-left:8px;color:#9f92c8;font-size:16px}
 .ed-folha{position:relative;padding-left:44px}
-.ed-num,.ed-cor,.ed-area{margin:0;padding:12px 0;font:16px/24px ui-monospace,Consolas,Menlo,"DejaVu Sans Mono",monospace;tab-size:4;white-space:pre}
+.ed-num,.ed-cor,.ed-area{margin:0;padding:12px 0 24px;font:16px/24px ui-monospace,Consolas,Menlo,"DejaVu Sans Mono",monospace;tab-size:4;white-space:pre}
 .ed-num{position:absolute;left:0;top:0;bottom:0;width:44px;padding-right:10px;text-align:right;color:#a296cc;overflow:hidden;user-select:none}
 .ed-num b{display:inline-block;width:100%;background:var(--bad);color:var(--edge);font-weight:700}
 .ed-pilha{position:relative}
@@ -378,7 +378,7 @@ html.legivel .code,html.legivel .editor{font-family:Consolas,"Cascadia Mono",Men
 .ed-area:focus-visible{outline:0}
 .ed-area::selection{background:#4aa3ff66}
 .ed .cm{color:#a296cc}
-.ed-mais{position:absolute;right:0;top:0;padding:2px 8px;font-size:16px;line-height:20px;background:#2c1d52;color:var(--yel);pointer-events:none}
+.ed-mais{position:absolute;right:0;bottom:0;padding:2px 8px;font-size:16px;line-height:20px;background:#2c1d52;color:var(--yel);pointer-events:none}
 .ed-teclas{display:flex;overflow-x:auto;gap:4px;padding:6px;background:var(--edge);border-top:4px solid var(--line)}
 .ed-teclas button{flex:none;min-width:40px;min-height:38px;padding:0 8px;background:var(--panel2);font-size:18px}
 .ed-teclas button:disabled{opacity:.45}
