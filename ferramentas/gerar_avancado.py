@@ -15,13 +15,13 @@ sys.path.insert(0, str(RAIZ / "ferramentas"))
 sys.dont_write_bytecode = True
 SAIDA = RAIZ / "conteudo" / "avancado"
 
-# As camadas do perfil do solo, da superfície para o fundo: (id, nome, o que se aprende, missões)
-CAMADAS = [
-    ("raizes", ("Terra de raízes", "Root layer"), ("A linguagem que faltava", "The rest of the language"), 4),
-    ("barro", ("Barro vermelho", "Red clay"), ("Código em que se confia", "Code you can trust"), 4),
-    ("cascalho", ("Cascalho", "Gravel"), ("Código para outras pessoas", "Code for other people"), 3),
-    ("rocha", ("Rocha", "Bedrock"), ("O mundo lá fora: rede e dados", "The world outside: network and data"), 3),
-    ("nascente", ("A nascente", "The spring"), ("O projeto aberto", "The open project"), 1),
+# Os trechos do rio, da nascente ao mar: (id, nome, o que se aprende, quantas missões)
+TRECHOS = [
+    ("campo", ("Campo de altitude", "Highland meadow"), ("A linguagem que faltava", "The rest of the language"), 4),
+    ("neblina", ("Mata de neblina", "Cloud forest"), ("Código em que se confia", "Code you can trust"), 4),
+    ("cachoeira", ("As cachoeiras", "The waterfalls"), ("Código para outras pessoas", "Code for other people"), 3),
+    ("baixada", ("A baixada", "The lowlands"), ("O mundo lá fora: rede e dados", "The world outside: network and data"), 3),
+    ("foz", ("A foz", "The river mouth"), ("O projeto aberto", "The open project"), 1),
 ]
 
 
@@ -45,14 +45,14 @@ def limpar(x):
 
 def montar():
     ms = carregar()
-    arquivos, indice, i = {}, {"camadas": [], "missoes": []}, 0
-    for id_, nome, assunto, n in CAMADAS:
+    arquivos, indice, i = {}, {"trechos": [], "missoes": []}, 0
+    for id_, nome, assunto, n in TRECHOS:
         daqui = ms[i:i + n]
         i += n
-        indice["camadas"].append({"id": id_, "nome": dict(zip(("pt", "en"), nome)), "assunto": dict(zip(("pt", "en"), assunto)), "missoes": [m["id"] for m in daqui]})
+        indice["trechos"].append({"id": id_, "nome": dict(zip(("pt", "en"), nome)), "assunto": dict(zip(("pt", "en"), assunto)), "missoes": [m["id"] for m in daqui]})
     for m in ms:
         cods = [e for e in m["etapas"] if e["tipo"] == "codigo"]
-        indice["missoes"].append({"id": m["id"], "camara": m["camara"], "mundo": m["mundo"], "minutos": m["minutos"], "titulo": m["titulo"], "resumo": m["resumo"],
+        indice["missoes"].append({"id": m["id"], "lugar": m["lugar"], "mundo": m["mundo"], "minutos": m["minutos"], "titulo": m["titulo"], "resumo": m["resumo"],
                                   "etapas": [e["id"] for e in m["etapas"]], "codigos": len(cods)})
         limpa = limpar(m)
         for bruta, e in zip(m["etapas"], limpa["etapas"]):

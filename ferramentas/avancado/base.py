@@ -1,4 +1,4 @@
-"""Peças para escrever as missões do nível avançado (a toca). Cada missão é um arquivo aNN_nome.py nesta pasta.
+"""Peças para escrever as missões do nível avançado (a trilha do rio). Cada missão é um arquivo aNN_nome.py nesta pasta.
 
 O que vai para o jogo: guia, enunciados, código inicial, provas, dicas, solução e explicação.
 O que só o teste usa (testes/avancado.py): `outras` (outras soluções certas) e `erros` (enganos típicos,
@@ -64,8 +64,8 @@ def escolha(id, titulo, pergunta, opcoes, certa, explica, codigo=None):
             "opcoes": [{"texto": t((a, b)), "fb": t((c, d)) if c else None} for a, b, c, d in opcoes], "certa": certa, "explica": t(explica)}
 
 
-def missao(id, camara, mundo, minutos, titulo, resumo, caso, guia, etapas, limites, trabalho, pontes=(), fontes=()):
-    """camara: o desenho do lugar na toca; mundo: o mundo do curso que abre a missão."""
-    MISSOES.append({"id": id, "camara": camara, "mundo": mundo, "minutos": minutos, "titulo": t(titulo), "resumo": t(resumo), "caso": t(caso), "guia": guia,
+def missao(id, lugar, mundo, minutos, titulo, resumo, caso, guia, etapas, limites, trabalho, pontes=(), fontes=()):
+    """lugar: o desenho do lugar na trilha do rio; mundo: o mundo do curso que abre a missão."""
+    MISSOES.append({"id": id, "lugar": lugar, "mundo": mundo, "minutos": minutos, "titulo": t(titulo), "resumo": t(resumo), "caso": t(caso), "guia": guia,
                     "etapas": etapas, "limites": t(limites), "trabalho": t(trabalho), "pontes": [{"url": u, "texto": t(x)} for u, x in pontes],
                     "fontes": [{"url": u, "texto": x} for u, x in fontes]})

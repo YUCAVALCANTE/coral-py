@@ -1,4 +1,4 @@
-"""Confere as missões do nível avançado (a toca) rodando tudo em Python de verdade, com as mesmas provas do navegador.
+"""Confere as missões do nível avançado (a trilha do rio) rodando tudo em Python de verdade, com as mesmas provas do navegador.
 
 - a solução oficial e as outras soluções certas passam em todas as provas (com sementes diferentes);
 - o código inicial não passa, e cada engano típico falha com o retorno que foi escrito para ele;
@@ -18,7 +18,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "ferramentas"))
 sys.dont_write_bytecode = True
-from gerar_avancado import CAMADAS, carregar  # noqa: E402
+from gerar_avancado import TRECHOS, carregar  # noqa: E402
 
 PUBLICADOS = RAIZ / "conteudo" / "avancado-ids.txt"
 SEMENTES = (1, 20261224, 987654321)
@@ -34,7 +34,7 @@ def atender(ex, arquivos, conferir=True, semente=1, lg="pt"):
     pedido = {"arquivos": {**lingua(ex["fixos"], lg), **lingua(arquivos, lg)}, "principal": ex["principal"], "dados": ex["dados"], "entrada": ex["entrada"], "preparo": ex["preparo"],
               "provas": [p["codigo"] for p in ex["provas"]], "conferir": conferir, "semente": semente, "pytest": ex["pytest"]}
     try:
-        r = subprocess.run([sys.executable, "-B", "-c", RODA, str(RAIZ / "js" / "toca")], input=json.dumps(pedido), capture_output=True, text=True, timeout=60,
+        r = subprocess.run([sys.executable, "-B", "-c", RODA, str(RAIZ / "js" / "rio")], input=json.dumps(pedido), capture_output=True, text=True, timeout=60,
                            env={**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}, cwd=tempfile.gettempdir())
     except subprocess.TimeoutExpired:
         return {"ok": False, "erro": {"tipo": "Tempo"}, "provas": [], "saida": ""}
@@ -139,8 +139,8 @@ def main():
                     return None if not r["ok"] and trecho in retorno(r) else f"{e['id']}: o engano {k + 1} devia dizer “{trecho}”, e veio: {retorno(r)}"
                 tarefa("engano", engano)
     if not so:
-        if sum(n for *_, n in CAMADAS) != len(todas):
-            erros.append(f"as camadas somam {sum(n for *_, n in CAMADAS)} missões, mas há {len(todas)}")
+        if sum(n for *_, n in TRECHOS) != len(todas):
+            erros.append(f"os trechos somam {sum(n for *_, n in TRECHOS)} missões, mas há {len(todas)}")
         certas = [e["certa"] for m in todas for e in m["etapas"] if e["tipo"] == "escolha"]
         if certas and max(certas.count(i) for i in range(4)) > len(certas) * 0.4:
             erros.append(f"a posição da resposta certa se repete demais: {certas}")

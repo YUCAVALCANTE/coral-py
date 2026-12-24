@@ -144,7 +144,7 @@ def _descreve(exc, vigia, pasta):
 def rodar(arquivos=None, dados=None, entrada=(), principal=None, como="__main__"):
     """Roda o programa do aluno numa pasta nova. `dados` são os arquivos que ele encontra; `entrada`, o que é digitado."""
     m = _montagem
-    r, pasta = Corrida(), os.path.realpath(tempfile.mkdtemp(prefix="toca"))
+    r, pasta = Corrida(), os.path.realpath(tempfile.mkdtemp(prefix="rio"))
     r.pasta = pasta
     _pastas.append(pasta)
     todos = {**m["arquivos"], **(arquivos or {}), **m["dados"], **(dados or {})}  # None num arquivo quer dizer: ele não existe
@@ -409,7 +409,7 @@ def pytest_com(arquivos=None):
     """Roda o pytest de verdade na pasta do aluno, trocando alguns arquivos (uma versão com defeito, por exemplo)."""
     import pytest
     todos = {**_montagem["arquivos"], **_montagem["dados"], **(arquivos or {})}
-    pasta = os.path.realpath(tempfile.mkdtemp(prefix="toca"))
+    pasta = os.path.realpath(tempfile.mkdtemp(prefix="rio"))
     _pastas.append(pasta)
     for nome, texto in todos.items():
         alvo = os.path.join(pasta, nome)

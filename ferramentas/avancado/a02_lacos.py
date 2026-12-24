@@ -41,8 +41,8 @@ missao(
             1. ABC1D23: 3.5 t
             2. XYZ9K88: 8.0 t
           """),
-        N("""Aqui na toca, um laço que não termina é parado depois de um milhão de linhas, e o aviso mostra em que linha ele estava e quanto valia cada variável. No seu computador, quem para é você, com Ctrl+C.""",
-          """Down here in the burrow, a loop that never ends is stopped after a million lines, and the message shows which line it was on and the value of each variable. On your computer, you are the one who stops it, with Ctrl+C."""),
+        N("""Aqui na trilha do rio, um laço que não termina é parado depois de um milhão de linhas, e o aviso mostra em que linha ele estava e quanto valia cada variável. No seu computador, quem para é você, com Ctrl+C.""",
+          """Here on the river trail, a loop that never ends is stopped after a million lines, and the message shows which line it was on and the value of each variable. On your computer, you are the one who stops it, with Ctrl+C."""),
     ],
     [
         programa("a02.1", ("O contador que não anda", "The counter that never moves"),

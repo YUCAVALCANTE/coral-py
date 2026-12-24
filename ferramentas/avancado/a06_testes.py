@@ -344,7 +344,7 @@ missao(
     ],
     ("""Testes mostram que os casos escolhidos funcionam, nunca que não há defeito. E teste também dá manutenção: suíte lenta ou que falha sem motivo acaba desligada. Poucos testes rápidos, nas bordas certas, valem mais.""",
      """Tests show that the chosen cases work, never that there are no bugs. And tests need upkeep too: a suite that is slow or fails for no reason ends up switched off. A few fast tests, at the right edges, are worth more."""),
-    ("""Em equipe, a suíte roda sozinha a cada envio de código, e nada entra se ela falhar. O próprio Coral.py funciona assim: cada solução desta toca é testada, junto com os erros típicos, antes de ir ao ar.""",
-     """In a team, the suite runs by itself on every push, and nothing gets in if it fails. Coral.py itself works this way: each solution in this burrow is tested, along with the typical mistakes, before it goes live."""),
+    ("""Em equipe, a suíte roda sozinha a cada envio de código, e nada entra se ela falhar. O próprio Coral.py funciona assim: cada solução desta trilha é testada, junto com os erros típicos, antes de ir ao ar.""",
+     """In a team, the suite runs by itself on every push, and nothing gets in if it fails. Coral.py itself works this way: each solution on this trail is tested, along with the typical mistakes, before it goes live."""),
     pontes=[("/gecko-test/", ("Estratégia de testes, dublês e testes de ponta a ponta: Gecko.test", "Test strategy, test doubles and end-to-end tests: Gecko.test")), ("/termite-cicd/", ("Rodar a suíte a cada envio: Termite.cicd", "Running the suite on every push: Termite.cicd"))],
     fontes=[("https://docs.pytest.org/en/stable/getting-started.html", "docs.pytest.org · Get Started"), ("https://docs.pytest.org/en/stable/how-to/parametrize.html", "docs.pytest.org · Parametrizing tests")])
