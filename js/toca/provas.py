@@ -352,6 +352,17 @@ def mostra(r, linhas, *tipicos, dados=None):
     raise Falha("A saída não é a esperada com estes dados.", "The output is not the expected one with this data.", **extra)
 
 
+def sem_fim(valor=lambda i: i, limite=3000):
+    """Uma fonte que não acaba. Quem tenta ler até o fim recebe o aviso em vez de travar o navegador."""
+    i = 0
+    while True:
+        if i > limite:
+            raise Falha("Esta fonte não tem fim, e o seu código tentou ler tudo antes de entregar o primeiro resultado. Procure um `list(...)`, um `len(...)` ou uma fatia.",
+                        "This source never ends, and your code tried to read it all before handing over the first result. Look for a `list(...)`, a `len(...)` or a slice.")
+        yield valor(i)
+        i += 1
+
+
 def fonte(nome=None):
     return _montagem["arquivos"].get(nome or _montagem["principal"]) or ""
 
@@ -430,7 +441,7 @@ def pytest_com(arquivos=None):
     return s
 
 
-API = {"Programa": Programa, "programa": programa, "rodar": rodar, "igual": igual, "exige": exige, "mostra": mostra, "Falha": Falha, "fonte": fonte,
+API = {"Programa": Programa, "programa": programa, "rodar": rodar, "igual": igual, "exige": exige, "mostra": mostra, "Falha": Falha, "sem_fim": sem_fim, "fonte": fonte,
        "arvore": arvore, "usa": usa, "pytest_com": pytest_com, "ast": ast, "json": json, "inspect": inspect, "random": random, "curto": _curto}
 
 

@@ -22,7 +22,7 @@ from gerar_avancado import CAMADAS, carregar  # noqa: E402
 
 PUBLICADOS = RAIZ / "conteudo" / "avancado-ids.txt"
 SEMENTES = (1, 20261224, 987654321)
-RODA = "import sys; sys.path.insert(0, sys.argv[1]); import provas; sys.stdout.reconfigure(encoding='utf-8'); print(chr(30) + provas.atender(sys.stdin.read()))"
+RODA = "import sys, resource; resource.setrlimit(resource.RLIMIT_AS, (3 << 30, 3 << 30)); sys.path.insert(0, sys.argv[1]); import provas; sys.stdout.reconfigure(encoding='utf-8'); print(chr(30) + provas.atender(sys.stdin.read()))"
 
 
 def lingua(x, lg):
