@@ -284,7 +284,7 @@ missao(
             erros=[({"parcelas.py": "def parcelar(total, vezes):\n    if not 1 <= vezes <= 12:\n        raise ValueError\n    return [round(total / vezes, 2)] * vezes\n"}, "test_o_centavo_vai_na_ultima"),
                    ({"parcelas.py": "def parcelar(total, vezes):\n    if vezes in (0, 13):\n        raise ValueError\n    return {1: [80], 3: [30, 30, 30] if total == 90 else [33.33, 33.33, 33.34]}.get(vezes, [])\n"}, "só aos valores dos testes")]),
         programa("a06.5", ("A suíte inteira é sua", "The whole suite is yours"),
-            ("""Leia a descrição de `ratear` em `rateio.py` e escreva `test_rateio.py` do zero. A sua suíte precisa aprovar a versão certa e outra que faz a conta de um jeito diferente, e reprovar **seis** versões com defeito. Não contamos quantas já caíram: a cada tentativa, o aviso descreve a primeira que escapou.""",
+            ("""Leia a descrição de `ratear` em `rateio.py` e escreva `test_rateio.py` do zero. A sua suíte precisa aprovar a versão certa e outra que faz a conta de um jeito diferente, e reprovar **seis** versões com defeito. A cada tentativa, o aviso descreve a primeira que escapou.""",
              """Read the description of `ratear` ("split the bill": the parts always add up to the total; when it does not divide evenly, the first ones pay 1 cent more; `pessoas < 1` or `centavos < 0` raise `ValueError`) and write `test_rateio.py` from scratch. Your suite must pass the correct version and another that computes it differently, and fail **six** faulty versions. On each attempt the message describes the first one that got away."""),
             {"test_rateio.py": '''
             # escreva a suíte
@@ -323,7 +323,7 @@ missao(
              (("Pega o zero recusado", "Catches the refused zero"), 'troca("rateio.py", "centavos < 0", "centavos <= 0", "Nela, dividir 0 centavos dá erro, mas a descrição só recusa valor negativo.", "In it, splitting 0 cents fails, but the description only refuses negative amounts.")')],
             [("Transforme cada frase da descrição em um teste: soma, sobra, ordem e recusas.", "Turn each sentence of the description into a test: sum, leftover, order and refusals."),
              ("Comece por uma tabela com `parametrize`: divisão exata, sobra de 1, sobra de 2, uma pessoa, zero centavos.", "Start with a `parametrize` table: even split, leftover of 1, leftover of 2, one person, zero cents."),
-             ("Para as recusas: `with pytest.raises(ValueError): ratear(100, 0)`. Faltam ainda o valor negativo e o de pessoas.", "For the refusals: `with pytest.raises(ValueError): ratear(100, 0)`. The negative amount is still missing.")],
+             ("Para as recusas: `with pytest.raises(ValueError): ratear(100, 0)`. Falta ainda o caso do valor negativo.", "For the refusals: `with pytest.raises(ValueError): ratear(100, 0)`. The negative amount is still missing.")],
             ("Repare no segundo código certo: se o seu teste reprovasse uma versão que cumpre a descrição, ele atrapalharia quem quer melhorar o código. Teste o comportamento prometido, nunca o jeito de fazer.",
              "Notice the second correct version: if your test failed a version that keeps the promise, it would get in the way of anyone improving the code. Test the promised behaviour, never the way it is done."),
             sozinho=True, fixos={"rateio.py": RATEIO}, preparo=MATA, pacotes=["pytest"], pytest=True, principal="test_rateio.py",

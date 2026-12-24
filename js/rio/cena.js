@@ -252,7 +252,7 @@ function cenario(k, nome, est) {
   const chave = [k, nome, est].join(); if (prontos[chave]) return prontos[chave];
   const w = 480, h = 90, cx = 240, c = tela(w, h), ctx = c.getContext('2d'), v = { k, topo: G, chao: G, n: Object.keys(LUGAR).indexOf(nome) + 3, primeiro: false, rio: cx + 60, lugares: [{ x: cx }] };
   nivel(ctx, v, null, w, 0, {}, {}, false);
-  if (k < 4) P.com(ctx, 9, () => { queda(v.rio, -2, G + 2, 14); corrente(v.rio, w + 20, G, 14); });
+  if (k < 4) P.com(ctx, 9, () => { queda(v.rio, -2, G + 2, 14); corrente(v.rio, v.rio + 22, G, 14); });
   else P.com(ctx, 9, () => { R(0, G + 1, w, 14, '#1f6f92'); for (let i = 0; i < 160; i++) R(P.sorte() * w, G + 2 + P.sorte() * 12, 3 + P.sorte() * 5, 1, i % 3 ? '#2f8aa8' : '#7ad0dc'); });
   for (let y = 0; y < 26; y++) { ctx.fillStyle = `rgba(20,12,40,${(1 - y / 26) ** 1.4})`; ctx.fillRect(0, y, w, 1); } // some na noite que fica por trás
   lugar(ctx, nome, cx, G, est, 7 + v.n); ctx.setTransform(1, 0, 0, 1, 0, 0);

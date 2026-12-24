@@ -220,8 +220,8 @@ missao(
             erros=[({"morador.py": "def reais(valor):\n    return f\"R$ {valor:.2f}\".replace(\".\", \",\")\n\ndef resumo(nome, conta, pessoas):\n    from casa import divisao\n    return f\"{nome}: {reais(conta)} ({divisao(conta, pessoas)} por pessoa)\"\n", "formato.py": "from morador import reais\n"}, "dentro de uma função"),
                    ({"casa.py": "def reais(valor):\n    return f\"R$ {valor:.2f}\".replace(\".\", \",\")\n\ndef divisao(conta, pessoas):\n    return reais(conta / pessoas)\n", "formato.py": "from casa import reais\n"}, "não pode depender")]),
         programa("a11.5", ("A reforma", "The renovation"),
-            ("""`programa.py` funciona e ninguém quer mexer nele. Reforme **sem mudar o que ele mostra**: uma tela diferente em um único espaço reprova. Regras da casa, parecidas com as do `ruff`:\n\n- pelo menos 3 arquivos, com as contas fora de `programa.py`;\n- toda função com documentação, tipos nos parâmetros e no retorno, e no máximo 15 linhas;\n- `0.92`, `0.35` e `30` escritos **uma vez só**, em constantes MAIÚSCULAS;\n- nenhum `import` sem uso, nada de `import *`, e `if __name__ == "__main__":` no programa.""",
-             """`programa.py` works and nobody wants to touch it. Renovate it **without changing what it prints**: a screen that differs by a single space fails. House rules, similar to `ruff`'s:\n\n- at least 3 files, with the calculations out of `programa.py`;\n- every function with a docstring, types on the parameters and on the return, and at most 15 lines;\n- `0.92`, `0.35` and `30` written **only once**, in UPPERCASE constants;\n- no unused `import`, no `import *`, and `if __name__ == "__main__":` in the program."""),
+            ("""`programa.py` funciona e ninguém quer mexer nele. Reforme **sem mudar o que ele mostra**: uma tela diferente em um único espaço reprova. Regras da casa, parecidas com as do `ruff`:\n\n- pelo menos 3 arquivos, com as contas fora de `programa.py`;\n- toda função com documentação, tipos nos parâmetros e no retorno, e no máximo 15 linhas;\n- `0.92`, `0.35` e `30` com nome: só aparecem em constantes MAIÚSCULAS, uma para cada sentido;\n- nenhum `import` sem uso, nada de `import *`, e `if __name__ == "__main__":` no programa.""",
+             """`programa.py` works and nobody wants to touch it. Renovate it **without changing what it prints**: a screen that differs by a single space fails. House rules, similar to `ruff`'s:\n\n- at least 3 files, with the calculations out of `programa.py`;\n- every function with a docstring, types on the parameters and on the return, and at most 15 lines;\n- `0.92`, `0.35` and `30` get a name: they only appear in UPPERCASE constants, one for each meaning;\n- no unused `import`, no `import *`, and `if __name__ == "__main__":` in the program."""),
             {"programa.py": '''
             import json
             import sys
@@ -285,7 +285,7 @@ missao(
                 return social * TARIFA_SOCIAL + (kwh - social) * TARIFA_CHEIA
             ''', "relatorio.py": '''
             """Como o relatório aparece na tela."""
-            RISCO = "-" * (2 * 15)
+            LARGURA = 30
 
             def linha(nome: str, kwh: float, valor: float) -> str:
                 """Uma casa em uma linha."""
@@ -294,7 +294,7 @@ missao(
             def rodape(valores: list[tuple[str, float]]) -> str:
                 """Total e, se houver casas, quem pagou mais."""
                 total = sum(valor for _, valor in valores)
-                partes = [RISCO, f"Total: R$ {total:.2f}"]
+                partes = ["-" * LARGURA, f"Total: R$ {total:.2f}"]
                 if valores:
                     partes.append("Maior: " + max(valores, key=lambda par: par[1])[0])
                 return "\\n".join(partes)

@@ -324,7 +324,7 @@
     "en": "The whole suite is yours"
    },
    "pede": {
-    "pt": "Leia a descrição de `ratear` em `rateio.py` e escreva `test_rateio.py` do zero. A sua suíte precisa aprovar a versão certa e outra que faz a conta de um jeito diferente, e reprovar **seis** versões com defeito. Não contamos quantas já caíram: a cada tentativa, o aviso descreve a primeira que escapou.",
+    "pt": "Leia a descrição de `ratear` em `rateio.py` e escreva `test_rateio.py` do zero. A sua suíte precisa aprovar a versão certa e outra que faz a conta de um jeito diferente, e reprovar **seis** versões com defeito. A cada tentativa, o aviso descreve a primeira que escapou.",
     "en": "Read the description of `ratear` (\"split the bill\": the parts always add up to the total; when it does not divide evenly, the first ones pay 1 cent more; `pessoas < 1` or `centavos < 0` raise `ValueError`) and write `test_rateio.py` from scratch. Your suite must pass the correct version and another that computes it differently, and fail **six** faulty versions. On each attempt the message describes the first one that got away."
    },
    "base": {
@@ -384,7 +384,7 @@
      "en": "Start with a `parametrize` table: even split, leftover of 1, leftover of 2, one person, zero cents."
     },
     {
-     "pt": "Para as recusas: `with pytest.raises(ValueError): ratear(100, 0)`. Faltam ainda o valor negativo e o de pessoas.",
+     "pt": "Para as recusas: `with pytest.raises(ValueError): ratear(100, 0)`. Falta ainda o caso do valor negativo.",
      "en": "For the refusals: `with pytest.raises(ValueError): ratear(100, 0)`. The negative amount is still missing."
     }
    ],

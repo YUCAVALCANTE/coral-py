@@ -313,8 +313,11 @@ html.legivel .code,html.legivel .editor{font-family:Consolas,"Cascadia Mono",Men
 .rio-m p{margin:0 0 12px}
 .rio-m ul{margin:0 0 14px;padding-left:22px}
 .rio-m li{margin:4px 0}
-.rio-m p code,.rio-m li code,.rio-m .say code,.rio-m .opt span code{font:.86em ui-monospace,Consolas,Menlo,"DejaVu Sans Mono",monospace;background:#0b0620;color:#ffe08a;padding:1px 5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.rio-m :not(pre)>code{font:.74em ui-monospace,Consolas,Menlo,"DejaVu Sans Mono",monospace;background:#0b0620;color:#ffe08a;padding:1px 5px;white-space:pre-wrap;overflow-wrap:anywhere}
 .rio-m .say p:last-child,.rio-m .dica p:last-child,.rio-ret p:last-child{margin-bottom:0}
+.rio-m code.c1{white-space:nowrap}
+.rio-m .rio-dir .ch{margin:14px 0 8px}
+.rio-m .opts+div{margin-top:16px}
 .rio-m .say code{background:#d9cff0;color:#3b1d73}
 .rio-m a:not(.btn){color:var(--yel)}
 .rio-m .code{font:16px/1.45 ui-monospace,Consolas,Menlo,"DejaVu Sans Mono",monospace;margin-bottom:12px}
@@ -363,11 +366,11 @@ html.legivel .code,html.legivel .editor{font-family:Consolas,"Cascadia Mono",Men
 .ed-abas button[aria-selected=true]{background:#0b0620;color:var(--yel);box-shadow:inset 0 4px 0 var(--yel)}
 .ed-abas button:focus-visible{outline-offset:-4px}
 .ed-abas .fixo{margin-left:8px;color:#9f92c8;font-size:16px}
-.ed-folha{display:flex}
+.ed-folha{position:relative;padding-left:44px}
 .ed-num,.ed-cor,.ed-area{margin:0;padding:12px 0;font:16px/24px ui-monospace,Consolas,Menlo,"DejaVu Sans Mono",monospace;tab-size:4;white-space:pre}
-.ed-num{flex:none;width:44px;padding-right:10px;text-align:right;color:#8a7bb8;overflow:hidden;height:0;min-height:100%;user-select:none}
+.ed-num{position:absolute;left:0;top:0;bottom:0;width:44px;padding-right:10px;text-align:right;color:#a296cc;overflow:hidden;user-select:none}
 .ed-num b{display:inline-block;width:100%;background:var(--bad);color:var(--edge);font-weight:700}
-.ed-pilha{position:relative;flex:1}
+.ed-pilha{position:relative}
 .ed-cor{position:absolute;inset:0;overflow:hidden;color:#ece4ff;pointer-events:none;padding-right:20px}
 .ed-area{display:block;width:100%;border:0;padding-right:20px;background:transparent;color:transparent;caret-color:var(--yel);resize:none;overflow:auto;border-radius:0}
 .ed-area:focus-visible{outline:0}
@@ -393,3 +396,4 @@ html.legivel .code,html.legivel .editor{font-family:Consolas,"Cascadia Mono",Men
 }
 @media(prefers-reduced-motion:reduce){.rio-cena .queda::before{animation:none}.tabua{transition:none}}
 @media(max-width:380px){.pedra{width:31px}.lhead{gap:6px}.tabua{padding:5px 8px 7px}}
+@media(min-width:1240px){.lesson.rio-m:has(>.bar)>.cenario .sn{left:max(8px,calc(50% - 680px))}}

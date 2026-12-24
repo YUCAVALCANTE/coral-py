@@ -22,7 +22,7 @@ const atual = () => IND.missoes.find(m => estado(m) === 'meio') || IND.missoes.f
 const trecho = m => IND.trechos.findIndex(t => t.missoes.includes(m.id));
 
 // ---------- textos ----------
-const inl = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<i>$2</i>');
+const inl = s => esc(s).replace(/`([^`]+)`/g, (_, c) => `<code${c.length < 25 ? ' class="c1"' : ''}>${c}</code>`).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<i>$2</i>');
 const rico = x => TX(x).split(/\n{2,}/).map(p => { const ls = p.split('\n'), it = ls.filter(l => /^- /.test(l)); return it.length ? (ls[0].startsWith('- ') ? '' : `<p>${inl(ls.filter(l => !/^- /.test(l)).join(' '))}</p>`) + `<ul>${it.map(l => `<li>${inl(l.slice(2))}</li>`).join('')}</ul>` : `<p>${inl(ls.join(' '))}</p>`; }).join('');
 const pre = (c, cls = '', rot = L('Trecho de código', 'Code snippet')) => `<pre class="code ${cls}" tabindex="0" role="region" aria-label="${esc(rot)}"><code>${cls.includes('saida') ? esc(c) : E.colorir(c.replace(/\n$/, ''))}</code></pre>`;
 const SELO = () => PX(['RRCKKCRR', 'RRCKKCRR', 'RRCKKCRR', 'R.CKKC.R', '...KK...', '..YYYY..', '.YYWYYY.', '.YYYYYY.', '..YYYY..'], { R: '#e8322b', C: '#fff1c9', K: '#120c1f', Y: '#ffd43b', W: '#fffbe8' }, 'ic selo-rio');
@@ -223,7 +223,7 @@ function pintaVolta() {
   else if (ruim) h = `<div class="rio-ret nao"><p><b>${L('Rodou, mas esta prova não passou', 'It ran, but this check did not pass')}: ${esc(TX(e.provas[provas.length - 1].nome))}</b></p><p>${inl(TX(ruim.fb))}</p>${campo(L('Dados do teste', 'Test data'), ruim.dados)}${campo(L('Chamada', 'Call'), ruim.chamada)}${campo(L('Veio', 'Got'), ruim.veio)}${campo(L('Esperado', 'Expected'), ruim.esperado)}${ruim.erro ? erroHtml(ruim.erro) : ''}</div>`;
   volta.innerHTML = h;
   const vazia = !x ? L('Rode o programa e a saída aparece aqui.', 'Run the program and its output shows up here.') : r && !r.erro ? L('O programa rodou e não escreveu nada na tela.', 'The program ran and printed nothing.') : '';
-  sai.innerHTML = `<h3 class="ch">${J.t('saidaT')}</h3>${r && r.saida.trim() ? pre(r.saida.replace(/\s+$/, ''), 'saida', J.t('saidaT')) : `<p class="rio-vazia">${vazia}</p>`}${r && r.criados && Object.keys(r.criados).length ? Object.entries(r.criados).map(([n, c]) => `<p class="rio-arq">${L('Arquivo criado', 'File created')}: ${esc(n)}</p>${pre(c, 'saida', n)}`).join('') : ''}`;
+  sai.innerHTML = r && r.erro && !r.saida.trim() || x && !r ? '' : `<h3 class="ch">${J.t('saidaT')}</h3>${r && r.saida.trim() ? pre(r.saida.replace(/\s+$/, ''), 'saida', J.t('saidaT')) : `<p class="rio-vazia">${vazia}</p>`}${r && r.criados && Object.keys(r.criados).length ? Object.entries(r.criados).map(([n, c]) => `<p class="rio-arq">${L('Arquivo criado', 'File created')}: ${esc(n)}</p>${pre(c, 'saida', n)}`).join('') : ''}`;
   prv.innerHTML = `<h3 class="ch">${L('O que as provas conferem', 'What the checks look at')}</h3><ul class="provas">${e.provas.map((p, i) => { const q = provas[i], c = q ? (q.ok ? 'sim' : 'nao') : ''; return `<li class="${c}"><i aria-hidden="true">${c === 'sim' ? I.check : c === 'nao' ? I.x : ''}</i>${esc(TX(p.nome))}${c ? `<span class="vh">: ${c === 'sim' ? L('passou', 'passed') : L('não passou', 'did not pass')}</span>` : ''}</li>`; }).join('')}</ul>`;
   const er = r && (r.erro || (ruim && ruim.erro)); if (er && er.linha && er.arquivo) ed.marcar(er.arquivo, er.linha);
 }
