@@ -159,5 +159,7 @@ let postos=false;
 function preparar(){if(postos)return;postos=true;MUNDOS.forEach((m,i)=>document.documentElement.style.setProperty('--cen'+(i+1),`url(${imagem(i)})`));document.documentElement.style.setProperty('--estrelas',`url(${estrelas()})`);document.documentElement.style.setProperty('--mata',`url(${mata()})`);document.documentElement.style.setProperty('--tufos',`url(${tufos()})`)}
 // Cores de cada mundo para o CSS: o horizonte e o chão escurecido, onde vai o texto.
 const estilo=i=>{const [cor,c,c2]=MUNDOS[i],b=i===13?'#1f3a5a':c;return `--cen:var(--cen${i+1});--chao:${esc(b,.42)};--chao2:${esc(b,.15)};--grama:${c2}`};
-return {preparar,estilo,imagem,total:MUNDOS.length,W,H,CHAO};
+// Os mesmos pincéis para outras cenas (a trilha do rio, em js/rio/cena.js): `com` aponta para outra tela enquanto `f` desenha.
+const pincel={R,caixa,disco,tri,des,texto,letra,mix,cla,esc,nuvem,sam,jucara,arvore,moita,casa,sorte:()=>rnd(),com(ctx,n,f){const ag=g,ar=rnd;g=ctx;semear(n);try{return f()}finally{g=ag;rnd=ar}}};
+return {preparar,estilo,imagem,total:MUNDOS.length,W,H,CHAO,pincel};
 })();
