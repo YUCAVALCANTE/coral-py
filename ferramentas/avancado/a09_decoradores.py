@@ -533,5 +533,5 @@ missao(
      """Each decorator hides a step. With three stacked, the order matters (the bottom one dresses first) and the traceback gets deeper. And the memory in the last exercise grows forever: in a real application, limit its size, as `lru_cache(maxsize=...)` does."""),
     ("""Frameworks como Flask, FastAPI e pytest são feitos de decoradores: `@app.get("/livros")` registra a sua função para aquele endereço. Quem entende as três camadas deixa de achar que é mágica.""",
      """Frameworks such as Flask, FastAPI and pytest are made of decorators: `@app.get("/books")` registers your function for that address. Once you understand the three layers, it stops looking like magic."""),
-    pontes=[("/ant-api/", ("Decoradores que viram endereços de uma API: Ant.api", "Decorators that become API addresses: Ant.api"))],
+    pontes=[("/code-fauna/", ("Decoradores que viram endereços de uma API: Ant.api, na Code Fauna", "Decorators that become API addresses: Ant.api, on Code Fauna"))],
     fontes=[("https://docs.python.org/3.12/glossary.html#term-decorator", "docs.python.org · decorator"), ("https://docs.python.org/3.12/library/functools.html", "docs.python.org · functools")])

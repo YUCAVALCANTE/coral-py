@@ -1,0 +1,357 @@
+{
+ "id": "a02",
+ "lugar": "balsa",
+ "mundo": 7,
+ "minutos": 35,
+ "titulo": {
+  "pt": "Laços com controle",
+  "en": "Loops under control"
+ },
+ "resumo": {
+  "pt": "while, break, enumerate e zip",
+  "en": "while, break, enumerate and zip"
+ },
+ "caso": {
+  "pt": "A balsa que cruza o rio leva até 10 toneladas por viagem, e a fila de caminhões muda de tamanho todo dia. Ninguém sabe de antemão quantas viagens serão. O `for` percorre o que já existe; aqui você precisa de um laço que continua **enquanto** houver fila.",
+  "en": "The ferry that crosses the river carries up to 10 tonnes per trip, and the queue of trucks changes size every day. Nobody knows in advance how many trips there will be. `for` walks through what already exists; here you need a loop that goes on **while** there is a queue."
+ },
+ "guia": [
+  {
+   "tipo": "texto",
+   "texto": {
+    "pt": "O `while` repete o bloco enquanto a condição for verdadeira. Três coisas precisam existir: um valor antes do laço, uma condição que olha esse valor e uma linha **dentro** do laço que o aproxima do fim. Se a terceira faltar, o programa nunca sai dali.",
+    "en": "`while` repeats the block as long as the condition is true. Three things must exist: a value before the loop, a condition that looks at it and a line **inside** the loop that brings it closer to the end. If the third is missing, the program never leaves."
+   }
+  },
+  {
+   "tipo": "codigo",
+   "codigo": "fila = [\"caminhão\", \"van\", \"moto\"]\nwhile fila:\n    veiculo = fila.pop(0)\n    print(\"embarcou:\", veiculo, \"| faltam\", len(fila))\n",
+   "saida": "embarcou: caminhão | faltam 2\nembarcou: van | faltam 1\nembarcou: moto | faltam 0",
+   "legenda": {
+    "pt": "Lista vazia vale como falso, então `while fila` quer dizer \"enquanto houver alguém\". O `pop(0)` tira o primeiro e é ele que faz o laço acabar.",
+    "en": "An empty list counts as false, so `while fila` means \"while there is someone\". `pop(0)` takes the first one out, and that is what makes the loop end."
+   }
+  },
+  {
+   "tipo": "texto",
+   "texto": {
+    "pt": "`break` sai do laço na hora; `continue` pula para a próxima volta. Com eles dá para escrever `while True` e decidir a saída no meio, o que é comum quando só se sabe que acabou depois de ler. O `for` também aceita um `else`, que roda quando o laço terminou **sem** `break`.",
+    "en": "`break` leaves the loop at once; `continue` jumps to the next round. With them you can write `while True` and decide the exit in the middle, which is common when you only know it is over after reading. `for` also accepts an `else`, which runs when the loop ended **without** `break`."
+   }
+  },
+  {
+   "tipo": "codigo",
+   "codigo": "pesos = [3, 8, 2]\nfor peso in pesos:\n    if peso > 9:\n        print(\"um passou do limite\")\n        break\nelse:\n    print(\"todos cabem\")\n",
+   "saida": "todos cabem"
+  },
+  {
+   "tipo": "texto",
+   "texto": {
+    "pt": "Para numerar, não crie um contador: `enumerate` entrega o par (número, item), e `start=1` começa em 1. Para andar em duas listas ao mesmo tempo, `zip` entrega os pares, e para na lista **mais curta**. Desde o Python 3.10, `zip(a, b, strict=True)` dá erro se os tamanhos forem diferentes, o que evita perder dados em silêncio.",
+    "en": "To number things, do not create a counter: `enumerate` hands you the pair (number, item), and `start=1` begins at 1. To walk through two lists at once, `zip` hands you the pairs, and it stops at the **shorter** list. Since Python 3.10, `zip(a, b, strict=True)` raises an error if the sizes differ, which avoids losing data in silence."
+   }
+  },
+  {
+   "tipo": "codigo",
+   "codigo": "placas = [\"ABC1D23\", \"XYZ9K88\"]\npesos = [3.5, 8.0]\nfor n, (placa, peso) in enumerate(zip(placas, pesos), start=1):\n    print(f\"{n}. {placa}: {peso} t\")\n",
+   "saida": "1. ABC1D23: 3.5 t\n2. XYZ9K88: 8.0 t"
+  },
+  {
+   "tipo": "nota",
+   "texto": {
+    "pt": "Aqui na trilha do rio, um laço que não termina é parado depois de um milhão de linhas, e o aviso mostra em que linha ele estava e quanto valia cada variável. No seu computador, quem para é você, com Ctrl+C.",
+    "en": "Here on the river trail, a loop that never ends is stopped after a million lines, and the message shows which line it was on and the value of each variable. On your computer, you are the one who stops it, with Ctrl+C."
+   }
+  }
+ ],
+ "etapas": [
+  {
+   "id": "a02.1",
+   "tipo": "codigo",
+   "titulo": {
+    "pt": "O contador que não anda",
+    "en": "The counter that never moves"
+   },
+   "pede": {
+    "pt": "Este programa calcula em quantos dias um reservatório esvazia, e nunca termina. Rode, leia o aviso e conserte `dias_ate_secar(litros, gasto)`: quantos dias completos o reservatório aguenta até ficar com menos do que o gasto de um dia.",
+    "en": "This program works out how many days a tank takes to empty, and it never ends. Run it, read the message and fix `dias_ate_secar(litros, gasto)` (\"days until dry\"): how many full days the tank lasts until it holds less than one day's use."
+   },
+   "base": {
+    "programa.py": "def dias_ate_secar(litros, gasto):\n    dias = 0\n    while litros > gasto:\n        dias = dias + 1\n    return dias\n\nprint(dias_ate_secar(100, 30))\n"
+   },
+   "solucao": {
+    "programa.py": "def dias_ate_secar(litros, gasto):\n    dias = 0\n    while litros >= gasto:\n        litros = litros - gasto\n        dias = dias + 1\n    return dias\n\nprint(dias_ate_secar(100, 30))\n"
+   },
+   "provas": [
+    {
+     "nome": {
+      "pt": "100 litros, gasto de 30: 3 dias",
+      "en": "100 litres, 30 a day: 3 days"
+     },
+     "codigo": "P = Programa()\nP.caso(\"dias_ate_secar\", [100, 30], 3)\n"
+    },
+    {
+     "nome": {
+      "pt": "Quando a conta é exata",
+      "en": "When the division is exact"
+     },
+     "codigo": "P = Programa()\nfor l, g in [(90, 30), (30, 30), (7, 1)]:\n    P.caso(\"dias_ate_secar\", [l, g], l // g, (l // g - 1, \"Faltou um dia. Com 30 litros e gasto de 30 ainda dá para passar um dia inteiro: compare com `>=`.\", \"One day is missing. With 30 litres and 30 a day you still get one full day: compare with `>=`.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "Menos que um dia, e valores sorteados",
+      "en": "Less than a day, and random values"
+     },
+     "codigo": "P = Programa()\nP.caso(\"dias_ate_secar\", [5, 30], 0)\nfor _ in range(20):\n    l, g = sorteio.randrange(0, 5000), sorteio.randrange(3, 90)\n    P.caso(\"dias_ate_secar\", [l, g], l // g)\n"
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "O aviso mostra as variáveis no momento da parada. Qual delas deveria estar mudando e não está?",
+     "en": "The message shows the variables when it stopped. Which one should be changing and is not?"
+    },
+    {
+     "pt": "A cada dia, o reservatório perde `gasto` litros. Falta essa linha dentro do laço.",
+     "en": "Every day the tank loses `gasto` litres. That line is missing inside the loop."
+    },
+    {
+     "pt": "Depois de consertar, teste 90 e 30. No terceiro dia sobram exatamente 30: esse dia conta?",
+     "en": "Once fixed, try 90 and 30. On the third day exactly 30 are left: does that day count?"
+    }
+   ],
+   "explica": {
+    "pt": "Todo `while` merece duas perguntas: o que muda a cada volta e o que acontece no valor exato do limite. A segunda causa mais erro que a primeira, porque o programa termina e parece certo.",
+    "en": "Every `while` deserves two questions: what changes at each round, and what happens at the exact limit. The second causes more bugs than the first, because the program ends and looks right."
+   },
+   "principal": "programa.py"
+  },
+  {
+   "id": "a02.2",
+   "tipo": "codigo",
+   "titulo": {
+    "pt": "O quadro de partidas",
+    "en": "The departures board"
+   },
+   "pede": {
+    "pt": "Escreva `quadro(veiculos, horarios)`, que devolve uma lista de textos numerados a partir de 1, como `\"1. 07:30 Van\"`. Se uma das listas for maior, não esconda o problema: a função deve levantar `ValueError`.",
+    "en": "Write `quadro(veiculos, horarios)` (\"board\"), which returns a list of texts numbered from 1, such as `\"1. 07:30 Van\"`. If one of the lists is longer, do not hide the problem: the function must raise `ValueError`."
+   },
+   "base": {
+    "programa.py": "def quadro(veiculos, horarios):\n    linhas = []\n    ...\n    return linhas\n\nfor linha in quadro([\"Van\", \"Caminhão\"], [\"07:30\", \"08:10\"]):\n    print(linha)\n"
+   },
+   "solucao": {
+    "programa.py": "def quadro(veiculos, horarios):\n    linhas = []\n    pares = zip(horarios, veiculos, strict=True)\n    for n, (hora, veiculo) in enumerate(pares, start=1):\n        linhas.append(f\"{n}. {hora} {veiculo}\")\n    return linhas\n\nfor linha in quadro([\"Van\", \"Caminhão\"], [\"07:30\", \"08:10\"]):\n    print(linha)\n"
+   },
+   "provas": [
+    {
+     "nome": {
+      "pt": "Dois veículos",
+      "en": "Two vehicles"
+     },
+     "codigo": "P = Programa()\nP.caso(\"quadro\", [[\"Van\", \"Caminhão\"], [\"07:30\", \"08:10\"]], [\"1. 07:30 Van\", \"2. 08:10 Caminhão\"],\n       (lambda v: isinstance(v, list) and v and str(v[0]).startswith(\"0.\"), \"A numeração começou em 0. Use `enumerate(..., start=1)`.\", \"The numbering started at 0. Use `enumerate(..., start=1)`.\"),\n       ([\"1. Van 07:30\", \"2. Caminhão 08:10\"], \"O horário vem antes do veículo.\", \"The time comes before the vehicle.\"),\n       (lambda v: isinstance(v, list) and len(v) == 4, \"Saíram 4 linhas para 2 veículos: há um laço dentro do outro. O `zip` anda nas duas listas juntas.\", \"4 lines came out for 2 vehicles: there is one loop inside another. `zip` walks both lists together.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "Filas de vários tamanhos, até vazia",
+      "en": "Queues of several sizes, even empty"
+     },
+     "codigo": "P = Programa()\nfor n in [0, 1, 12]:\n    v = [f\"V{sorteio.randrange(99)}\" for _ in range(n)]; h = [f\"{i + 6:02}:15\" for i in range(n)]\n    P.caso(\"quadro\", [v, h], [f\"{i + 1}. {h[i]} {v[i]}\" for i in range(n)])\n"
+    },
+    {
+     "nome": {
+      "pt": "Tamanhos diferentes levantam ValueError",
+      "en": "Different sizes raise ValueError"
+     },
+     "codigo": "P = Programa()\nfor v, h in [([\"Van\"], []), ([\"Van\"], [\"07:00\", \"08:00\"])]:\n    P.levanta(ValueError, \"quadro\", v, h)\n"
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "`zip(horarios, veiculos)` entrega os pares já na ordem do texto.",
+     "en": "`zip(horarios, veiculos)` hands you the pairs already in the order of the text."
+    },
+    {
+     "pt": "Para numerar os pares: `for n, (hora, veiculo) in enumerate(pares, start=1)`.",
+     "en": "To number the pairs: `for n, (hora, veiculo) in enumerate(pares, start=1)`."
+    },
+    {
+     "pt": "O `zip` comum para na lista mais curta. Com `strict=True`, ele levanta o `ValueError` sozinho.",
+     "en": "Plain `zip` stops at the shorter list. With `strict=True`, it raises the `ValueError` by itself."
+    }
+   ],
+   "explica": {
+    "pt": "Um quadro com veículo faltando é pior que um erro na tela: ninguém percebe. `strict=True` transforma o engano silencioso em aviso.",
+    "en": "A board with a missing vehicle is worse than an error on the screen: nobody notices. `strict=True` turns a silent mistake into a warning."
+   },
+   "principal": "programa.py"
+  },
+  {
+   "id": "a02.3",
+   "tipo": "codigo",
+   "titulo": {
+    "pt": "Conversa na bilheteria",
+    "en": "At the ticket window"
+   },
+   "pede": {
+    "pt": "Escreva o programa inteiro. Ele lê com `input()` o peso de cada veículo, um por linha, até alguém digitar `fim`. Se vier algo que não é número, mostra `Peso inválido: ` seguido do texto e continua. No fim, mostra duas linhas:\n\n`Veículos: 3`\n`Peso total: 12.5 t`\n\nO peso sai com 1 casa. Os testes digitam filas diferentes, inclusive uma vazia.",
+    "en": "Write the whole program. It reads each vehicle's weight with `input()`, one per line, until someone types `fim` (\"end\"). If something that is not a number comes in, it prints `Peso inválido: ` (\"invalid weight\") followed by the text and goes on. At the end it prints two lines:\n\n`Veículos: 3`\n`Peso total: 12.5 t`\n\nThe weight has 1 decimal. The tests type different queues, including an empty one."
+   },
+   "base": {
+    "programa.py": "quantidade = 0\ntotal = 0.0\n\nwhile True:\n    texto = input()\n    break\n\nprint(f\"Veículos: {quantidade}\")\n"
+   },
+   "solucao": {
+    "programa.py": "quantidade = 0\ntotal = 0.0\n\nwhile True:\n    texto = input()\n    if texto == \"fim\":\n        break\n    try:\n        peso = float(texto)\n    except ValueError:\n        print(f\"Peso inválido: {texto}\")\n        continue\n    quantidade += 1\n    total += peso\n\nprint(f\"Veículos: {quantidade}\")\nprint(f\"Peso total: {total:.1f} t\")\n"
+   },
+   "entrada": [
+    "3.5",
+    "abacate",
+    "8",
+    "fim"
+   ],
+   "provas": [
+    {
+     "nome": {
+      "pt": "Três veículos",
+      "en": "Three vehicles"
+     },
+     "codigo": "r = programa(entrada=[\"3.5\", \"8\", \"1\", \"fim\"])\nmostra(r, [\"Veículos: 3\", \"Peso total: 12.5 t\"], (lambda v: v and v[0] == \"Veículos: 0\", \"Nenhum veículo foi contado: o laço saiu antes de somar.\", \"No vehicle was counted: the loop left before adding.\"), ([\"Veículos: 1\", \"Peso total: 3.5 t\"], \"O laço parou no primeiro veículo. O `break` só pode acontecer quando chega `fim`.\", \"The loop stopped at the first vehicle. `break` may only happen when `fim` arrives.\"), dados=\"3.5 ⏎ 8 ⏎ 1 ⏎ fim\")\n"
+    },
+    {
+     "nome": {
+      "pt": "Texto no meio não derruba o programa",
+      "en": "Text in the middle does not break the program"
+     },
+     "codigo": "r = programa(entrada=[\"2\", \"dois\", \"4\", \"\", \"fim\"])\nmostra(r, [\"Peso inválido: dois\", \"Peso inválido:\", \"Veículos: 2\", \"Peso total: 6.0 t\"], (lambda v: \"Veículos: 4\" in v or \"Veículos: 3\" in v, \"Os textos inválidos entraram na contagem. Conte só depois que o `float` der certo.\", \"The invalid texts were counted. Count only after `float` works.\"), dados=\"2 ⏎ dois ⏎ 4 ⏎ (vazio) ⏎ fim\")\n"
+    },
+    {
+     "nome": {
+      "pt": "Fila vazia",
+      "en": "Empty queue"
+     },
+     "codigo": "mostra(programa(entrada=[\"fim\"]), [\"Veículos: 0\", \"Peso total: 0.0 t\"], dados=\"fim\")\n"
+    },
+    {
+     "nome": {
+      "pt": "Uma fila sorteada",
+      "en": "A random queue"
+     },
+     "codigo": "ps = [sorteio.randrange(1, 100) / 10 for _ in range(sorteio.randrange(5, 30))]\nmostra(programa(entrada=[*ps, \"fim\"]), [f\"Veículos: {len(ps)}\", f\"Peso total: {sum(ps):.1f} t\"])\n"
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "A ordem dentro do laço: ler, ver se é `fim` (sai), tentar virar número (avisa e continua), somar.",
+     "en": "The order inside the loop: read, check for `fim` (leave), try to turn it into a number (warn and go on), add."
+    },
+    {
+     "pt": "`try: peso = float(texto)` e, no `except ValueError`, o aviso e um `continue`.",
+     "en": "`try: peso = float(texto)` and, in `except ValueError`, the warning and a `continue`."
+    },
+    {
+     "pt": "Para 1 casa: `f\"Peso total: {total:.1f} t\"`.",
+     "en": "For 1 decimal: `f\"Peso total: {total:.1f} t\"`."
+    }
+   ],
+   "explica": {
+    "pt": "`while True` com `break` no meio é o jeito direto de escrever \"leia até o sinal de fim\". Repare que a contagem só anda depois que a conversão deu certo.",
+    "en": "`while True` with a `break` in the middle is the direct way to write \"read until the end signal\". Notice that the count only moves after the conversion works."
+   },
+   "principal": "programa.py"
+  },
+  {
+   "id": "a02.4",
+   "tipo": "codigo",
+   "titulo": {
+    "pt": "As viagens da balsa",
+    "en": "The ferry trips"
+   },
+   "pede": {
+    "pt": "Escreva `viagens(pesos, limite)`. A fila anda na ordem: a balsa recebe veículos enquanto a soma couber no `limite`; quando o próximo não cabe, ela parte e ele abre a viagem seguinte. Quem pesa sozinho mais que o limite fica em terra, sem interromper o embarque dos outros.\n\nDevolva a tupla `(lista_de_viagens, recusados)`. Para `[4, 5, 12, 3, 7]` e limite 10, sai `([[4, 5], [3, 7]], [12])`.",
+    "en": "Write `viagens(pesos, limite)` (\"trips\"). The queue moves in order: the ferry takes vehicles while the sum fits within `limite`; when the next one does not fit, the ferry leaves and that vehicle opens the next trip. A vehicle that alone weighs more than the limit stays ashore, without interrupting the boarding of the others.\n\nReturn the tuple `(list_of_trips, refused)`. For `[4, 5, 12, 3, 7]` and limit 10, it is `([[4, 5], [3, 7]], [12])`."
+   },
+   "base": {
+    "programa.py": "# escreva viagens(pesos, limite)\n"
+   },
+   "solucao": {
+    "programa.py": "def viagens(pesos, limite):\n    feitas = []\n    recusados = []\n    atual = []\n    for peso in pesos:\n        if peso > limite:\n            recusados.append(peso)\n            continue\n        if sum(atual) + peso > limite:\n            feitas.append(atual)\n            atual = []\n        atual.append(peso)\n    if atual:\n        feitas.append(atual)\n    return feitas, recusados\n\nprint(viagens([4, 5, 12, 3, 7], 10))\n"
+   },
+   "provas": [
+    {
+     "nome": {
+      "pt": "A fila do exemplo",
+      "en": "The queue in the example"
+     },
+     "codigo": "P = Programa()\nP.caso(\"viagens\", [[4, 5, 12, 3, 7], 10], ([[4, 5], [3, 7]], [12]),\n       (([[4, 5]], [12]), \"A última viagem sumiu: ela ainda estava aberta quando a fila acabou. Guarde-a depois do laço.\", \"The last trip is missing: it was still open when the queue ended. Store it after the loop.\"),\n       (lambda v: isinstance(v, tuple) and len(v) == 2 and any(12 in x for x in v[0] if isinstance(x, list)), \"Um veículo de 12 t embarcou numa balsa de 10 t.\", \"A 12 t vehicle boarded a 10 t ferry.\"),\n       (lambda v: isinstance(v, tuple) and len(v) == 2 and [] in v[0], \"Saiu uma viagem vazia. Só parta se houver alguém a bordo.\", \"An empty trip left. Only depart if there is someone on board.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "Soma exata no limite cabe",
+      "en": "A sum exactly at the limit fits"
+     },
+     "codigo": "P = Programa()\nP.caso(\"viagens\", [[6, 4, 10], 10], ([[6, 4], [10]], []), (([[6], [4], [10]], []), \"6 + 4 dá exatamente 10 e deveria caber. Só parta quando **passar** do limite.\", \"6 + 4 is exactly 10 and should fit. Only leave when it goes **over** the limit.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "Fila vazia e fila só de recusados",
+      "en": "Empty queue and only refused vehicles"
+     },
+     "codigo": "P = Programa()\nP.caso(\"viagens\", [[], 10], ([], []), (([[]], []), \"Fila vazia não tem viagem: devolva `([], [])`.\", \"An empty queue has no trips: return `([], [])`.\"))\nP.caso(\"viagens\", [[11, 30], 10], ([], [11, 30]))\n"
+    },
+    {
+     "nome": {
+      "pt": "Filas sorteadas: ninguém some, ninguém fura",
+      "en": "Random queues: nobody vanishes, nobody jumps ahead"
+     },
+     "codigo": "P = Programa()\nfor _ in range(25):\n    lim = sorteio.randrange(5, 20); ps = [sorteio.randrange(1, 25) for _ in range(sorteio.randrange(1, 40))]\n    v = P.chama(\"viagens\", ps, lim)\n    exige(isinstance(v, tuple) and len(v) == 2, \"Devolva uma tupla com duas listas: viagens e recusados.\", \"Return a tuple with two lists: trips and refused.\", veio=v)\n    vs, rec = v\n    exige(all(sum(x) <= lim for x in vs), \"Uma viagem passou do limite.\", \"One trip went over the limit.\", chamada=f\"viagens({ps}, {lim})\", veio=vs)\n    exige([p for x in vs for p in x] == [p for p in ps if p <= lim], \"Alguém sumiu ou furou a fila: juntando as viagens, a ordem precisa ser a da chegada.\", \"Someone vanished or jumped the queue: joining the trips must give the order of arrival.\", chamada=f\"viagens({ps}, {lim})\", veio=vs)\n    exige(all(sum(a) + b[0] > lim for a, b in zip(vs, vs[1:])), \"A balsa partiu com espaço para o próximo da fila.\", \"The ferry left with room for the next vehicle.\", chamada=f\"viagens({ps}, {lim})\", veio=vs)\n    exige(rec == [p for p in ps if p > lim], \"A lista de recusados não bate.\", \"The refused list does not match.\", chamada=f\"viagens({ps}, {lim})\", veio=rec)\n"
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Mantenha três listas: viagens feitas, recusados e a viagem que está sendo carregada agora.",
+     "en": "Keep three lists: trips done, refused and the trip being loaded now."
+    },
+    {
+     "pt": "Antes de embarcar, pergunte se `sum(atual) + peso` passa do limite. Se passar, guarde a atual e comece outra vazia.",
+     "en": "Before boarding, ask whether `sum(atual) + peso` goes over the limit. If so, store the current one and start a new empty one."
+    },
+    {
+     "pt": "Depois do laço ainda pode haver gente a bordo. É o erro mais comum neste tipo de programa.",
+     "en": "After the loop there may still be someone on board. It is the most common mistake in this kind of program."
+    }
+   ],
+   "explica": {
+    "pt": "Agrupar até encher e fechar o último grupo fora do laço é um molde que volta sempre: páginas de um relatório, lotes de envio, mensagens de tamanho limitado. Este método, o primeiro que couber na ordem, nem sempre dá o menor número de viagens; achar o mínimo é um problema difícil, e o Octopus.alg conta por quê.",
+    "en": "Filling groups and closing the last one outside the loop is a pattern that keeps coming back: report pages, shipping batches, size-limited messages. This method, first come first served, does not always give the fewest trips; finding the minimum is a hard problem, and Octopus.alg tells you why."
+   },
+   "sozinho": true,
+   "principal": "programa.py"
+  }
+ ],
+ "limites": {
+  "pt": "`lista.pop(0)` empurra todos os outros uma posição, o que pesa em filas grandes. Para filas de verdade use `collections.deque`, que tira do começo com `popleft()` sem mexer no resto.",
+  "en": "`list.pop(0)` shifts all the others by one position, which gets heavy in large queues. For real queues use `collections.deque`, which takes from the start with `popleft()` without touching the rest."
+ },
+ "trabalho": {
+  "pt": "Laços abertos aparecem em tudo que fica esperando: um serviço lendo mensagens, um menu, um jogo, uma nova tentativa quando a rede falha. Todos têm um limite de segurança, para que uma falha não vire um programa preso por horas.",
+  "en": "Open loops show up in everything that waits: a service reading messages, a menu, a game, a retry when the network fails. They all have a safety limit, so that a failure does not become a program stuck for hours."
+ },
+ "pontes": [
+  {
+   "url": "/octopus-alg/",
+   "texto": {
+    "pt": "Filas, pilhas e o problema de encher caixas: Octopus.alg",
+    "en": "Queues, stacks and the bin packing problem: Octopus.alg"
+   }
+  }
+ ],
+ "fontes": [
+  {
+   "url": "https://docs.python.org/3.12/tutorial/controlflow.html",
+   "texto": "docs.python.org · More Control Flow Tools"
+  },
+  {
+   "url": "https://docs.python.org/3.12/library/functions.html#zip",
+   "texto": "docs.python.org · zip"
+  }
+ ]
+}

@@ -1,0 +1,388 @@
+{
+ "id": "a05",
+ "lugar": "comporta",
+ "mundo": 8,
+ "minutos": 40,
+ "titulo": {
+  "pt": "Erros de propósito",
+  "en": "Errors on purpose"
+ },
+ "resumo": {
+  "pt": "raise, exceções próprias, finally e onde capturar",
+  "en": "raise, your own exceptions, finally and where to catch"
+ },
+ "caso": {
+  "pt": "Uma associação de moradores guarda a caixinha das obras num programa. Num sábado, alguém registrou um saque de `-200` e o saldo **subiu**. Ninguém viu erro nenhum, porque o programa não reclamou. Um bom programa recusa o que não faz sentido e diz por quê.",
+  "en": "A residents' association keeps its works fund in a program. One Saturday someone recorded a withdrawal of `-200` and the balance went **up**. Nobody saw any error, because the program did not complain. A good program refuses what makes no sense and says why."
+ },
+ "guia": [
+  {
+   "tipo": "texto",
+   "texto": {
+    "pt": "No mundo 8 você aprendeu a **capturar** erros. Aqui você aprende a **levantar** um: `raise ValueError(\"mensagem\")` interrompe a função na hora e sobe, de chamada em chamada, até alguém tratar. Validar na entrada tem uma vantagem: o resto da função pode confiar nos dados.",
+    "en": "In world 8 you learned to **catch** errors. Here you learn to **raise** one: `raise ValueError(\"message\")` stops the function at once and climbs, call by call, until someone handles it. Validating at the entrance has an advantage: the rest of the function can trust the data."
+   }
+  },
+  {
+   "tipo": "codigo",
+   "codigo": "def sacar(saldo, valor):\n    if valor <= 0:\n        raise ValueError(f\"o saque precisa ser positivo, veio {valor}\")\n    return saldo - valor\n\ntry:\n    sacar(500, -200)\nexcept ValueError as erro:\n    print(\"recusado:\", erro)\n",
+   "saida": "recusado: o saque precisa ser positivo, veio -200"
+  },
+  {
+   "tipo": "texto",
+   "texto": {
+    "pt": "O `try` tem quatro partes. O `else` roda quando **não** houve erro; o `finally` roda **sempre**, com erro ou sem, mesmo se houver um `return` no meio. É o lugar de fechar, devolver, desligar.",
+    "en": "`try` has four parts. `else` runs when there was **no** error; `finally` **always** runs, error or not, even if there is a `return` in the middle. It is the place to close, hand back, switch off."
+   }
+  },
+  {
+   "tipo": "codigo",
+   "codigo": "def abrir_comporta(nivel):\n    print(\"abre\")\n    try:\n        return 100 / nivel\n    except ZeroDivisionError:\n        return 0\n    finally:\n        print(\"fecha\")\n\nprint(abrir_comporta(4))\nprint(abrir_comporta(0))\n",
+   "saida": "abre\nfecha\n25.0\nabre\nfecha\n0"
+  },
+  {
+   "tipo": "texto",
+   "texto": {
+    "pt": "Quando `ValueError` diz pouco, crie o seu tipo: `class SaldoInsuficiente(Exception)`. Quem chama pode tratar só esse caso, e o objeto pode levar dados junto. Ao trocar um erro por outro, escreva `raise Novo(...) from erro`: o traceback mostra os dois e ninguém perde a causa.",
+    "en": "When `ValueError` says too little, create your own type: `class SaldoInsuficiente(Exception)`. The caller can handle just that case, and the object can carry data along. When you swap one error for another, write `raise New(...) from error`: the traceback shows both and nobody loses the cause."
+   }
+  },
+  {
+   "tipo": "codigo",
+   "codigo": "class SaldoInsuficiente(Exception):\n    def __init__(self, falta):\n        super().__init__(f\"faltam R$ {falta:.2f}\")\n        self.falta = falta\n\ntry:\n    raise SaldoInsuficiente(35.5)\nexcept SaldoInsuficiente as erro:\n    print(erro, \"|\", erro.falta)\n",
+   "saida": "faltam R$ 35.50 | 35.5"
+  },
+  {
+   "tipo": "nota",
+   "texto": {
+    "pt": "`except:` sem tipo captura **tudo**, até o Ctrl+C e o nome de variável que você digitou errado. `except Exception` é menos ruim, mas também esconde defeitos seus. Capture o tipo que você sabe tratar e deixe o resto subir.",
+    "en": "`except:` with no type catches **everything**, even Ctrl+C and the variable name you misspelled. `except Exception` is less bad, but it also hides your own bugs. Catch the type you know how to handle and let the rest climb."
+   }
+  }
+ ],
+ "etapas": [
+  {
+   "id": "a05.1",
+   "tipo": "codigo",
+   "titulo": {
+    "pt": "A porta da caixinha",
+    "en": "The door of the fund"
+   },
+   "pede": {
+    "pt": "Escreva `depositar(saldo, valor)`, que devolve o novo saldo. Ela levanta `TypeError` se `valor` não for `int` nem `float` (um texto como `\"50\"`, por exemplo) e `ValueError` se for zero ou negativo. A mensagem do `ValueError` precisa **mostrar o valor recebido**.",
+    "en": "Write `depositar(saldo, valor)` (\"deposit\"), which returns the new balance. It raises `TypeError` if `valor` is neither `int` nor `float` (a text such as `\"50\"`, for instance) and `ValueError` if it is zero or negative. The `ValueError` message must **show the value received**."
+   },
+   "base": {
+    "programa.py": "def depositar(saldo, valor):\n    return saldo + valor\n\nprint(depositar(100, 50))\nprint(depositar(100, -30))\n"
+   },
+   "solucao": {
+    "programa.py": "def depositar(saldo, valor):\n    if not isinstance(valor, (int, float)):\n        raise TypeError(f\"o valor precisa ser número, veio {valor!r}\")\n    if valor <= 0:\n        raise ValueError(f\"o depósito precisa ser positivo, veio {valor}\")\n    return saldo + valor\n\nprint(depositar(100, 50))\ntry:\n    print(depositar(100, -30))\nexcept ValueError as erro:\n    print(\"recusado:\", erro)\n"
+   },
+   "provas": [
+    {
+     "nome": {
+      "pt": "Depósito normal",
+      "en": "Normal deposit"
+     },
+     "codigo": "P = Programa()\nP.caso(\"depositar\", [100, 50], 150)\nP.caso(\"depositar\", [0, 0.5], 0.5)\n"
+    },
+    {
+     "nome": {
+      "pt": "Zero e negativo são recusados",
+      "en": "Zero and negative are refused"
+     },
+     "codigo": "P = Programa()\nfor v in (-30, 0, -sorteio.randrange(100, 999)):\n    e = P.levanta(ValueError, \"depositar\", 100, v)\n    exige(str(v) in str(e), \"A exceção veio, mas a mensagem não mostra o valor recebido. Quem lê o aviso de madrugada precisa dele.\", \"The exception came, but the message does not show the value received. Whoever reads it at 3 am needs it.\", chamada=f\"depositar(100, {v})\", veio=str(e))\n"
+    },
+    {
+     "nome": {
+      "pt": "Texto não entra na conta",
+      "en": "Text does not enter the sum"
+     },
+     "codigo": "P = Programa()\nfor v in (\"50\", None, [10]):\n    P.levanta(TypeError, \"depositar\", 100, v)\nr = P.levanta(TypeError, \"depositar\", \"100\", \"50\")\n"
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Confira o tipo **antes** de comparar com zero: `\"50\" <= 0` já dá erro por conta própria, com uma mensagem ruim.",
+     "en": "Check the type **before** comparing with zero: `\"50\" <= 0` already fails by itself, with a poor message."
+    },
+    {
+     "pt": "`isinstance(valor, (int, float))` aceita os dois tipos de uma vez.",
+     "en": "`isinstance(valor, (int, float))` accepts both types at once."
+    },
+    {
+     "pt": "Use uma f-string na mensagem: `raise ValueError(f\"... veio {valor}\")`.",
+     "en": "Use an f-string in the message: `raise ValueError(f\"... got {valor}\")`."
+    }
+   ],
+   "explica": {
+    "pt": "`TypeError` para o tipo errado e `ValueError` para o valor que não serve: é a mesma divisão que o próprio Python usa. Quem conhece a linguagem já sabe o que esperar da sua função.",
+    "en": "`TypeError` for the wrong type and `ValueError` for a value that will not do: it is the same split Python itself uses. Anyone who knows the language already knows what to expect from your function."
+   },
+   "principal": "programa.py"
+  },
+  {
+   "id": "a05.2",
+   "tipo": "codigo",
+   "titulo": {
+    "pt": "A chave volta sempre",
+    "en": "The key always comes back"
+   },
+   "pede": {
+    "pt": "A sala do gerador tem uma chave só. `usar_gerador(chaveiro, tarefa)` precisa: chamar `chaveiro.pegar()`, executar `tarefa()`, devolver o resultado dela e chamar `chaveiro.devolver()` **aconteça o que acontecer**. Se a tarefa falhar, o erro dela sobe para quem chamou, mas a chave já voltou.",
+    "en": "The generator room has a single key. `usar_gerador(chaveiro, tarefa)` (\"use generator\") must: call `chaveiro.pegar()` (take), run `tarefa()` (task), return its result and call `chaveiro.devolver()` (give back) **no matter what**. If the task fails, its error climbs to the caller, but the key is already back."
+   },
+   "base": {
+    "programa.py": "class Chaveiro:\n    def __init__(self):\n        self.aqui = True\n\n    def pegar(self):\n        self.aqui = False\n\n    def devolver(self):\n        self.aqui = True\n\ndef usar_gerador(chaveiro, tarefa):\n    chaveiro.pegar()\n    resultado = tarefa()\n    chaveiro.devolver()\n    return resultado\n\nchaveiro = Chaveiro()\ntry:\n    usar_gerador(chaveiro, lambda: 10 / 0)\nexcept ZeroDivisionError:\n    print(\"a tarefa falhou. Chave no lugar?\", chaveiro.aqui)\n"
+   },
+   "solucao": {
+    "programa.py": "class Chaveiro:\n    def __init__(self):\n        self.aqui = True\n\n    def pegar(self):\n        self.aqui = False\n\n    def devolver(self):\n        self.aqui = True\n\ndef usar_gerador(chaveiro, tarefa):\n    chaveiro.pegar()\n    try:\n        return tarefa()\n    finally:\n        chaveiro.devolver()\n\nchaveiro = Chaveiro()\ntry:\n    usar_gerador(chaveiro, lambda: 10 / 0)\nexcept ZeroDivisionError:\n    print(\"a tarefa falhou. Chave no lugar?\", chaveiro.aqui)\n"
+   },
+   "provas": [
+    {
+     "nome": {
+      "pt": "Tarefa que dá certo",
+      "en": "A task that works"
+     },
+     "codigo": "P = Programa()\nclass K:\n    def __init__(self): self.h = []\n    def pegar(self): self.h.append(\"pegar\")\n    def devolver(self): self.h.append(\"devolver\")\nk = K()\nigual(P.dentro(lambda: P.pega(\"usar_gerador\")(k, lambda: (k.h.append(\"tarefa\"), 42)[1])), 42, \"usar_gerador(chaveiro, tarefa)\")\nigual(k.h, [\"pegar\", \"tarefa\", \"devolver\"], \"ordem das chamadas\")\n"
+    },
+    {
+     "nome": {
+      "pt": "Tarefa que falha",
+      "en": "A task that fails"
+     },
+     "codigo": "P = Programa()\nclass K:\n    def __init__(self): self.h = []\n    def pegar(self): self.h.append(\"pegar\")\n    def devolver(self): self.h.append(\"devolver\")\nfor E_ in (ZeroDivisionError, KeyError, RuntimeError, KeyboardInterrupt):\n    k, subiu = K(), None\n    def falha(): raise E_(\"pane\")\n    try: P.pega(\"usar_gerador\")(k, falha)\n    except BaseException as e: subiu = e\n    exige(k.h.count(\"devolver\") == 1, f\"A tarefa levantou `{E_.__name__}` e a chave foi devolvida {k.h.count('devolver')} vez(es). Precisa ser exatamente uma, em qualquer caso: é o trabalho do `finally`.\", f\"The task raised `{E_.__name__}` and the key was handed back {k.h.count('devolver')} time(s). It must be exactly once, in every case: that is the job of `finally`.\", veio=k.h)\n    exige(isinstance(subiu, E_), \"A chave voltou, mas o erro da tarefa sumiu. Quem chamou precisa saber que ela falhou.\", \"The key came back, but the task's error vanished. The caller needs to know that it failed.\", veio=subiu, esperado=E_.__name__)\n"
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Quando `tarefa()` falha, a função sai naquela linha. O que vem depois não roda.",
+     "en": "When `tarefa()` fails, the function leaves at that line. What comes after does not run."
+    },
+    {
+     "pt": "`try` / `finally` sem `except` é permitido: garante a limpeza e deixa o erro subir.",
+     "en": "`try` / `finally` without `except` is allowed: it guarantees the clean-up and lets the error climb."
+    },
+    {
+     "pt": "Pode devolver direto de dentro do `try`: o `finally` roda antes de a função sair.",
+     "en": "You can return straight from inside the `try`: `finally` runs before the function leaves."
+    }
+   ],
+   "explica": {
+    "pt": "É o que o `with open(...)` faz por você com arquivos. Qualquer classe pode funcionar com `with` se tiver os métodos `__enter__` e `__exit__`; o `Chaveiro` seria um bom candidato.",
+    "en": "It is what `with open(...)` does for you with files. Any class can work with `with` if it has the methods `__enter__` and `__exit__`; `Chaveiro` would be a good candidate."
+   },
+   "principal": "programa.py"
+  },
+  {
+   "id": "a05.3",
+   "tipo": "escolha",
+   "titulo": {
+    "pt": "Onde capturar?",
+    "en": "Where to catch?"
+   },
+   "pede": {
+    "pt": "Uma função lê uma linha do extrato, outra soma o mês, e a principal mostra o resumo para a tesoureira. Uma linha veio com `R$ dez`. Quem deve capturar o `ValueError`?",
+    "en": "One function reads a line of the statement, another adds up the month, and the main one shows the summary to the treasurer. One line came with `R$ dez`. Who should catch the `ValueError`?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A que lê a linha, devolvendo 0 no lugar do valor, para que as outras duas nem precisem saber",
+      "en": "The one that reads the line, returning 0 instead of the value, so that the other two need not know"
+     },
+     "fb": {
+      "pt": "Um 0 inventado entra na soma e ninguém percebe. É o mesmo defeito do sábado, com outra roupa.",
+      "en": "An invented 0 enters the sum and nobody notices. It is Saturday's bug again, in different clothes."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A principal, com um `except Exception` em volta de tudo, para a tela nunca mostrar um erro feio",
+      "en": "The main one, with an `except Exception` around everything, so the screen never shows an ugly error"
+     },
+     "fb": {
+      "pt": "O mês inteiro se perderia por uma linha, e um defeito de programação sairia disfarçado de dado ruim.",
+      "en": "The whole month would be lost because of one line, and a programming bug would go out disguised as bad data."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Todas as três, cada uma com o seu `try`, porque capturar mais de uma vez deixa o programa mais seguro",
+      "en": "All three, each with its own `try`, because catching more than once makes the program safer"
+     },
+     "fb": {
+      "pt": "Capturar sem saber o que fazer só espalha o tratamento. A primeira que capturasse já tiraria a chance das outras.",
+      "en": "Catching without knowing what to do only spreads the handling around. The first to catch would take the chance away from the others."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A que soma o mês: ela pode pular a linha, anotar o motivo e seguir com as outras linhas boas",
+      "en": "The one that adds up the month: it can skip the line, note the reason and go on with the good lines"
+     }
+    }
+   ],
+   "certa": 3,
+   "explica": {
+    "pt": "Capture onde existe uma **decisão** a tomar. Quem lê uma linha não sabe se o mês pode seguir sem ela; quem soma o mês sabe. A tela só apresenta: o total e a lista de linhas recusadas, com o motivo.",
+    "en": "Catch where there is a **decision** to make. The function that reads one line does not know whether the month can go on without it; the one that adds up the month does. The screen only presents: the total and the list of refused lines, with the reason."
+   }
+  },
+  {
+   "id": "a05.4",
+   "tipo": "codigo",
+   "titulo": {
+    "pt": "Um erro com nome próprio",
+    "en": "An error with its own name"
+   },
+   "pede": {
+    "pt": "Crie a exceção `SaldoInsuficiente` (filha de `Exception`), com o atributo `falta`, e a classe `Caixinha(saldo)` com:\n\n- `sacar(valor)`: desconta do `saldo`; se não houver dinheiro, levanta `SaldoInsuficiente` com `falta` igual ao que faltou, **sem mexer no saldo**;\n- `transferir(outra, valor)`: tira de uma e põe na outra. Se o saque falhar, nenhuma das duas muda.",
+    "en": "Create the exception `SaldoInsuficiente` (\"insufficient balance\", a child of `Exception`), with the attribute `falta` (\"missing\"), and the class `Caixinha(saldo)` with:\n\n- `sacar(valor)` (\"withdraw\"): takes from `saldo`; if there is not enough money, it raises `SaldoInsuficiente` with `falta` equal to what was missing, **without touching the balance**;\n- `transferir(outra, valor)` (\"transfer\"): takes from one and puts into the other. If the withdrawal fails, neither changes."
+   },
+   "base": {
+    "programa.py": "class SaldoInsuficiente(Exception):\n    pass\n\nclass Caixinha:\n    def __init__(self, saldo):\n        self.saldo = saldo\n\n    def sacar(self, valor):\n        ...\n\n    def transferir(self, outra, valor):\n        outra.saldo += valor\n        self.sacar(valor)\n\nobras, festas = Caixinha(300), Caixinha(50)\ntry:\n    festas.transferir(obras, 80)\nexcept SaldoInsuficiente as erro:\n    print(\"não deu:\", erro)\nprint(obras.saldo, festas.saldo)\n"
+   },
+   "solucao": {
+    "programa.py": "class SaldoInsuficiente(Exception):\n    def __init__(self, falta):\n        super().__init__(f\"faltam {falta}\")\n        self.falta = falta\n\nclass Caixinha:\n    def __init__(self, saldo):\n        self.saldo = saldo\n\n    def sacar(self, valor):\n        if valor > self.saldo:\n            raise SaldoInsuficiente(valor - self.saldo)\n        self.saldo -= valor\n\n    def transferir(self, outra, valor):\n        self.sacar(valor)\n        outra.saldo += valor\n\nobras, festas = Caixinha(300), Caixinha(50)\ntry:\n    festas.transferir(obras, 80)\nexcept SaldoInsuficiente as erro:\n    print(\"não deu:\", erro)\nprint(obras.saldo, festas.saldo)\n"
+   },
+   "provas": [
+    {
+     "nome": {
+      "pt": "Saque com saldo, até o último real",
+      "en": "Withdrawal with balance, down to the last coin"
+     },
+     "codigo": "P = Programa()\nc = P.chama(\"Caixinha\", 100)\nP.dentro(lambda: c.sacar(30), \"c.sacar(30)\")\nigual(c.saldo, 70, \"Caixinha(100), sacar(30), saldo\", (100, \"O saque não descontou do saldo.\", \"The withdrawal did not reduce the balance.\"))\nP.dentro(lambda: c.sacar(70), \"c.sacar(70), com saldo 70\")\nigual(c.saldo, 0, \"saldo depois de sacar tudo\")\n"
+    },
+    {
+     "nome": {
+      "pt": "Sem saldo: exceção com o que faltou",
+      "en": "No balance: exception with what was missing"
+     },
+     "codigo": "P = Programa()\nE_ = P.pega(\"SaldoInsuficiente\")\nexige(isinstance(E_, type) and issubclass(E_, Exception), \"`SaldoInsuficiente` precisa ser uma classe filha de `Exception`.\", \"`SaldoInsuficiente` must be a class that inherits from `Exception`.\")\ns, v = sorteio.randrange(10, 90), sorteio.randrange(100, 200)\nc, erro = P.chama(\"Caixinha\", s), None\ndef t():\n    global erro\n    try: c.sacar(v)\n    except E_ as e: erro = e\nP.dentro(t, f\"Caixinha({s}).sacar({v})\")\nexige(erro is not None, \"O saque maior que o saldo não levantou `SaldoInsuficiente`.\", \"The withdrawal larger than the balance did not raise `SaldoInsuficiente`.\", chamada=f\"Caixinha({s}).sacar({v})\")\nexige(hasattr(erro, \"falta\"), \"A exceção veio sem o atributo `falta`. Guarde-o no `__init__` dela.\", \"The exception came without the `falta` attribute. Store it in its `__init__`.\")\nigual(erro.falta, v - s, f\"Caixinha({s}).sacar({v}): erro.falta\", (v, \"`falta` é o que ficou faltando, e não o valor pedido.\", \"`falta` is what was missing, not the amount requested.\"), (s - v, \"`falta` veio negativa.\", \"`falta` came out negative.\"))\nigual(c.saldo, s, \"saldo depois do saque recusado\", (s - v, \"O saque foi recusado, mas o saldo mudou. Confira **antes** de descontar.\", \"The withdrawal was refused, but the balance changed. Check **before** subtracting.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "Transferência: tudo ou nada",
+      "en": "Transfer: all or nothing"
+     },
+     "codigo": "P = Programa()\na, b = P.chama(\"Caixinha\", 50), P.chama(\"Caixinha\", 300)\nP.dentro(lambda: a.transferir(b, 20), \"a.transferir(b, 20)\")\nigual((a.saldo, b.saldo), (30, 320), \"saldos depois de transferir 20\")\ndef t():\n    try: a.transferir(b, 80)\n    except P.pega(\"SaldoInsuficiente\"): pass\n    else: raise Falha(\"A transferência sem saldo não levantou `SaldoInsuficiente`: quem chamou acha que deu certo.\", \"The transfer without balance did not raise `SaldoInsuficiente`: the caller believes it worked.\")\nP.dentro(t, \"a.transferir(b, 80), com a.saldo == 30\")\nigual((a.saldo, b.saldo), (30, 320), \"saldos depois da transferência recusada\", ((30, 400), \"O dinheiro apareceu na outra caixinha sem sair desta. Faça primeiro o passo que pode falhar.\", \"The money showed up in the other fund without leaving this one. Do the step that can fail first.\"))\n"
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Rode e olhe os saldos: 380 e 50. De onde vieram os 80 a mais?",
+     "en": "Run it and look at the balances: 380 and 50. Where did the extra 80 come from?"
+    },
+    {
+     "pt": "O `__init__` da exceção recebe `falta`, chama `super().__init__(mensagem)` e guarda `self.falta`.",
+     "en": "The exception's `__init__` receives `falta`, calls `super().__init__(message)` and stores `self.falta`."
+    },
+    {
+     "pt": "Em `transferir`, saque primeiro. Se ele falhar, a linha que soma na outra nem chega a rodar.",
+     "en": "In `transferir`, withdraw first. If it fails, the line that adds to the other one never runs."
+    }
+   ],
+   "explica": {
+    "pt": "Ordenar os passos para que o que pode falhar venha antes evita metade dos problemas de \"dinheiro que apareceu\". Quando isso não basta, entram as transações de banco de dados, que o Mole.sql e o Bison.sys mostram.",
+    "en": "Ordering the steps so that whatever can fail comes first avoids half of the \"money that appeared\" problems. When that is not enough, database transactions come in, as Mole.sql and Bison.sys show."
+   },
+   "principal": "programa.py"
+  },
+  {
+   "id": "a05.5",
+   "tipo": "codigo",
+   "titulo": {
+    "pt": "O extrato do mês",
+    "en": "The month's statement"
+   },
+   "pede": {
+    "pt": "Escreva `importar(linhas, categorias)`. Cada linha é `descrição;categoria;valor`, com vírgula nos centavos (`Tinta;obra;89,90`). Devolva a tupla `(lancamentos, recusadas)`:\n\n- `lancamentos`: lista de dicionários com `descricao`, `categoria` e `valor` (float);\n- `recusadas`: lista de tuplas `(número da linha, motivo)`, contando a partir de 1.\n\nMotivos, nesta ordem de conferência: `\"campos\"` (não tem 3 partes), `\"categoria\"` (não está em `categorias`), `\"valor\"` (não é número, ou é zero ou negativo). Só dado ruim é recusado: um defeito de verdade, como `linhas` ser `None`, tem de subir.",
+    "en": "Write `importar(linhas, categorias)` (\"import\"). Each line is `description;category;amount`, with a comma for the cents (`Tinta;obra;89,90`). Return the tuple `(lancamentos, recusadas)` (entries, refused):\n\n- `lancamentos`: list of dictionaries with `descricao`, `categoria` and `valor` (float);\n- `recusadas`: list of tuples `(line number, reason)`, counting from 1.\n\nReasons, in this order of checking: `\"campos\"` (it does not have 3 parts), `\"categoria\"` (not in `categorias`), `\"valor\"` (not a number, or zero or negative). Only bad data is refused: a real bug, such as `linhas` being `None`, must climb."
+   },
+   "base": {
+    "programa.py": "# escreva importar(linhas, categorias)\n"
+   },
+   "solucao": {
+    "programa.py": "class LinhaRuim(Exception):\n    \"\"\"O argumento é o motivo da recusa.\"\"\"\n\ndef ler(linha, categorias):\n    partes = [p.strip() for p in linha.split(\";\")]\n    if len(partes) != 3:\n        raise LinhaRuim(\"campos\")\n    descricao, categoria, texto = partes\n    if categoria not in categorias:\n        raise LinhaRuim(\"categoria\")\n    try:\n        valor = float(texto.replace(\",\", \".\"))\n    except ValueError as erro:\n        raise LinhaRuim(\"valor\") from erro\n    if valor <= 0:\n        raise LinhaRuim(\"valor\")\n    return {\"descricao\": descricao, \"categoria\": categoria, \"valor\": valor}\n\ndef importar(linhas, categorias):\n    lancamentos, recusadas = [], []\n    for n, linha in enumerate(linhas, start=1):\n        try:\n            lancamentos.append(ler(linha, categorias))\n        except LinhaRuim as erro:\n            recusadas.append((n, str(erro)))\n    return lancamentos, recusadas\n\nprint(importar([\"Tinta;obra;89,90\", \"Bolo;festa;dez\"], {\"obra\", \"festa\"}))\n"
+   },
+   "provas": [
+    {
+     "nome": {
+      "pt": "Linhas boas e ruins",
+      "en": "Good and bad lines"
+     },
+     "codigo": "P = Programa()\nls = [\"Tinta;obra;89,90\", \"Bolo;festa;dez\", \"Areia;obra\", \"Pneu;carro;300\", \"Balão;festa;12\"]\nP.caso(\"importar\", [ls, {\"obra\", \"festa\"}], ([{\"descricao\": \"Tinta\", \"categoria\": \"obra\", \"valor\": 89.9}, {\"descricao\": \"Balão\", \"categoria\": \"festa\", \"valor\": 12.0}], [(2, \"valor\"), (3, \"campos\"), (4, \"categoria\")]),\n       (lambda v: isinstance(v, tuple) and len(v) == 2 and v[1][:1] == [(1, \"valor\")], \"A numeração das linhas começou em 0. A tesoureira conta a partir de 1.\", \"Line numbering started at 0. The treasurer counts from 1.\"),\n       (lambda v: isinstance(v, tuple) and len(v) == 2 and v[1] and len(v[0]) + len(v[1]) < 5, \"Alguma linha não está nem entre os lançamentos nem entre as recusadas. Nada pode sumir em silêncio.\", \"Some line is neither among the entries nor among the refused. Nothing may vanish in silence.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "A ordem dos motivos e os valores no limite",
+      "en": "The order of the reasons and values at the limit"
+     },
+     "codigo": "P = Programa()\nfor l, m in [(\"a;b;c;d\", \"campos\"), (\"\", \"campos\"), (\"a;carro;dez\", \"categoria\"), (\"a;obra;0\", \"valor\"), (\"a;obra;-5\", \"valor\"), (\"a;obra;\", \"valor\")]:\n    P.caso(\"importar\", [[l], [\"obra\"]], ([], [(1, m)]))\nP.caso(\"importar\", [[\"a ; obra ; 0,01\"], [\"obra\"]], ([{\"descricao\": \"a\", \"categoria\": \"obra\", \"valor\": 0.01}], []), (lambda v: v == ([], [(1, \"categoria\")]), \"Os espaços em volta do `;` atrapalharam. Limpe cada parte antes de comparar.\", \"The spaces around `;` got in the way. Clean each part before comparing.\"))\nP.caso(\"importar\", [[], [\"obra\"]], ([], []))\n"
+    },
+    {
+     "nome": {
+      "pt": "Defeito de verdade não vira linha recusada",
+      "en": "A real bug does not become a refused line"
+     },
+     "codigo": "P = Programa()\nP.levanta(TypeError, \"importar\", None, {\"obra\"})\ndef fonte_ruim():\n    yield \"Tinta;obra;5\"\n    raise OSError(\"cabo solto\")\nP.levanta(OSError, \"importar\", fonte_ruim(), {\"obra\"})\ndef f():\n    try: P.pega(\"importar\")([\"Tinta;obra;5\", 77], {\"obra\"})\n    except AttributeError: return True\n    return False\nexige(P.dentro(f, 'importar([\"Tinta;obra;5\", 77], ...)'), \"Uma linha que nem é texto é defeito de quem chamou, e foi engolida. Capture só o erro que você espera, só em volta da conversão do número.\", \"A line that is not even text is the caller's bug, and it was swallowed. Catch only the error you expect, only around the number conversion.\")\n"
+    },
+    {
+     "nome": {
+      "pt": "Um extrato sorteado",
+      "en": "A random statement"
+     },
+     "codigo": "P = Programa()\nls, a, b = [], [], []\nfor n in range(1, 61):\n    m = sorteio.choice([\"ok\", \"ok\", \"campos\", \"categoria\", \"valor\"]); v = sorteio.randrange(1, 9999) / 100\n    ls.append({\"ok\": f\"i{n};obra;{str(v).replace('.', ',')}\", \"campos\": f\"i{n};obra\", \"categoria\": f\"i{n};xis;{v}\", \"valor\": f\"i{n};obra;?\"}[m])\n    if m == \"ok\": a.append({\"descricao\": f\"i{n}\", \"categoria\": \"obra\", \"valor\": v})\n    else: b.append((n, m))\nP.caso(\"importar\", [ls, {\"obra\"}], (a, b))\n"
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Separe em duas funções: uma lê **uma** linha e levanta quando não serve; a outra percorre todas e decide.",
+     "en": "Split it into two functions: one reads **a single** line and raises when it will not do; the other walks through them all and decides."
+    },
+    {
+     "pt": "Uma exceção sua, como `LinhaRuim(\"campos\")`, leva o motivo de uma para a outra sem se misturar com erros do Python.",
+     "en": "An exception of your own, such as `LinhaRuim(\"campos\")`, carries the reason from one to the other without mixing with Python's own errors."
+    },
+    {
+     "pt": "O `except ValueError` fica só em volta do `float(...)`. Se cobrir o laço inteiro, esconde defeitos.",
+     "en": "`except ValueError` stays only around `float(...)`. If it covers the whole loop, it hides bugs."
+    }
+   ],
+   "explica": {
+    "pt": "Aproveitar o que é bom, listar o que é ruim com o motivo e deixar subir o que é defeito: é a regra de qualquer importação séria. A soma das duas listas sempre bate com o número de linhas.",
+    "en": "Keep what is good, list what is bad with the reason and let real bugs climb: that is the rule of any serious import. The two lists together always match the number of lines."
+   },
+   "sozinho": true,
+   "principal": "programa.py"
+  }
+ ],
+ "limites": {
+  "pt": "Exceção é para o que foge do combinado. Se a falta é um resultado esperado, como procurar um nome que pode não existir, devolver `None` é mais simples. E dinheiro de verdade não se guarda em `float`: use centavos inteiros ou `decimal.Decimal`.",
+  "en": "Exceptions are for what falls outside the agreement. If absence is an expected result, such as looking for a name that may not exist, returning `None` is simpler. And real money is not kept in `float`: use whole cents or `decimal.Decimal`."
+ },
+ "trabalho": {
+  "pt": "Toda biblioteca séria tem as suas exceções: `requests.Timeout`, `sqlite3.IntegrityError`, `json.JSONDecodeError`. A documentação lista quais cada função pode levantar, e é a primeira coisa a procurar antes de escrever o `except`.",
+  "en": "Every serious library has its own exceptions: `requests.Timeout`, `sqlite3.IntegrityError`, `json.JSONDecodeError`. The documentation lists which ones each function may raise, and that is the first thing to look up before writing the `except`."
+ },
+ "pontes": [
+  {
+   "url": "/hermit-rs/",
+   "texto": {
+    "pt": "Outra linguagem, outra ideia: erros como valores no Hermit.rs",
+    "en": "Another language, another idea: errors as values in Hermit.rs"
+   }
+  }
+ ],
+ "fontes": [
+  {
+   "url": "https://docs.python.org/3.12/tutorial/errors.html#raising-exceptions",
+   "texto": "docs.python.org · Raising Exceptions"
+  },
+  {
+   "url": "https://docs.python.org/3.12/library/exceptions.html",
+   "texto": "docs.python.org · Built-in Exceptions"
+  }
+ ]
+}

@@ -1,0 +1,391 @@
+{
+ "id": "a13",
+ "lugar": "bicicletario",
+ "mundo": 9,
+ "minutos": 45,
+ "titulo": {
+  "pt": "Dados sem instalar nada",
+  "en": "Data without installing anything"
+ },
+ "resumo": {
+  "pt": "Counter, defaultdict, datetime e statistics",
+  "en": "Counter, defaultdict, datetime and statistics"
+ },
+ "caso": {
+  "pt": "As bicicletas compartilhadas de uma cidade somem da Praça todo dia às 8 h. A prefeitura tem um arquivo com cada viagem e um servidor antigo, onde não se pode instalar o pandas. A biblioteca que já vem com o Python responde: de onde saem, para onde vão, quanto demoram e a que horas o ponto fica vazio.",
+  "en": "A city's shared bikes vanish from Praça (the square) every day at 8 am. City hall has a file with every trip and an old server where pandas cannot be installed. The library that already comes with Python answers it: where they leave from, where they go, how long they take and at what time the dock runs empty."
+ },
+ "guia": [
+  {
+   "tipo": "texto",
+   "texto": {
+    "pt": "Você já contou coisas com um dicionário e `if chave in d`. O módulo `collections` faz isso em uma palavra. `Counter` conta; `defaultdict(list)` cria a lista vazia sozinho na primeira vez que a chave aparece.",
+    "en": "You have counted things with a dictionary and `if key in d`. The `collections` module does it in one word. `Counter` counts; `defaultdict(list)` creates the empty list by itself the first time a key shows up."
+   }
+  },
+  {
+   "tipo": "codigo",
+   "codigo": "from collections import Counter, defaultdict\n\norigens = [\"Praça\", \"Mercado\", \"Praça\", \"Estação\", \"Praça\"]\nprint(Counter(origens).most_common(1))\n\nminutos = defaultdict(list)\nfor ponto, m in [(\"Praça\", 14), (\"Mercado\", 12), (\"Praça\", 21)]:\n    minutos[ponto].append(m)\nprint(dict(minutos))\n",
+   "saida": "[('Praça', 3)]\n{'Praça': [14, 21], 'Mercado': [12]}"
+  },
+  {
+   "tipo": "texto",
+   "texto": {
+    "pt": "Hora guardada como texto não se subtrai. `datetime.fromisoformat` transforma `2026-03-02T23:50` numa data de verdade, e a diferença entre duas é um `timedelta`. A virada da meia-noite, o fim do mês e o ano bissexto já vêm resolvidos.",
+    "en": "A time stored as text cannot be subtracted. `datetime.fromisoformat` turns `2026-03-02T23:50` into a real date, and the difference between two of them is a `timedelta`. Midnight, the end of the month and leap years are already handled."
+   }
+  },
+  {
+   "tipo": "codigo",
+   "codigo": "from datetime import datetime\n\nsaida = datetime.fromisoformat(\"2026-03-02T23:50\")\nchegada = datetime.fromisoformat(\"2026-03-03T00:08\")\ndemorou = chegada - saida\nprint(demorou.total_seconds() / 60)\nprint(saida.hour, saida.weekday())\n",
+   "saida": "18.0\n23 0",
+   "legenda": {
+    "pt": "`weekday()` conta a partir de zero, na segunda-feira. Cuidado com `.seconds`: ele ignora os dias inteiros; use `total_seconds()`.",
+    "en": "`weekday()` counts from zero, on Monday. Beware of `.seconds`: it ignores whole days; use `total_seconds()`."
+   }
+  },
+  {
+   "tipo": "nota",
+   "texto": {
+    "pt": "`statistics.quantiles(dados, n=10)` corta os dados em 10 partes e devolve os 9 cortes: o último é o percentil 90. No Python 3.12, que roda aqui, ele exige pelo menos dois valores e levanta `StatisticsError` com um só; desde o 3.13, aceita um.",
+    "en": "`statistics.quantiles(data, n=10)` cuts the data into 10 parts and returns the 9 cut points: the last one is the 90th percentile. In Python 3.12, which runs here, it needs at least two values and raises `StatisticsError` with only one; since 3.13, it accepts one."
+   }
+  }
+ ],
+ "etapas": [
+  {
+   "id": "a13.1",
+   "tipo": "codigo",
+   "titulo": {
+    "pt": "Os pontos mais procurados",
+    "en": "The busiest docks"
+   },
+   "pede": {
+    "pt": "Escreva `ranking(viagens, n)`. `viagens` é uma lista de pares `(origem, destino)`. Cada viagem usa um lugar na origem **e** um no destino, então os dois contam. Devolva os `n` pontos mais usados como lista de `(ponto, vezes)`, do maior para o menor; no empate, em ordem alfabética.",
+    "en": "Write `ranking(viagens, n)`. `viagens` (trips) is a list of `(origin, destination)` pairs. Each trip uses a slot at the origin **and** one at the destination, so both count. Return the `n` busiest docks as a list of `(dock, times)`, from largest to smallest; ties in alphabetical order."
+   },
+   "base": {
+    "programa.py": "from collections import Counter\n\ndef ranking(viagens, n):\n    return Counter(viagens).most_common(n)\n\nprint(ranking([(\"Praça\", \"Estação\"), (\"Mercado\", \"Praça\")], 2))\n"
+   },
+   "solucao": {
+    "programa.py": "from collections import Counter\n\ndef ranking(viagens, n):\n    conta = Counter()\n    for origem, destino in viagens:\n        conta[origem] += 1\n        conta[destino] += 1\n    return sorted(conta.items(), key=lambda par: (-par[1], par[0]))[:n]\n\nprint(ranking([(\"Praça\", \"Estação\"), (\"Mercado\", \"Praça\")], 2))\n"
+   },
+   "provas": [
+    {
+     "nome": {
+      "pt": "Conta origem e destino",
+      "en": "Counts origin and destination"
+     },
+     "codigo": "P = Programa()\nP.caso(\"ranking\", [[(\"Praça\", \"Estação\"), (\"Mercado\", \"Praça\"), (\"Praça\", \"Mercado\")], 2], [(\"Praça\", 3), (\"Mercado\", 2)],\n  (lambda v: bool(v) and isinstance(v[0][0], tuple), \"Você contou os pares inteiros. Some a origem e o destino, um de cada vez.\", \"You counted whole pairs. Add the origin and the destination, one at a time.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "Empate em ordem alfabética",
+      "en": "Ties in alphabetical order"
+     },
+     "codigo": "P = Programa()\nv = [(\"Zoo\", \"Ilha\"), (\"Bosque\", \"Zoo\"), (\"Bosque\", \"Ilha\"), (\"Ar\", \"Zoo\")]\nP.caso(\"ranking\", [v, 4], [(\"Zoo\", 3), (\"Bosque\", 2), (\"Ilha\", 2), (\"Ar\", 1)], (lambda r: sorted(r) == sorted([(\"Zoo\", 3), (\"Bosque\", 2), (\"Ilha\", 2), (\"Ar\", 1)]), \"As contas estão certas, mas o empate não saiu em ordem alfabética. `most_common` deixa o empate na ordem em que os nomes apareceram.\", \"The counts are right, but the tie is not in alphabetical order. `most_common` leaves ties in the order the names appeared.\"))\nP.caso(\"ranking\", [v, 2], [(\"Zoo\", 3), (\"Bosque\", 2)], (lambda r: r and r[0] == (\"Zoo\", 3), \"Corte os `n` primeiros só depois de ordenar tudo, senão o empate decide errado quem fica.\", \"Take the first `n` only after sorting everything, otherwise the tie decides wrongly who stays.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "Vazio, n grande e muitos dados",
+      "en": "Empty, large n and lots of data"
+     },
+     "codigo": "P = Programa()\nP.caso(\"ranking\", [[], 3], [])\nP.caso(\"ranking\", [[(\"A\", \"A\")], 9], [(\"A\", 2)])\nv = [(sorteio.choice(\"ABCDEFG\"), sorteio.choice(\"ABCDEFG\")) for _ in range(300)]\nc = {}\nfor o, d in v:\n    c[o] = c.get(o, 0) + 1; c[d] = c.get(d, 0) + 1\nP.caso(\"ranking\", [v, 5], sorted(c.items(), key=lambda p: (-p[1], p[0]))[:5])\n"
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Percorra as viagens desempacotando `origem, destino` e some 1 em cada um dentro do `Counter`.",
+     "en": "Go through the trips unpacking `origem, destino` and add 1 to each inside the `Counter`."
+    },
+    {
+     "pt": "Para dois critérios, ordene `conta.items()` com `key=lambda par: (-par[1], par[0])` e corte com `[:n]`.",
+     "en": "For two criteria, sort `conta.items()` with `key=lambda par: (-par[1], par[0])` and cut with `[:n]`."
+    }
+   ],
+   "explica": {
+    "pt": "`Counter(viagens)` também funciona, mas responde outra pergunta: quais **trajetos** são mais comuns. Antes de contar, diga em voz alta o que é uma unidade.",
+    "en": "`Counter(viagens)` works too, but it answers another question: which **routes** are most common. Before counting, say out loud what one unit is."
+   },
+   "principal": "programa.py"
+  },
+  {
+   "id": "a13.2",
+   "tipo": "codigo",
+   "titulo": {
+    "pt": "Quanto tempo, a que horas",
+    "en": "How long, at what time"
+   },
+   "pede": {
+    "pt": "Escreva duas funções sobre horários em texto, como `2026-03-02T23:50`:\n\n- `minutos(saida, chegada)`: a duração em minutos, número inteiro;\n- `por_hora(saidas)`: uma lista de 24 números, com quantas saídas houve em cada hora do dia, de 0 a 23.",
+    "en": "Write two functions about times stored as text, such as `2026-03-02T23:50`:\n\n- `minutos(saida, chegada)` (\"minutes\"; departure, arrival): the duration in minutes, a whole number;\n- `por_hora(saidas)` (\"by hour\"): a list of 24 numbers, with how many departures there were in each hour of the day, from 0 to 23."
+   },
+   "base": {
+    "programa.py": "from datetime import datetime\n\ndef minutos(saida, chegada):\n    h1, m1 = saida[11:].split(\":\")\n    h2, m2 = chegada[11:].split(\":\")\n    return (int(h2) - int(h1)) * 60 + int(m2) - int(m1)\n\ndef por_hora(saidas):\n    ...\n\nprint(minutos(\"2026-03-02T23:50\", \"2026-03-03T00:08\"))\n"
+   },
+   "solucao": {
+    "programa.py": "from datetime import datetime\n\ndef minutos(saida, chegada):\n    inicio = datetime.fromisoformat(saida)\n    fim = datetime.fromisoformat(chegada)\n    return int((fim - inicio).total_seconds() // 60)\n\ndef por_hora(saidas):\n    horas = [0] * 24\n    for texto in saidas:\n        horas[datetime.fromisoformat(texto).hour] += 1\n    return horas\n\nprint(minutos(\"2026-03-02T23:50\", \"2026-03-03T00:08\"))\n"
+   },
+   "provas": [
+    {
+     "nome": {
+      "pt": "Duração no mesmo dia e na virada",
+      "en": "Duration within a day and past midnight"
+     },
+     "codigo": "P = Programa()\nP.caso(\"minutos\", [\"2026-03-02T07:05\", \"2026-03-02T07:19\"], 14)\nP.caso(\"minutos\", [\"2026-03-02T23:50\", \"2026-03-03T00:08\"], 18, (-1422, \"Deu negativo: a conta com horas e minutos soltos não sabe que o dia virou. Subtraia datas inteiras.\", \"It came out negative: the calculation with loose hours and minutes does not know the day changed. Subtract whole dates.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "Mais de um dia e fim de mês",
+      "en": "More than a day and month end"
+     },
+     "codigo": "P = Programa()\nP.caso(\"minutos\", [\"2026-03-02T10:00\", \"2026-03-04T10:30\"], 2910, (30, \"Sumiram dois dias inteiros. `.seconds` só tem o pedaço do último dia; use `total_seconds()`.\", \"Two whole days disappeared. `.seconds` only holds the last day's part; use `total_seconds()`.\"))\nP.caso(\"minutos\", [\"2028-02-28T23:30\", \"2028-03-01T00:30\"], 1500)\nP.caso(\"minutos\", [\"2026-12-31T23:59\", \"2027-01-01T00:00\"], 1)\n"
+    },
+    {
+     "nome": {
+      "pt": "As 24 horas do dia",
+      "en": "The 24 hours of the day"
+     },
+     "codigo": "P = Programa()\nh = [sorteio.randrange(24) for _ in range(60)] + [0, 23]\nP.caso(\"por_hora\", [[f\"2026-03-{1 + i % 28:02d}T{x:02d}:15\" for i, x in enumerate(h)]], [h.count(i) for i in range(24)], (lambda v: isinstance(v, dict), \"O pedido é uma lista com 24 posições, inclusive as horas sem nenhuma saída.\", \"The request is a list with 24 positions, including the hours with no departures.\"), (lambda v: isinstance(v, list) and len(v) != 24, \"A lista não tem 24 posições. As horas sem saída aparecem com 0.\", \"The list does not have 24 positions. Hours without departures show as 0.\"))\nP.caso(\"por_hora\", [[]], [0] * 24)\n"
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "`datetime.fromisoformat(texto)` lê o formato inteiro, com a data.",
+     "en": "`datetime.fromisoformat(text)` reads the whole format, date included."
+    },
+    {
+     "pt": "`(fim - inicio).total_seconds() // 60` dá os minutos. Para as horas, comece com `[0] * 24` e use `.hour` como posição.",
+     "en": "`(fim - inicio).total_seconds() // 60` gives the minutes. For the hours, start with `[0] * 24` and use `.hour` as the position."
+    }
+   ],
+   "explica": {
+    "pt": "Hora vazia também é dado: um gráfico que pula as 3 da manhã engana. Por isso a lista já nasce com 24 zeros.",
+    "en": "An empty hour is data too: a chart that skips 3 am misleads. That is why the list is born with 24 zeros."
+   },
+   "principal": "programa.py"
+  },
+  {
+   "id": "a13.3",
+   "tipo": "escolha",
+   "titulo": {
+    "pt": "Que horas são, e onde?",
+    "en": "What time is it, and where?"
+   },
+   "pede": {
+    "pt": "O aplicativo vai funcionar também em Manaus, uma hora atrás de Brasília. O painel precisa ordenar as viagens das duas cidades e saber quais aconteceram ao mesmo tempo. Como guardar o horário de cada saída?",
+    "en": "The app will also work in Manaus, one hour behind Brasília. The panel needs to sort the trips of both cities and know which ones happened at the same time. How should each departure time be stored?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Com o fuso junto, em UTC, `datetime.now(timezone.utc)`, e converter para a hora local só ao mostrar",
+      "en": "With its time zone, in UTC, `datetime.now(timezone.utc)`, and convert to local time only when showing it"
+     }
+    },
+    {
+     "texto": {
+      "pt": "Com `datetime.now()`, que já traz a hora certa do computador ou do celular em que o programa roda",
+      "en": "With `datetime.now()`, which already brings the right time of the computer or phone the program runs on"
+     },
+     "fb": {
+      "pt": "Essa hora vem sem fuso: 8:00 de Manaus e 8:00 de Brasília ficam iguais, embora haja uma hora entre elas.",
+      "en": "That time comes without a zone: 8:00 in Manaus and 8:00 in Brasília look equal, although there is an hour between them."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Como texto no formato `08:15 02/03/2026`, que todo mundo lê sem precisar converter para nada",
+      "en": "As text in the format `08:15 02/03/2026`, which everyone can read without converting anything"
+     },
+     "fb": {
+      "pt": "Texto com a hora na frente nem ordena direito: `09:00` de janeiro viria depois de `08:00` de dezembro.",
+      "en": "Text with the time first does not even sort properly: `09:00` in January would come after `08:00` in December."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Com a hora de Brasília para as duas cidades, somando `timedelta(hours=1)` às viagens de Manaus",
+      "en": "With Brasília time for both cities, adding `timedelta(hours=1)` to the Manaus trips"
+     },
+     "fb": {
+      "pt": "Funciona até a próxima cidade ou a próxima mudança de horário de verão. A conta de fuso é do `zoneinfo`, e não sua.",
+      "en": "It works until the next city or the next daylight-saving change. Time zone arithmetic belongs to `zoneinfo`, not to you."
+     }
+    }
+   ],
+   "explica": {
+    "pt": "Um `datetime` sem fuso se chama ingênuo (*naive*), e o Python se recusa a comparar um deles com outro que tem fuso: `TypeError: can't compare offset-naive and offset-aware datetimes`. Para mostrar a hora local, `.astimezone(ZoneInfo(\"America/Manaus\"))`, do módulo `zoneinfo`.",
+    "en": "A `datetime` without a zone is called *naive*, and Python refuses to compare one of those with another that has a zone: `TypeError: can't compare offset-naive and offset-aware datetimes`. To show local time, `.astimezone(ZoneInfo(\"America/Manaus\"))`, from the `zoneinfo` module."
+   },
+   "certa": 0
+  },
+  {
+   "id": "a13.4",
+   "tipo": "codigo",
+   "titulo": {
+    "pt": "A viagem típica de cada ponto",
+    "en": "The typical trip from each dock"
+   },
+   "pede": {
+    "pt": "Escreva `resumo(viagens)`. Cada viagem é `(origem, minutos)`. Viagens com menos de 2 minutos são devoluções por defeito e ficam fora. Devolva um dicionário `{origem: {\"viagens\": n, \"mediana\": m, \"p90\": p}}`:\n\n- `mediana` com `statistics.median`;\n- `p90` com `statistics.quantiles(valores, n=10, method=\"inclusive\")`, o último corte; com uma viagem só, o próprio valor.\n\nPonto em que todas as viagens foram descartadas não aparece.",
+    "en": "Write `resumo(viagens)` (\"summary\"). Each trip is `(origin, minutes)`. Trips under 2 minutes are bikes returned because of a fault and are left out. Return a dictionary `{origin: {\"viagens\": n, \"mediana\": m, \"p90\": p}}` (trips, median, 90th percentile):\n\n- `mediana` with `statistics.median`;\n- `p90` with `statistics.quantiles(values, n=10, method=\"inclusive\")`, the last cut point; with a single trip, the value itself.\n\nA dock whose trips were all discarded does not appear."
+   },
+   "base": {
+    "programa.py": "import statistics\nfrom collections import defaultdict\n\ndef resumo(viagens):\n    ...\n\nprint(resumo([(\"Praça\", 10), (\"Praça\", 14), (\"Praça\", 90), (\"Praça\", 1), (\"Cais\", 8)]))\n"
+   },
+   "solucao": {
+    "programa.py": "import statistics\nfrom collections import defaultdict\n\ndef p90(valores):\n    if len(valores) == 1:\n        return valores[0]\n    return statistics.quantiles(valores, n=10, method=\"inclusive\")[-1]\n\ndef resumo(viagens):\n    por_ponto = defaultdict(list)\n    for origem, minutos in viagens:\n        if minutos >= 2:\n            por_ponto[origem].append(minutos)\n    return {\n        origem: {\"viagens\": len(v), \"mediana\": statistics.median(v), \"p90\": p90(v)}\n        for origem, v in por_ponto.items()\n    }\n\nprint(resumo([(\"Praça\", 10), (\"Praça\", 14), (\"Praça\", 90), (\"Praça\", 1), (\"Cais\", 8)]))\n"
+   },
+   "provas": [
+    {
+     "nome": {
+      "pt": "Mediana, p90 e contagem",
+      "en": "Median, p90 and count"
+     },
+     "codigo": "import statistics as st\nP = Programa()\nfor _ in range(3):\n    v = [sorteio.randrange(3, 60) for _ in range(sorteio.randrange(5, 30))]\n    P.caso(\"resumo\", [[(\"Praça\", x) for x in v]], {\"Praça\": {\"viagens\": len(v), \"mediana\": st.median(v), \"p90\": st.quantiles(v, n=10, method=\"inclusive\")[-1]}},\n      (lambda r: isinstance(r, dict) and \"Praça\" in r and abs(r[\"Praça\"].get(\"p90\", 0) - st.quantiles(v, n=10)[-1]) < 1e-9, \"O p90 saiu sem `method=\\\"inclusive\\\"`. O padrão supõe que os dados são uma amostra e pode dar um valor maior que o maior da lista.\", \"The p90 came out without `method=\\\"inclusive\\\"`. The default assumes the data is a sample and may give a value larger than the largest in the list.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "Descarta as devoluções",
+      "en": "Discards the returns"
+     },
+     "codigo": "P = Programa()\nP.caso(\"resumo\", [[(\"A\", 1), (\"A\", 0), (\"B\", 2), (\"B\", 1), (\"B\", 4)]], {\"B\": {\"viagens\": 2, \"mediana\": 3.0, \"p90\": 3.8}},\n  (lambda r: isinstance(r, dict) and \"A\" in r, \"O ponto A só teve devoluções e não deveria aparecer.\", \"Dock A only had returns and should not appear.\"),\n  (lambda r: isinstance(r, dict) and r.get(\"B\", {}).get(\"viagens\") == 1, \"Uma viagem de exatamente 2 minutos conta: só ficam fora as de **menos** de 2.\", \"A trip of exactly 2 minutes counts: only those **under** 2 are left out.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "Uma viagem só, e nenhuma",
+      "en": "A single trip, and none"
+     },
+     "codigo": "P = Programa()\nP.caso(\"resumo\", [[(\"Cais\", 8)]], {\"Cais\": {\"viagens\": 1, \"mediana\": 8, \"p90\": 8}})\nP.caso(\"resumo\", [[]], {})\n"
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Primeiro separe: `por_ponto = defaultdict(list)` e, para cada viagem de 2 minutos ou mais, `por_ponto[origem].append(minutos)`.",
+     "en": "Group first: `por_ponto = defaultdict(list)` and, for each trip of 2 minutes or more, `por_ponto[origem].append(minutos)`."
+    },
+    {
+     "pt": "Depois monte o dicionário com uma compreensão sobre `por_ponto.items()`. O p90 merece uma função própria, por causa do caso com um valor.",
+     "en": "Then build the dictionary with a comprehension over `por_ponto.items()`. The p90 deserves its own function, because of the single-value case."
+    }
+   ],
+   "explica": {
+    "pt": "O exemplo tem uma viagem de 90 minutos entre 10 e 14. A média iria para 38, um tempo que ninguém fez; a mediana fica em 14. E o p90 responde o que o planejamento pergunta: quanto demora quase todo mundo, no máximo.",
+    "en": "The example has a 90-minute trip among 10 and 14. The mean would go to 38, a time nobody took; the median stays at 14. And the p90 answers what planning asks: how long does almost everyone take, at most."
+   },
+   "principal": "programa.py"
+  },
+  {
+   "id": "a13.5",
+   "tipo": "codigo",
+   "titulo": {
+    "pt": "A que horas a Praça fica vazia?",
+    "en": "At what time does the square run empty?"
+   },
+   "pede": {
+    "pt": "Escreva o programa inteiro. `viagens.csv` tem as viagens (`bici,origem,destino,saida,chegada`), fora de ordem. `pontos.json` diz quantas bicicletas havia em cada ponto no começo: `{\"Praça\": 2, \"Cais\": 5}`. Cada saída tira uma do ponto de origem no horário `saida`; cada chegada põe uma no destino no horário `chegada`. No mesmo minuto, **chegadas vêm antes de saídas**. Ponto fora do JSON começa com 0.\n\nMostre uma linha por ponto, em ordem alfabética, com o que sobrou no fim e o primeiro momento em que ficou com 0 ou menos **depois de um movimento**:\n\n`Cais: 4 no fim, nunca vazio`\n`Praça: 1 no fim, vazio em 02/03 07:40`",
+    "en": "Write the whole program. `viagens.csv` has the trips (`bici,origem,destino,saida,chegada`: bike, origin, destination, departure, arrival), out of order. `pontos.json` says how many bikes each dock had at the start: `{\"Praça\": 2, \"Cais\": 5}`. Each departure takes one from the origin at time `saida`; each arrival puts one at the destination at time `chegada`. In the same minute, **arrivals come before departures**. A dock missing from the JSON starts at 0.\n\nPrint one line per dock, in alphabetical order, with what was left at the end and the first moment it reached 0 or less **after a movement**:\n\n`Cais: 4 no fim, nunca vazio` (4 at the end, never empty)\n`Praça: 1 no fim, vazio em 02/03 07:40` (empty at day/month hour:minute)"
+   },
+   "base": {
+    "programa.py": "import csv\nimport json\n\n# Transforme cada viagem em dois eventos: uma saída e uma chegada.\n"
+   },
+   "solucao": {
+    "programa.py": "import csv\nimport json\nfrom datetime import datetime\n\nCHEGADA, SAIDA = 0, 1  # no empate de horário, a chegada vem primeiro\n\ndef eventos(linhas):\n    for v in linhas:\n        yield datetime.fromisoformat(v[\"saida\"]), SAIDA, v[\"origem\"]\n        yield datetime.fromisoformat(v[\"chegada\"]), CHEGADA, v[\"destino\"]\n\ndef simular(estoque, movimentos):\n    vazio = {}\n    for quando, tipo, ponto in sorted(movimentos):\n        estoque[ponto] = estoque.get(ponto, 0) + (1 if tipo == CHEGADA else -1)\n        if estoque[ponto] <= 0:\n            vazio.setdefault(ponto, quando)\n    return vazio\n\ndef main():\n    with open(\"pontos.json\", encoding=\"utf-8\") as f:\n        estoque = json.load(f)\n    with open(\"viagens.csv\", encoding=\"utf-8\", newline=\"\") as f:\n        vazio = simular(estoque, eventos(csv.DictReader(f)))\n    for ponto in sorted(estoque):\n        quando = \"nunca vazio\"\n        if ponto in vazio:\n            quando = f\"vazio em {vazio[ponto]:%d/%m %H:%M}\"\n        print(f\"{ponto}: {estoque[ponto]} no fim, {quando}\")\n\nif __name__ == \"__main__\":\n    main()\n"
+   },
+   "dados": {
+    "viagens.csv": "bici,origem,destino,saida,chegada\n12,Praça,Estação,2026-03-02T07:05,2026-03-02T07:19\n31,Praça,Mercado,2026-03-02T07:40,2026-03-02T07:52\n12,Estação,Praça,2026-03-02T08:10,2026-03-02T08:31\n44,Mercado,Estação,2026-03-02T08:15,2026-03-02T08:27\n31,Mercado,Praça,2026-03-02T23:50,2026-03-03T00:08\n",
+    "pontos.json": "{\"Praça\": 2, \"Mercado\": 1, \"Estação\": 0}\n"
+   },
+   "preparo": "def roda(pontos, viagens):\n    h = lambda t: t if \"T\" in t else \"2026-03-02T\" + t\n    csv_ = \"bici,origem,destino,saida,chegada\\n\" + \"\".join(f\"{i},{o},{d},{h(a)},{b if 'T' in b else h(b)}\\n\" for i, (o, d, a, b) in enumerate(viagens))\n    return programa(dados={\"viagens.csv\": csv_, \"pontos.json\": json.dumps(pontos, ensure_ascii=False)})\n",
+   "provas": [
+    {
+     "nome": {
+      "pt": "O dia do exemplo",
+      "en": "The example day"
+     },
+     "codigo": "r = roda({\"Praça\": 2, \"Mercado\": 1, \"Estação\": 0}, [(\"Praça\", \"Estação\", \"07:05\", \"07:19\"), (\"Praça\", \"Mercado\", \"07:40\", \"07:52\"), (\"Estação\", \"Praça\", \"08:10\", \"08:31\")])\nmostra(r, [\"Estação: 0 no fim, vazio em 02/03 08:10\", \"Mercado: 2 no fim, nunca vazio\", \"Praça: 1 no fim, vazio em 02/03 07:40\"],\n  (lambda v: any(\"Estação: 0 no fim, nunca\" in l or \"Estação: 0 no fim, vazio em 02/03 07\" in l for l in v), \"Estação começa em 0, recebe uma às 07:19 e a perde às 08:10. O primeiro vazio **depois de um movimento** é 08:10.\", \"Estação starts at 0, gets one at 07:19 and loses it at 08:10. The first empty moment **after a movement** is 08:10.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "O arquivo vem fora de ordem",
+      "en": "The file comes out of order"
+     },
+     "codigo": "v = [(\"A\", \"B\", \"10:00\", \"10:20\"), (\"A\", \"B\", \"08:00\", \"09:00\"), (\"B\", \"A\", \"09:30\", \"09:50\")]\nr = roda({\"A\": 1, \"B\": 0}, v)\nmostra(r, [\"A: 0 no fim, vazio em 02/03 08:00\", \"B: 1 no fim, vazio em 02/03 09:30\"], (lambda l: True, \"A primeira linha do arquivo não é a primeira viagem do dia, e as chegadas se misturam com as saídas. Junte todos os eventos numa lista e ordene pelo horário.\", \"The first line of the file is not the first trip of the day, and arrivals mix with departures. Gather all the events in a list and sort by time.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "No mesmo minuto, chegada antes de saída",
+      "en": "In the same minute, arrival before departure"
+     },
+     "codigo": "r = roda({\"A\": 5, \"B\": 1}, [(\"B\", \"A\", \"09:00\", \"09:30\"), (\"A\", \"B\", \"08:40\", \"09:00\")])\nmostra(r, [\"A: 5 no fim, nunca vazio\", \"B: 1 no fim, nunca vazio\"], (lambda l: True, \"Às 09:00 chega uma em B e sai outra. Com a chegada primeiro, B nunca fica vazio: no empate de horário, ela precisa vir antes.\", \"At 09:00 one arrives at B and another leaves. With the arrival first, B never runs empty: on a time tie, it must come before.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "Ponto novo, meia-noite e nenhum movimento",
+      "en": "New dock, midnight and no movement"
+     },
+     "codigo": "r = roda({\"Z\": 3}, [(\"Z\", \"Novo\", \"23:50\", \"2026-03-03T00:08\"), (\"Novo\", \"Z\", \"2026-03-03T00:10\", \"2026-03-03T00:20\")])\nmostra(r, [\"Novo: 0 no fim, vazio em 03/03 00:10\", \"Z: 3 no fim, nunca vazio\"])\nmostra(roda({\"B\": 0, \"A\": 4}, []), [\"A: 4 no fim, nunca vazio\", \"B: 0 no fim, nunca vazio\"])\n"
+    },
+    {
+     "nome": {
+      "pt": "Um mês inteiro sorteado",
+      "en": "A whole random month"
+     },
+     "codigo": "from datetime import datetime, timedelta\nt0, nomes = datetime(2026, 3, 1), [\"Cais\", \"Praça\", \"Zoo\", \"Mercado\"]\nv, est = [], {n: sorteio.randrange(3, 9) for n in nomes[:3]}\nfor _ in range(150):\n    a = t0 + timedelta(minutes=sorteio.randrange(40000)); b = a + timedelta(minutes=sorteio.randrange(3, 50))\n    v.append((sorteio.choice(nomes), sorteio.choice(nomes), a.isoformat(timespec=\"minutes\"), b.isoformat(timespec=\"minutes\")))\ne, vaz = dict(est), {}\nfor q, t, p in sorted([(a, 1, o) for o, d, a, b in v] + [(b, 0, d) for o, d, a, b in v]):\n    e[p] = e.get(p, 0) + (-1 if t else 1)\n    if e[p] <= 0: vaz.setdefault(p, datetime.fromisoformat(q).strftime(\"%d/%m %H:%M\"))\nmostra(roda(est, v), [f\"{p}: {e[p]} no fim, \" + (f\"vazio em {vaz[p]}\" if p in vaz else \"nunca vazio\") for p in sorted(e)])\n"
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Não simule viagem por viagem: transforme cada uma em **dois eventos**, `(horário, tipo, ponto)`, junte tudo e ordene.",
+     "en": "Do not simulate trip by trip: turn each one into **two events**, `(time, type, dock)`, gather them all and sort."
+    },
+    {
+     "pt": "Se a chegada for o número 0 e a saída o 1, a própria ordenação de tuplas resolve o empate de horário.",
+     "en": "If arrival is the number 0 and departure is 1, tuple sorting itself settles the time tie."
+    },
+    {
+     "pt": "Guarde o primeiro vazio com `vazio.setdefault(ponto, quando)`, que não troca o valor já guardado. Para mostrar: `f\"{quando:%d/%m %H:%M}\"`.",
+     "en": "Keep the first empty moment with `vazio.setdefault(ponto, quando)`, which does not replace a stored value. To show it: `f\"{quando:%d/%m %H:%M}\"`."
+    }
+   ],
+   "explica": {
+    "pt": "Transformar registros em eventos ordenados serve para fila de banco, estoque, servidor e estacionamento. E um saldo negativo no fim é uma descoberta: alguma viagem não foi registrada, ou a contagem inicial estava errada.",
+    "en": "Turning records into sorted events works for bank queues, stock, servers and car parks. And a negative balance at the end is a discovery: some trip was not recorded, or the initial count was wrong."
+   },
+   "sozinho": true,
+   "principal": "programa.py"
+  }
+ ],
+ "limites": {
+  "pt": "Tudo aqui passa linha por linha pelo Python. Até algumas centenas de milhares de viagens, sobra rapidez. Com milhões, ou com muitas colunas para cruzar, o pandas, da próxima missão, é a ferramenta certa.",
+  "en": "Everything here goes line by line through Python. Up to a few hundred thousand trips, it is plenty fast. With millions, or with many columns to cross, pandas, in the next mission, is the right tool."
+ },
+ "trabalho": {
+  "pt": "Scripts assim rodam em servidores onde ninguém pode instalar nada, em rotinas noturnas e em ferramentas internas. Um programa sem dependências continua funcionando daqui a cinco anos.",
+  "en": "Scripts like these run on servers where nobody may install anything, in nightly jobs and in internal tools. A program without dependencies still works five years from now."
+ },
+ "pontes": [
+  {
+   "url": "/finch-stat/",
+   "texto": {
+    "pt": "Mediana, percentil e o que eles escondem: Finch.stat",
+    "en": "Median, percentiles and what they hide: Finch.stat"
+   }
+  }
+ ],
+ "fontes": [
+  {
+   "url": "https://docs.python.org/3.12/library/collections.html",
+   "texto": "docs.python.org · collections"
+  },
+  {
+   "url": "https://docs.python.org/3.12/library/datetime.html",
+   "texto": "docs.python.org · datetime"
+  },
+  {
+   "url": "https://docs.python.org/3.12/library/statistics.html",
+   "texto": "docs.python.org · statistics"
+  }
+ ]
+}
