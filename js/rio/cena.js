@@ -15,6 +15,8 @@ const araucaria = (x, h, c) => { for (let y = 0; y < h; y++) R(x, G - y, 2, 1, y
 const tronco = (x, y0, w, c) => { R(x, y0, w, G - y0, c); R(x, y0, 1, G - y0, cla(c, .14)); R(x + w - 1, y0, 1, G - y0, esc(c, .3)); R(x - 1, G - 4, w + 2, 4, c); R(x - 2, G - 2, w + 4, 2, c); };
 const bromelia = (x, y) => { [[-1, 6], [1, 6], [-1, 3], [1, 3]].forEach(([d, k], m) => { for (let t = 0; t <= k; t++) R(x + d * t, y - 1 - Math.sin(t / k * 2.2) * 3 - t * .3, 1, 2, m < 2 ? '#2a7a4c' : '#58b868'); }); R(x, y - 7, 1, 6, '#ff4d6d'); R(x - 1, y - 6, 3, 1, '#ff7a5a'); };
 const bananeira = (x, h) => { R(x, G - h, 3, h, '#8a9a4a'); R(x, G - h, 1, h, '#a8b868'); [[-1, .2], [1, .2], [-1, -.6], [1, -.6], [-.4, -1], [.5, -1]].forEach(([d, q], i) => { for (let k = 0; k <= 9; k++) R(x + 1 + d * k, G - h - Math.sin(k / 9 * 2) * 5 + (q + 1) * k * .35, 2, 3 - (k > 7), i % 2 ? '#4aa04a' : '#2f8a4c'); }); };
+// mangue: a árvore da foz, que vive com as raízes dentro da água
+const mangue = (x, h, r) => { R(x, G - 6 - h, 2, h, '#6a4a34'); [[-6, 0], [-3, 1], [4, 1], [7, 0]].forEach(([d, c]) => linha(x + (d > 0 ? 1 : 0), G - 9 + c, x + d, G + 1, c ? '#7a5a40' : '#6a4a34')); disco(x + 1, G - 8 - h, Math.round(r), '#2f7a4a'); disco(x + 5, G - 6 - h, Math.round(r * .6), '#266a40'); disco(x - 1, G - 10 - h, Math.round(r * .5), '#5ab868'); };
 const BICHO = {
   sapo: [['.oo..', 'oKoo.', 'ooooo', 'o.o.o'], { o: '#ffb02e', K: PRETO }],
   saira: [['..gg...', '.gKgb..', 'ogggbbt', '.ggbb..', '..k.k..'], { g: '#3fd0b0', K: PRETO, b: '#3776ff', t: '#2a4ac0', o: PRETO, k: '#ffb02e' }],
@@ -169,7 +171,7 @@ const LUGAR = {
     R(-37, G - 3, 76, 5, AGUA[0]); for (let i = 0; i < 26; i++) R(-37 + P.sorte() * 72, G - 3 + P.sorte() * 5, 4, 1, AGUA[i % 2 + 1]);
     R(-6, G - 9, 42, 3, MADC); [-4, 10, 24, 33].forEach(x => R(x, G - 9, 2, 10, MADE));
     const canoa = (x, y, c) => { for (let i = 0; i < 5; i++) R(x + i, y + i, 30 - i * 2, 1, i ? c : cla(c, .3)); R(x - 1, y - 1, 3, 1, c); R(x + 28, y - 1, 3, 1, c); }; [[-31, AMA], [-25, AMA], [-19, '#8a5a3a']].forEach(([x, c], i) => { if (i < 2) { R(x, G - 13, 6, 3, c); R(x + 1, G - 14, 3, 1, c); R(x + 5, G - 14, 1, 1, '#5a7a2a'); } else saco(x + 2, G - 8, '#c9a873'); }); canoa(-37, G - 9, '#a83a2a');
-    caixa(2, G - 21, 12, 12, '#d9a05b'); R(4, G - 23, 8, 3, AMA); caixa(15, G - 21, 12, 12, '#c58a4a'); R(17, G - 23, 8, 2, VERDE); saco(32, G - 9, '#c9a873'); R(4, G - 16, 8, 4, CREME); R(5, G - 15, 5, 1, PRETO); R(17, G - 16, 8, 4, CREME); R(18, G - 15, 3, 1, VERM); bananeira(-2, 0); R(-8, G - 40, 0, 0, CREME); bicho('garca', -14, G - 21);
+    caixa(2, G - 21, 12, 12, '#d9a05b'); R(4, G - 23, 8, 3, AMA); caixa(15, G - 21, 12, 12, '#c58a4a'); R(17, G - 23, 8, 2, VERDE); saco(32, G - 9, '#c9a873'); R(4, G - 16, 8, 4, CREME); R(5, G - 15, 5, 1, PRETO); R(17, G - 16, 8, 4, CREME); R(18, G - 15, 3, 1, VERM); bicho('garca', -14, G - 21);
   },
   // a régua no pilar da ponte, onde o rio encontra o mar
   regua() {
@@ -191,13 +193,19 @@ function lugar(ctx, nome, cx, chao, est, n) { // desenha numa tela à parte, par
   ctx.drawImage(c, Math.round(cx - L / 2), Math.round(chao - A + 6));
 }
 // Água que cai: a queda parada no desenho (a animação fica por conta de uma faixa por cima, no CSS)
-const queda = (x, y0, y1, w) => { R(x - w / 2 - 1, y0, w + 2, y1 - y0, AGUA[0]); for (let i = 0; i < w; i += 2) { R(x - w / 2 + i, y0, 1, y1 - y0, i % 4 ? AGUA[1] : AGUA[2]); for (let y = y0 + P.sorte() * 5; y < y1; y += 5 + P.sorte() * 7) R(x - w / 2 + i, y, 1, 3, AGUA[3]); } for (let i = 0; i < w * 1.4; i++) R(x - w * .75 + P.sorte() * w * 1.5, y1 - 3 + P.sorte() * 4, 2, 1, i % 3 ? AGUA[3] : AGUA[2]); };
+const queda = (x, y0, y1, w) => { // beiradas irregulares, sombra nas laterais, pedras na boca e névoa embaixo
+  const e = x - Math.floor(w / 2); let a = 0, b = 0;
+  for (let y = y0; y < y1; y++) { if (P.sorte() > .72) a = Math.round(P.sorte() * 2); if (P.sorte() > .72) b = Math.round(P.sorte() * 2); R(e - a, y, w + a + b, 1, AGUA[0]); R(e - a, y, 2, 1, '#256f9c'); R(e + w + b - 2, y, 2, 1, '#256f9c'); }
+  for (let i = 2; i < w - 2; i += 2) { const c = i % 6 === 2 ? AGUA[2] : AGUA[1]; for (let y = y0; y < y1;) { const n = 6 + P.sorte() * 22; R(e + i, y, 1, Math.min(n, y1 - y), c); y += n + 1 + P.sorte() * 5; } for (let y = y0 + P.sorte() * 9; y < y1 - 4; y += 9 + P.sorte() * 16) R(e + i, y, 1, 2 + P.sorte() * 3, AGUA[3]); }
+  R(e - 1, y0, w + 2, 2, AGUA[2]); [[-3, 4], [w - 2, 5]].forEach(([d, l]) => { R(e + d, y0 - 3, l, 6, '#5a5a6a'); R(e + d, y0 - 3, l, 1, '#a8a8bc'); R(e + d + 1, y0 + 2, l - 2, 1, '#3a3a48'); });
+  for (let i = 0; i < w * 2.2; i++) { const d = P.sorte(); R(e - 1 + P.sorte() * w, y1 - 1 - d * d * 9, 1 + P.sorte() * 2, 1, d > .6 ? '#e6f7ff88' : i % 3 ? AGUA[3] : AGUA[2]); }
+};
 const corrente = (a, b, y, w) => { const x0 = Math.min(a, b) - w / 2 - 1, l = Math.abs(a - b) + w + 2; R(x0, y - 1, l, 6, AGUA[0]); R(x0, y - 1, l, 1, AGUA[2]); for (let i = 0; i < l / 3; i++) R(x0 + P.sorte() * (l - 5), y + P.sorte() * 4, 4, 1, AGUA[1 + i % 2]); };
 
 // Planta da paisagem: quais lugares ficam em cada nível, onde o rio cai e onde vai cada placa.
-function planta(trechos, w, estreita) {
+function planta(trechos, w, estreita, ceu = 14) { // ceu: linhas a mais de noite no alto, onde fica o título
   const niveis = []; let i = 0, y = 0;
-  trechos.forEach((t, k) => { const por = estreita ? 1 : 2; for (let j = 0; j < t.missoes.length; j += por) { const ms = t.missoes.slice(j, j + por), primeiro = j === 0, topo = ALTO + (primeiro ? FAIXA : 0) + (k === 0 && primeiro ? 14 : 0); niveis.push({ k, ms, primeiro, y0: y, topo, chao: y + topo, n: i }); y += topo + SOLO; i++; } });
+  trechos.forEach((t, k) => { const por = estreita ? 1 : 2; for (let j = 0; j < t.missoes.length; j += por) { const ms = t.missoes.slice(j, j + por), primeiro = j === 0, topo = ALTO + (primeiro ? FAIXA : 0) + (k === 0 && primeiro ? ceu : 0); niveis.push({ k, ms, primeiro, y0: y, topo, chao: y + topo, n: i }); y += topo + SOLO; i++; } });
   const meio = w / 2, borda = meio - 9;
   niveis.forEach((v, n) => {
     if (estreita) { const s = n % 2 ? 1 : -1; v.rio = Math.round(meio - s * borda); v.lugares = [{ id: v.ms[0], x: Math.round(meio + s * 7) }]; }
@@ -214,13 +222,16 @@ function enfeites(v, w, estreita) {
     else if (v.k === 1) q > .6 ? (tronco(x, G - 60, 5 + q * 3, '#3a3634'), bromelia(x + 2, G - 26 - q * 12)) : q > .2 ? sam(x, 10 + q * 8, '#3a9a62') : moita(x, '#3f9a68');
     else if (v.k === 2) q > .5 ? jucara(x, 24 + q * 16, '#2f8a5c') : q > .2 ? sam(x, 11, '#2f9a6a') : (disco(x, G - 3, 5, '#4a5a68'), R(x - 3, G - 7, 5, 1, '#8aa0a8'));
     else if (v.k === 3) q > .55 ? bananeira(x, 12 + q * 10) : q > .3 ? jucara(x, 26 + q * 10, '#4a9a4a') : P.casa(x, 20, 12, ['#d9a08a', '#8ab0c0', '#e0c080'][i % 3], '#a8482a');
-    else q > .5 ? jucara(x, 26 + q * 12, '#3f8a4c') : R(x, G - 1, 5, 2, '#d9a868'); });
+    else mangue(x, 9 + q * 9, 4 + q * 2); });
   const L2 = { 0: ['sapo', 4], 1: ['saira', 40], 2: ['andorinha', 52], 3: ['capivara', 7], 4: ['caranguejo', 4] }[v.k], x = xs.length ? xs[Math.floor(xs.length / 2)] + 9 : estreita ? (v.rio > m ? v.rio - 22 : v.rio + 14) : m - 60;
   if (v.k === 2) [[0, 0], [12, -5], [-10, -8]].forEach(([a, b]) => bicho('andorinha', v.rio + 18 + a, G - 46 + b)); else if (v.k !== 1 || !estreita) bicho(L2[0], Math.min(w - 16, Math.max(2, x)), G - L2[1]);
 }
+// o teto de cada andar é a encosta de cima, com pedras penduradas
+const beiral = (w, y, c) => { for (let x = 0; x < w;) { const l = 2 + Math.floor(P.sorte() * 5), h = 1 + Math.floor(P.sorte() ** 2 * 7); R(x, y, l, h, c); R(x, y + h - 1, l, 1, cla(c, .1)); x += l; } };
 function nivel(ctx, v, ant, w, larg, estados, lugares, estreita) {
   ctx.setTransform(1, 0, 0, 1, 0, v.chao - G);
   P.com(ctx, 131 + v.n * 17, () => { fundo(v.k, w, v.topo, v.n); if (v.k === 0 && v.primeiro) { const x = estreita ? w * .74 : w * .5 + 60; disco(x, G - v.topo + 30, 7, LUZ); disco(x - 2, G - v.topo + 28, 2, '#fff6cf'); R(x + 2, G - v.topo + 32, 2, 2, '#e0c060'); } });
+  if (ant && v.k !== 1) P.com(ctx, 311 + v.n * 7, () => beiral(w, G - v.topo, esc(TRECHO[ant.k].terra, .6)));
   P.com(ctx, 977 + v.n * 13, () => { enfeites(v, w, estreita); solo(v.k, w, SOLO); });
 }
 // Desenha a trilha inteira numa tela. estados: {a01:'aberta'|'fechada'|'meio'|'pronta'}; lugares: {a01:'etiquetas'...}
@@ -232,8 +243,8 @@ function trilha(canvas, pl, estados, lugares, estreita) {
   P.com(ctx, 4242, () => pl.niveis.forEach((v, n) => { const prox = pl.niveis[n + 1], ant = pl.niveis[n - 1];
     if (!ant) { const x = v.rio; for (let i = 0; i < 5; i++) { disco(x - 9 + i * 4.5, v.chao - 5 - (i % 2) * 4, 5, ['#6a6a7a', '#7a7a8c', '#5a5a6a'][i % 3]); R(x - 11 + i * 4.5, v.chao - 9 - (i % 2) * 4, 4, 1, '#a8a8bc'); } R(x - 2, v.chao - 6, 5, 6, AGUA[2]); R(x - 1, v.chao - 6, 2, 6, AGUA[3]); }
     if (ant) queda(v.rio, ant.chao + 3, v.chao + 2, pl.larg);
-    if (prox) corrente(v.rio, prox.rio, v.chao, pl.larg); else { R(0, v.chao + 1, pl.w, SOLO, '#1f6f92'); for (let i = 0; i < pl.w * .8; i++) R(P.sorte() * pl.w, v.chao + 2 + P.sorte() * (SOLO - 3), 3 + P.sorte() * 5, 1, i % 3 ? '#2f8aa8' : '#7ad0dc'); for (let x = 0; x < pl.w; x += 3) R(x, v.chao + Math.round(Math.sin(x / 6)), 3, 2, '#e6f7ff'); } }));
-  pl.niveis.forEach(v => v.lugares.forEach((l, i) => { lugar(ctx, lugares[l.id], l.x, v.chao + (v.k === 4 ? 1 : 0), estados[l.id], 7 + v.n * 3 + i); ctx.setTransform(1, 0, 0, 1, 0, v.chao - G); P.com(ctx, 1, () => lanterna(l.x + (l.x < pl.w / 2 && !estreita ? 40 : -46), estados[l.id])); ctx.setTransform(1, 0, 0, 1, 0, 0); }));
+    if (prox) corrente(v.rio, prox.rio, v.chao, pl.larg); else { R(0, v.chao + 1, pl.w, SOLO, '#1f6f92'); for (let i = 0; i < pl.w * .8; i++) R(P.sorte() * pl.w, v.chao + 2 + P.sorte() * (SOLO - 3), 3 + P.sorte() * 5, 1, i % 3 ? '#2f8aa8' : '#7ad0dc'); } }));
+  pl.niveis.forEach(v => v.lugares.forEach((l, i) => { lugar(ctx, lugares[l.id], l.x, v.chao + (v.k === 4 ? 1 : 0), estados[l.id], 7 + v.n * 3 + i); if (v.k === 4) { ctx.setTransform(1, 0, 0, 1, 0, 0); P.com(ctx, 3, () => { for (let x = 0; x < pl.w; x += 3) R(x, v.chao + Math.round(Math.sin(x / 6)), 3, 2, '#e6f7ff'); }); } ctx.setTransform(1, 0, 0, 1, 0, v.chao - G); P.com(ctx, 1, () => lanterna(l.x + (l.x < pl.w / 2 && !estreita ? 40 : -46), estados[l.id])); ctx.setTransform(1, 0, 0, 1, 0, 0); }));
 }
 // Uma faixa com um lugar só, para o alto da missão e para a entrada no mapa.
 function faixa(canvas, w, h, k, nome, est, n, x) {
