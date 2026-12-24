@@ -136,10 +136,16 @@
     "en": "`contar` (\"count\") should count how many times each function was used, in `funcao.usos`. As it is, the decorated function loses its result, its name and its keyword arguments. Fix it without touching `emprestar` (\"lend\")."
    },
    "base": {
-    "programa.py": "def contar(funcao):\n    def nova(*args):\n        nova.usos += 1\n        funcao(*args)\n    nova.usos = 0\n    return nova\n\n@contar\ndef emprestar(livro, dias=7):\n    \"\"\"Empresta um livro.\"\"\"\n    return f\"{livro} por {dias} dias\"\n\nprint(emprestar(\"Torto Arado\"))\nprint(emprestar.__name__, emprestar.usos)\n"
+    "programa.py": {
+     "pt": "def contar(funcao):\n    def nova(*args):\n        nova.usos += 1\n        funcao(*args)\n    nova.usos = 0\n    return nova\n\n@contar\ndef emprestar(livro, dias=7):\n    \"\"\"Empresta um livro.\"\"\"\n    return f\"{livro} por {dias} dias\"\n\nprint(emprestar(\"Torto Arado\"))\nprint(emprestar.__name__, emprestar.usos)\n",
+     "en": "def contar(funcao):\n    def nova(*args):\n        nova.usos += 1\n        funcao(*args)\n    nova.usos = 0\n    return nova\n\n@contar\ndef emprestar(livro, dias=7):\n    \"\"\"Lends a book.\"\"\"\n    return f\"{livro} por {dias} dias\"\n\nprint(emprestar(\"Torto Arado\"))\nprint(emprestar.__name__, emprestar.usos)\n"
+    }
    },
    "solucao": {
-    "programa.py": "from functools import wraps\n\ndef contar(funcao):\n    @wraps(funcao)\n    def nova(*args, **kwargs):\n        nova.usos += 1\n        return funcao(*args, **kwargs)\n    nova.usos = 0\n    return nova\n\n@contar\ndef emprestar(livro, dias=7):\n    \"\"\"Empresta um livro.\"\"\"\n    return f\"{livro} por {dias} dias\"\n\nprint(emprestar(\"Torto Arado\"))\nprint(emprestar.__name__, emprestar.usos)\n"
+    "programa.py": {
+     "pt": "from functools import wraps\n\ndef contar(funcao):\n    @wraps(funcao)\n    def nova(*args, **kwargs):\n        nova.usos += 1\n        return funcao(*args, **kwargs)\n    nova.usos = 0\n    return nova\n\n@contar\ndef emprestar(livro, dias=7):\n    \"\"\"Empresta um livro.\"\"\"\n    return f\"{livro} por {dias} dias\"\n\nprint(emprestar(\"Torto Arado\"))\nprint(emprestar.__name__, emprestar.usos)\n",
+     "en": "from functools import wraps\n\ndef contar(funcao):\n    @wraps(funcao)\n    def nova(*args, **kwargs):\n        nova.usos += 1\n        return funcao(*args, **kwargs)\n    nova.usos = 0\n    return nova\n\n@contar\ndef emprestar(livro, dias=7):\n    \"\"\"Lends a book.\"\"\"\n    return f\"{livro} por {dias} dias\"\n\nprint(emprestar(\"Torto Arado\"))\nprint(emprestar.__name__, emprestar.usos)\n"
+    }
    },
    "provas": [
     {
@@ -326,7 +332,10 @@
     "en": "Write the decorator `guardar(segundos, relogio)` (\"keep\"). On the first call with given arguments, it computes and keeps the result; on later calls with the **same** arguments, it returns what it kept, until `segundos` seconds have passed since it was computed. From then on, it computes again.\n\n`relogio` (\"clock\") is a function that returns the current instant in seconds. It comes from outside so that the test can move time forward without waiting. Errors are not kept. `f(1, b=2)` and `f(1, b=3)` are different calls."
    },
    "base": {
-    "programa.py": "# escreva guardar(segundos, relogio)\n"
+    "programa.py": {
+     "pt": "# escreva guardar(segundos, relogio)\n",
+     "en": "# write guardar(segundos, relogio)\n"
+    }
    },
    "solucao": {
     "programa.py": "from functools import wraps\n\ndef guardar(segundos, relogio):\n    def decorador(funcao):\n        memoria = {}\n\n        @wraps(funcao)\n        def nova(*args, **kwargs):\n            chave = (args, tuple(sorted(kwargs.items())))\n            agora = relogio()\n            if chave in memoria:\n                quando, resultado = memoria[chave]\n                if agora - quando < segundos:\n                    return resultado\n            resultado = funcao(*args, **kwargs)\n            memoria[chave] = (agora, resultado)\n            return resultado\n        return nova\n    return decorador\n\nhora = [0]\n\n@guardar(60, relogio=lambda: hora[0])\ndef consultar(isbn):\n    print(\"consultou de verdade\")\n    return isbn.upper()\n\nprint(consultar(\"a1\"), consultar(\"a1\"))\nhora[0] = 61\nprint(consultar(\"a1\"))\n"

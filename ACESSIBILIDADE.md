@@ -20,6 +20,19 @@ Este arquivo registra o que já foi conferido, o que foi corrigido e o que ainda
 
 **Resultado depois das correções:** 0 problemas nas 13 telas, nos três tamanhos.
 
+## Nível avançado, 24/12/2026
+
+A trilha do rio entrou na mesma auditoria, nos três tamanhos: a entrada no mapa, a paisagem com os 15 lugares (em português e em inglês), a explicação de uma missão, a decisão com retorno de erro, o editor com entrada digitada, com dicas e solução abertas, com vários arquivos, e a chegada com e sem o selo.
+
+| Problema | Critério | Correção |
+|---|---|---|
+| Os exemplos da explicação tinham todos o mesmo nome para o leitor de tela | boa prática | Cada exemplo e cada saída ganhou um número. |
+| Na tela de 320 px, a paisagem passava 1 px da borda e um título comprido passava 5 px | 1.4.10 | A paisagem para na borda e palavras compridas quebram. |
+
+**Resultado depois das correções:** 0 problemas nas 23 telas, nos três tamanhos.
+
+A paisagem é um desenho decorativo. Cada lugar é um botão com nome, situação e, quando fechado, o mundo que o abre. No editor, Tab recua e Esc seguido de Tab sai; o teste `testes/rio.mjs` confere os dois. Com "reduzir movimento", a água fica parada.
+
 ### Conferido à mão
 
 - **Teclado:** o jogo tem atalhos (1 a 4 nas opções, Enter para verificar, Ctrl+Enter no editor) e o editor explica como sair com Esc e Tab. Elementos focados mostram contorno.
@@ -32,7 +45,7 @@ Este arquivo registra o que já foi conferido, o que foi corrigido e o que ainda
 1. **Leitor de tela de verdade:** testar com NVDA, VoiceOver e TalkBack, principalmente o editor de Python e os blocos de montar.
 2. **Teste com pessoas**, incluindo quem usa só teclado, ampliação de tela ou leitor de tela.
 3. **Celular real:** o teste usa emulação.
-4. **Desafio com Python:** precisa do Pyodide (CDN) e não entra na auditoria automática, que roda sem rede externa.
+4. **Python de verdade:** os desafios e as missões precisam do Pyodide (CDN) e a auditoria automática roda sem rede externa. Nela, a etapa de código aparece com o aviso de que o Python não abriu; o retorno de uma prova é conferido só por `testes/rio.mjs`.
 
 ## Como rodar
 

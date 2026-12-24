@@ -239,7 +239,10 @@
     "en": "A monitor sends the heart rate without stopping. A single reading misleads; the average of the last `n` shows the trend. Write the generator `media_movel(valores, n)` (\"moving average\"): from the `n`-th reading on, it yields the average of the last `n`, with 1 decimal. It may not store more than `n` values.\n\nThen write `primeiro_alerta(valores, n, limite)` (\"first alert\"), which returns the position (counting from 1) of the reading at which the average first went above `limite`, or `None` if the data ends. The source may be endless."
    },
    "base": {
-    "programa.py": "# escreva media_movel(valores, n) e primeiro_alerta(valores, n, limite)\n"
+    "programa.py": {
+     "pt": "# escreva media_movel(valores, n) e primeiro_alerta(valores, n, limite)\n",
+     "en": "# write media_movel(valores, n) and primeiro_alerta(valores, n, limite)\n"
+    }
    },
    "solucao": {
     "programa.py": "from collections import deque\n\ndef media_movel(valores, n):\n    janela = deque(maxlen=n)\n    for valor in valores:\n        janela.append(valor)\n        if len(janela) == n:\n            yield round(sum(janela) / n, 1)\n\ndef primeiro_alerta(valores, n, limite):\n    for posicao, media in enumerate(media_movel(valores, n), start=n):\n        if media > limite:\n            return posicao\n    return None\n\nbatimentos = [70, 72, 140, 71, 95, 118, 125, 130]\nprint(list(media_movel(batimentos, 3)))\nprint(primeiro_alerta(batimentos, 3, 110))\n"

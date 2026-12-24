@@ -315,7 +315,9 @@ html.legivel .code,html.legivel .editor{font-family:Consolas,"Cascadia Mono",Men
 .rio-m li{margin:4px 0}
 .rio-m :not(pre)>code{font:.74em ui-monospace,Consolas,Menlo,"DejaVu Sans Mono",monospace;background:#0b0620;color:#ffe08a;padding:1px 5px;white-space:pre-wrap;overflow-wrap:anywhere}
 .rio-m .say p:last-child,.rio-m .dica p:last-child,.rio-ret p:last-child{margin-bottom:0}
+.rio-m .lbody{overflow-wrap:break-word}
 .rio-m code.c1{white-space:nowrap}
+@media(max-width:359px){.rio-m code.c1{white-space:normal}}
 .rio-m .rio-dir .ch{margin:14px 0 8px}
 .rio-m .opts+div{margin-top:16px}
 .rio-m .say code{background:#d9cff0;color:#3b1d73}

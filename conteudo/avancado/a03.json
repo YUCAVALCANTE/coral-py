@@ -246,7 +246,10 @@
     "en": "Write `ranking(vendas, quantos)`. Sales arrive loose, with the same species at several markets: `[{\"especie\": \"ipê\", \"quantidade\": 4}, ...]`. Add up by species, sort from the largest sum to the smallest (ties in alphabetical order) and return the first `quantos` (\"how many\") as numbered texts: `[\"1º ipê: 9\", \"2º cedro: 5\"]`.\n\nA species whose sum is zero does not appear."
    },
    "base": {
-    "programa.py": "# escreva ranking(vendas, quantos)\n"
+    "programa.py": {
+     "pt": "# escreva ranking(vendas, quantos)\n",
+     "en": "# write ranking(vendas, quantos)\n"
+    }
    },
    "solucao": {
     "programa.py": "def ranking(vendas, quantos):\n    somas = {}\n    for v in vendas:\n        somas[v[\"especie\"]] = somas.get(v[\"especie\"], 0) + v[\"quantidade\"]\n    pares = [(nome, total) for nome, total in somas.items() if total > 0]\n    pares.sort(key=lambda par: (-par[1], par[0]))\n    primeiros = enumerate(pares[:quantos], start=1)\n    return [f\"{n}º {nome}: {total}\" for n, (nome, total) in primeiros]\n\nsemana = [\n    {\"especie\": \"ipê\", \"quantidade\": 4},\n    {\"especie\": \"cedro\", \"quantidade\": 5},\n    {\"especie\": \"ipê\", \"quantidade\": 5},\n    {\"especie\": \"peroba\", \"quantidade\": 0},\n]\nprint(ranking(semana, 2))\n"

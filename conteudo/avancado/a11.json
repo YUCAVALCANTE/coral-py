@@ -76,7 +76,10 @@
    },
    "base": {
     "programa.py": "BANDEIRAS = {\"verde\": 0.80, \"amarela\": 0.82, \"vermelha\": 0.87}\n\nkwh = float(input())\nbandeira = input()\nvalor = round(kwh * BANDEIRAS[bandeira], 2)\nprint(f\"R$ {valor:.2f}\")\n",
-    "tarifa.py": "# a conta vem para cá\n"
+    "tarifa.py": {
+     "pt": "# a conta vem para cá\n",
+     "en": "# the calculation comes here\n"
+    }
    },
    "solucao": {
     "programa.py": "from tarifa import conta\n\nkwh = float(input())\nbandeira = input()\nprint(f\"R$ {conta(kwh, bandeira):.2f}\")\n",
@@ -257,7 +260,10 @@
     "programa.py": "from morador import resumo\n\nprint(resumo(\"Ana\", 120.5, 3))\n",
     "morador.py": "from casa import divisao\n\ndef reais(valor):\n    return f\"R$ {valor:.2f}\".replace(\".\", \",\")\n\ndef resumo(nome, conta, pessoas):\n    return f\"{nome}: {reais(conta)} ({divisao(conta, pessoas)} por pessoa)\"\n",
     "casa.py": "from morador import reais\n\ndef divisao(conta, pessoas):\n    return reais(conta / pessoas)\n",
-    "formato.py": "# o que os dois dividem vem para cá\n"
+    "formato.py": {
+     "pt": "# o que os dois dividem vem para cá\n",
+     "en": "# what both share comes here\n"
+    }
    },
    "solucao": {
     "programa.py": "from morador import resumo\n\nprint(resumo(\"Ana\", 120.5, 3))\n",
@@ -317,13 +323,28 @@
    },
    "base": {
     "programa.py": "import json\nimport sys\n\nn = int(input())\nt = 0\nm = 0\nnm = \"\"\nfor i in range(n):\n    p = input().split(\";\")\n    k = float(p[1])\n    if k <= 30:\n        v = k * 0.35\n    else:\n        v = 30 * 0.35 + (k - 30) * 0.92\n    print(p[0].strip().title() + \" | \" + str(int(k)) + \" kWh | R$ \" + format(v, \".2f\"))\n    t = t + v\n    if v > m:\n        m = v\n        nm = p[0].strip().title()\nprint(\"-\" * 30)\nprint(\"Total: R$ \" + format(t, \".2f\"))\nif n > 0:\n    print(\"Maior: \" + nm)\n",
-    "tarifa.py": "# contas e constantes\n",
-    "relatorio.py": "# como cada linha aparece\n"
+    "tarifa.py": {
+     "pt": "# contas e constantes\n",
+     "en": "# calculations and constants\n"
+    },
+    "relatorio.py": {
+     "pt": "# como cada linha aparece\n",
+     "en": "# how each line is shown\n"
+    }
    },
    "solucao": {
-    "programa.py": "\"\"\"Conta de luz solidária do bairro.\"\"\"\nfrom relatorio import linha, rodape\nfrom tarifa import valor_da_conta\n\ndef ler_casa() -> tuple[str, float]:\n    \"\"\"Lê uma casa digitada como `nome;kwh`.\"\"\"\n    nome, kwh = input().split(\";\")\n    return nome.strip().title(), float(kwh)\n\ndef main() -> None:\n    \"\"\"Lê as casas, mostra uma linha para cada e o rodapé.\"\"\"\n    valores: list[tuple[str, float]] = []\n    for _ in range(int(input())):\n        nome, kwh = ler_casa()\n        valor = valor_da_conta(kwh)\n        valores.append((nome, valor))\n        print(linha(nome, kwh, valor))\n    print(rodape(valores))\n\nif __name__ == \"__main__\":\n    main()\n",
-    "tarifa.py": "\"\"\"Regras de cobrança: a faixa social paga menos.\"\"\"\nFAIXA_SOCIAL = 30\nTARIFA_SOCIAL = 0.35\nTARIFA_CHEIA = 0.92\n\ndef valor_da_conta(kwh: float) -> float:\n    \"\"\"Devolve o valor em reais, com desconto até o fim da faixa social.\"\"\"\n    social = min(kwh, FAIXA_SOCIAL)\n    return social * TARIFA_SOCIAL + (kwh - social) * TARIFA_CHEIA\n",
-    "relatorio.py": "\"\"\"Como o relatório aparece na tela.\"\"\"\nLARGURA = 30\n\ndef linha(nome: str, kwh: float, valor: float) -> str:\n    \"\"\"Uma casa em uma linha.\"\"\"\n    return f\"{nome} | {int(kwh)} kWh | R$ {valor:.2f}\"\n\ndef rodape(valores: list[tuple[str, float]]) -> str:\n    \"\"\"Total e, se houver casas, quem pagou mais.\"\"\"\n    total = sum(valor for _, valor in valores)\n    partes = [\"-\" * LARGURA, f\"Total: R$ {total:.2f}\"]\n    if valores:\n        partes.append(\"Maior: \" + max(valores, key=lambda par: par[1])[0])\n    return \"\\n\".join(partes)\n"
+    "programa.py": {
+     "pt": "\"\"\"Conta de luz solidária do bairro.\"\"\"\nfrom relatorio import linha, rodape\nfrom tarifa import valor_da_conta\n\ndef ler_casa() -> tuple[str, float]:\n    \"\"\"Lê uma casa digitada como `nome;kwh`.\"\"\"\n    nome, kwh = input().split(\";\")\n    return nome.strip().title(), float(kwh)\n\ndef main() -> None:\n    \"\"\"Lê as casas, mostra uma linha para cada e o rodapé.\"\"\"\n    valores: list[tuple[str, float]] = []\n    for _ in range(int(input())):\n        nome, kwh = ler_casa()\n        valor = valor_da_conta(kwh)\n        valores.append((nome, valor))\n        print(linha(nome, kwh, valor))\n    print(rodape(valores))\n\nif __name__ == \"__main__\":\n    main()\n",
+     "en": "\"\"\"The neighbourhood's community power bill.\"\"\"\nfrom relatorio import linha, rodape\nfrom tarifa import valor_da_conta\n\ndef ler_casa() -> tuple[str, float]:\n    \"\"\"Reads one house typed as `name;kwh`.\"\"\"\n    nome, kwh = input().split(\";\")\n    return nome.strip().title(), float(kwh)\n\ndef main() -> None:\n    \"\"\"Reads the houses, prints one line for each and the footer.\"\"\"\n    valores: list[tuple[str, float]] = []\n    for _ in range(int(input())):\n        nome, kwh = ler_casa()\n        valor = valor_da_conta(kwh)\n        valores.append((nome, valor))\n        print(linha(nome, kwh, valor))\n    print(rodape(valores))\n\nif __name__ == \"__main__\":\n    main()\n"
+    },
+    "tarifa.py": {
+     "pt": "\"\"\"Regras de cobrança: a faixa social paga menos.\"\"\"\nFAIXA_SOCIAL = 30\nTARIFA_SOCIAL = 0.35\nTARIFA_CHEIA = 0.92\n\ndef valor_da_conta(kwh: float) -> float:\n    \"\"\"Devolve o valor em reais, com desconto até o fim da faixa social.\"\"\"\n    social = min(kwh, FAIXA_SOCIAL)\n    return social * TARIFA_SOCIAL + (kwh - social) * TARIFA_CHEIA\n",
+     "en": "\"\"\"Billing rules: the social band pays less.\"\"\"\nFAIXA_SOCIAL = 30\nTARIFA_SOCIAL = 0.35\nTARIFA_CHEIA = 0.92\n\ndef valor_da_conta(kwh: float) -> float:\n    \"\"\"Returns the amount in reais, with a discount up to the end of the social band.\"\"\"\n    social = min(kwh, FAIXA_SOCIAL)\n    return social * TARIFA_SOCIAL + (kwh - social) * TARIFA_CHEIA\n"
+    },
+    "relatorio.py": {
+     "pt": "\"\"\"Como o relatório aparece na tela.\"\"\"\nLARGURA = 30\n\ndef linha(nome: str, kwh: float, valor: float) -> str:\n    \"\"\"Uma casa em uma linha.\"\"\"\n    return f\"{nome} | {int(kwh)} kWh | R$ {valor:.2f}\"\n\ndef rodape(valores: list[tuple[str, float]]) -> str:\n    \"\"\"Total e, se houver casas, quem pagou mais.\"\"\"\n    total = sum(valor for _, valor in valores)\n    partes = [\"-\" * LARGURA, f\"Total: R$ {total:.2f}\"]\n    if valores:\n        partes.append(\"Maior: \" + max(valores, key=lambda par: par[1])[0])\n    return \"\\n\".join(partes)\n",
+     "en": "\"\"\"How the report looks on the screen.\"\"\"\nLARGURA = 30\n\ndef linha(nome: str, kwh: float, valor: float) -> str:\n    \"\"\"One house in one line.\"\"\"\n    return f\"{nome} | {int(kwh)} kWh | R$ {valor:.2f}\"\n\ndef rodape(valores: list[tuple[str, float]]) -> str:\n    \"\"\"The total and, if there are houses, who paid the most.\"\"\"\n    total = sum(valor for _, valor in valores)\n    partes = [\"-\" * LARGURA, f\"Total: R$ {total:.2f}\"]\n    if valores:\n        partes.append(\"Maior: \" + max(valores, key=lambda par: par[1])[0])\n    return \"\\n\".join(partes)\n"
+    }
    },
    "entrada": [
     3,

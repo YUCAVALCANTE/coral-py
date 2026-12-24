@@ -270,7 +270,10 @@
     "en": "Write `viagens(pesos, limite)` (\"trips\"). The queue moves in order: the ferry takes vehicles while the sum fits within `limite`; when the next one does not fit, the ferry leaves and that vehicle opens the next trip. A vehicle that alone weighs more than the limit stays ashore, without interrupting the boarding of the others.\n\nReturn the tuple `(list_of_trips, refused)`. For `[4, 5, 12, 3, 7]` and limit 10, it is `([[4, 5], [3, 7]], [12])`."
    },
    "base": {
-    "programa.py": "# escreva viagens(pesos, limite)\n"
+    "programa.py": {
+     "pt": "# escreva viagens(pesos, limite)\n",
+     "en": "# write viagens(pesos, limite)\n"
+    }
    },
    "solucao": {
     "programa.py": "def viagens(pesos, limite):\n    feitas = []\n    recusados = []\n    atual = []\n    for peso in pesos:\n        if peso > limite:\n            recusados.append(peso)\n            continue\n        if sum(atual) + peso > limite:\n            feitas.append(atual)\n            atual = []\n        atual.append(peso)\n    if atual:\n        feitas.append(atual)\n    return feitas, recusados\n\nprint(viagens([4, 5, 12, 3, 7], 10))\n"

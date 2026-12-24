@@ -321,7 +321,10 @@
     "en": "Now without support. Write `fechar_dia(texto)` (\"close the day\"), which receives the counter's notebook, one parcel per line (`code;city;weight`), and returns a dictionary with the city as key and the tuple `(quantity, total_weight)` as value.\n\nCounter rules: blank lines are ignored; the same code scanned again counts only once, and the first scan is the one that counts; `recife` and `Recife ` are the same city, written with `.title()`; the total weight is rounded to 1 decimal with `round(weight, 1)`."
    },
    "base": {
-    "programa.py": "caderno = \"\"\"rec-0421;Recife;12,5\nnat 0007; natal ;3\n\nREC0421;Recife;12,5\nrec-0500;recife;0,8\"\"\"\n\n# escreva fechar_dia(texto) e confira:\n# {'Recife': (2, 13.3), 'Natal': (1, 3.0)}\n"
+    "programa.py": {
+     "pt": "caderno = \"\"\"rec-0421;Recife;12,5\nnat 0007; natal ;3\n\nREC0421;Recife;12,5\nrec-0500;recife;0,8\"\"\"\n\n# escreva fechar_dia(texto) e confira:\n# {'Recife': (2, 13.3), 'Natal': (1, 3.0)}\n",
+     "en": "caderno = \"\"\"rec-0421;Recife;12,5\nnat 0007; natal ;3\n\nREC0421;Recife;12,5\nrec-0500;recife;0,8\"\"\"\n\n# write fechar_dia(texto) and check:\n# {'Recife': (2, 13.3), 'Natal': (1, 3.0)}\n"
+    }
    },
    "solucao": {
     "programa.py": "def fechar_dia(texto):\n    vistos = set()\n    cidades = {}\n    for linha in texto.splitlines():\n        if not linha.strip():\n            continue\n        codigo, cidade, peso = linha.split(\";\")\n        codigo = codigo.upper().replace(\" \", \"\").replace(\"-\", \"\")\n        if codigo in vistos:\n            continue\n        vistos.add(codigo)\n        cidade = cidade.strip().title()\n        quantidade, total = cidades.get(cidade, (0, 0.0))\n        cidades[cidade] = (quantidade + 1, round(total + float(peso.replace(\",\", \".\")), 1))\n    return cidades\n\ncaderno = \"\"\"rec-0421;Recife;12,5\nnat 0007; natal ;3\n\nREC0421;Recife;12,5\nrec-0500;recife;0,8\"\"\"\nprint(fechar_dia(caderno))\n"

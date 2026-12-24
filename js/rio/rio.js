@@ -23,7 +23,7 @@ const trecho = m => IND.trechos.findIndex(t => t.missoes.includes(m.id));
 
 // ---------- textos ----------
 const inl = s => esc(s).replace(/`([^`]+)`/g, (_, c) => `<code${c.length < 25 ? ' class="c1"' : ''}>${c}</code>`).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<i>$2</i>');
-const rico = x => TX(x).split(/\n{2,}/).map(p => { const ls = p.split('\n'), it = ls.filter(l => /^- /.test(l)); return it.length ? (ls[0].startsWith('- ') ? '' : `<p>${inl(ls.filter(l => !/^- /.test(l)).join(' '))}</p>`) + `<ul>${it.map(l => `<li>${inl(l.slice(2))}</li>`).join('')}</ul>` : `<p>${inl(ls.join(' '))}</p>`; }).join('');
+const rico = x => TX(x).split(/\n{2,}/).map(p => { const ls = p.split('\n'); if (ls.length > 1 && ls.every(l => /^`[^`]+`/.test(l))) return `<p class="linhas">${ls.map(inl).join('<br>')}</p>`; const it = ls.filter(l => /^- /.test(l)); return it.length ? (ls[0].startsWith('- ') ? '' : `<p>${inl(ls.filter(l => !/^- /.test(l)).join(' '))}</p>`) + `<ul>${it.map(l => `<li>${inl(l.slice(2))}</li>`).join('')}</ul>` : `<p>${inl(ls.join(' '))}</p>`; }).join('');
 const pre = (c, cls = '', rot = L('Trecho de código', 'Code snippet')) => `<pre class="code ${cls}" tabindex="0" role="region" aria-label="${esc(rot)}"><code>${cls.includes('saida') ? esc(c) : E.colorir(c.replace(/\n$/, ''))}</code></pre>`;
 const SELO = () => PX(['RRCKKCRR', 'RRCKKCRR', 'RRCKKCRR', 'R.CKKC.R', '...KK...', '..YYYY..', '.YYWYYY.', '.YYYYYY.', '..YYYY..'], { R: '#e8322b', C: '#fff1c9', K: '#120c1f', Y: '#ffd43b', W: '#fffbe8' }, 'ic selo-rio');
 const ONDA = PX(['.cc...cc', 'c..c.c..', '....c...', '.cc...cc', 'c..c.c..', '....c...'], { c: 'currentColor' });
@@ -52,7 +52,7 @@ const selo = () => IND && prontas() === IND.missoes.length ? `<div class="rio-se
 function telaTrilha() {
   const w = document.documentElement.clientWidth; larg = w;
   const estreita = w < 700, px = w >= 1700 ? 5 : w >= 1000 ? 4 : 3, W = Math.ceil(w / px), pl = C.planta(IND.trechos, W, estreita, 6);
-  const n = prontas(), cur = atual(), x = v => `${v * px}px`, sob = (W * px - w) / 2;
+  const n = prontas(), cur = atual(), x = v => `${v * px}px`, sob = W * px - w;
   let h = J.topBar() + `<section class="hero rio-hero" aria-labelledby="rioT">${J.scene()}<div class="wrap"><div><button class="lnk" data-rio="mapa">‹ ${L('Voltar ao mapa', 'Back to the map')}</button><h1 id="rioT" tabindex="-1">${L('A trilha do rio', 'The river trail')}</h1><p>${L('Depois do curso, o trabalho de verdade. Quinze lugares na margem, da nascente ao mar, cada um com um problema para resolver em Python.', 'After the course, the real work. Fifteen places on the bank, from the spring to the sea, each with a problem to solve in Python.')}</p><div class="meter" role="img" aria-label="${L(`${n} de 15 missões prontas`, `${n} of 15 missions done`)}"><i style="width:${n / IND.missoes.length * 100}%"></i></div><div class="small">${L(`${n} de ${IND.missoes.length} missões prontas`, `${n} of ${IND.missoes.length} missions done`)}</div>${selo()}</div>${snake()}</div></section>`;
   h += `<main class="rio-cena" style="height:${x(pl.h)};margin-left:${-sob}px;width:${x(W)}" aria-label="${L('Os lugares da trilha', 'The places on the trail')}"><canvas aria-hidden="true" style="width:${x(W)};height:${x(pl.h)}"></canvas>`;
   pl.niveis.forEach((v, i) => { const ant = pl.niveis[i - 1]; if (ant) h += `<i class="queda" aria-hidden="true" style="left:${x(v.rio - Math.floor(pl.larg / 2) + 2)};top:${x(ant.chao + 6)};width:${x(pl.larg - 4)};height:${x(v.chao - ant.chao - 8)};--rx:${px}"></i>`; });
@@ -112,8 +112,11 @@ const daqui = e => e.tipo === 'KeyboardInterrupt' ? '' : e.tipo;
 function explica(e) {
   if (e.tipo === 'LacoSemFim') { const v = Object.entries(e.locais || {}).slice(0, 5); return L('Este laço passou de um milhão de linhas e foi parado. O que precisa mudar a cada volta para ele terminar?', 'This loop went past a million lines and was stopped. What has to change on each turn for it to end?') + (v.length ? L(' Quando parou: ', ' When it stopped: ') + v.map(([k, x]) => `\`${k} = ${x}\``).join(', ') + '.' : ''); }
   if (e.tipo === 'MuitaSaida') return L('O programa escreveu texto demais e foi parado. Há um `print` dentro de um laço que não termina?', 'The program printed too much text and was stopped. Is there a `print` inside a loop that never ends?');
+  if (e.tipo === 'ImportError' && /circular import/.test(e.msg)) return L('Dois arquivos precisam um do outro: um começou a ser lido, chamou o segundo, e o segundo pediu um nome que o primeiro ainda não tinha criado.', 'Two files need each other: one started being read, called the second, and the second asked for a name the first had not created yet.');
+  if (e.tipo === 'ImportError' && /^cannot import name/.test(e.msg)) return L('O arquivo existe, mas não tem esse nome dentro dele. Confira a escrita e se a função já foi criada lá.', 'The file exists, but that name is not in it. Check the spelling and whether the function was created there.');
+  if (e.tipo === 'ModuleNotFoundError') return L('O Python não achou esse módulo: nem um arquivo da missão, nem um pacote disponível aqui. Confira o nome no `import`, sem o `.py`.', 'Python did not find that module: neither a file in this mission nor a package available here. Check the name in the `import`, without the `.py`.');
   if (FALAS[e.tipo]) return FALAS[e.tipo]();
-  return J.erroPt(`${e.tipo}: ${e.msg}`) || L('Este erro foi levantado pelo próprio código. A mensagem conta o motivo.', 'This error was raised by the code itself. The message tells you why.');
+  return J.erroPt(`${e.tipo}: ${e.msg}`) || (e.msg ? L('Este erro foi levantado de propósito por um `raise`, e nada o capturou. A mensagem dele: ', 'This error was raised on purpose by a `raise`, and nothing caught it. Its message: ') + e.msg.split('\n')[0] : L('Este erro foi levantado de propósito por um `raise`, e nada o capturou.', 'This error was raised on purpose by a `raise`, and nothing caught it.'));
 }
 const erroHtml = e => `<div class="rio-erro"><p><b>${e.linha ? L(`Parou na linha ${e.linha}`, `Stopped at line ${e.linha}`) + (e.arquivo ? ` (${esc(e.arquivo)})` : '') : L('O programa parou', 'The program stopped')}${/^(LacoSemFim|MuitaSaida|Coleta)$/.test(e.tipo) ? '' : ` · ${esc(daqui(e))}`}</b></p><p>${inl(explica(e))}</p>${e.tb ? `<details><summary>${L('Ver o traceback do Python', 'See the Python traceback')}</summary>${pre(e.tb, 'saida cru', 'Traceback')}</details>` : ''}</div>`;
 
@@ -150,8 +153,8 @@ function telaMissao() {
   return e.tipo === 'escolha' ? telaEscolha(e) : telaCodigo(e);
 }
 function telaGuia() {
-  const m = mi(M.id);
-  const bl = b => b.tipo === 'texto' ? rico(b.texto) : b.tipo === 'nota' ? `<div class="dica">${rico(b.texto)}</div>` : `<figure class="rio-ex">${pre(TX(b.codigo))}${b.saida ? pre(TX(b.saida), 'saida', L('Saída', 'Output')) : ''}${b.legenda ? `<figcaption>${inl(TX(b.legenda))}</figcaption>` : ''}</figure>`;
+  const m = mi(M.id); let nx = 0;
+  const bl = b => b.tipo === 'texto' ? rico(b.texto) : b.tipo === 'nota' ? `<div class="dica">${rico(b.texto)}</div>` : `<figure class="rio-ex">${pre(TX(b.codigo), '', `${L('Exemplo', 'Example')} ${++nx}`)}${b.saida ? pre(TX(b.saida), 'saida', `${L('Saída do exemplo', 'Output of example')} ${nx}`) : ''}${b.legenda ? `<figcaption>${inl(TX(b.legenda))}</figcaption>` : ''}</figure>`;
   moldura(`<div class="wrap lbody rio-guia">${kicker(L(`${m.etapas.length} etapas · cerca de ${m.minutos} min`, `${m.etapas.length} stages · about ${m.minutos} min`))}<h2 class="rio-tit" tabindex="-1">${esc(TX(M.titulo))}</h2><div class="intro">${snake()}<div class="say">${rico(M.caso)}</div></div><h3 class="ch">${L('O que você vai usar', 'What you will use')}</h3>${M.guia.map(bl).join('')}${M.pontes.length ? `<h3 class="ch">${L('Quer mais fundo?', 'Want to go deeper?')}</h3><ul>${M.pontes.map(p => `<li><a href="${esc(p.url)}">${esc(TX(p.texto))}</a></li>`).join('')}</ul>` : ''}</div>`,
     `<button class="btn" data-rio="passo" data-p="1">${nFeitas(m) ? L('Ir para a etapa 1', 'Go to stage 1') : L('Mão na massa', 'Get to work')}</button>`);
 }
@@ -225,7 +228,7 @@ function pintaVolta() {
   const vazia = !x ? L('Rode o programa e a saída aparece aqui.', 'Run the program and its output shows up here.') : r && !r.erro ? L('O programa rodou e não escreveu nada na tela.', 'The program ran and printed nothing.') : '';
   sai.innerHTML = r && r.erro && !r.saida.trim() || x && !r ? '' : `<h3 class="ch">${J.t('saidaT')}</h3>${r && r.saida.trim() ? pre(r.saida.replace(/\s+$/, ''), 'saida', J.t('saidaT')) : `<p class="rio-vazia">${vazia}</p>`}${r && r.criados && Object.keys(r.criados).length ? Object.entries(r.criados).map(([n, c]) => `<p class="rio-arq">${L('Arquivo criado', 'File created')}: ${esc(n)}</p>${pre(c, 'saida', n)}`).join('') : ''}`;
   prv.innerHTML = `<h3 class="ch">${L('O que as provas conferem', 'What the checks look at')}</h3><ul class="provas">${e.provas.map((p, i) => { const q = provas[i], c = q ? (q.ok ? 'sim' : 'nao') : ''; return `<li class="${c}"><i aria-hidden="true">${c === 'sim' ? I.check : c === 'nao' ? I.x : ''}</i>${esc(TX(p.nome))}${c ? `<span class="vh">: ${c === 'sim' ? L('passou', 'passed') : L('não passou', 'did not pass')}</span>` : ''}</li>`; }).join('')}</ul>`;
-  const er = r && (r.erro || (ruim && ruim.erro)); if (er && er.linha && er.arquivo) ed.marcar(er.arquivo, er.linha);
+  const er = r && (r.erro || (ruim && ruim.erro)); if (er && er.linha && er.arquivo in e.base) ed.marcar(er.arquivo, er.linha);
 }
 async function roda(conferir) {
   const e = M.etapas[passo - 1], v = V; if (v.ocupado) return;

@@ -6,6 +6,8 @@ com um pedaço do retorno que cada um precisa receber).
 """
 import textwrap
 
+from .comentarios import bilingue
+
 MISSOES = []
 
 
@@ -26,6 +28,11 @@ def cod(c):
 
 def arqs(a):
     return {"programa.py": cod(a)} if not isinstance(a, dict) else {n: cod(c) for n, c in a.items()}
+
+
+def nos_dois(a):
+    """Os arquivos que o aluno vê, com os comentários em pt e en."""
+    return {n: bilingue(c) for n, c in arqs(a).items()}
 
 
 # ---------- guia ----------
@@ -52,7 +59,7 @@ def N(pt, en):
 # ---------- exercícios ----------
 def programa(id, titulo, pede, base, solucao, provas, dicas, explica, *, fixos=None, dados=None, entrada=None, preparo="", pacotes=None,
              sozinho=False, pytest=False, principal="programa.py", herda=None, outras=(), erros=()):
-    return {"id": id, "tipo": "codigo", "titulo": t(titulo), "pede": t(pede), "base": arqs(base), "solucao": arqs(solucao), "fixos": arqs(fixos) if fixos else {},
+    return {"id": id, "tipo": "codigo", "titulo": t(titulo), "pede": t(pede), "base": nos_dois(base), "solucao": nos_dois(solucao), "fixos": nos_dois(fixos) if fixos else {},
             "dados": dados or {}, "entrada": entrada or [], "preparo": cod(preparo) if preparo else "", "provas": [{"nome": t(n), "codigo": cod(c)} for n, c in provas],
             "dicas": [t(d) for d in dicas], "explica": t(explica), "pacotes": pacotes or [], "sozinho": sozinho, "pytest": pytest, "principal": principal, "herda": herda or {},
             "_outras": [arqs(o) for o in outras], "_erros": [(arqs(c), trecho) for c, trecho in erros]}
