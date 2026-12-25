@@ -55,14 +55,15 @@ missao(
             Traceback (most recent call last):
               File "agua.py", line 9, in <module>
                 print("m³:", consumo(151, leitura))
+                             ^^^^^^^^^^^^^^^^^^^^^
               File "agua.py", line 2, in consumo
                 return atual - anterior
                        ~~~~~~^~~~~~~~~~
             TypeError: unsupported operand type(s) for -: 'str' and 'int'
             '''),
         programa("a04.2", ("O relatório que parou", "The report that stopped"),
-            ("""Rode o programa e leia o traceback. Ele lê três linhas (`apartamento anterior atual`) e mostra o consumo de cada uma. Conserte até rodar com qualquer entrada válida. A saída certa para `101 151 163` é `101: 12 m³`, e a última linha é `Total: ` com a soma.""",
-             """Run the program and read the traceback. It reads three lines (`apartment previous current`) and shows the use of each. Fix it until it runs with any valid input. The right output for `101 151 163` is `101: 12 m³`, and the last line is `Total: ` with the sum."""),
+            ("""Rode o programa e leia o traceback. Ele lê três linhas (`apartamento anterior atual`) e mostra o consumo de cada uma. Conserte até rodar com qualquer entrada válida. A saída certa para `101 151 163` é `101: 12 m³`, e a última linha traz a soma no mesmo formato, como `Total: 40 m³`.""",
+             """Run the program and read the traceback. It reads three lines (`apartment previous current`) and shows the use of each. Fix it until it runs with any valid input. The right output for `101 151 163` is `101: 12 m³`, and the last line has the sum in the same format, such as `Total: 40 m³`."""),
             '''
             def consumo(anterior, atual):
                 return atual - anterior
@@ -188,8 +189,8 @@ missao(
                 return historico
             ''', "ainda vê a reclamação da primeira")]),
         programa("a04.4", ("O código de quem saiu", "The code of the one who left"),
-            ("""`fechamento(leituras)` recebe um dicionário de apartamento para a lista de leituras mensais do hidrômetro e deveria devolver:\n\n- `consumos`: apartamento para a lista de consumos (diferença entre leituras seguidas);\n- `media`: média de todos os consumos, com 1 casa (0.0 se não houver nenhum);\n- `alertas`: apartamentos em ordem, em que o **último** consumo passou do **dobro** da média dos anteriores dele (precisa ter pelo menos 2 consumos).\n\nHá quatro defeitos plantados. Nenhum aviso vai dizer onde: ache-os.""",
-             """`fechamento(leituras)` ("closing") receives a dictionary from apartment to the list of monthly meter readings and should return:\n\n- `consumos`: apartment to the list of uses (difference between consecutive readings);\n- `media`: average of all uses, with 1 decimal (0.0 if there are none);\n- `alertas`: apartments in order, where the **last** use was more than **twice** the average of its previous ones (it needs at least 2 uses).\n\nFour bugs are planted. No message will tell you where: find them."""),
+            ("""`fechamento(leituras)` recebe um dicionário de apartamento para a lista de leituras mensais do hidrômetro e deveria devolver:\n\n- `consumos`: apartamento para a lista de consumos (diferença entre leituras seguidas);\n- `media`: média de todos os consumos, com 1 casa (0.0 se não houver nenhum);\n- `alertas`: apartamentos em ordem, em que o **último** consumo passou do **dobro** da média dos anteriores dele (precisa ter pelo menos 2 consumos).\n\nHá quatro defeitos plantados, e o Python só acusa um deles ao rodar o exemplo. Faça as contas do exemplo à mão e compare para achar os outros.""",
+             """`fechamento(leituras)` ("closing") receives a dictionary from apartment to the list of monthly meter readings and should return:\n\n- `consumos`: apartment to the list of uses (difference between consecutive readings);\n- `media`: average of all uses, with 1 decimal (0.0 if there are none);\n- `alertas`: apartments in order, where the **last** use was more than **twice** the average of its previous ones (it needs at least 2 uses).\n\nFour bugs are planted, and Python only complains about one of them when you run the example. Work the example out by hand and compare to find the others."""),
             '''
             def fechamento(leituras):
                 consumos = {}

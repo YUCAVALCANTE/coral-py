@@ -110,6 +110,7 @@ console.log('\n== o editor e os erros');
   confere(!(await p.salvo()).avancado?.feitas?.['a01.1'], 'e não conta como feita');
   await p.fill('.ed-area', 'x = "' + 'a'.repeat(120) + '"\n'); await p.waitForTimeout(200);
   confere(await p.locator('.ed-mais').isVisible(), 'linha comprida tem o sinal de que continua');
+  confere(await p.evaluate(() => { const c = s => document.querySelector(s).getBoundingClientRect(); return c('.ed-mais').top >= c('.ed-area').bottom - 1; }), 'e o sinal fica numa faixa só dele, fora do código');
   confere(await p.evaluate(() => { const a = document.querySelector('.ed-area'); a.scrollLeft = 200; return a.scrollLeft > 0 && document.documentElement.scrollWidth <= innerWidth; }), 'ela rola dentro do editor, sem a página andar para o lado');
   const v = await p.evaluate(() => { const c = s => document.querySelector(s).getBoundingClientRect(); return c('.rio-dir').top >= c('.rio-esq').bottom - 1; }); confere(v, 'no celular, a saída fica embaixo');
   await p.fill('.ed-area', ''); await p.focus('.ed-area'); await p.keyboard.type('def f():'); await p.keyboard.press('Enter'); await p.keyboard.type('return 1');
@@ -121,6 +122,10 @@ console.log('\n== o editor e os erros');
   const q = await pagina(b, { estado: ate(16), semPython: true }); await abre(q, 'a01'); await q.click('.pedra[data-p="1"]');
   confere(/Python não abriu aqui/.test(await aperta(q, 'conferir')), 'sem o Pyodide, a tela diz o que houve');
   confere(await q.evaluate(() => { const c = s => document.querySelector(s).getBoundingClientRect(); return c('.rio-dir').left >= c('.rio-esq').right - 1; }), 'no computador, a saída fica ao lado');
+  for (const [passo, nome] of [[0, 'explicação'], [3, 'decisão']]) {
+    await q.click(`.pedra[data-p="${passo}"]`);
+    confere(await q.evaluate(() => { const c = s => document.querySelector(s).getBoundingClientRect(), a = c('.rio-esq'), b = c('.rio-dir'); return b.left >= a.right - 1 && b.right - a.left > innerWidth * 0.85; }), `no computador, a ${nome} usa a largura da tela`);
+  }
   await q.context().close();
 }
 

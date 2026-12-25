@@ -68,7 +68,7 @@
     "pt": "Este foi o erro que apareceu na sexta. Qual linha você olharia **primeiro** para consertar a causa?",
     "en": "This is the error that showed up on Friday. Which line would you look at **first** to fix the cause?"
    },
-   "codigo": "1  def consumo(anterior, atual):\n2      return atual - anterior\n...\n8  leitura = input(\"Leitura do mês: \")\n9  print(\"m³:\", consumo(151, leitura))\n\nTraceback (most recent call last):\n  File \"agua.py\", line 9, in <module>\n    print(\"m³:\", consumo(151, leitura))\n  File \"agua.py\", line 2, in consumo\n    return atual - anterior\n           ~~~~~~^~~~~~~~~~\nTypeError: unsupported operand type(s) for -: 'str' and 'int'\n",
+   "codigo": "1  def consumo(anterior, atual):\n2      return atual - anterior\n...\n8  leitura = input(\"Leitura do mês: \")\n9  print(\"m³:\", consumo(151, leitura))\n\nTraceback (most recent call last):\n  File \"agua.py\", line 9, in <module>\n    print(\"m³:\", consumo(151, leitura))\n                 ^^^^^^^^^^^^^^^^^^^^^\n  File \"agua.py\", line 2, in consumo\n    return atual - anterior\n           ~~~~~~^~~~~~~~~~\nTypeError: unsupported operand type(s) for -: 'str' and 'int'\n",
    "opcoes": [
     {
      "texto": {
@@ -121,8 +121,8 @@
     "en": "The report that stopped"
    },
    "pede": {
-    "pt": "Rode o programa e leia o traceback. Ele lê três linhas (`apartamento anterior atual`) e mostra o consumo de cada uma. Conserte até rodar com qualquer entrada válida. A saída certa para `101 151 163` é `101: 12 m³`, e a última linha é `Total: ` com a soma.",
-    "en": "Run the program and read the traceback. It reads three lines (`apartment previous current`) and shows the use of each. Fix it until it runs with any valid input. The right output for `101 151 163` is `101: 12 m³`, and the last line is `Total: ` with the sum."
+    "pt": "Rode o programa e leia o traceback. Ele lê três linhas (`apartamento anterior atual`) e mostra o consumo de cada uma. Conserte até rodar com qualquer entrada válida. A saída certa para `101 151 163` é `101: 12 m³`, e a última linha traz a soma no mesmo formato, como `Total: 40 m³`.",
+    "en": "Run the program and read the traceback. It reads three lines (`apartment previous current`) and shows the use of each. Fix it until it runs with any valid input. The right output for `101 151 163` is `101: 12 m³`, and the last line has the sum in the same format, such as `Total: 40 m³`."
    },
    "base": {
     "programa.py": "def consumo(anterior, atual):\n    return atual - anterior\n\ntotal = 0\nfor i in range(1, 4):\n    apto, anterior, atual = input().split()\n    gasto = consumo(anterior, atual)\n    print(f\"{apto}: {gasto} m³\")\n    totl = total + gasto\n\nprint(\"Total: \" + total)\n"
@@ -239,8 +239,8 @@
     "en": "The code of the one who left"
    },
    "pede": {
-    "pt": "`fechamento(leituras)` recebe um dicionário de apartamento para a lista de leituras mensais do hidrômetro e deveria devolver:\n\n- `consumos`: apartamento para a lista de consumos (diferença entre leituras seguidas);\n- `media`: média de todos os consumos, com 1 casa (0.0 se não houver nenhum);\n- `alertas`: apartamentos em ordem, em que o **último** consumo passou do **dobro** da média dos anteriores dele (precisa ter pelo menos 2 consumos).\n\nHá quatro defeitos plantados. Nenhum aviso vai dizer onde: ache-os.",
-    "en": "`fechamento(leituras)` (\"closing\") receives a dictionary from apartment to the list of monthly meter readings and should return:\n\n- `consumos`: apartment to the list of uses (difference between consecutive readings);\n- `media`: average of all uses, with 1 decimal (0.0 if there are none);\n- `alertas`: apartments in order, where the **last** use was more than **twice** the average of its previous ones (it needs at least 2 uses).\n\nFour bugs are planted. No message will tell you where: find them."
+    "pt": "`fechamento(leituras)` recebe um dicionário de apartamento para a lista de leituras mensais do hidrômetro e deveria devolver:\n\n- `consumos`: apartamento para a lista de consumos (diferença entre leituras seguidas);\n- `media`: média de todos os consumos, com 1 casa (0.0 se não houver nenhum);\n- `alertas`: apartamentos em ordem, em que o **último** consumo passou do **dobro** da média dos anteriores dele (precisa ter pelo menos 2 consumos).\n\nHá quatro defeitos plantados, e o Python só acusa um deles ao rodar o exemplo. Faça as contas do exemplo à mão e compare para achar os outros.",
+    "en": "`fechamento(leituras)` (\"closing\") receives a dictionary from apartment to the list of monthly meter readings and should return:\n\n- `consumos`: apartment to the list of uses (difference between consecutive readings);\n- `media`: average of all uses, with 1 decimal (0.0 if there are none);\n- `alertas`: apartments in order, where the **last** use was more than **twice** the average of its previous ones (it needs at least 2 uses).\n\nFour bugs are planted, and Python only complains about one of them when you run the example. Work the example out by hand and compare to find the others."
    },
    "base": {
     "programa.py": "def fechamento(leituras):\n    consumos = {}\n    todos = []\n    alertas = []\n    for apto, valores in leituras.items():\n        gastos = []\n        for i in range(1, len(valores) - 1):\n            gastos.append(valores[i] - valores[i - 1])\n        consumos[apto] = gastos\n        todos.append(gastos)\n        if len(gastos) >= 2:\n            media_antes = sum(gastos) / len(gastos)\n            if gastos[-1] > 2 * media_antes:\n                alertas.append(apto)\n    media = round(sum(todos) / len(todos), 1)\n    return {\"consumos\": consumos, \"media\": media, \"alertas\": sorted(alertas)}\n\nprint(fechamento({\"101\": [10, 20, 31, 80], \"102\": [5, 12, 18]}))\n"

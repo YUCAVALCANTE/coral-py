@@ -351,6 +351,7 @@ missao(
               exige(isinstance(veio, dict) and veio.keys() == certo.keys(), "As cidades não batem num dia maior.", "The cities do not match on a bigger day.", veio=veio, esperado=certo)
               for k in certo:
                   exige(veio[k][0] == certo[k][0] and abs(veio[k][1] - certo[k][1]) < 0.051, f"Os números de {k} não batem num dia com 200 leituras.", f"The numbers for {k} do not match on a day with 200 scans.", veio=veio[k], esperado=certo[k])
+                  exige(round(veio[k][1], 1) == veio[k][1], "A soma está certa, mas o peso total saiu com casas demais. Passe por `round(peso, 1)`.", "The sum is right, but the total weight came with too many decimals. Pass it through `round(weight, 1)`.", veio=veio[k][1], esperado=certo[k][1])
               ''')],
             [("Quebre em passos: linhas do texto, pular as vazias, separar em três, limpar o código, pular o repetido, somar na cidade.", "Break it into steps: lines of the text, skip the empty ones, split into three, clean the code, skip the repeat, add to the city."),
              ("`texto.splitlines()` entrega as linhas. Para somar, pegue o que já existe com `cidades.get(cidade, (0, 0.0))`.", "`texto.splitlines()` gives you the lines. To add up, take what is there already with `cidades.get(cidade, (0, 0.0))`."),
@@ -384,6 +385,18 @@ missao(
             def fechar_dia(texto):
                 return {"Recife": (2, 13.3), "Natal": (1, 3.0)}
             ''', "não bate"), ('''
+            def fechar_dia(texto):
+                vistos, r = set(), {}
+                for linha in texto.splitlines():
+                    if not linha.strip(): continue
+                    c, cid, p = linha.split(";")
+                    c = c.upper().replace(" ", "").replace("-", "")
+                    if c in vistos: continue
+                    vistos.add(c)
+                    q, t = r.get(cid.strip().title(), (0, 0.0))
+                    r[cid.strip().title()] = (q + 1, t + float(p.replace(",", ".")))
+                return r
+            ''', "casas demais"), ('''
             def fechar_dia(texto):
                 r = {}
                 for linha in texto.splitlines():

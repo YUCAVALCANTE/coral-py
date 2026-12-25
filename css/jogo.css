@@ -174,6 +174,9 @@ h1,h2,h3{font-family:var(--pix);font-weight:400;line-height:1.4;margin:0;text-wr
 .conf i{position:absolute;top:-20px;width:12px;height:12px;animation:fall 2.2s steps(14) forwards}
 @keyframes fall{to{transform:translateY(110vh)}}
 @media(prefers-reduced-motion:reduce){.bub,.blink,.hop,.shake,.sn .f-blink,.sn .f-tongue,.sn .sb{animation:none}.sn .sb:first-child{opacity:1}.conf{display:none}.meter i,.track i{transition:none}}
+/* celular: o XP já aparece logo abaixo, no título; sem ele, o nome do jogo não encosta no fogo. Com "Entrar" ou a foto, o nome fica só no título. */
+@media(max-width:430px){.top .stat[title="XP"]{display:none}.top .voltar{min-width:40px;min-height:40px;display:grid;place-items:center}.top .wrap:has(.entrar,.ava) .brand{display:none}.top .wrap:has(.entrar,.ava) .voltar{margin-right:auto}}
+@media(max-width:370px){.top .brand{display:none}.top .voltar{margin-right:auto}}
 @media(max-width:600px){.top .wrap{gap:8px}.voltar .vt{display:none}.brand span{display:none}.intro{grid-template-columns:92px minmax(0,1fr)}.code{font-size:20px}.hero .wrap{min-height:230px}}
 /* Treinar, nivelamento, lacunas e desafios */
 .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
@@ -310,7 +313,12 @@ html.legivel .code,html.legivel .editor{font-family:Consolas,"Cascadia Mono",Men
 .pedra svg{width:16px;height:14px}
 .pedra.feita{background:#2f7a45;box-shadow:inset 0 4px 0 #5ec06a,inset 0 -4px 0 #1c4c2b}
 .pedra.aqui{background:var(--yel);color:var(--edge);box-shadow:inset 0 4px 0 #fff1c9,inset 0 -4px 0 #b88a10}
-.rio-m p{margin:0 0 12px}
+.rio-m{font-size:25px;line-height:1.3}
+@media(min-width:1100px){.rio-m{font-size:27px}}
+.rio-hero p,.rio-fim p,.rio-regra{font-size:24px}
+.leitura .intro{grid-template-columns:minmax(0,1fr)}
+.leitura .intro>.sn{display:none}
+.rio-m p{margin:0 0 14px}
 .rio-m ul{margin:0 0 14px;padding-left:22px}
 .rio-m li{margin:4px 0}
 .rio-m :not(pre)>code{font:.74em ui-monospace,Consolas,Menlo,"DejaVu Sans Mono",monospace;background:#0b0620;color:#ffe08a;padding:1px 5px;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -324,11 +332,14 @@ html.legivel .code,html.legivel .editor{font-family:Consolas,"Cascadia Mono",Men
 .rio-m a:not(.btn){color:var(--yel)}
 .rio-m .code{font:16px/1.45 ui-monospace,Consolas,Menlo,"DejaVu Sans Mono",monospace;margin-bottom:12px}
 .rio-m .code code{font:inherit}
+@media(min-width:1100px){.rio-guia .code{font-size:18px}}
+.rio-m .code::before{font-size:10px;color:#a296cc}
+html[lang=en] .rio-m .code.saida:not(.cru)::before{content:"output >"}
 .rio-m .code.saida{white-space:pre;min-height:0;max-height:420px;overflow:auto}
 .rio-ex{margin:0 0 18px}
 .rio-ex .code{margin:0}
 .rio-ex .code.saida{border-top:0;background:#101a10}
-.rio-ex figcaption{color:var(--mute);font-size:20px;margin-top:6px}
+.rio-ex figcaption{color:#cfc4ee;font-size:23px;margin-top:6px}
 .rio-guia .ch{margin:22px 0 10px;font-size:14px}
 .rio-m .dica{margin:0 0 16px}
 .rio-ret{border:4px solid var(--line);background:var(--panel);padding:12px 14px;margin:0 0 16px}
@@ -337,14 +348,15 @@ html.legivel .code,html.legivel .editor{font-family:Consolas,"Cascadia Mono",Men
 .rio-ret b{font-weight:400;color:#ffd0da}
 .rio-ret.ok b{color:var(--ok)}
 .rio-ret b svg{width:18px;height:16px;margin-right:8px}
-.rio-campo{display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 10px;align-items:start;margin:0 0 8px;color:var(--mute);font-size:20px}
+.rio-campo{display:grid;grid-template-columns:minmax(80px,max-content) minmax(0,1fr);gap:4px 10px;align-items:start;margin:0 0 8px;color:#cfc4ee;font-size:22px}
 .rio-campo pre{margin:0;padding:6px 8px;background:#0b0620;color:var(--ink);font:15px/1.4 ui-monospace,Consolas,Menlo,"DejaVu Sans Mono",monospace;overflow:auto;max-height:180px}
-.rio-m summary{cursor:pointer;min-height:28px;color:var(--mute)}
-.rio-m .code.cru{max-height:220px;font-size:14px}
+.rio-m summary{cursor:pointer;min-height:44px;padding:8px 0;color:#cfc4ee;font-size:23px}
+.rio-m summary:focus-visible,.rio-m [tabindex="0"]:focus-visible{outline:4px solid var(--yel);outline-offset:-4px}
+.rio-m .code.cru{max-height:220px;font-size:15px}
 .rio-m .code.cru::before{content:"traceback >"}
-.rio-arq{color:var(--yel);font-size:20px}
+.rio-arq{color:var(--yel);font-size:22px}
 .rio-m .rio-arq{margin:10px 0 4px}
-.rio-vazia,.rio-esp{color:var(--mute)}
+.rio-vazia{color:#cfc4ee;border:3px dashed var(--line);padding:14px 16px}
 .rio-esp:empty{display:none}
 .rio-esp{color:var(--yel)}
 .provas{list-style:none;padding:0!important}
@@ -355,7 +367,7 @@ html.legivel .code,html.legivel .editor{font-family:Consolas,"Cascadia Mono",Men
 .provas .nao{color:#ffd0da}.provas .nao i{background:#7a1f33;border-color:var(--bad);color:#fff}
 .rio-acoes{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
 .rio-acoes .btn{padding:0 8px;font-size:clamp(10px,2.6vw,12px)}
-.rio-entra{display:block;margin:12px 0 0;color:var(--mute);font-size:20px}
+.rio-entra{display:block;margin:12px 0 0;color:#cfc4ee;font-size:22px}
 .rio-entra .editor{font:16px/1.4 ui-monospace,Consolas,Menlo,"DejaVu Sans Mono",monospace;margin-top:6px}
 .rio-m .rio-meu{margin:0 0 8px}
 .rio-meu .lnk{text-align:left}
@@ -364,12 +376,12 @@ html.legivel .code,html.legivel .editor{font-family:Consolas,"Cascadia Mono",Men
 .ed{border:4px solid var(--line);background:#0b0620}
 .ed:focus-within{border-color:var(--yel)}
 .ed-abas{display:flex;overflow-x:auto;background:var(--edge);border-bottom:4px solid var(--line)}
-.ed-abas button{flex:none;padding:8px 14px;min-height:40px;color:var(--mute);font-size:19px;border-right:3px solid var(--line)}
+.ed-abas button{flex:none;padding:8px 14px;min-height:44px;color:var(--mute);font-size:21px;border-right:3px solid var(--line)}
 .ed-abas button[aria-selected=true]{background:#0b0620;color:var(--yel);box-shadow:inset 0 4px 0 var(--yel)}
 .ed-abas button:focus-visible{outline-offset:-4px}
-.ed-abas .fixo{margin-left:8px;color:#9f92c8;font-size:16px}
+.ed-abas .fixo{margin-left:8px;color:#b8acd9;font-size:18px}
 .ed-folha{position:relative;padding-left:44px}
-.ed-num,.ed-cor,.ed-area{margin:0;padding:12px 0 24px;font:16px/24px ui-monospace,Consolas,Menlo,"DejaVu Sans Mono",monospace;tab-size:4;white-space:pre}
+.ed-num,.ed-cor,.ed-area{margin:0;padding:12px 0 4px;font:16px/24px ui-monospace,Consolas,Menlo,"DejaVu Sans Mono",monospace;tab-size:4;white-space:pre}
 .ed-num{position:absolute;left:0;top:0;bottom:0;width:44px;padding-right:10px;text-align:right;color:#a296cc;overflow:hidden;user-select:none}
 .ed-num b{display:inline-block;width:100%;background:var(--bad);color:var(--edge);font-weight:700}
 .ed-pilha{position:relative}
@@ -378,22 +390,30 @@ html.legivel .code,html.legivel .editor{font-family:Consolas,"Cascadia Mono",Men
 .ed-area:focus-visible{outline:0}
 .ed-area::selection{background:#4aa3ff66}
 .ed .cm{color:#a296cc}
-.ed-mais{position:absolute;right:0;bottom:0;padding:2px 8px;font-size:16px;line-height:20px;background:#2c1d52;color:var(--yel);pointer-events:none}
+.ed-mais{display:flex;justify-content:flex-end;font-size:18px;line-height:20px;color:var(--yel)} /* uma faixa só dela, embaixo: o sinal nunca fica sobre o código */
+.ed-mais[hidden]{display:flex;visibility:hidden}
+.ed-mais span{padding:1px 8px;background:#2c1d52}
 .ed-teclas{display:flex;overflow-x:auto;gap:4px;padding:6px;background:var(--edge);border-top:4px solid var(--line)}
-.ed-teclas button{flex:none;min-width:40px;min-height:38px;padding:0 8px;background:var(--panel2);font-size:18px}
+.ed-teclas button{flex:none;min-width:44px;min-height:44px;padding:0 8px;background:var(--panel2);font-size:20px}
 .ed-teclas button:disabled{opacity:.45}
 .ed-teclas button:focus-visible{outline-offset:-4px}
-.ed-dica{padding:0 10px 8px;background:var(--edge);color:var(--mute);font-size:18px}
+.ed-dica{padding:0 10px 8px;background:var(--edge);color:var(--mute);font-size:21px;line-height:1.2}
 .rio-m .ed-dica{margin:0}
 .so-ler .ed-pilha{background:#150f2b}
 /* a etapa de código: no computador, o pedido e o código à esquerda e o que aconteceu à direita */
-@media(max-width:1099px){.rio-cod .rio-dir{scroll-margin-top:8px}.rio-esq,.rio-dir{width:100%;max-width:760px;margin:0 auto}.rio-dir{padding-top:0}}
+@media(max-width:1099px){.rio-cod .rio-dir{scroll-margin-top:8px}.rio-esq,.rio-dir{width:100%;max-width:760px;margin:0 auto}.rio-dir{padding-top:0}.rio-larga>.lhead,.rio-larga>.bar .wrap{max-width:760px}.leitura .rio-esq{padding-bottom:0}.leitura .intro{margin-bottom:8px}}
 @media(min-width:1100px){
-.lesson.rio-cod>.lhead{max-width:1400px;margin:0 auto}
-.lesson.rio-cod>.bar .wrap{max-width:1400px;margin:0 auto}
+.lesson.rio-larga>.lhead{max-width:1400px;margin:0 auto}
+.lesson.rio-larga>.bar .wrap{max-width:1400px;margin:0 auto}
 .rio-mesa{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:20px;align-items:start;width:100%;max-width:1400px;margin:0 auto;padding:4px 16px 24px}
 .rio-esq,.rio-dir{background:var(--bg);border:4px solid var(--edge);box-shadow:inset 0 0 0 4px var(--line);padding:20px 24px 24px}
 .rio-dir{position:sticky;top:12px;max-height:calc(100vh - 130px);overflow:auto}
+.leitura{grid-template-columns:minmax(0,.7fr) minmax(0,1fr)}
+.leitura.decide{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.leitura .rio-esq{position:sticky;top:12px}
+.leitura .rio-dir,.leitura.decide .rio-esq{position:static;max-height:none;overflow:visible}
+.leitura .ch:first-child{margin-top:4px}
+.leitura .intro{margin-bottom:0}
 .rio-acoes.cod{max-width:620px;margin-left:auto;width:100%}
 }
 @media(prefers-reduced-motion:reduce){.rio-cena .queda::before{animation:none}.tabua{transition:none}}
