@@ -53,6 +53,12 @@ async function avancar(p, vezes) {
   }
 }
 
+// Progresso de mentira para as telas do nível avançado: no meio do curso, e com tudo feito.
+const conteudo = c => JSON.parse(readFileSync(new URL('../conteudo/' + c, import.meta.url), 'utf8'));
+const licoes = conteudo('indice.json').mundos.map(n => conteudo('mundos/' + n).licoes.map(l => l.id)), missoes = conteudo('avancado/indice.json').missoes;
+const sim = l => Object.fromEntries(l.map(x => [x, 1])), estado = (n, ms) => ({ lang: 'pt', done: sim(licoes.slice(0, n).flat()), xp: 900, streak: 2, last: '', rev: {}, desafios: {}, avancado: { feitas: sim(ms.flatMap(m => m.etapas)) } });
+const MEIO = estado(8, [missoes[2]]), TUDO = estado(16, missoes);
+
 const b = await chromium.launch();
 for (const [modo, opts] of MODOS) {
   console.log(`\n== ${modo}`); viuAjuda = false;
@@ -69,6 +75,22 @@ for (const [modo, opts] of MODOS) {
   await p.goto(BASE); await p.waitForSelector('[data-act=nivel]'); await p.click('[data-act=nivel]'); await p.waitForTimeout(500); await auditar(p, 'teste "Já sei um pouco"');
   await p.click('[data-act=lang][data-v=en]').catch(() => {});
   await p.goto(BASE); await p.waitForSelector('[data-act=open]'); await auditar(p, 'mapa em inglês');
+  // o nível avançado, com o curso no meio (lugares prontos, abertos e fechados na mesma tela)
+  await p.evaluate(e => localStorage.setItem('trilha-python-v1', JSON.stringify(e)), MEIO);
+  const rio = async (id, passo) => { await p.goto(BASE + 'creditos.html'); await p.goto(`${BASE}#rio/${id}`); await p.waitForSelector('.lugar'); if (passo === undefined) return; await p.click(`.lugar[data-m="${id}"]`); await p.click(`.pedra[data-p="${passo}"]`); };
+  await p.goto(BASE + 'creditos.html'); await p.goto(BASE); await p.waitForSelector('#trilha-do-rio'); await auditar(p, 'mapa com a entrada da trilha do rio');
+  await rio('a01'); await auditar(p, 'trilha do rio');
+  await rio('a01', 0); await auditar(p, 'missão: explicação');
+  await rio('a01', 3); await p.click('.opt:not([data-op="1"])'); await p.click('[data-rio=decidir]'); await auditar(p, 'missão: decisão, com retorno de erro');
+  await rio('a02', 3); await auditar(p, 'missão: editor com entrada digitada');
+  for (let i = 0; i < 4; i++) await p.click('[data-rio=dica]');
+  await p.click('[data-rio=conferir]'); await p.waitForSelector('.rio-volta .rio-ret'); await auditar(p, 'missão: dicas, solução e retorno');
+  await rio('a03', 5); await auditar(p, 'missão: chegada');
+  await p.evaluate(e => localStorage.setItem('trilha-python-v1', JSON.stringify(e)), TUDO);
+  await rio('a11', 4); await auditar(p, 'missão: editor com vários arquivos');
+  await rio('a15', 6); await auditar(p, 'missão: chegada com o selo');
+  await p.evaluate(e => localStorage.setItem('trilha-python-v1', JSON.stringify({ ...e, lang: 'en' })), MEIO);
+  await rio('a01'); await auditar(p, 'trilha do rio em inglês');
   for (const pg of ['privacidade.html', 'termos.html', 'creditos.html', 'numeros.html', 'mundos/variaveis/']) {
     await p.goto(BASE + pg); await p.waitForTimeout(500); await auditar(p, pg);
   }

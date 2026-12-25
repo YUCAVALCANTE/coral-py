@@ -14,7 +14,7 @@ const caixa=(x,y,w,h,c)=>{R(x,y,w,h,PRETO);R(x+1,y+1,w-2,h-2,c);R(x+1,y+1,w-2,1,
 const disco=(cx,cy,r,c)=>{for(let y=-r;y<=r;y++){const m=Math.round(Math.sqrt(r*r+r*.8-y*y))||0;if(r*r+r*.8-y*y>0)R(cx-m,cy+y,m*2+1,1,c)}};
 const tri=(cx,y,h,c,k=1,luz)=>{for(let i=0;i<h;i++){const m=Math.floor(i*k);R(cx-m,y+i,m*2+1,1,c);if(luz)R(cx,y+i,m+1,1,luz)}};
 const des=(x,y,rows,pal)=>rows.forEach((l,j)=>[...l].forEach((ch,i)=>{if(pal[ch])R(x+i,y+j,1,1,pal[ch])}));
-const L35={'0':'755557','1':'262227','2':'717747','3':'717117',a:'006357',b:'446556',x:'005225',y:'055216','>':'421024','_':'000007','=':'070070','?':'617202','.':'000002','"':'550000','f':'324222','(':'244442',')':'211112','T':'722222','n':'006555','{':'326223','}':'623226',':':'020020','s':'034216','p':'065644','r':'056444','i':'202222','t':'272223','!':'222202','d':'113553','5':'747117'};
+const L35={'0':'755557','1':'262227','2':'717747','3':'717117',a:'006357',b:'446556',x:'005225',y:'055216','>':'421024','_':'000007','=':'070070','?':'617202','.':'000002','"':'550000','f':'324222','(':'244442',')':'211112','T':'722222','n':'006555','{':'326223','}':'623226',':':'020020','s':'034216','p':'065644','r':'056444','i':'202222','t':'272223','!':'222202','d':'113553','5':'747117','4':'557111','6':'747557','8':'757557','9':'757117','<':'124210','@':'757747'};
 const letra=(x,y,ch,c)=>{const m=L35[ch];if(!m)return;const r=m.length===6?m:m+'0';[...r].forEach((d,j)=>{for(let b=0;b<3;b++)if(+d>>(2-b)&1)R(x+b,y+j,1,1,c)})};
 const texto=(x,y,s,c)=>[...s].forEach((ch,i)=>letra(x+i*4,y,ch,c));
 function ceu(cor,estrelas=60){const n=9;for(let i=0;i<n;i++)R(0,i*CHAO/n,W,CHAO/n+1,mix(NOITE,cor,(i/(n-1))**1.5));
@@ -159,5 +159,7 @@ let postos=false;
 function preparar(){if(postos)return;postos=true;MUNDOS.forEach((m,i)=>document.documentElement.style.setProperty('--cen'+(i+1),`url(${imagem(i)})`));document.documentElement.style.setProperty('--estrelas',`url(${estrelas()})`);document.documentElement.style.setProperty('--mata',`url(${mata()})`);document.documentElement.style.setProperty('--tufos',`url(${tufos()})`)}
 // Cores de cada mundo para o CSS: o horizonte e o chão escurecido, onde vai o texto.
 const estilo=i=>{const [cor,c,c2]=MUNDOS[i],b=i===13?'#1f3a5a':c;return `--cen:var(--cen${i+1});--chao:${esc(b,.42)};--chao2:${esc(b,.15)};--grama:${c2}`};
-return {preparar,estilo,imagem,total:MUNDOS.length,W,H,CHAO};
+// Os mesmos pincéis para outras cenas (a trilha do rio, em js/rio/cena.js): `com` aponta para outra tela enquanto `f` desenha.
+const pincel={R,caixa,disco,tri,des,texto,letra,mix,cla,esc,nuvem,sam,jucara,arvore,moita,casa,sorte:()=>rnd(),com(ctx,n,f){const ag=g,ar=rnd;g=ctx;semear(n);try{return f()}finally{g=ag;rnd=ar}}};
+return {preparar,estilo,imagem,total:MUNDOS.length,W,H,CHAO,pincel};
 })();

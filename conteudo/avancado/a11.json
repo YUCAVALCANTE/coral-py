@@ -1,0 +1,456 @@
+{
+ "id": "a11",
+ "lugar": "oficina",
+ "mundo": 9,
+ "minutos": 50,
+ "titulo": {
+  "pt": "Do script ao projeto",
+  "en": "From script to project"
+ },
+ "resumo": {
+  "pt": "módulos, import, main, organização e qualidade",
+  "en": "modules, import, main, structure and quality"
+ },
+ "caso": {
+  "pt": "O programa que calcula a conta de luz solidária de um bairro nasceu com 30 linhas. Hoje tem 900, tudo em `programa.py`, com a tarifa escrita em sete lugares diferentes. Quando ela mudou, seis foram trocadas. Dividir em arquivos com nome e responsabilidade é o que permite outra pessoa mexer sem quebrar.",
+  "en": "The program that computes a neighbourhood's community power bill was born with 30 lines. Today it has 900, all in `programa.py`, with the rate written in seven different places. When it changed, six were replaced. Splitting into files with a name and a responsibility is what lets someone else make changes without breaking things."
+ },
+ "guia": [
+  {
+   "tipo": "texto",
+   "texto": {
+    "pt": "Todo arquivo `.py` é um **módulo**. `import tarifa` executa o arquivo `tarifa.py` uma vez e dá acesso ao que ele tem: `tarifa.calcular(...)`. `from tarifa import calcular` traz só o nome. Uma pasta com módulos é um **pacote**, e o caminho usa ponto: `from luz.tarifa import calcular`.",
+    "en": "Every `.py` file is a **module**. `import tarifa` runs the file `tarifa.py` once and gives you access to what it holds: `tarifa.calcular(...)`. `from tarifa import calcular` brings only the name. A folder with modules is a **package**, and the path uses dots: `from luz.tarifa import calcular`."
+   }
+  },
+  {
+   "tipo": "texto",
+   "texto": {
+    "pt": "Importar **executa** o arquivo. Se ele tem `print` ou `input()` soltos, eles rodam na hora do `import`, até nos testes. Por isso a parte que age fica atrás deste portão: `__name__` vale `\"__main__\"` só no arquivo que você mandou rodar.",
+    "en": "Importing **runs** the file. If it has loose `print` or `input()` calls, they run at `import` time, even in the tests. That is why the part that acts stays behind this gate: `__name__` is `\"__main__\"` only in the file you asked to run."
+   }
+  },
+  {
+   "tipo": "codigo",
+   "codigo": {
+    "pt": "TARIFA = 0.92\n\ndef conta(kwh: float) -> float:\n    \"\"\"Valor da conta em reais, com 2 casas.\"\"\"\n    return round(kwh * TARIFA, 2)\n\ndef main() -> None:\n    print(f\"100 kWh custam R$ {conta(100):.2f}\")\n\nif __name__ == \"__main__\":\n    main()\n",
+    "en": "TARIFA = 0.92\n\ndef conta(kwh: float) -> float:\n    \"\"\"Amount of the bill in reais, with 2 decimals.\"\"\"\n    return round(kwh * TARIFA, 2)\n\ndef main() -> None:\n    print(f\"100 kWh custam R$ {conta(100):.2f}\")\n\nif __name__ == \"__main__\":\n    main()\n"
+   },
+   "saida": "100 kWh custam R$ 92.00",
+   "legenda": {
+    "pt": "Rodado direto, mostra a conta. Importado por outro arquivo, só entrega `conta` e `TARIFA`, em silêncio.",
+    "en": "Run directly, it prints the bill. Imported by another file, it just hands over `conta` and `TARIFA`, in silence."
+   }
+  },
+  {
+   "tipo": "texto",
+   "texto": {
+    "pt": "Um projeto pequeno costuma ter esta forma. O `pyproject.toml` diz o nome, a versão mínima do Python e de quais pacotes ele depende. O **ambiente virtual** (`python -m venv .venv`) guarda esses pacotes numa pasta só do projeto, para um não atrapalhar o outro.",
+    "en": "A small project usually has this shape. `pyproject.toml` states the name, the minimum Python version and which packages it depends on. The **virtual environment** (`python -m venv .venv`) keeps those packages in a folder that belongs only to the project, so that one does not disturb another."
+   }
+  },
+  {
+   "tipo": "codigo",
+   "codigo": "conta-de-luz/\n    pyproject.toml\n    README.md\n    luz/\n        __init__.py\n        tarifa.py\n        relatorio.py\n        __main__.py\n    tests/\n        test_tarifa.py\n",
+   "legenda": {
+    "pt": "Com `__main__.py`, o pacote roda com `python -m luz`.",
+    "en": "With `__main__.py`, the package runs with `python -m luz`."
+   }
+  },
+  {
+   "tipo": "nota",
+   "texto": {
+    "pt": "`venv`, `pip`, `git` e `ruff` rodam no seu computador, e não aqui no navegador. Nesta missão você organiza os arquivos de verdade, e a última prova mede o código com regras parecidas com as do `ruff`: função sem documentação, `import` sobrando, número solto.",
+    "en": "`venv`, `pip`, `git` and `ruff` run on your computer, not here in the browser. In this mission you organise the files for real, and the last check measures the code with rules similar to `ruff`'s: a function without a docstring, a leftover `import`, a loose number."
+   }
+  }
+ ],
+ "etapas": [
+  {
+   "id": "a11.1",
+   "tipo": "codigo",
+   "titulo": {
+    "pt": "Dois arquivos, uma responsabilidade cada",
+    "en": "Two files, one responsibility each"
+   },
+   "pede": {
+    "pt": "Mova a conta para `tarifa.py` e deixe em `programa.py` só a conversa com a pessoa. `tarifa.py` precisa ter `BANDEIRAS` (o dicionário) e `conta(kwh, bandeira)`; `programa.py` importa e mostra. A tela tem de continuar igual.",
+    "en": "Move the calculation to `tarifa.py` and leave only the conversation with the person in `programa.py`. `tarifa.py` must have `BANDEIRAS` (the dictionary of surcharge levels) and `conta(kwh, bandeira)` (\"bill\"); `programa.py` imports it and prints. The screen has to stay the same."
+   },
+   "base": {
+    "programa.py": "BANDEIRAS = {\"verde\": 0.80, \"amarela\": 0.82, \"vermelha\": 0.87}\n\nkwh = float(input())\nbandeira = input()\nvalor = round(kwh * BANDEIRAS[bandeira], 2)\nprint(f\"R$ {valor:.2f}\")\n",
+    "tarifa.py": {
+     "pt": "# a conta vem para cá\n",
+     "en": "# the calculation comes here\n"
+    }
+   },
+   "solucao": {
+    "programa.py": "from tarifa import conta\n\nkwh = float(input())\nbandeira = input()\nprint(f\"R$ {conta(kwh, bandeira):.2f}\")\n",
+    "tarifa.py": "BANDEIRAS = {\"verde\": 0.80, \"amarela\": 0.82, \"vermelha\": 0.87}\n\ndef conta(kwh, bandeira):\n    return round(kwh * BANDEIRAS[bandeira], 2)\n"
+   },
+   "entrada": [
+    100,
+    "amarela"
+   ],
+   "provas": [
+    {
+     "nome": {
+      "pt": "A tela continua igual",
+      "en": "The screen stays the same"
+     },
+     "codigo": "for k, b, t in [(100, \"verde\", .8), (250.5, \"vermelha\", .87), (sorteio.randrange(900), \"amarela\", .82)]:\n    mostra(programa(entrada=[k, b]), [f\"R$ {round(float(k) * t, 2):.2f}\"])\n"
+    },
+    {
+     "nome": {
+      "pt": "tarifa.py funciona sozinho",
+      "en": "tarifa.py works on its own"
+     },
+     "codigo": "P = Programa(\"tarifa.py\")\nP.caso(\"conta\", [100, \"verde\"], 80.0)\nP.caso(\"conta\", [10, \"vermelha\"], 8.7)\nexige(P.tem(\"BANDEIRAS\"), \"`BANDEIRAS` precisa morar em `tarifa.py`, junto da conta que a usa.\", \"`BANDEIRAS` must live in `tarifa.py`, next to the calculation that uses it.\")\nexige(not P.r.saida, \"Importar `tarifa.py` escreveu na tela. Um módulo de contas não conversa.\", \"Importing `tarifa.py` printed something. A calculation module does not talk.\")\n"
+    },
+    {
+     "nome": {
+      "pt": "A tarifa está escrita num lugar só",
+      "en": "The rate is written in one place only"
+     },
+     "codigo": "exige(not any(isinstance(n, ast.Constant) and n.value in (.8, .82, .87) for n in ast.walk(arvore(\"programa.py\"))), \"Os valores da tarifa continuam em `programa.py`. Quando mudarem, serão dois lugares para lembrar.\", \"The rates are still in `programa.py`. When they change, there will be two places to remember.\")\nr = programa(entrada=[100, \"verde\"], arquivos={\"tarifa.py\": \"BANDEIRAS = {'verde': 1}\\ndef conta(kwh, bandeira):\\n    return 7\\n\"})\nmostra(r, [\"R$ 7.00\"], (lambda v: True, \"`programa.py` não está usando a função `conta` do outro arquivo.\", \"`programa.py` is not using the `conta` function from the other file.\"))\n"
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Recorte `BANDEIRAS` para `tarifa.py` e escreva ali uma função que recebe `kwh` e `bandeira`.",
+     "en": "Cut `BANDEIRAS` into `tarifa.py` and write a function there that receives `kwh` and `bandeira`."
+    },
+    {
+     "pt": "No topo de `programa.py`: `from tarifa import conta`. Sem `.py` no nome.",
+     "en": "At the top of `programa.py`: `from tarifa import conta`. No `.py` in the name."
+    }
+   ],
+   "explica": {
+    "pt": "Agora dá para testar a conta sem digitar nada, e trocar o `input` por uma página da web sem tocar nela. É o ganho de separar quem calcula de quem conversa.",
+    "en": "Now you can test the calculation without typing anything, and replace `input` with a web page without touching it. That is the gain of separating who computes from who talks."
+   },
+   "principal": "programa.py"
+  },
+  {
+   "id": "a11.2",
+   "tipo": "codigo",
+   "titulo": {
+    "pt": "O módulo que fala demais",
+    "en": "The module that talks too much"
+   },
+   "pede": {
+    "pt": "`teste.py` só queria a função `media`, e ao importar `medidas.py` ganhou um relatório na tela e uma parada esperando `input()`. Conserte `medidas.py`: importado, fica em silêncio; rodado direto, continua fazendo o mesmo de antes.",
+    "en": "`teste.py` only wanted the function `media` (\"average\"), and when it imported `medidas.py` it got a report on the screen and a stop waiting for `input()`. Fix `medidas.py`: imported, it stays silent; run directly, it still does the same as before."
+   },
+   "base": {
+    "medidas.py": "def media(valores):\n    return sum(valores) / len(valores)\n\nprint(\"Relatório de consumo\")\nvalores = [float(x) for x in input().split()]\nprint(f\"média: {media(valores):.1f}\")\n"
+   },
+   "solucao": {
+    "medidas.py": "def media(valores):\n    return sum(valores) / len(valores)\n\ndef main():\n    print(\"Relatório de consumo\")\n    valores = [float(x) for x in input().split()]\n    print(f\"média: {media(valores):.1f}\")\n\nif __name__ == \"__main__\":\n    main()\n"
+   },
+   "fixos": {
+    "teste.py": "from medidas import media\n\nassert media([2, 4]) == 3\nprint(\"teste ok\")\n"
+   },
+   "entrada": [
+    "10 20 33"
+   ],
+   "provas": [
+    {
+     "nome": {
+      "pt": "Importar não escreve nem pergunta",
+      "en": "Importing neither prints nor asks"
+     },
+     "codigo": "r = rodar(principal=\"teste.py\")\nif r.erro and r.erro[\"tipo\"] == \"EOFError\":\n    raise Falha(\"Ao ser importado, `medidas.py` ainda para num `input()`. Ele precisa ficar atrás do `if __name__ == \\\"__main__\\\":`.\", \"When imported, `medidas.py` still stops at an `input()`. It must stay behind `if __name__ == \\\"__main__\\\":`.\", erro=r.erro)\nmostra(programa(principal=\"teste.py\"), [\"teste ok\"], (lambda v: len(v) > 1, \"O `import` ainda escreve na tela.\", \"The `import` still prints to the screen.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "Rodado direto, faz o mesmo",
+      "en": "Run directly, it does the same"
+     },
+     "codigo": "mostra(programa(entrada=[\"10 20 33\"]), [\"Relatório de consumo\", \"média: 21.0\"], ([], \"Rodado direto, o programa não faz mais nada. `__name__` vale `\\\"__main__\\\"`, com dois sublinhados de cada lado, e `main()` precisa ser chamada.\", \"Run directly, the program no longer does anything. `__name__` is `\\\"__main__\\\"`, with two underscores on each side, and `main()` must be called.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "media continua à disposição",
+      "en": "media is still available"
+     },
+     "codigo": "P = Programa()\nP.caso(\"media\", [[1, 2, 6]], 3.0)\n"
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Junte as três últimas linhas numa função `main()`.",
+     "en": "Gather the last three lines into a `main()` function."
+    },
+    {
+     "pt": "Embaixo de tudo: `if __name__ == \"__main__\":` e, dentro, `main()`.",
+     "en": "At the very bottom: `if __name__ == \"__main__\":` and, inside, `main()`."
+    }
+   ],
+   "explica": {
+    "pt": "Todo módulo que também serve de programa termina com essas duas linhas. Com elas, o mesmo arquivo serve à pessoa no terminal e ao teste automático.",
+    "en": "Every module that is also a program ends with those two lines. With them, the same file serves the person at the terminal and the automated test."
+   },
+   "principal": "medidas.py"
+  },
+  {
+   "id": "a11.3",
+   "tipo": "escolha",
+   "titulo": {
+    "pt": "Funciona na minha máquina",
+    "en": "It works on my machine"
+   },
+   "pede": {
+    "pt": "O projeto usa `pandas`. No computador de quem escreveu roda; no da colega aparece `ModuleNotFoundError`, e no servidor o pandas é de outra versão e uma função mudou de nome. Que combinado evita os dois problemas?",
+    "en": "The project uses `pandas`. It runs on the author's computer; on a colleague's it says `ModuleNotFoundError`, and on the server pandas is another version and a function changed name. Which agreement avoids both problems?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Escrever no README \"instale o pandas\", e cada pessoa instala no Python geral do computador dela",
+      "en": "Write \"install pandas\" in the README, and each person installs it in their computer's general Python"
+     },
+     "fb": {
+      "pt": "Resolve o primeiro e não o segundo: cada um instala a versão do dia, e dois projetos na mesma máquina brigam.",
+      "en": "It solves the first and not the second: everyone installs the version of the day, and two projects on the same machine clash."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Copiar a pasta do pandas para dentro do projeto, assim a versão certa viaja junto com o código",
+      "en": "Copy the pandas folder into the project, so the right version travels along with the code"
+     },
+     "fb": {
+      "pt": "Os pacotes têm partes compiladas para cada sistema: a pasta copiada do Windows não roda no servidor Linux.",
+      "en": "Packages have parts compiled for each system: a folder copied from Windows does not run on the Linux server."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Declarar o pandas com a versão no `pyproject.toml` e instalar num ambiente virtual do projeto",
+      "en": "Declare pandas with its version in `pyproject.toml` and install it in a virtual environment for the project"
+     }
+    },
+    {
+     "texto": {
+      "pt": "Trocar todo `import pandas` por um `try`, que instala o pacote sozinho quando ele estiver faltando",
+      "en": "Replace every `import pandas` with a `try` that installs the package by itself when it is missing"
+     },
+     "fb": {
+      "pt": "Um programa que instala coisas ao rodar é difícil de prever, falha sem internet e continua sem dizer qual versão.",
+      "en": "A program that installs things while running is hard to predict, fails without internet and still does not say which version."
+     }
+    }
+   ],
+   "certa": 2,
+   "explica": {
+    "pt": "O arquivo diz **o que** o projeto precisa, e o ambiente virtual garante que só ele use aquilo. Para repetir a instalação exata, com as dependências das dependências, há arquivos de trava, como o `uv.lock` ou um `requirements.txt` gerado com `pip freeze`.",
+    "en": "The file says **what** the project needs, and the virtual environment makes sure only it uses that. To repeat the exact installation, with the dependencies of the dependencies, there are lock files, such as `uv.lock` or a `requirements.txt` made with `pip freeze`."
+   }
+  },
+  {
+   "id": "a11.4",
+   "tipo": "codigo",
+   "titulo": {
+    "pt": "Um importa o outro, que importa o um",
+    "en": "One imports the other, which imports the one"
+   },
+   "pede": {
+    "pt": "Rode: `ImportError ... (most likely due to a circular import)`. `morador.py` precisa de `casa.py`, que precisa de `morador.py`. O que os dois dividem é a função `reais`. Crie um terceiro módulo, `formato.py`, com ela, e desfaça o nó. Não junte tudo num arquivo só, nem esconda o `import` dentro de uma função.",
+    "en": "Run it: `ImportError ... (most likely due to a circular import)`. `morador.py` (resident) needs `casa.py` (house), which needs `morador.py`. What both share is the function `reais`. Create a third module, `formato.py`, with it, and untie the knot. Do not merge everything into one file, nor hide the `import` inside a function."
+   },
+   "base": {
+    "programa.py": "from morador import resumo\n\nprint(resumo(\"Ana\", 120.5, 3))\n",
+    "morador.py": "from casa import divisao\n\ndef reais(valor):\n    return f\"R$ {valor:.2f}\".replace(\".\", \",\")\n\ndef resumo(nome, conta, pessoas):\n    return f\"{nome}: {reais(conta)} ({divisao(conta, pessoas)} por pessoa)\"\n",
+    "casa.py": "from morador import reais\n\ndef divisao(conta, pessoas):\n    return reais(conta / pessoas)\n",
+    "formato.py": {
+     "pt": "# o que os dois dividem vem para cá\n",
+     "en": "# what both share comes here\n"
+    }
+   },
+   "solucao": {
+    "programa.py": "from morador import resumo\n\nprint(resumo(\"Ana\", 120.5, 3))\n",
+    "morador.py": "from casa import divisao\nfrom formato import reais\n\ndef resumo(nome, conta, pessoas):\n    return f\"{nome}: {reais(conta)} ({divisao(conta, pessoas)} por pessoa)\"\n",
+    "casa.py": "from formato import reais\n\ndef divisao(conta, pessoas):\n    return reais(conta / pessoas)\n",
+    "formato.py": "def reais(valor):\n    return f\"R$ {valor:.2f}\".replace(\".\", \",\")\n"
+   },
+   "provas": [
+    {
+     "nome": {
+      "pt": "O programa roda",
+      "en": "The program runs"
+     },
+     "codigo": "mostra(programa(), [\"Ana: R$ 120,50 (R$ 40,17 por pessoa)\"])\n"
+    },
+    {
+     "nome": {
+      "pt": "Cada módulo carrega sozinho, em qualquer ordem",
+      "en": "Each module loads on its own, in any order"
+     },
+     "codigo": "for n in (\"formato.py\", \"casa.py\", \"morador.py\"):\n    r = rodar(principal=n)\n    if r.erro: raise Falha(f\"`{n}` não carrega quando é o primeiro a ser importado: o nó continua, só mudou de lugar.\", f\"`{n}` does not load when it is imported first: the knot is still there, it just moved.\", erro=r.erro)\nPrograma(\"formato.py\").caso(\"reais\", [1234.5], \"R$ 1234,50\")\nPrograma(\"casa.py\").caso(\"divisao\", [90, 4], \"R$ 22,50\")\n"
+    },
+    {
+     "nome": {
+      "pt": "Os imports ficam no topo e num sentido só",
+      "en": "Imports stay at the top and go one way only"
+     },
+     "codigo": "quem = {}\nfor n in (\"formato\", \"casa\", \"morador\"):\n    a = arvore(n + \".py\")\n    topo = [x for x in a.body if isinstance(x, (ast.Import, ast.ImportFrom))]\n    todos = [x for x in ast.walk(a) if isinstance(x, (ast.Import, ast.ImportFrom))]\n    exige(len(topo) == len(todos), f\"Em `{n}.py` há um `import` dentro de uma função. Isso adia o erro, mas o nó continua lá.\", f\"In `{n}.py` there is an `import` inside a function. That postpones the error, but the knot is still there.\")\n    quem[n] = {x.module if isinstance(x, ast.ImportFrom) else x.names[0].name for x in todos}\nexige(not quem[\"formato\"] & {\"casa\", \"morador\"}, \"`formato.py` não pode depender dos outros dois: ele é a base.\", \"`formato.py` may not depend on the other two: it is the base.\")\nexige(\"morador\" not in quem[\"casa\"], \"`casa.py` ainda importa `morador.py`.\", \"`casa.py` still imports `morador.py`.\")\nexige(sum(any(isinstance(x, ast.FunctionDef) and x.name == \"reais\" for x in ast.walk(arvore(n + \".py\"))) for n in quem) == 1, \"A função `reais` está escrita em mais de um arquivo. Copiar desfaz o nó, mas cria duas verdades.\", \"The function `reais` is written in more than one file. Copying unties the knot, but creates two truths.\")\n"
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Desenhe as setas: morador → casa → morador. Qual função provoca a volta?",
+     "en": "Draw the arrows: morador → casa → morador. Which function causes the way back?"
+    },
+    {
+     "pt": "Mova `reais` para `formato.py`. Os dois passam a importar dali, e `formato.py` não importa ninguém.",
+     "en": "Move `reais` to `formato.py`. Both now import from there, and `formato.py` imports nobody."
+    }
+   ],
+   "explica": {
+    "pt": "Import em círculo quase sempre diz que há uma peça comum sem casa própria. As setas de um projeto saudável vão num sentido só: da tela para as regras, das regras para as ferramentas.",
+    "en": "A circular import almost always says there is a shared part without a home of its own. The arrows of a healthy project go one way only: from the screen to the rules, from the rules to the tools."
+   },
+   "principal": "programa.py"
+  },
+  {
+   "id": "a11.5",
+   "tipo": "codigo",
+   "titulo": {
+    "pt": "A reforma",
+    "en": "The renovation"
+   },
+   "pede": {
+    "pt": "`programa.py` funciona e ninguém quer mexer nele. Reforme **sem mudar o que ele mostra**: uma tela diferente em um único espaço reprova. Regras da casa, parecidas com as do `ruff`:\n\n- pelo menos 3 arquivos, com as contas fora de `programa.py`;\n- toda função com documentação, tipos nos parâmetros e no retorno, e no máximo 15 linhas;\n- `0.92`, `0.35` e `30` com nome: só aparecem em constantes MAIÚSCULAS, uma para cada sentido;\n- nenhum `import` sem uso, nada de `import *`, e `if __name__ == \"__main__\":` no programa.",
+    "en": "`programa.py` works and nobody wants to touch it. Renovate it **without changing what it prints**: a screen that differs by a single space fails. House rules, similar to `ruff`'s:\n\n- at least 3 files, with the calculations out of `programa.py`;\n- every function with a docstring, types on the parameters and on the return, and at most 15 lines;\n- `0.92`, `0.35` and `30` get a name: they only appear in UPPERCASE constants, one for each meaning;\n- no unused `import`, no `import *`, and `if __name__ == \"__main__\":` in the program."
+   },
+   "base": {
+    "programa.py": "import json\nimport sys\n\nn = int(input())\nt = 0\nm = -1\nnm = \"\"\nfor i in range(n):\n    p = input().split(\";\")\n    k = float(p[1])\n    if k <= 30:\n        v = k * 0.35\n    else:\n        v = 30 * 0.35 + (k - 30) * 0.92\n    print(p[0].strip().title() + \" | \" + str(int(k)) + \" kWh | R$ \" + format(v, \".2f\"))\n    t = t + v\n    if v > m:\n        m = v\n        nm = p[0].strip().title()\nprint(\"-\" * 30)\nprint(\"Total: R$ \" + format(t, \".2f\"))\nif n > 0:\n    print(\"Maior: \" + nm)\n",
+    "tarifa.py": {
+     "pt": "# contas e constantes\n",
+     "en": "# calculations and constants\n"
+    },
+    "relatorio.py": {
+     "pt": "# como cada linha aparece\n",
+     "en": "# how each line is shown\n"
+    }
+   },
+   "solucao": {
+    "programa.py": {
+     "pt": "\"\"\"Conta de luz solidária do bairro.\"\"\"\nfrom relatorio import linha, rodape\nfrom tarifa import valor_da_conta\n\ndef ler_casa() -> tuple[str, float]:\n    \"\"\"Lê uma casa digitada como `nome;kwh`.\"\"\"\n    nome, kwh = input().split(\";\")\n    return nome.strip().title(), float(kwh)\n\ndef main() -> None:\n    \"\"\"Lê as casas, mostra uma linha para cada e o rodapé.\"\"\"\n    valores: list[tuple[str, float]] = []\n    for _ in range(int(input())):\n        nome, kwh = ler_casa()\n        valor = valor_da_conta(kwh)\n        valores.append((nome, valor))\n        print(linha(nome, kwh, valor))\n    print(rodape(valores))\n\nif __name__ == \"__main__\":\n    main()\n",
+     "en": "\"\"\"The neighbourhood's community power bill.\"\"\"\nfrom relatorio import linha, rodape\nfrom tarifa import valor_da_conta\n\ndef ler_casa() -> tuple[str, float]:\n    \"\"\"Reads one house typed as `name;kwh`.\"\"\"\n    nome, kwh = input().split(\";\")\n    return nome.strip().title(), float(kwh)\n\ndef main() -> None:\n    \"\"\"Reads the houses, prints one line for each and the footer.\"\"\"\n    valores: list[tuple[str, float]] = []\n    for _ in range(int(input())):\n        nome, kwh = ler_casa()\n        valor = valor_da_conta(kwh)\n        valores.append((nome, valor))\n        print(linha(nome, kwh, valor))\n    print(rodape(valores))\n\nif __name__ == \"__main__\":\n    main()\n"
+    },
+    "tarifa.py": {
+     "pt": "\"\"\"Regras de cobrança: a faixa social paga menos.\"\"\"\nFAIXA_SOCIAL = 30\nTARIFA_SOCIAL = 0.35\nTARIFA_CHEIA = 0.92\n\ndef valor_da_conta(kwh: float) -> float:\n    \"\"\"Devolve o valor em reais, com desconto até o fim da faixa social.\"\"\"\n    social = min(kwh, FAIXA_SOCIAL)\n    return social * TARIFA_SOCIAL + (kwh - social) * TARIFA_CHEIA\n",
+     "en": "\"\"\"Billing rules: the social band pays less.\"\"\"\nFAIXA_SOCIAL = 30\nTARIFA_SOCIAL = 0.35\nTARIFA_CHEIA = 0.92\n\ndef valor_da_conta(kwh: float) -> float:\n    \"\"\"Returns the amount in reais, with a discount up to the end of the social band.\"\"\"\n    social = min(kwh, FAIXA_SOCIAL)\n    return social * TARIFA_SOCIAL + (kwh - social) * TARIFA_CHEIA\n"
+    },
+    "relatorio.py": {
+     "pt": "\"\"\"Como o relatório aparece na tela.\"\"\"\nLARGURA = 30\n\ndef linha(nome: str, kwh: float, valor: float) -> str:\n    \"\"\"Uma casa em uma linha.\"\"\"\n    return f\"{nome} | {int(kwh)} kWh | R$ {valor:.2f}\"\n\ndef rodape(valores: list[tuple[str, float]]) -> str:\n    \"\"\"Total e, se houver casas, quem pagou mais.\"\"\"\n    total = sum(valor for _, valor in valores)\n    partes = [\"-\" * LARGURA, f\"Total: R$ {total:.2f}\"]\n    if valores:\n        partes.append(\"Maior: \" + max(valores, key=lambda par: par[1])[0])\n    return \"\\n\".join(partes)\n",
+     "en": "\"\"\"How the report looks on the screen.\"\"\"\nLARGURA = 30\n\ndef linha(nome: str, kwh: float, valor: float) -> str:\n    \"\"\"One house in one line.\"\"\"\n    return f\"{nome} | {int(kwh)} kWh | R$ {valor:.2f}\"\n\ndef rodape(valores: list[tuple[str, float]]) -> str:\n    \"\"\"The total and, if there are houses, who paid the most.\"\"\"\n    total = sum(valor for _, valor in valores)\n    partes = [\"-\" * LARGURA, f\"Total: R$ {total:.2f}\"]\n    if valores:\n        partes.append(\"Maior: \" + max(valores, key=lambda par: par[1])[0])\n    return \"\\n\".join(partes)\n"
+    }
+   },
+   "entrada": [
+    3,
+    "ana lima;30",
+    "beto;31",
+    "caio;250.7"
+   ],
+   "preparo": "from_montagem = pytest_com.__globals__[\"_montagem\"][\"arquivos\"]\ndef nomes():\n    return [n for n in from_montagem if n.endswith(\".py\")]\n",
+   "provas": [
+    {
+     "nome": {
+      "pt": "A tela não mudou nada",
+      "en": "The screen has not changed at all"
+     },
+     "codigo": "def velho(casas):\n    r, t, m, nm = [], 0, -1, \"\"\n    for nome, k in casas:\n        v = k * .35 if k <= 30 else 30 * .35 + (k - 30) * .92\n        nome = nome.strip().title(); r.append(f\"{nome} | {int(k)} kWh | R$ {v:.2f}\"); t += v\n        if v > m: m, nm = v, nome\n    return r + [\"-\" * 30, f\"Total: R$ {t:.2f}\"] + ([f\"Maior: {nm}\"] if casas else [])\nfor casas in ([(\"ana lima\", 30), (\"beto\", 31), (\"caio\", 250.7)], [], [(\"zé\", 12), (\"rosa\", 12)], [(\"zé\", 0)], [(sorteio.choice(\"abcdef\") * 3, sorteio.randrange(1, 400)) for _ in range(12)]):\n    mostra(programa(entrada=[len(casas), *(f\"{n};{k}\" for n, k in casas)]), velho(casas), dados=\"\\n\".join([str(len(casas)), *(f\"{n};{k}\" for n, k in casas)]))\n"
+    },
+    {
+     "nome": {
+      "pt": "Três arquivos, e as contas fora do programa",
+      "en": "Three files, with the calculations out of the program"
+     },
+     "codigo": "uteis = [n for n in nomes() if any(isinstance(x, ast.FunctionDef) for x in ast.walk(arvore(n)))]\nexige(len(uteis) >= 3, f\"Há funções em {len(uteis)} arquivo(s), e o pedido é pelo menos 3.\", f\"There are functions in {len(uteis)} file(s), and the request is at least 3.\")\nr = rodar(principal=\"programa.py\", como=\"importado\")\nexige(not r.erro and not r.saida, \"Importar `programa.py` já lê ou escreve. Falta o `if __name__ == \\\"__main__\\\":`.\", \"Importing `programa.py` already reads or prints. `if __name__ == \\\"__main__\\\":` is missing.\")\n"
+    },
+    {
+     "nome": {
+      "pt": "Funções documentadas, com tipos e curtas",
+      "en": "Documented, typed, short functions"
+     },
+     "codigo": "for n in nomes():\n    for f in ast.walk(arvore(n)):\n        if not isinstance(f, ast.FunctionDef): continue\n        exige(ast.get_docstring(f), f\"`{f.name}`, em `{n}`, não tem documentação: um texto entre três aspas logo abaixo do `def`.\", f\"`{f.name}`, in `{n}`, has no docstring: a text in triple quotes right below the `def`.\")\n        sem = [a.arg for a in f.args.args + f.args.kwonlyargs if a.annotation is None and a.arg not in (\"self\", \"cls\")]\n        exige(not sem and f.returns is not None, f\"`{f.name}`, em `{n}`, está sem tipo em: {', '.join(sem) or 'retorno'}.\", f\"`{f.name}`, in `{n}`, lacks a type on: {', '.join(sem) or 'return'}.\")\n        exige(f.end_lineno - f.lineno + 1 <= 15, f\"`{f.name}` tem {f.end_lineno - f.lineno + 1} linhas. Acima de 15, quase sempre há duas funções morando juntas.\", f\"`{f.name}` has {f.end_lineno - f.lineno + 1} lines. Above 15, there are almost always two functions living together.\")\n"
+    },
+    {
+     "nome": {
+      "pt": "Números com nome, escritos uma vez",
+      "en": "Numbers with a name, written once"
+     },
+     "codigo": "for alvo in (0.92, 0.35):\n    onde = [n for n in nomes() for x in ast.walk(arvore(n)) if isinstance(x, ast.Constant) and x.value == alvo and not isinstance(x.value, bool)]\n    exige(len(onde) == 1, f\"O número {alvo} aparece {len(onde)} vez(es). Uma constante em maiúsculas, num lugar só.\", f\"The number {alvo} appears {len(onde)} time(s). One uppercase constant, in a single place.\")\ntops = [(t.id, getattr(a.value, \"value\", None)) for n in nomes() for a in arvore(n).body if isinstance(a, (ast.Assign, ast.AnnAssign)) for t in (a.targets if isinstance(a, ast.Assign) else [a.target]) if isinstance(t, ast.Name)]\nexige({0.92, 0.35, 30} <= {v for k, v in tops if k.isupper()}, \"0.92, 0.35 e 30 precisam ser constantes no topo de um módulo, com nome em MAIÚSCULAS.\", \"0.92, 0.35 and 30 must be constants at the top of a module, with an UPPERCASE name.\")\nexige(sum(isinstance(x, ast.Constant) and x.value == 30 and not isinstance(x.value, bool) for n in nomes() for f in ast.walk(arvore(n)) if isinstance(f, ast.FunctionDef) for x in ast.walk(f)) == 0, \"Ainda há um `30` solto dentro de uma função.\", \"There is still a loose `30` inside a function.\")\n"
+    },
+    {
+     "nome": {
+      "pt": "Imports limpos",
+      "en": "Clean imports"
+     },
+     "codigo": "for n in nomes():\n    a = arvore(n); usados = {x.id for x in ast.walk(a) if isinstance(x, ast.Name)}\n    for i in ast.walk(a):\n        if not isinstance(i, (ast.Import, ast.ImportFrom)): continue\n        for k in i.names:\n            exige(k.name != \"*\", f\"`import *` em `{n}` esconde de onde vem cada nome.\", f\"`import *` in `{n}` hides where each name comes from.\")\n            exige((k.asname or k.name).split(\".\")[0] in usados, f\"`{k.name}` é importado em `{n}` e nunca usado.\", f\"`{k.name}` is imported in `{n}` and never used.\")\n"
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Comece rodando e guardando a saída. Depois mova uma coisa por vez, rodando a cada passo: assim você sabe o que quebrou.",
+     "en": "Start by running it and keeping the output. Then move one thing at a time, running at each step: that way you know what broke."
+    },
+    {
+     "pt": "Uma divisão que funciona: `tarifa.py` com as constantes e a conta, `relatorio.py` com os textos, `programa.py` com a leitura e o `main()`.",
+     "en": "A split that works: `tarifa.py` with the constants and the calculation, `relatorio.py` with the texts, `programa.py` with the reading and `main()`."
+    },
+    {
+     "pt": "O risco de 30 traços não é a faixa de 30 kWh: são dois números iguais com sentidos diferentes, então cada um tem o seu nome.",
+     "en": "The line of 30 dashes is not the 30 kWh band: they are two equal numbers with different meanings, so each has its own name."
+    }
+   ],
+   "explica": {
+    "pt": "Mudar a forma sem mudar o comportamento tem nome: **refatorar**. Só é seguro com testes, e foi a primeira prova que deixou você mexer sem medo. No seu computador, `ruff check` e `mypy` fazem as outras quatro em menos de um segundo.",
+    "en": "Changing the shape without changing the behaviour has a name: **refactoring**. It is only safe with tests, and it was the first check that let you make changes without fear. On your computer, `ruff check` and `mypy` do the other four in less than a second."
+   },
+   "sozinho": true,
+   "principal": "programa.py"
+  }
+ ],
+ "limites": {
+  "pt": "Dividir demais também atrapalha: vinte arquivos de dez linhas escondem a história. Um bom sinal para separar é quando duas partes mudam por motivos diferentes.",
+  "en": "Splitting too much also gets in the way: twenty files of ten lines hide the story. A good sign for splitting is when two parts change for different reasons."
+ },
+ "trabalho": {
+  "pt": "Nas empresas, cada mudança passa por revisão antes de entrar, e o que mais se comenta é o que você treinou aqui: nome, tamanho da função, número solto, teste faltando.",
+  "en": "At work, every change goes through review before it gets in, and what people comment on most is what you practised here: names, function size, loose numbers, missing tests."
+ },
+ "pontes": [
+  {
+   "url": "/weaver-hub/",
+   "texto": {
+    "pt": "Versões, ramos e revisão de código com git: Weaver.hub",
+    "en": "Versions, branches and code review with git: Weaver.hub"
+   }
+  },
+  {
+   "url": "/termite-cicd/",
+   "texto": {
+    "pt": "Rodar testes e ruff a cada envio: Termite.cicd",
+    "en": "Running tests and ruff on every push: Termite.cicd"
+   }
+  }
+ ],
+ "fontes": [
+  {
+   "url": "https://docs.python.org/3.12/tutorial/modules.html",
+   "texto": "docs.python.org · Modules"
+  },
+  {
+   "url": "https://packaging.python.org/en/latest/tutorials/packaging-projects/",
+   "texto": "packaging.python.org · Packaging Python Projects"
+  },
+  {
+   "url": "https://docs.astral.sh/ruff/",
+   "texto": "docs.astral.sh · Ruff"
+  }
+ ]
+}

@@ -174,6 +174,9 @@ h1,h2,h3{font-family:var(--pix);font-weight:400;line-height:1.4;margin:0;text-wr
 .conf i{position:absolute;top:-20px;width:12px;height:12px;animation:fall 2.2s steps(14) forwards}
 @keyframes fall{to{transform:translateY(110vh)}}
 @media(prefers-reduced-motion:reduce){.bub,.blink,.hop,.shake,.sn .f-blink,.sn .f-tongue,.sn .sb{animation:none}.sn .sb:first-child{opacity:1}.conf{display:none}.meter i,.track i{transition:none}}
+/* celular: o XP já aparece logo abaixo, no título; sem ele, o nome do jogo não encosta no fogo. Com "Entrar" ou a foto, o nome fica só no título. */
+@media(max-width:430px){.top .stat[title="XP"]{display:none}.top .voltar{min-width:40px;min-height:40px;display:grid;place-items:center}.top .wrap:has(.entrar,.ava) .brand{display:none}.top .wrap:has(.entrar,.ava) .voltar{margin-right:auto}}
+@media(max-width:370px){.top .brand{display:none}.top .voltar{margin-right:auto}}
 @media(max-width:600px){.top .wrap{gap:8px}.voltar .vt{display:none}.brand span{display:none}.intro{grid-template-columns:92px minmax(0,1fr)}.code{font-size:20px}.hero .wrap{min-height:230px}}
 /* Treinar, nivelamento, lacunas e desafios */
 .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
@@ -257,3 +260,162 @@ html.legivel .code,html.legivel .editor{font-family:Consolas,"Cascadia Mono",Men
 .lesson:has(>.bar)>.cenario .sn{left:calc(50% - 620px)}
 }
 .soon>.node{flex:none}
+
+/* ---------- Nível avançado: a trilha do rio (js/rio/) ---------- */
+.node.rio{border-radius:0}
+.node.rio.lock{background:#1d3a55;color:#7fb4d6}
+.node.rio.done{background:var(--yel)}
+.rio-bt svg{width:16px;height:12px;margin-right:8px}
+.hero .btn.rio-bt{background:#2f9fd0}
+.rio-entrada{scroll-margin-top:62px}
+.rio-entrada .btn{max-width:380px}
+.rio-regra{text-align:center;max-width:30em;margin:0}
+.rio-hero h1:focus,.rio-tit:focus,.rio-volta:focus{outline:0}
+.rio-hero .meter{max-width:420px}
+.rio-selo{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:20px}
+.rio-selo svg{width:40px;height:45px}
+.rio-selo b{font:12px/1.5 var(--pix);color:var(--yel)}
+.rio-selo.grande{background:var(--panel);border:4px solid var(--yel);padding:16px;margin:0 0 18px;gap:18px}
+.rio-selo.grande svg{width:80px;height:90px}
+.rio-selo p{margin:4px 0 0}
+.rio-cena{position:relative;overflow:hidden;background:#0b0a22}
+.rio-cena canvas{position:absolute;inset:0;image-rendering:pixelated}
+.rio-cena .queda{position:absolute;overflow:hidden;opacity:.55}
+.rio-cena .queda::before{content:"";position:absolute;left:0;right:0;top:calc(-24px*var(--rx));bottom:0;background:var(--riscos) 0 0/calc(22px*var(--rx)) calc(24px*var(--rx));image-rendering:pixelated;animation:cai 1.6s steps(24) infinite}
+@keyframes cai{to{transform:translateY(calc(24px*var(--rx)))}}
+.letreiro{position:absolute;left:0;right:0;display:flex;justify-content:center;padding:0 12px;pointer-events:none}
+.letreiro>div{position:relative;text-align:center;background:#3b2419;border:4px solid var(--edge);box-shadow:inset 0 4px 0 #6d4732,inset 0 -4px 0 #24140d;padding:10px 20px 12px}
+.letreiro>div::before,.letreiro>div::after{content:"";position:absolute;bottom:calc(100% + 4px);width:4px;height:36px;background:#a8703f}
+.letreiro>div::before{left:18px}.letreiro>div::after{right:18px}
+.letreiro h2{font-size:clamp(13px,3vw,20px);color:var(--yel)}
+.letreiro p{margin:4px 0 0;font-size:21px;line-height:1.1;color:#f7e6bd}
+.lugar{position:absolute;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink)}
+.lugar:focus-visible{outline-offset:-4px}
+.tabua{display:grid;gap:2px;max-width:100%;padding:6px 14px 8px;background:#5b3a29;border:4px solid var(--edge);box-shadow:inset 0 4px 0 #8a5f42,inset 0 -4px 0 #3a2418;line-height:1.05;transition:transform .12s steps(3)}
+.tabua b{font-weight:400;font-size:22px;color:#fff1c9;text-wrap:balance}
+.tabua small{font-size:19px;color:#f0c98a}
+.tabua small svg{width:14px;height:12px;margin-right:6px;vertical-align:-1px}
+.lugar.pronta .tabua{background:#6b2a22;box-shadow:inset 0 4px 0 #b3463a,inset 0 -4px 0 #45160f}
+.lugar.pronta .tabua small{color:var(--yel)}
+.lugar.fechada .tabua{background:#2a2540;box-shadow:inset 0 4px 0 #453d66,inset 0 -4px 0 #1a1530}
+.lugar.fechada .tabua b{color:#cfc4ee}
+.lugar.fechada .tabua small{color:#b8acd9}
+.lugar:hover .tabua{transform:translateY(-4px)}
+.lugar .bub{bottom:auto;z-index:2}
+.rio-cobra{position:absolute;width:138px;transform:translate(-50%,-100%);pointer-events:none}
+.rio-cobra .sn{filter:none}
+.rio-fim{background:#1b6284;padding:28px 0 44px}
+.rio-fim p{margin:0 0 14px}
+.rio-fim .btn{max-width:320px}
+/* as telas de uma missão */
+.pedras{flex:1;display:flex;align-items:center;justify-content:center;gap:clamp(4px,1.4vw,10px)}
+.pedra{position:relative;width:38px;height:36px;display:grid;place-items:center;font:11px var(--pix);background:#4a4a5e;color:var(--ink);border:4px solid var(--edge);box-shadow:inset 0 4px 0 #75758e,inset 0 -4px 0 #30303f}
+.pedra svg{width:16px;height:14px}
+.pedra.feita{background:#2f7a45;box-shadow:inset 0 4px 0 #5ec06a,inset 0 -4px 0 #1c4c2b}
+.pedra.aqui{background:var(--yel);color:var(--edge);box-shadow:inset 0 4px 0 #fff1c9,inset 0 -4px 0 #b88a10}
+.rio-m{font-size:25px;line-height:1.3}
+@media(min-width:1100px){.rio-m{font-size:27px}}
+.rio-hero p,.rio-fim p,.rio-regra{font-size:24px}
+.leitura .intro{grid-template-columns:minmax(0,1fr)}
+.leitura .intro>.sn{display:none}
+.rio-m p{margin:0 0 14px}
+.rio-m ul{margin:0 0 14px;padding-left:22px}
+.rio-m li{margin:4px 0}
+.rio-m :not(pre)>code{font:.74em ui-monospace,Consolas,Menlo,"DejaVu Sans Mono",monospace;background:#0b0620;color:#ffe08a;padding:1px 5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.rio-m .say p:last-child,.rio-m .dica p:last-child,.rio-ret p:last-child{margin-bottom:0}
+.rio-m .lbody{overflow-wrap:break-word}
+.rio-m code.c1{white-space:nowrap}
+@media(max-width:359px){.rio-m code.c1{white-space:normal}}
+.rio-m .rio-dir .ch{margin:14px 0 8px}
+.rio-m .opts+div{margin-top:16px}
+.rio-m .say code{background:#d9cff0;color:#3b1d73}
+.rio-m a:not(.btn){color:var(--yel)}
+.rio-m .code{font:16px/1.45 ui-monospace,Consolas,Menlo,"DejaVu Sans Mono",monospace;margin-bottom:12px}
+.rio-m .code code{font:inherit}
+@media(min-width:1100px){.rio-guia .code{font-size:18px}}
+.rio-m .code::before{font-size:10px;color:#a296cc}
+html[lang=en] .rio-m .code.saida:not(.cru)::before{content:"output >"}
+.rio-m .code.saida{white-space:pre;min-height:0;max-height:420px;overflow:auto}
+.rio-ex{margin:0 0 18px}
+.rio-ex .code{margin:0}
+.rio-ex .code.saida{border-top:0;background:#101a10}
+.rio-ex figcaption{color:#cfc4ee;font-size:23px;margin-top:6px}
+.rio-guia .ch{margin:22px 0 10px;font-size:14px}
+.rio-m .dica{margin:0 0 16px}
+.rio-ret{border:4px solid var(--line);background:var(--panel);padding:12px 14px;margin:0 0 16px}
+.rio-ret.ok{border-color:var(--ok);background:var(--okbg)}
+.rio-ret.nao{border-color:var(--bad);background:var(--badbg)}
+.rio-ret b{font-weight:400;color:#ffd0da}
+.rio-ret.ok b{color:var(--ok)}
+.rio-ret b svg{width:18px;height:16px;margin-right:8px}
+.rio-campo{display:grid;grid-template-columns:minmax(80px,max-content) minmax(0,1fr);gap:4px 10px;align-items:start;margin:0 0 8px;color:#cfc4ee;font-size:22px}
+.rio-campo pre{margin:0;padding:6px 8px;background:#0b0620;color:var(--ink);font:15px/1.4 ui-monospace,Consolas,Menlo,"DejaVu Sans Mono",monospace;overflow:auto;max-height:180px}
+.rio-m summary{cursor:pointer;min-height:44px;padding:8px 0;color:#cfc4ee;font-size:23px}
+.rio-m summary:focus-visible,.rio-m [tabindex="0"]:focus-visible{outline:4px solid var(--yel);outline-offset:-4px}
+.rio-m .code.cru{max-height:220px;font-size:15px}
+.rio-m .code.cru::before{content:"traceback >"}
+.rio-arq{color:var(--yel);font-size:22px}
+.rio-m .rio-arq{margin:10px 0 4px}
+.rio-vazia{color:#cfc4ee;border:3px dashed var(--line);padding:14px 16px}
+.rio-esp:empty{display:none}
+.rio-esp{color:var(--yel)}
+.provas{list-style:none;padding:0!important}
+.provas li{display:flex;gap:10px;align-items:baseline;color:var(--mute);line-height:1.15}
+.provas i{flex:none;width:18px;height:18px;border:3px solid var(--line);display:inline-grid;place-items:center;transform:translateY(3px)}
+.provas i svg{width:12px;height:10px}
+.provas .sim{color:var(--ink)}.provas .sim i{background:#2f7a45;border-color:var(--ok);color:#fff}
+.provas .nao{color:#ffd0da}.provas .nao i{background:#7a1f33;border-color:var(--bad);color:#fff}
+.rio-acoes{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
+.rio-acoes .btn{padding:0 8px;font-size:clamp(10px,2.6vw,12px)}
+.rio-entra{display:block;margin:12px 0 0;color:#cfc4ee;font-size:22px}
+.rio-entra .editor{font:16px/1.4 ui-monospace,Consolas,Menlo,"DejaVu Sans Mono",monospace;margin-top:6px}
+.rio-m .rio-meu{margin:0 0 8px}
+.rio-meu .lnk{text-align:left}
+.rio-dicas{margin-top:14px}
+/* o editor */
+.ed{border:4px solid var(--line);background:#0b0620}
+.ed:focus-within{border-color:var(--yel)}
+.ed-abas{display:flex;overflow-x:auto;background:var(--edge);border-bottom:4px solid var(--line)}
+.ed-abas button{flex:none;padding:8px 14px;min-height:44px;color:var(--mute);font-size:21px;border-right:3px solid var(--line)}
+.ed-abas button[aria-selected=true]{background:#0b0620;color:var(--yel);box-shadow:inset 0 4px 0 var(--yel)}
+.ed-abas button:focus-visible{outline-offset:-4px}
+.ed-abas .fixo{margin-left:8px;color:#b8acd9;font-size:18px}
+.ed-folha{position:relative;padding-left:44px}
+.ed-num,.ed-cor,.ed-area{margin:0;padding:12px 0 4px;font:16px/24px ui-monospace,Consolas,Menlo,"DejaVu Sans Mono",monospace;tab-size:4;white-space:pre}
+.ed-num{position:absolute;left:0;top:0;bottom:0;width:44px;padding-right:10px;text-align:right;color:#a296cc;overflow:hidden;user-select:none}
+.ed-num b{display:inline-block;width:100%;background:var(--bad);color:var(--edge);font-weight:700}
+.ed-pilha{position:relative}
+.ed-cor{position:absolute;inset:0;overflow:hidden;color:#ece4ff;pointer-events:none;padding-right:20px}
+.ed-area{display:block;width:100%;border:0;padding-right:20px;background:transparent;color:transparent;caret-color:var(--yel);resize:none;overflow:auto;border-radius:0}
+.ed-area:focus-visible{outline:0}
+.ed-area::selection{background:#4aa3ff66}
+.ed .cm{color:#a296cc}
+.ed-mais{display:flex;justify-content:flex-end;font-size:18px;line-height:20px;color:var(--yel)} /* uma faixa só dela, embaixo: o sinal nunca fica sobre o código */
+.ed-mais[hidden]{display:flex;visibility:hidden}
+.ed-mais span{padding:1px 8px;background:#2c1d52}
+.ed-teclas{display:flex;overflow-x:auto;gap:4px;padding:6px;background:var(--edge);border-top:4px solid var(--line)}
+.ed-teclas button{flex:none;min-width:44px;min-height:44px;padding:0 8px;background:var(--panel2);font-size:20px}
+.ed-teclas button:disabled{opacity:.45}
+.ed-teclas button:focus-visible{outline-offset:-4px}
+.ed-dica{padding:0 10px 8px;background:var(--edge);color:var(--mute);font-size:21px;line-height:1.2}
+.rio-m .ed-dica{margin:0}
+.so-ler .ed-pilha{background:#150f2b}
+/* a etapa de código: no computador, o pedido e o código à esquerda e o que aconteceu à direita */
+@media(max-width:1099px){.rio-cod .rio-dir{scroll-margin-top:8px}.rio-esq,.rio-dir{width:100%;max-width:760px;margin:0 auto}.rio-dir{padding-top:0}.rio-larga>.lhead,.rio-larga>.bar .wrap{max-width:760px}.leitura .rio-esq{padding-bottom:0}.leitura .intro{margin-bottom:8px}}
+@media(min-width:1100px){
+.lesson.rio-larga>.lhead{max-width:1400px;margin:0 auto}
+.lesson.rio-larga>.bar .wrap{max-width:1400px;margin:0 auto}
+.rio-mesa{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:20px;align-items:start;width:100%;max-width:1400px;margin:0 auto;padding:4px 16px 24px}
+.rio-esq,.rio-dir{background:var(--bg);border:4px solid var(--edge);box-shadow:inset 0 0 0 4px var(--line);padding:20px 24px 24px}
+.rio-dir{position:sticky;top:12px;max-height:calc(100vh - 130px);overflow:auto}
+.leitura{grid-template-columns:minmax(0,.7fr) minmax(0,1fr)}
+.leitura.decide{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.leitura .rio-esq{position:sticky;top:12px}
+.leitura .rio-dir,.leitura.decide .rio-esq{position:static;max-height:none;overflow:visible}
+.leitura .ch:first-child{margin-top:4px}
+.leitura .intro{margin-bottom:0}
+.rio-acoes.cod{max-width:620px;margin-left:auto;width:100%}
+}
+@media(prefers-reduced-motion:reduce){.rio-cena .queda::before{animation:none}.tabua{transition:none}}
+@media(max-width:380px){.pedra{width:31px}.lhead{gap:6px}.tabua{padding:5px 8px 7px}}
+@media(min-width:1240px){.lesson.rio-m:has(>.bar)>.cenario .sn{left:max(8px,calc(50% - 680px))}}

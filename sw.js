@@ -1,13 +1,18 @@
 // Deixa o Coral.py jogável sem internet depois da primeira visita.
 // Arquivos do próprio jogo: tenta a rede primeiro (para as atualizações chegarem) e usa a cópia guardada se estiver offline.
 // Fontes e bibliotecas do jsDelivr: usa a cópia guardada e atualiza por trás. O banco (Supabase) nunca é guardado.
-const VERSAO = 'coral-v3';
+const VERSAO = 'coral-v4';
 const BASICO = [
   "./",
   "index.html",
   "css/jogo.css",
   "js/cenarios.js",
   "js/jogo.js",
+  "js/rio/cena.js",
+  "js/rio/editor.js",
+  "js/rio/rio.js",
+  "js/rio/oficina.js",
+  "js/rio/provas.py",
   "manifest.webmanifest",
   "img/icone.svg",
   "img/icone-192.png",
@@ -28,7 +33,23 @@ const BASICO = [
   "conteudo/mundos/13-seaborn.json",
   "conteudo/mundos/14-polars.json",
   "conteudo/mundos/15-series-temporais.json",
-  "conteudo/mundos/16-arvore-de-decisao.json"
+  "conteudo/mundos/16-arvore-de-decisao.json",
+  "conteudo/avancado/indice.json",
+  "conteudo/avancado/a01.json",
+  "conteudo/avancado/a02.json",
+  "conteudo/avancado/a03.json",
+  "conteudo/avancado/a04.json",
+  "conteudo/avancado/a05.json",
+  "conteudo/avancado/a06.json",
+  "conteudo/avancado/a07.json",
+  "conteudo/avancado/a08.json",
+  "conteudo/avancado/a09.json",
+  "conteudo/avancado/a10.json",
+  "conteudo/avancado/a11.json",
+  "conteudo/avancado/a12.json",
+  "conteudo/avancado/a13.json",
+  "conteudo/avancado/a14.json",
+  "conteudo/avancado/a15.json"
 ];
 
 self.addEventListener('install', e => {

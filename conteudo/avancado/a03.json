@@ -1,0 +1,336 @@
+{
+ "id": "a03",
+ "lugar": "sementes",
+ "mundo": 7,
+ "minutos": 35,
+ "titulo": {
+  "pt": "Compreensões e ordem",
+  "en": "Comprehensions and order"
+ },
+ "resumo": {
+  "pt": "listas, dicionários e sorted(key=) numa linha que se lê",
+  "en": "lists, dictionaries and sorted(key=) in a line you can read"
+ },
+ "caso": {
+  "pt": "Uma cooperativa vende sementes de árvores nativas em 40 feiras. A planilha de vendas vira uma lista de dicionários, e toda segunda a coordenação pergunta a mesma coisa de um jeito novo: o que vendeu mais, o que está acabando, quem são os cinco primeiros. Laços de seis linhas resolvem. Você vai aprender a dizer o mesmo em uma.",
+  "en": "A cooperative sells native tree seeds at 40 markets. The sales sheet becomes a list of dictionaries, and every Monday the coordinators ask the same thing in a new way: what sold most, what is running out, who are the top five. Six-line loops solve it. You will learn to say the same in one."
+ },
+ "guia": [
+  {
+   "tipo": "texto",
+   "texto": {
+    "pt": "Uma **compreensão** monta uma lista descrevendo o resultado: o que entra, de onde vem e, se quiser, com qual condição. Leia na ordem `for`, `if`, valor. As duas versões abaixo fazem a mesma coisa.",
+    "en": "A **comprehension** builds a list by describing the result: what goes in, where it comes from and, if you like, under which condition. Read it in the order `for`, `if`, value. The two versions below do the same thing."
+   }
+  },
+  {
+   "tipo": "codigo",
+   "codigo": "vendas = [(\"ipê\", 40), (\"jatobá\", 3), (\"cedro\", 18)]\n\nnomes = []\nfor nome, qtd in vendas:\n    if qtd >= 10:\n        nomes.append(nome.upper())\nprint(nomes)\n\nprint([nome.upper() for nome, qtd in vendas if qtd >= 10])\n",
+   "saida": "['IPÊ', 'CEDRO']\n['IPÊ', 'CEDRO']"
+  },
+  {
+   "tipo": "texto",
+   "texto": {
+    "pt": "Com chaves, sai um dicionário (`{chave: valor for ...}`) ou um set (`{valor for ...}`). O `if` do **fim** escolhe quem entra. Um `if ... else` antes do `for` é outra coisa: ele decide **qual valor** colocar, e todos entram.",
+    "en": "With braces you get a dictionary (`{key: value for ...}`) or a set (`{value for ...}`). The `if` at the **end** chooses who goes in. An `if ... else` before the `for` is something else: it decides **which value** to put, and everyone goes in."
+   }
+  },
+  {
+   "tipo": "codigo",
+   "codigo": "estoque = {\"ipê\": 40, \"jatobá\": 3, \"cedro\": 18}\nprint({nome: qtd * 2 for nome, qtd in estoque.items() if qtd < 20})\nprint([\"baixo\" if qtd < 5 else \"ok\" for qtd in estoque.values()])\n",
+   "saida": "{'jatobá': 6, 'cedro': 36}\n['ok', 'baixo', 'ok']"
+  },
+  {
+   "tipo": "texto",
+   "texto": {
+    "pt": "`sorted` devolve uma lista nova e ordenada. O parâmetro `key` recebe uma **função** que diz por qual valor ordenar cada item. `lambda venda: venda[1]` é uma função sem nome, de uma expressão só, boa para esse uso.\n\nPara desempatar, a chave pode ser uma tupla: o Python compara o primeiro valor e só olha o segundo se houver empate. E para misturar \"maior primeiro\" com \"ordem alfabética\", troque o sinal do número.",
+    "en": "`sorted` returns a new sorted list. The `key` parameter receives a **function** that says which value to sort each item by. `lambda venda: venda[1]` is a function with no name and a single expression, good for this use.\n\nTo break ties, the key can be a tuple: Python compares the first value and looks at the second only if there is a tie. And to mix \"largest first\" with \"alphabetical\", flip the sign of the number."
+   }
+  },
+  {
+   "tipo": "codigo",
+   "codigo": "vendas = [(\"ipê\", 18), (\"jatobá\", 3), (\"cedro\", 18)]\nprint(sorted(vendas, key=lambda v: v[1]))\nprint(sorted(vendas, key=lambda v: (-v[1], v[0])))\nprint(max(vendas, key=lambda v: v[1]))\n",
+   "saida": "[('jatobá', 3), ('ipê', 18), ('cedro', 18)]\n[('cedro', 18), ('ipê', 18), ('jatobá', 3)]\n('ipê', 18)",
+   "legenda": {
+    "pt": "Na primeira linha, ipê e cedro empatam e ficam na ordem em que estavam: a ordenação do Python é estável.",
+    "en": "In the first line, ipê and cedro tie and stay in the order they were in: Python's sort is stable."
+   }
+  },
+  {
+   "tipo": "nota",
+   "texto": {
+    "pt": "`lista.sort()` ordena a própria lista e devolve `None`. Escrever `lista = lista.sort()` apaga a sua lista. Na dúvida, use `sorted`.",
+    "en": "`list.sort()` sorts the list itself and returns `None`. Writing `items = items.sort()` wipes your list. When in doubt, use `sorted`."
+   }
+  }
+ ],
+ "etapas": [
+  {
+   "id": "a03.1",
+   "tipo": "codigo",
+   "titulo": {
+    "pt": "De laço para compreensão",
+    "en": "From loop to comprehension"
+   },
+   "pede": {
+    "pt": "Cada venda é um dicionário com `especie`, `quantidade` e `preco`. Escreva duas funções, cada uma com uma compreensão:\n\n- `acabando(vendas, minimo)`: lista com o nome das espécies com quantidade **menor** que `minimo`;\n- `faturamento(vendas)`: dicionário de espécie para `quantidade * preco`, arredondado com `round(x, 2)`.",
+    "en": "Each sale is a dictionary with `especie` (species), `quantidade` (quantity) and `preco` (price). Write two functions, each with one comprehension:\n\n- `acabando(vendas, minimo)` (\"running out\"): list with the names of the species whose quantity is **less** than `minimo`;\n- `faturamento(vendas)` (\"revenue\"): dictionary from species to `quantidade * preco`, rounded with `round(x, 2)`."
+   },
+   "base": {
+    "programa.py": "def acabando(vendas, minimo):\n    return []\n\ndef faturamento(vendas):\n    return {}\n\nvendas = [\n    {\"especie\": \"ipê\", \"quantidade\": 40, \"preco\": 2.5},\n    {\"especie\": \"jatobá\", \"quantidade\": 3, \"preco\": 4.0},\n    {\"especie\": \"cedro\", \"quantidade\": 18, \"preco\": 3.15},\n]\nprint(acabando(vendas, 20))\nprint(faturamento(vendas))\n"
+   },
+   "solucao": {
+    "programa.py": "def acabando(vendas, minimo):\n    return [v[\"especie\"] for v in vendas if v[\"quantidade\"] < minimo]\n\ndef faturamento(vendas):\n    return {v[\"especie\"]: round(v[\"quantidade\"] * v[\"preco\"], 2) for v in vendas}\n\nvendas = [\n    {\"especie\": \"ipê\", \"quantidade\": 40, \"preco\": 2.5},\n    {\"especie\": \"jatobá\", \"quantidade\": 3, \"preco\": 4.0},\n    {\"especie\": \"cedro\", \"quantidade\": 18, \"preco\": 3.15},\n]\nprint(acabando(vendas, 20))\nprint(faturamento(vendas))\n"
+   },
+   "provas": [
+    {
+     "nome": {
+      "pt": "Quem está acabando",
+      "en": "What is running out"
+     },
+     "codigo": "P = Programa()\nvs = [{\"especie\": \"ipê\", \"quantidade\": 40, \"preco\": 2.5}, {\"especie\": \"jatobá\", \"quantidade\": 3, \"preco\": 4.0}, {\"especie\": \"cedro\", \"quantidade\": 18, \"preco\": 3.15}]\nP.caso(\"acabando\", [vs, 20], [\"jatobá\", \"cedro\"],\n       (lambda v: isinstance(v, list) and v and isinstance(v[0], dict), \"Vieram os registros inteiros. O pedido é só o nome: `v[\\\"especie\\\"]` antes do `for`.\", \"Whole records came back. The request is only the name: `v[\\\"especie\\\"]` before the `for`.\"),\n       (lambda v: isinstance(v, set), \"Com chaves sai um set, sem ordem. Para lista, use colchetes.\", \"Braces give you a set, with no order. For a list, use square brackets.\"))\nP.caso(\"acabando\", [vs, 3], [], ([\"jatobá\"], \"Quantidade **igual** ao mínimo não entra: o pedido é menor que.\", \"A quantity **equal** to the minimum does not count: the request is less than.\"))\nP.caso(\"acabando\", [[], 10], [])\n"
+    },
+    {
+     "nome": {
+      "pt": "O faturamento por espécie",
+      "en": "Revenue by species"
+     },
+     "codigo": "P = Programa()\nfor _ in range(10):\n    vs = [{\"especie\": e, \"quantidade\": sorteio.randrange(50), \"preco\": sorteio.randrange(1001, 9000, 2) / 1000} for e in sorteio.sample([\"ipê\", \"cedro\", \"jatobá\", \"angico\", \"peroba\"], 3)]\n    P.caso(\"faturamento\", [vs], {v[\"especie\"]: round(v[\"quantidade\"] * v[\"preco\"], 2) for v in vs},\n           (lambda x: isinstance(x, dict) and any(len(str(n).split(\".\")[-1]) > 2 for n in x.values()), \"Faltou arredondar para 2 casas com `round(x, 2)`.\", \"It still has to be rounded to 2 decimals with `round(x, 2)`.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "Uma compreensão em cada função",
+      "en": "One comprehension in each function"
+     },
+     "codigo": "for f in arvore().body:\n    if isinstance(f, ast.FunctionDef) and f.name in (\"acabando\", \"faturamento\"):\n        exige(any(isinstance(n, (ast.ListComp, ast.DictComp, ast.GeneratorExp)) for n in ast.walk(f)), f\"`{f.name}` já dá o resultado certo, com um laço. O treino agora é escrever a mesma conta como compreensão: o que vai dentro do `append` passa para antes do `for`.\", f\"`{f.name}` already gives the right result, with a loop. The practice now is writing the same thing as a comprehension: what goes inside `append` moves to before the `for`.\")\n"
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Leia o pedido em voz alta: \"o nome, para cada venda, se a quantidade for menor\". A compreensão tem a mesma ordem.",
+     "en": "Read the request aloud: \"the name, for each sale, if the quantity is less\". The comprehension has the same order."
+    },
+    {
+     "pt": "`[v[\"especie\"] for v in vendas if ...]` para a primeira.",
+     "en": "`[v[\"especie\"] for v in vendas if ...]` for the first one."
+    },
+    {
+     "pt": "Para o dicionário, `{chave: valor for v in vendas}`, com a conta dentro de `round`.",
+     "en": "For the dictionary, `{key: value for v in vendas}`, with the computation inside `round`."
+    }
+   ],
+   "explica": {
+    "pt": "Quando a compreensão cabe numa linha e você consegue lê-la em voz alta, ela é mais clara que o laço. Se precisar de dois `for` e dois `if`, volte ao laço.",
+    "en": "When the comprehension fits on one line and you can read it aloud, it is clearer than the loop. If it needs two `for` and two `if`, go back to the loop."
+   },
+   "principal": "programa.py"
+  },
+  {
+   "id": "a03.2",
+   "tipo": "codigo",
+   "titulo": {
+    "pt": "Dois critérios de uma vez",
+    "en": "Two criteria at once"
+   },
+   "pede": {
+    "pt": "A coordenação quer a lista de espécies da **mais** vendida para a menos vendida e, no empate, em ordem alfabética. Escreva `classificar(vendas)`, que recebe uma lista de tuplas `(especie, quantidade)` e devolve a lista ordenada, sem mexer na original.",
+    "en": "The coordinators want the species from **most** to least sold and, when tied, in alphabetical order. Write `classificar(vendas)` (\"rank\"), which receives a list of tuples `(species, quantity)` and returns the sorted list, without touching the original."
+   },
+   "base": {
+    "programa.py": "def classificar(vendas):\n    return sorted(vendas, reverse=True)\n\nprint(classificar([(\"ipê\", 18), (\"jatobá\", 3), (\"cedro\", 18), (\"angico\", 40)]))\n"
+   },
+   "solucao": {
+    "programa.py": "def classificar(vendas):\n    return sorted(vendas, key=lambda venda: (-venda[1], venda[0]))\n\nprint(classificar([(\"ipê\", 18), (\"jatobá\", 3), (\"cedro\", 18), (\"angico\", 40)]))\n"
+   },
+   "provas": [
+    {
+     "nome": {
+      "pt": "Mais vendida primeiro",
+      "en": "Best seller first"
+     },
+     "codigo": "P = Programa()\nl = [(\"ipê\", 18), (\"jatobá\", 3), (\"cedro\", 18), (\"angico\", 40)]\nP.caso(\"classificar\", [l], [(\"angico\", 40), (\"cedro\", 18), (\"ipê\", 18), (\"jatobá\", 3)],\n       ([(\"angico\", 40), (\"ipê\", 18), (\"cedro\", 18), (\"jatobá\", 3)], \"As quantidades estão certas, mas o empate entre cedro e ipê ficou fora da ordem alfabética.\", \"The quantities are right, but the tie between cedro and ipê is not in alphabetical order.\"),\n       (sorted(l, reverse=True), \"A lista foi ordenada pelo nome, de trás para a frente. Diga ao `sorted` por qual valor ordenar, com `key`.\", \"The list was sorted by name, backwards. Tell `sorted` which value to sort by, with `key`.\"),\n       (sorted(l, key=lambda v: (v[1], v[0])), \"Saiu da menos vendida para a mais vendida.\", \"It came out from least to best seller.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "A lista original fica como estava",
+      "en": "The original list stays as it was"
+     },
+     "codigo": "P = Programa()\nl = [(\"b\", 1), (\"a\", 2)]\nP.chama(\"classificar\", l)\nexige(l == [(\"b\", 1), (\"a\", 2)], \"A função mudou a lista de quem chamou. `lista.sort()` ordena no lugar; `sorted(lista)` devolve outra.\", \"The function changed the caller's list. `list.sort()` sorts in place; `sorted(list)` returns another one.\", veio=l)\n"
+    },
+    {
+     "nome": {
+      "pt": "Listas sorteadas, com muitos empates",
+      "en": "Random lists, with many ties"
+     },
+     "codigo": "P = Programa()\nfor _ in range(20):\n    l = [(n, sorteio.randrange(4)) for n in sorteio.sample(\"abcdefghijklmnop\", 10)]\n    P.caso(\"classificar\", [l], sorted(l, key=lambda v: (-v[1], v[0])))\n"
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "`reverse=True` inverte tudo, inclusive o desempate. Aqui só um dos critérios é ao contrário.",
+     "en": "`reverse=True` flips everything, including the tie-break. Here only one of the criteria is reversed."
+    },
+    {
+     "pt": "A chave pode ser uma tupla: `key=lambda venda: (primeiro_critério, segundo_critério)`.",
+     "en": "The key can be a tuple: `key=lambda venda: (first_criterion, second_criterion)`."
+    },
+    {
+     "pt": "Para o maior número vir primeiro numa ordem crescente, use o número com sinal trocado: `-venda[1]`.",
+     "en": "For the largest number to come first in ascending order, use the number with its sign flipped: `-venda[1]`."
+    }
+   ],
+   "explica": {
+    "pt": "O sinal trocado só serve para números. Com dois textos em sentidos opostos, ordene duas vezes: primeiro pelo critério de desempate, depois pelo principal. Funciona porque a ordenação é estável.",
+    "en": "Flipping the sign only works for numbers. With two texts in opposite directions, sort twice: first by the tie-break, then by the main criterion. It works because the sort is stable."
+   },
+   "principal": "programa.py"
+  },
+  {
+   "id": "a03.3",
+   "tipo": "escolha",
+   "titulo": {
+    "pt": "Vale a pena espremer?",
+    "en": "Is it worth squeezing?"
+   },
+   "pede": {
+    "pt": "Um colega trocou um laço de oito linhas por esta compreensão. Ela funciona. Na revisão, o que você diz?",
+    "en": "A colleague replaced an eight-line loop with this comprehension. It works. In the review, what do you say?"
+   },
+   "codigo": "r = [log.append(v) or v[\"q\"] * p for f in feiras\n     for v, p in zip(f[\"v\"], f[\"p\"])\n     if v[\"q\"] > 0 if log.append or p]\n",
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Aprovar como está: compreensões são sempre mais rápidas que laços, e a velocidade pesa mais que o resto",
+      "en": "Approve as it is: comprehensions are always faster than loops, and speed outweighs everything else"
+     },
+     "fb": {
+      "pt": "O ganho de tempo costuma ser pequeno, e aqui o custo está em outro lugar: quem for mexer nisso vai demorar para entender.",
+      "en": "The time gained is usually small, and here the cost lies elsewhere: whoever has to change this will take a while to understand it."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Pedir que vire uma lista de `lambda`, porque função sem nome deixa a linha mais curta e mais direta",
+      "en": "Ask to turn it into a list of `lambda`, because unnamed functions make the line shorter and more direct"
+     },
+     "fb": {
+      "pt": "`lambda` esconde ainda mais a intenção. O que falta aqui são nomes, e ela não tem nome nenhum.",
+      "en": "`lambda` hides the intent even more. What is missing here are names, and it has none."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Pedir para separar em passos com nome, porque há dois laços, duas condições e um efeito escondido",
+      "en": "Ask to split it into named steps, because there are two loops, two conditions and a hidden effect"
+     }
+    },
+    {
+     "texto": {
+      "pt": "Pedir para apagar o `if`, porque uma compreensão com mais de uma condição não roda em Python 3",
+      "en": "Ask to delete the `if`, because a comprehension with more than one condition does not run in Python 3"
+     },
+     "fb": {
+      "pt": "Roda, sim: dá para ter vários `for` e vários `if`. Poder não quer dizer que convém.",
+      "en": "It does run: you can have several `for` and several `if`. Being able to does not mean you should."
+     }
+    }
+   ],
+   "certa": 2,
+   "explica": {
+    "pt": "Note o `log.append(...)`: ele devolve `None`, e o `or` usa isso para gravar enquanto filtra. Compreensão serve para montar um valor; se ela muda outra coisa no caminho, quem lê é enganado. Laço com nomes bons vence.",
+    "en": "Notice `log.append(...)`: it returns `None`, and the `or` uses that to record while filtering. A comprehension is for building a value; if it changes something else on the way, the reader is misled. A loop with good names wins."
+   }
+  },
+  {
+   "id": "a03.4",
+   "tipo": "codigo",
+   "titulo": {
+    "pt": "Os primeiros da semana",
+    "en": "The top of the week"
+   },
+   "pede": {
+    "pt": "Escreva `ranking(vendas, quantos)`. As vendas chegam soltas, com a mesma espécie em várias feiras: `[{\"especie\": \"ipê\", \"quantidade\": 4}, ...]`. Some por espécie, ordene da maior soma para a menor (empate em ordem alfabética) e devolva os `quantos` primeiros como textos numerados: `[\"1º ipê: 9\", \"2º cedro: 5\"]`.\n\nEspécie com soma zero não aparece.",
+    "en": "Write `ranking(vendas, quantos)`. Sales arrive loose, with the same species at several markets: `[{\"especie\": \"ipê\", \"quantidade\": 4}, ...]`. Add up by species, sort from the largest sum to the smallest (ties in alphabetical order) and return the first `quantos` (\"how many\") as numbered texts: `[\"1º ipê: 9\", \"2º cedro: 5\"]`.\n\nA species whose sum is zero does not appear."
+   },
+   "base": {
+    "programa.py": {
+     "pt": "# escreva ranking(vendas, quantos)\n",
+     "en": "# write ranking(vendas, quantos)\n"
+    }
+   },
+   "solucao": {
+    "programa.py": "def ranking(vendas, quantos):\n    somas = {}\n    for v in vendas:\n        somas[v[\"especie\"]] = somas.get(v[\"especie\"], 0) + v[\"quantidade\"]\n    pares = [(nome, total) for nome, total in somas.items() if total > 0]\n    pares.sort(key=lambda par: (-par[1], par[0]))\n    primeiros = enumerate(pares[:quantos], start=1)\n    return [f\"{n}º {nome}: {total}\" for n, (nome, total) in primeiros]\n\nsemana = [\n    {\"especie\": \"ipê\", \"quantidade\": 4},\n    {\"especie\": \"cedro\", \"quantidade\": 5},\n    {\"especie\": \"ipê\", \"quantidade\": 5},\n    {\"especie\": \"peroba\", \"quantidade\": 0},\n]\nprint(ranking(semana, 2))\n"
+   },
+   "provas": [
+    {
+     "nome": {
+      "pt": "A semana do exemplo",
+      "en": "The week in the example"
+     },
+     "codigo": "P = Programa()\ns = [{\"especie\": e, \"quantidade\": q} for e, q in [(\"ipê\", 4), (\"cedro\", 5), (\"ipê\", 5), (\"peroba\", 0)]]\nP.caso(\"ranking\", [s, 2], [\"1º ipê: 9\", \"2º cedro: 5\"], (lambda v: isinstance(v, list) and any(\"ipê: 5\" in str(x) or \"ipê: 4\" in str(x) for x in v), \"A mesma espécie aparece em várias feiras, e as quantidades precisam ser somadas antes de ordenar.\", \"The same species shows up at several markets, and the quantities must be added before sorting.\"))\nP.caso(\"ranking\", [s, 10], [\"1º ipê: 9\", \"2º cedro: 5\"], (lambda v: len(v) == 3, \"Peroba vendeu zero e não deveria aparecer.\", \"Peroba sold zero and should not appear.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "Empate, lista vazia e zero lugares",
+      "en": "Ties, empty list and zero places"
+     },
+     "codigo": "P = Programa()\nP.caso(\"ranking\", [[{\"especie\": e, \"quantidade\": 2} for e in \"cab\"], 3], [\"1º a: 2\", \"2º b: 2\", \"3º c: 2\"], (lambda v: isinstance(v, list) and len(v) == 3, \"As três empataram, e a ordem alfabética não foi respeitada. `most_common` e `reverse=True` deixam o empate na ordem de chegada: ordene por `(-total, nome)`.\", \"All three are tied, and the alphabetical order was not respected. `most_common` and `reverse=True` leave ties in order of arrival: sort by `(-total, name)`.\"))\nP.caso(\"ranking\", [[], 5], [])\nP.caso(\"ranking\", [[{\"especie\": \"a\", \"quantidade\": 1}], 0], [])\n"
+    },
+    {
+     "nome": {
+      "pt": "40 feiras sorteadas",
+      "en": "40 random markets"
+     },
+     "codigo": "P = Programa()\ns = [{\"especie\": sorteio.choice([\"ipê\", \"cedro\", \"jatobá\", \"angico\", \"peroba\", \"canela\"]), \"quantidade\": sorteio.randrange(6)} for _ in range(40)]\nt = {}\nfor v in s: t[v[\"especie\"]] = t.get(v[\"especie\"], 0) + v[\"quantidade\"]\no = sorted(((n, q) for n, q in t.items() if q), key=lambda x: (-x[1], x[0]))\nfor k in (1, 3, 6):\n    P.caso(\"ranking\", [s, k], [f\"{i}º {n}: {q}\" for i, (n, q) in enumerate(o[:k], 1)])\n"
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "São quatro passos: somar num dicionário, tirar os zeros, ordenar com dois critérios, escrever os textos.",
+     "en": "There are four steps: add up in a dictionary, drop the zeros, sort with two criteria, write the texts."
+    },
+    {
+     "pt": "`somas.items()` entrega pares `(nome, total)`, prontos para o `sorted` do exercício 2.",
+     "en": "`somas.items()` hands you `(name, total)` pairs, ready for the `sorted` of exercise 2."
+    },
+    {
+     "pt": "A fatia `[:quantos]` pega os primeiros, e `enumerate(..., start=1)` numera.",
+     "en": "The slice `[:quantos]` takes the first ones, and `enumerate(..., start=1)` numbers them."
+    }
+   ],
+   "explica": {
+    "pt": "Juntar, filtrar, ordenar e apresentar: é um relatório inteiro. O módulo `collections` tem o `Counter`, que faz a primeira parte pronta; você vai usá-lo na missão das bicicletas.",
+    "en": "Group, filter, sort and present: that is a whole report. The `collections` module has `Counter`, which does the first part ready-made; you will use it in the bicycle mission."
+   },
+   "sozinho": true,
+   "principal": "programa.py"
+  }
+ ],
+ "limites": {
+  "pt": "A compreensão guarda a lista inteira na memória. Para dados que não cabem, troque os colchetes por parênteses e tenha um gerador, assunto da missão das formigas. E `sorted` com acentos segue a ordem do código das letras: `\"ipê\"` vem depois de `\"ipx\"`. Para ordem de dicionário, limpe os acentos na chave ou use o módulo `locale`.",
+  "en": "A comprehension keeps the whole list in memory. For data that does not fit, swap the square brackets for parentheses and you get a generator, the subject of the ants mission. And `sorted` with accents follows the character code order: `\"ipê\"` comes after `\"ipx\"`. For dictionary order, strip the accents in the key or use the `locale` module."
+ },
+ "trabalho": {
+  "pt": "Quase todo relatório interno começa com \"os N maiores\". O detalhe que derruba gente experiente é o empate sem regra: na segunda a lista sai numa ordem, na terça em outra, e alguém pergunta o que mudou.",
+  "en": "Almost every internal report starts with \"the top N\". The detail that trips up experienced people is a tie with no rule: on Monday the list comes out in one order, on Tuesday in another, and someone asks what changed."
+ },
+ "pontes": [
+  {
+   "url": "/mole-sql/",
+   "texto": {
+    "pt": "A mesma pergunta com GROUP BY e ORDER BY: Mole.sql",
+    "en": "The same question with GROUP BY and ORDER BY: Mole.sql"
+   }
+  }
+ ],
+ "fontes": [
+  {
+   "url": "https://docs.python.org/3.12/tutorial/datastructures.html#list-comprehensions",
+   "texto": "docs.python.org · List Comprehensions"
+  },
+  {
+   "url": "https://docs.python.org/3.12/howto/sorting.html",
+   "texto": "docs.python.org · Sorting Techniques"
+  }
+ ]
+}

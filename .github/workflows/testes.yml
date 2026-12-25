@@ -24,13 +24,39 @@ jobs:
       - name: Instalar os pacotes usados nos exercícios
         run: pip install -r testes/requisitos.txt
       - name: Sintaxe do JavaScript
-        run: node --check js/cenarios.js && node --check js/jogo.js && node --check sw.js
+        run: node --check js/cenarios.js && node --check js/jogo.js && node --check sw.js && for f in js/rio/*.js; do node --check "$f" || exit 1; done
       - name: Estrutura do conteúdo
         run: python testes/verificar_conteudo.py
       - name: Respostas conferidas rodando o código
         run: python testes/verificar_respostas.py
+      - name: Nível avançado em dia com a fonte
+        run: python ferramentas/gerar_avancado.py --conferir
+      - name: Nível avançado, soluções e enganos típicos rodando de verdade
+        run: python testes/avancado.py
       - name: Páginas para os buscadores em dia com o conteúdo
         run: python ferramentas/gerar_paginas.py && git diff --exit-code -- index.html mundos/
+
+  trilha-do-rio:
+    # Joga as missões do nível avançado no navegador, com o Python do Pyodide, e confere que o progresso
+    # antigo, a conta, os selos e o certificado continuam iguais.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Instalar o Playwright
+        run: |
+          npm i --no-save --no-audit --no-fund playwright@1
+          npx playwright install --with-deps chromium
+      - name: Contador comum da Code Fauna (cópia vazia para os testes locais)
+        run: mkdir -p code-fauna/js && printf '// vazio nos testes\n' > code-fauna/js/medicao.js
+      - name: Servir o jogo
+        run: |
+          python3 -m http.server 8000 >/dev/null 2>&1 &
+          for i in $(seq 1 20); do curl -fs http://localhost:8000/ >/dev/null && break; sleep 0.5; done
+      - name: Missões jogadas no navegador
+        run: node testes/rio.mjs http://localhost:8000/
 
   acessibilidade:
     # Abre o jogo no navegador e roda a auditoria de acessibilidade (axe-core WCAG 2.2 AA, reflow em 320 px,
