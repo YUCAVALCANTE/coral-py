@@ -228,7 +228,7 @@ missao(
 
             n = int(input())
             t = 0
-            m = 0
+            m = -1
             nm = ""
             for i in range(n):
                 p = input().split(";")
@@ -301,13 +301,13 @@ missao(
             '''},
             [(("A tela não mudou nada", "The screen has not changed at all"), '''
               def velho(casas):
-                  r, t, m, nm = [], 0, 0, ""
+                  r, t, m, nm = [], 0, -1, ""
                   for nome, k in casas:
                       v = k * .35 if k <= 30 else 30 * .35 + (k - 30) * .92
                       nome = nome.strip().title(); r.append(f"{nome} | {int(k)} kWh | R$ {v:.2f}"); t += v
                       if v > m: m, nm = v, nome
-                  return r + ["-" * 30, f"Total: R$ {t:.2f}"] + ([("Maior: " + nm).rstrip()] if casas else [])
-              for casas in ([("ana lima", 30), ("beto", 31), ("caio", 250.7)], [], [("zé", 12), ("rosa", 12)], [(sorteio.choice("abcdef") * 3, sorteio.randrange(1, 400)) for _ in range(12)]):
+                  return r + ["-" * 30, f"Total: R$ {t:.2f}"] + ([f"Maior: {nm}"] if casas else [])
+              for casas in ([("ana lima", 30), ("beto", 31), ("caio", 250.7)], [], [("zé", 12), ("rosa", 12)], [("zé", 0)], [(sorteio.choice("abcdef") * 3, sorteio.randrange(1, 400)) for _ in range(12)]):
                   mostra(programa(entrada=[len(casas), *(f"{n};{k}" for n, k in casas)]), velho(casas), dados="\\n".join([str(len(casas)), *(f"{n};{k}" for n, k in casas)]))
               '''),
              (("Três arquivos, e as contas fora do programa", "Three files, with the calculations out of the program"), '''

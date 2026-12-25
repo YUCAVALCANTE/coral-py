@@ -79,7 +79,14 @@ def bloco_index(ms, n, av):
 <!-- seo:fim -->"""
 
 
+# A mesma carga horária que o certificado mostra (CARGA.py em js/certificado.js, no hub Code Fauna).
+HORAS_DO_CERTIFICADO = 12
+
+
 def json_ld(ms, n, av):
+    casa = {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"}
+    gratis = {"@type": "Offer", "price": 0, "priceCurrency": "BRL", "category": "Free"}
+    minutos = sum(m["minutos"] for m in av)
     dados = {
         "@context": "https://schema.org",
         "@type": "Course",
@@ -88,17 +95,31 @@ def json_ld(ms, n, av):
         "url": URL,
         "inLanguage": ["pt-BR", "en"],
         "isAccessibleForFree": True,
-        "educationalLevel": "Do iniciante ao avançado",
+        "educationalLevel": "Do iniciante ao intermediário",
         "teaches": ["Python", "pandas", "análise de dados", "visualização de dados"],
         "image": URL + "img/og.png",
-        "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"},
+        "provider": casa,
         "author": {"@type": "Person", "name": "Yury Cavalcante", "url": "https://yucavalcante.com/"},
-        "offers": {"@type": "Offer", "price": 0, "priceCurrency": "BRL", "category": "Free"},
-        "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": f"PT{20 + round(sum(m['minutos'] for m in av) / 60)}H"},
+        "offers": gratis,
+        "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": f"PT{HORAS_DO_CERTIFICADO}H"},
         "syllabusSections": [
             {"@type": "Syllabus", "name": f"Mundo {m['num']}: {m['titulo']['pt']}", "description": m["descricao"]["pt"],
-             "url": f"{URL}mundos/{m['slug']}/"} for m in ms]
-        + [{"@type": "Syllabus", "name": f"Nível avançado: {m['titulo']['pt']}", "description": m["resumo"]["pt"], "url": f"{URL}#rio/{m['id']}"} for m in av],
+             "url": f"{URL}mundos/{m['slug']}/"} for m in ms],
+        # o extra é um curso à parte, com a própria duração: ele não conta para o certificado
+        "hasPart": {
+            "@type": "Course",
+            "name": "A trilha do rio · nível avançado do Coral.py",
+            "description": f"{len(av)} missões de trabalho em Python depois do curso: testes, arquivos, APIs, pandas e um projeto aberto. Extra opcional, fora do certificado.",
+            "url": URL + "#rio",
+            "inLanguage": ["pt-BR", "en"],
+            "isAccessibleForFree": True,
+            "educationalLevel": "Avançado",
+            "coursePrerequisites": "Os mundos 1 a 11 do Coral.py, ou o equivalente em Python básico.",
+            "provider": casa,
+            "offers": gratis,
+            "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": f"PT{minutos // 60}H{minutos % 60}M"},
+            "syllabusSections": [{"@type": "Syllabus", "name": m["titulo"]["pt"], "description": m["resumo"]["pt"], "url": f"{URL}#rio/{m['id']}"} for m in av],
+        },
     }
     return ('<!-- ld:inicio -->\n<script type="application/ld+json">\n'
             + json.dumps(dados, ensure_ascii=False, indent=1) + "\n</script>\n<!-- ld:fim -->")

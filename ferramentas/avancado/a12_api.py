@@ -266,8 +266,8 @@ missao(
             1, ("""Tente de novo o que é passageiro: sem resposta, 5xx de sobrecarga (502, 503, 504) e o 429, que ainda diz quanto esperar em `Retry-After`. O resto precisa de uma pessoa. E cuidado com pedidos que **mudam** algo: repetir um pagamento cobra duas vezes.""",
                 """Retry what is temporary: no answer, overload 5xx codes (502, 503, 504) and 429, which even says how long to wait in `Retry-After`. The rest needs a person. And be careful with requests that **change** something: repeating a payment charges twice.""")),
         programa("a12.4", ("Insistir com educação", "Insisting politely"),
-            ("""Escreva `buscar(url, params=None, tentativas=4)`, que devolve o JSON quando o status é 200. Regras:\n\n- `503` e `rede.FalhaDeRede`: esperar 1 s, depois 2 s, depois 4 s, com `time.sleep`, e tentar de novo;\n- `429`: esperar os segundos de `r.headers["Retry-After"]` (vem como texto);\n- outros status: `RuntimeError` na hora, sem repetir;\n- esgotadas as `tentativas`: `RuntimeError`, sem dormir depois da última.""",
-             """Write `buscar(url, params=None, tentativas=4)` ("fetch"; "tentativas" = attempts), which returns the JSON when the status is 200. Rules:\n\n- `503` and `rede.FalhaDeRede` (network failure): wait 1 s, then 2 s, then 4 s, with `time.sleep`, and try again;\n- `429`: wait the seconds in `r.headers["Retry-After"]` (it comes as text);\n- other statuses: `RuntimeError` at once, without repeating;\n- when `tentativas` run out: `RuntimeError`, without sleeping after the last one."""),
+            ("""Escreva `buscar(url, params=None, tentativas=4)`, que devolve o JSON quando o status é 200. Regras:\n\n- `503` e `rede.FalhaDeRede`: esperar 1 s, depois 2 s, depois 4 s, com `time.sleep`, e tentar de novo;\n- `429`: esperar os segundos de `r.headers["Retry-After"]` (aqui, um número em texto);\n- outros status: `RuntimeError` na hora, sem repetir;\n- esgotadas as `tentativas`: `RuntimeError`, sem dormir depois da última.""",
+             """Write `buscar(url, params=None, tentativas=4)` ("fetch"; "tentativas" = attempts), which returns the JSON when the status is 200. Rules:\n\n- `503` and `rede.FalhaDeRede` (network failure): wait 1 s, then 2 s, then 4 s, with `time.sleep`, and try again;\n- `429`: wait the seconds in `r.headers["Retry-After"]` (here, a number as text);\n- other statuses: `RuntimeError` at once, without repeating;\n- when `tentativas` run out: `RuntimeError`, without sleeping after the last one."""),
             '''
             import time
             import rede
@@ -339,8 +339,8 @@ missao(
             [("`for i in range(tentativas)` conta as tentativas, e `2 ** i` dá 1, 2, 4.", "`for i in range(tentativas)` counts the attempts, and `2 ** i` gives 1, 2, 4."),
              ("Só o `rede.get` vai dentro do `try`. O `except rede.FalhaDeRede` cai no mesmo caminho do 503.", "Only `rede.get` goes inside the `try`. `except rede.FalhaDeRede` takes the same path as the 503."),
              ("Durma só se ainda houver tentativa: `if i < tentativas - 1`. Depois do laço, `raise RuntimeError(...)`.", "Sleep only if there is an attempt left: `if i < tentativas - 1`. After the loop, `raise RuntimeError(...)`.")],
-            ("Em produção acrescenta-se um sorteio pequeno a cada espera, para mil programas não voltarem no mesmo segundo. A biblioteca `tenacity` traz isso pronto, e o decorador da missão dos casulos também resolveria.",
-             "In production a small random amount is added to each wait, so that a thousand programs do not come back in the same second. The `tenacity` library has this ready, and the decorator from the cocoons mission would do it too."),
+            ("O `Retry-After` também pode vir como data (`Fri, 31 Dec 2027 23:59:59 GMT`): numa API real, veja na documentação dela qual dos dois formatos esperar. Em produção acrescenta-se um sorteio pequeno a cada espera, para mil programas não voltarem no mesmo segundo. A biblioteca `tenacity` traz isso pronto, e o decorador da missão dos casulos também resolveria.",
+             "`Retry-After` may also come as a date (`Fri, 31 Dec 2027 23:59:59 GMT`): with a real API, check its documentation for which of the two formats to expect. In production a small random amount is added to each wait, so that a thousand programs do not come back in the same second. The `tenacity` library has this ready, and the decorator from the cocoons mission would do it too."),
             fixos=rede(INSTAVEL), preparo=PREPARO + '''
 def roteiro(*respostas):
     fila = list(respostas); conta = [0]
@@ -354,7 +354,8 @@ def roteiro(*respostas):
     return P, R
 ''',
             outras=["import time\nimport rede\n\ndef buscar(url, params=None, tentativas=4, espera=1):\n    try:\n        r = rede.get(url, params=params, timeout=3)\n        status, pausa = r.status_code, espera\n        if status == 200:\n            return r.json()\n        if status == 429:\n            pausa = float(r.headers[\"Retry-After\"])\n    except rede.FalhaDeRede:\n        status, pausa = 503, espera\n    if status not in (429, 503) or tentativas <= 1:\n        raise RuntimeError(f\"falhou: {status}\")\n    time.sleep(pausa)\n    return buscar(url, params, tentativas - 1, espera * 2)\n"],
-            erros=[("import time\nimport rede\n\ndef buscar(url, params=None, tentativas=4):\n    for i in range(tentativas):\n        try:\n            r = rede.get(url, params=params, timeout=5)\n            if r.status_code == 200:\n                return r.json()\n        except rede.FalhaDeRede:\n            pass\n        time.sleep(2 ** i)\n    raise RuntimeError(\"desisti\")\n", "Retry-After"),
+            erros=[("import time\nimport rede\n\ndef buscar(url, params=None, tentativas=4):\n    for i in range(tentativas):\n        espera = 2 ** i\n        try:\n            r = rede.get(url, params=params, timeout=5)\n            if r.status_code == 200:\n                return r.json()\n            if r.status_code == 429:\n                espera = r.headers[\"Retry-After\"]\n        except rede.FalhaDeRede:\n            pass\n        time.sleep(espera)\n    raise RuntimeError(\"desisti\")\n", "TypeError"),
+                   ("import time\nimport rede\n\ndef buscar(url, params=None, tentativas=4):\n    for i in range(tentativas):\n        try:\n            r = rede.get(url, params=params, timeout=5)\n            if r.status_code == 200:\n                return r.json()\n        except rede.FalhaDeRede:\n            pass\n        time.sleep(2 ** i)\n    raise RuntimeError(\"desisti\")\n", "Retry-After"),
                    ("import time\nimport rede\n\ndef buscar(url, params=None, tentativas=4):\n    for i in range(tentativas):\n        try:\n            r = rede.get(url, params=params, timeout=5)\n        except rede.FalhaDeRede:\n            time.sleep(1)\n            continue\n        if r.status_code == 200:\n            return r.json()\n        time.sleep(1)\n    raise RuntimeError(\"desisti\")\n", "tempos de espera não são"),
                    ("import time\nimport rede\n\ndef buscar(url, params=None, tentativas=4):\n    for i in range(tentativas):\n        espera = 2 ** i\n        try:\n            r = rede.get(url, params=params, timeout=5)\n            if r.status_code == 200:\n                return r.json()\n            if r.status_code == 429:\n                espera = int(r.headers[\"Retry-After\"])\n            elif r.status_code != 503:\n                raise RuntimeError(r.status_code)\n        except rede.FalhaDeRede:\n            pass\n        time.sleep(espera)\n    raise RuntimeError(\"desisti\")\n", "depois da última tentativa")]),
         programa("a12.5", ("O painel do recreio", "The break-time panel"),
@@ -441,7 +442,7 @@ def roteiro(*respostas):
              (("Uma cidade muda não derruba as outras", "A silent city does not bring down the others"), '''
               cs = {"A": [1.0], "Vila Muda": [2.0], "Trancada": [2.0], "Z": [99.0]}
               r = roda(cs, "A\\nVila Muda\\nTrancada\\nZ", falhas="busca['cidade'] == 'Vila Muda'", nega="busca['cidade'] == 'Trancada'")
-              mostra(r, ["A: 1.0 em E0, recreio no pátio", "Vila Muda: sem resposta", "Trancada: sem resposta", "Z: 99.0 em E0, recreio na sala"])
+              mostra(r, ["A: 1.0 em E0, recreio no pátio", "Vila Muda: sem resposta", "Trancada: sem resposta", "Z: 99.0 em E0, recreio na sala"], (lambda v: "Vila Muda: sem estações" in v or "Trancada: sem estações" in v, "O servidor não respondeu, e a tela diz que a cidade não tem estações. São notícias diferentes: uma lista vazia por falha não pode parecer uma lista vazia de verdade.", "The server did not answer, and the screen says the city has no stations. They are different pieces of news: a list left empty by a failure must not look like a truly empty list."), (lambda v: len(v) == 1, "Uma cidade que falha não pode encerrar o programa: as seguintes ainda precisam ser consultadas.", "A city that fails must not end the program: the next ones still have to be queried."))
               exige(r.arquivo("vezes.txt").split() == ["1", "3", "1", "1"], "Contei os pedidos de cada cidade: o 503 pede 3 tentativas, e um 401 não se repete.", "I counted the requests for each city: a 503 calls for 3 attempts, and a 401 is not repeated.", veio=r.arquivo("vezes.txt").split(), esperado=["1", "3", "1", "1"])
               '''),
              (("resumo.json só com quem respondeu", "resumo.json with only those that answered"), '''
@@ -479,6 +480,49 @@ def servidor(caminho, busca):
 """
     return programa(dados={"cidades.txt": lista}, arquivos={"rede.py": serv})
 ''',
+            outras=['''
+            import json, time
+            import rede
+
+            def pagina(c, p):
+                for espera in (1, 2, None):
+                    try:
+                        r = rede.get('https://ar.exemplo/estacoes', params={'cidade': c, 'pagina': p}, timeout=9)
+                        if r.status_code == 200:
+                            return r.json()
+                        if r.status_code != 503:
+                            return None
+                    except rede.FalhaDeRede:
+                        pass
+                    if espera:
+                        time.sleep(espera)
+                return None
+            saida = []
+            for c in open('cidades.txt', encoding='utf-8').read().split('\\n'):
+                c = c.strip()
+                if not c:
+                    continue
+                todas = []
+                p = 1
+                caiu = False
+                while p:
+                    d = pagina(c, p)
+                    if d is None:
+                        caiu = True
+                        break
+                    todas += d['itens']
+                    p = d['proxima']
+                if caiu:
+                    print(c + ': sem resposta')
+                elif not todas:
+                    print(c + ': sem estações')
+                else:
+                    w = sorted(todas, key=lambda e: -e['pm25'])[0]
+                    print(f"{c}: {w['pm25']} em {w['nome']}, recreio {('na sala' if w['pm25'] > 25 else 'no pátio')}")
+                    saida.append({'cidade': c, 'estacao': w['nome'], 'pior': w['pm25']})
+            with open('resumo.json', 'w', encoding='utf-8') as f:
+                json.dump(saida, f)
+            '''],
             erros=[('''
             import json
             import rede

@@ -251,8 +251,8 @@
     "en": "Insisting politely"
    },
    "pede": {
-    "pt": "Escreva `buscar(url, params=None, tentativas=4)`, que devolve o JSON quando o status é 200. Regras:\n\n- `503` e `rede.FalhaDeRede`: esperar 1 s, depois 2 s, depois 4 s, com `time.sleep`, e tentar de novo;\n- `429`: esperar os segundos de `r.headers[\"Retry-After\"]` (vem como texto);\n- outros status: `RuntimeError` na hora, sem repetir;\n- esgotadas as `tentativas`: `RuntimeError`, sem dormir depois da última.",
-    "en": "Write `buscar(url, params=None, tentativas=4)` (\"fetch\"; \"tentativas\" = attempts), which returns the JSON when the status is 200. Rules:\n\n- `503` and `rede.FalhaDeRede` (network failure): wait 1 s, then 2 s, then 4 s, with `time.sleep`, and try again;\n- `429`: wait the seconds in `r.headers[\"Retry-After\"]` (it comes as text);\n- other statuses: `RuntimeError` at once, without repeating;\n- when `tentativas` run out: `RuntimeError`, without sleeping after the last one."
+    "pt": "Escreva `buscar(url, params=None, tentativas=4)`, que devolve o JSON quando o status é 200. Regras:\n\n- `503` e `rede.FalhaDeRede`: esperar 1 s, depois 2 s, depois 4 s, com `time.sleep`, e tentar de novo;\n- `429`: esperar os segundos de `r.headers[\"Retry-After\"]` (aqui, um número em texto);\n- outros status: `RuntimeError` na hora, sem repetir;\n- esgotadas as `tentativas`: `RuntimeError`, sem dormir depois da última.",
+    "en": "Write `buscar(url, params=None, tentativas=4)` (\"fetch\"; \"tentativas\" = attempts), which returns the JSON when the status is 200. Rules:\n\n- `503` and `rede.FalhaDeRede` (network failure): wait 1 s, then 2 s, then 4 s, with `time.sleep`, and try again;\n- `429`: wait the seconds in `r.headers[\"Retry-After\"]` (here, a number as text);\n- other statuses: `RuntimeError` at once, without repeating;\n- when `tentativas` run out: `RuntimeError`, without sleeping after the last one."
    },
    "base": {
     "programa.py": "import time\nimport rede\n\ndef buscar(url, params=None, tentativas=4):\n    r = rede.get(url, params=params, timeout=5)\n    return r.json()\n\nprint(buscar(\"https://ar.exemplo/estacoes\"))\nprint(len(rede.pedidos), \"pedidos\")\n"
@@ -319,8 +319,8 @@
     }
    ],
    "explica": {
-    "pt": "Em produção acrescenta-se um sorteio pequeno a cada espera, para mil programas não voltarem no mesmo segundo. A biblioteca `tenacity` traz isso pronto, e o decorador da missão dos casulos também resolveria.",
-    "en": "In production a small random amount is added to each wait, so that a thousand programs do not come back in the same second. The `tenacity` library has this ready, and the decorator from the cocoons mission would do it too."
+    "pt": "O `Retry-After` também pode vir como data (`Fri, 31 Dec 2027 23:59:59 GMT`): numa API real, veja na documentação dela qual dos dois formatos esperar. Em produção acrescenta-se um sorteio pequeno a cada espera, para mil programas não voltarem no mesmo segundo. A biblioteca `tenacity` traz isso pronto, e o decorador da missão dos casulos também resolveria.",
+    "en": "`Retry-After` may also come as a date (`Fri, 31 Dec 2027 23:59:59 GMT`): with a real API, check its documentation for which of the two formats to expect. In production a small random amount is added to each wait, so that a thousand programs do not come back in the same second. The `tenacity` library has this ready, and the decorator from the cocoons mission would do it too."
    },
    "principal": "programa.py"
   },
@@ -377,7 +377,7 @@
       "pt": "Uma cidade muda não derruba as outras",
       "en": "A silent city does not bring down the others"
      },
-     "codigo": "cs = {\"A\": [1.0], \"Vila Muda\": [2.0], \"Trancada\": [2.0], \"Z\": [99.0]}\nr = roda(cs, \"A\\nVila Muda\\nTrancada\\nZ\", falhas=\"busca['cidade'] == 'Vila Muda'\", nega=\"busca['cidade'] == 'Trancada'\")\nmostra(r, [\"A: 1.0 em E0, recreio no pátio\", \"Vila Muda: sem resposta\", \"Trancada: sem resposta\", \"Z: 99.0 em E0, recreio na sala\"])\nexige(r.arquivo(\"vezes.txt\").split() == [\"1\", \"3\", \"1\", \"1\"], \"Contei os pedidos de cada cidade: o 503 pede 3 tentativas, e um 401 não se repete.\", \"I counted the requests for each city: a 503 calls for 3 attempts, and a 401 is not repeated.\", veio=r.arquivo(\"vezes.txt\").split(), esperado=[\"1\", \"3\", \"1\", \"1\"])\n"
+     "codigo": "cs = {\"A\": [1.0], \"Vila Muda\": [2.0], \"Trancada\": [2.0], \"Z\": [99.0]}\nr = roda(cs, \"A\\nVila Muda\\nTrancada\\nZ\", falhas=\"busca['cidade'] == 'Vila Muda'\", nega=\"busca['cidade'] == 'Trancada'\")\nmostra(r, [\"A: 1.0 em E0, recreio no pátio\", \"Vila Muda: sem resposta\", \"Trancada: sem resposta\", \"Z: 99.0 em E0, recreio na sala\"], (lambda v: \"Vila Muda: sem estações\" in v or \"Trancada: sem estações\" in v, \"O servidor não respondeu, e a tela diz que a cidade não tem estações. São notícias diferentes: uma lista vazia por falha não pode parecer uma lista vazia de verdade.\", \"The server did not answer, and the screen says the city has no stations. They are different pieces of news: a list left empty by a failure must not look like a truly empty list.\"), (lambda v: len(v) == 1, \"Uma cidade que falha não pode encerrar o programa: as seguintes ainda precisam ser consultadas.\", \"A city that fails must not end the program: the next ones still have to be queried.\"))\nexige(r.arquivo(\"vezes.txt\").split() == [\"1\", \"3\", \"1\", \"1\"], \"Contei os pedidos de cada cidade: o 503 pede 3 tentativas, e um 401 não se repete.\", \"I counted the requests for each city: a 503 calls for 3 attempts, and a 401 is not repeated.\", veio=r.arquivo(\"vezes.txt\").split(), esperado=[\"1\", \"3\", \"1\", \"1\"])\n"
     },
     {
      "nome": {

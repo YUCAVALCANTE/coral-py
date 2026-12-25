@@ -267,6 +267,9 @@ missao(
             def test_o_centavo_vai_na_ultima():
                 assert parcelar(100, 3) == [33.33, 33.33, 33.34]
 
+            def test_cada_parcela_tem_no_maximo_2_casas():
+                assert parcelar(49, 3) == [16.33, 16.33, 16.34]
+
             @pytest.mark.parametrize("vezes", [0, 13])
             def test_de_1_a_12_vezes(vezes):
                 with pytest.raises(ValueError):
@@ -282,7 +285,8 @@ missao(
                 return [c / 100 for c in partes + [centavos - sum(partes)]]
             '''}],
             erros=[({"parcelas.py": "def parcelar(total, vezes):\n    if not 1 <= vezes <= 12:\n        raise ValueError\n    return [round(total / vezes, 2)] * vezes\n"}, "test_o_centavo_vai_na_ultima"),
-                   ({"parcelas.py": "def parcelar(total, vezes):\n    if vezes in (0, 13):\n        raise ValueError\n    return {1: [80], 3: [30, 30, 30] if total == 90 else [33.33, 33.33, 33.34]}.get(vezes, [])\n"}, "só aos valores dos testes")]),
+                   ({"parcelas.py": "def parcelar(total, vezes):\n    if vezes in (0, 13):\n        raise ValueError\n    return {1: [80], 3: {90: [30, 30, 30], 49: [16.33, 16.33, 16.34]}.get(total, [33.33, 33.33, 33.34])}.get(vezes, [])\n"}, "só aos valores dos testes"),
+                   ({"parcelas.py": "def parcelar(total, vezes):\n    if not 1 <= vezes <= 12:\n        raise ValueError\n    p = round(total / vezes, 2)\n    return [p] * (vezes - 1) + [total - p * (vezes - 1)]\n"}, "test_cada_parcela_tem_no_maximo_2_casas")]),
         programa("a06.5", ("A suíte inteira é sua", "The whole suite is yours"),
             ("""Leia a descrição de `ratear` em `rateio.py` e escreva `test_rateio.py` do zero. A sua suíte precisa aprovar a versão certa e outra que faz a conta de um jeito diferente, e reprovar **seis** versões com defeito. A cada tentativa, o aviso descreve a primeira que escapou.""",
              """Read the description of `ratear` ("split the bill": the parts always add up to the total; when it does not divide evenly, the first ones pay 1 cent more; `pessoas < 1` or `centavos < 0` raise `ValueError`) and write `test_rateio.py` from scratch. Your suite must pass the correct version and another that computes it differently, and fail **six** faulty versions. On each attempt the message describes the first one that got away."""),

@@ -287,7 +287,7 @@ def duas(pares):
               n = sorteio.randrange(6, 12); e = ent([sorteio.choice(["P1", "P2", "P3"]) for _ in range(n)])
               t = linhas(Programa().chama("juntar", e, CAD), ["produtor", "kg", "preco_kg", "nome", "comunidade", "valor"])
               q = {"P1": ("Lia", "Barra"), "P2": ("Tonho", "Serra"), "P3": ("Rita", "Barra")}
-              igual([(x["produtor"], x["kg"], x["nome"], x["comunidade"]) for x in t], [(a["produtor"], float(a["kg"]), *q[a["produtor"]]) for a in e.to_dict("records")], "juntar(entregas, produtores)")
+              igual([(x["produtor"], x["kg"], x["nome"], x["comunidade"]) for x in t], [(a["produtor"], float(a["kg"]), *q[a["produtor"]]) for a in e.to_dict("records")], "juntar(entregas, produtores)", (lambda v: len(v) >= n, "As entregas saíram de ordem, ou apareceram linhas a mais. `how=\\"outer\\"` reordena pela chave e inclui produtor sem entrega: use `how=\\"left\\"`.", "The deliveries came out of order, or there are extra rows. `how=\\"outer\\"` reorders by the key and includes producers with no delivery: use `how=\\"left\\"`."))
               igual([x["valor"] for x in t], [round(a["kg"] * a["preco_kg"], 6) for a in e.to_dict("records")], "coluna valor")
               '''),
              (("Quem não tem cadastro não some", "Unregistered producers do not vanish"), '''
@@ -322,6 +322,7 @@ def ent(ps):
             '''],
             erros=[("import pandas as pd\n\ndef juntar(e, p):\n    t = e.merge(p, on=\"produtor\", validate=\"m:1\")\n    t[\"valor\"] = t.kg * t.preco_kg\n    return t\n", "P9 desapareceu"),
                    ("import pandas as pd\n\ndef juntar(e, p):\n    t = e.merge(p, on=\"produtor\", how=\"left\")\n    t[\"comunidade\"] = t[\"comunidade\"].fillna(\"sem cadastro\")\n    t[\"valor\"] = t.kg * t.preco_kg\n    return t\n", "deveria levantar `MergeError`"),
+                   ("import pandas as pd\n\ndef juntar(e, p):\n    t = e.merge(p, on=\"produtor\", how=\"outer\", validate=\"m:1\")\n    t[\"valor\"] = t.kg * t.preco_kg\n    return t\n", "As entregas saíram de ordem"),
                    ("import pandas as pd\n\ndef juntar(e, p):\n    t = e.merge(p, on=\"produtor\", how=\"left\", validate=\"m:1\")\n    t[\"valor\"] = t.kg * t.preco_kg\n    return t\n", "comunidade vazia")]),
         programa("a14.5", ("O pagamento do mês", "The month's payment"),
             ("""Escreva o programa inteiro, de `entregas.csv` e `produtores.csv` até o pagamento. Use as regras dos exercícios anteriores: vírgula decimal, código repetido fica com a **última**, e saem as entregas sem peso, sem preço ou com data impossível. Entrega de produtor sem cadastro vai para a comunidade `sem cadastro`.\n\nGrave `pagamentos.csv` com as colunas `mes,comunidade,entregas,kg,valor`, uma linha por mês (`2026-01`) e comunidade, em ordem de mês e de comunidade, com `kg` e `valor` arredondados em 2 casas. Na tela, mostre a conferência:\n\n`lidas 6, repetidas 1, inválidas 2, pagas 3`\n`total: 940.90`""",
@@ -421,6 +422,28 @@ def tabela(r, esperado):
         exige(abs(v[3] - e[3]) <= .011 and abs(v[4] - e[4]) <= .011, "`kg` ou `valor` não bate nesta linha.", "`kg` or `valor` does not match in this row.", veio=v, esperado=e)
         exige(all(round(x, 2) == x for x in v[3:]), "Faltou arredondar `kg` e `valor` em 2 casas.", "`kg` and `valor` were not rounded to 2 places.", veio=v)
 ''',
+            outras=['''
+            import pandas as pd
+            e = pd.read_csv('entregas.csv', dtype={'codigo': str, 'produtor': str}, decimal=',')
+            lidas = len(e)
+            e = e.drop_duplicates('codigo', keep='last')
+            rep = lidas - len(e)
+            for c in ['kg', 'preco_kg']:
+                e[c] = pd.to_numeric(e[c].astype(str).str.replace(',', '.'), errors='coerce')
+            e['data'] = pd.to_datetime(e['data'], format='%d/%m/%Y', errors='coerce')
+            antes = len(e)
+            e = e[e.data.notna() & (e.kg > 0) & (e.preco_kg > 0)]
+            p = pd.read_csv('produtores.csv', dtype=str)
+            e = e.merge(p, how='left', on='produtor', validate='m:1')
+            e['comunidade'] = e['comunidade'].fillna('sem cadastro')
+            e['mes'] = e.data.dt.to_period('M').astype(str)
+            e['valor'] = e.kg * e.preco_kg
+            g = e.groupby(['mes', 'comunidade'])
+            r = pd.DataFrame({'entregas': g.size(), 'kg': g['kg'].sum().round(2), 'valor': g['valor'].sum().round(2)}).reset_index()
+            r.to_csv('pagamentos.csv', index=False)
+            print(f'lidas {lidas}, repetidas {rep}, inválidas {antes - len(e)}, pagas {len(e)}')
+            print(f'total: {e.valor.sum():.2f}')
+            '''],
             erros=[('''
             import pandas as pd
 

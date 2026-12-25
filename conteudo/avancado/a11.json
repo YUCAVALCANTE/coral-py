@@ -32,7 +32,10 @@
   },
   {
    "tipo": "codigo",
-   "codigo": "TARIFA = 0.92\n\ndef conta(kwh: float) -> float:\n    \"\"\"Valor da conta em reais, com 2 casas.\"\"\"\n    return round(kwh * TARIFA, 2)\n\ndef main() -> None:\n    print(f\"100 kWh custam R$ {conta(100):.2f}\")\n\nif __name__ == \"__main__\":\n    main()\n",
+   "codigo": {
+    "pt": "TARIFA = 0.92\n\ndef conta(kwh: float) -> float:\n    \"\"\"Valor da conta em reais, com 2 casas.\"\"\"\n    return round(kwh * TARIFA, 2)\n\ndef main() -> None:\n    print(f\"100 kWh custam R$ {conta(100):.2f}\")\n\nif __name__ == \"__main__\":\n    main()\n",
+    "en": "TARIFA = 0.92\n\ndef conta(kwh: float) -> float:\n    \"\"\"Amount of the bill in reais, with 2 decimals.\"\"\"\n    return round(kwh * TARIFA, 2)\n\ndef main() -> None:\n    print(f\"100 kWh custam R$ {conta(100):.2f}\")\n\nif __name__ == \"__main__\":\n    main()\n"
+   },
    "saida": "100 kWh custam R$ 92.00",
    "legenda": {
     "pt": "Rodado direto, mostra a conta. Importado por outro arquivo, só entrega `conta` e `TARIFA`, em silêncio.",
@@ -322,7 +325,7 @@
     "en": "`programa.py` works and nobody wants to touch it. Renovate it **without changing what it prints**: a screen that differs by a single space fails. House rules, similar to `ruff`'s:\n\n- at least 3 files, with the calculations out of `programa.py`;\n- every function with a docstring, types on the parameters and on the return, and at most 15 lines;\n- `0.92`, `0.35` and `30` get a name: they only appear in UPPERCASE constants, one for each meaning;\n- no unused `import`, no `import *`, and `if __name__ == \"__main__\":` in the program."
    },
    "base": {
-    "programa.py": "import json\nimport sys\n\nn = int(input())\nt = 0\nm = 0\nnm = \"\"\nfor i in range(n):\n    p = input().split(\";\")\n    k = float(p[1])\n    if k <= 30:\n        v = k * 0.35\n    else:\n        v = 30 * 0.35 + (k - 30) * 0.92\n    print(p[0].strip().title() + \" | \" + str(int(k)) + \" kWh | R$ \" + format(v, \".2f\"))\n    t = t + v\n    if v > m:\n        m = v\n        nm = p[0].strip().title()\nprint(\"-\" * 30)\nprint(\"Total: R$ \" + format(t, \".2f\"))\nif n > 0:\n    print(\"Maior: \" + nm)\n",
+    "programa.py": "import json\nimport sys\n\nn = int(input())\nt = 0\nm = -1\nnm = \"\"\nfor i in range(n):\n    p = input().split(\";\")\n    k = float(p[1])\n    if k <= 30:\n        v = k * 0.35\n    else:\n        v = 30 * 0.35 + (k - 30) * 0.92\n    print(p[0].strip().title() + \" | \" + str(int(k)) + \" kWh | R$ \" + format(v, \".2f\"))\n    t = t + v\n    if v > m:\n        m = v\n        nm = p[0].strip().title()\nprint(\"-\" * 30)\nprint(\"Total: R$ \" + format(t, \".2f\"))\nif n > 0:\n    print(\"Maior: \" + nm)\n",
     "tarifa.py": {
      "pt": "# contas e constantes\n",
      "en": "# calculations and constants\n"
@@ -359,7 +362,7 @@
       "pt": "A tela não mudou nada",
       "en": "The screen has not changed at all"
      },
-     "codigo": "def velho(casas):\n    r, t, m, nm = [], 0, 0, \"\"\n    for nome, k in casas:\n        v = k * .35 if k <= 30 else 30 * .35 + (k - 30) * .92\n        nome = nome.strip().title(); r.append(f\"{nome} | {int(k)} kWh | R$ {v:.2f}\"); t += v\n        if v > m: m, nm = v, nome\n    return r + [\"-\" * 30, f\"Total: R$ {t:.2f}\"] + ([(\"Maior: \" + nm).rstrip()] if casas else [])\nfor casas in ([(\"ana lima\", 30), (\"beto\", 31), (\"caio\", 250.7)], [], [(\"zé\", 12), (\"rosa\", 12)], [(sorteio.choice(\"abcdef\") * 3, sorteio.randrange(1, 400)) for _ in range(12)]):\n    mostra(programa(entrada=[len(casas), *(f\"{n};{k}\" for n, k in casas)]), velho(casas), dados=\"\\n\".join([str(len(casas)), *(f\"{n};{k}\" for n, k in casas)]))\n"
+     "codigo": "def velho(casas):\n    r, t, m, nm = [], 0, -1, \"\"\n    for nome, k in casas:\n        v = k * .35 if k <= 30 else 30 * .35 + (k - 30) * .92\n        nome = nome.strip().title(); r.append(f\"{nome} | {int(k)} kWh | R$ {v:.2f}\"); t += v\n        if v > m: m, nm = v, nome\n    return r + [\"-\" * 30, f\"Total: R$ {t:.2f}\"] + ([f\"Maior: {nm}\"] if casas else [])\nfor casas in ([(\"ana lima\", 30), (\"beto\", 31), (\"caio\", 250.7)], [], [(\"zé\", 12), (\"rosa\", 12)], [(\"zé\", 0)], [(sorteio.choice(\"abcdef\") * 3, sorteio.randrange(1, 400)) for _ in range(12)]):\n    mostra(programa(entrada=[len(casas), *(f\"{n};{k}\" for n, k in casas)]), velho(casas), dados=\"\\n\".join([str(len(casas)), *(f\"{n};{k}\" for n, k in casas)]))\n"
     },
     {
      "nome": {

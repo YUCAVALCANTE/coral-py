@@ -280,7 +280,7 @@
     "parcelas.py": "def parcelar(total, vezes):\n    if vezes < 1 or vezes > 12:\n        raise ValueError(\"de 1 a 12 parcelas\")\n    parcela = round(total / vezes, 2)\n    ultima = round(total - parcela * (vezes - 1), 2)\n    return [parcela] * (vezes - 1) + [ultima]\n"
    },
    "fixos": {
-    "test_parcelas.py": "import pytest\nfrom parcelas import parcelar\n\ndef test_uma_vez_e_o_total():\n    assert parcelar(80, 1) == [80]\n\ndef test_divisao_exata():\n    assert parcelar(90, 3) == [30, 30, 30]\n\ndef test_o_centavo_vai_na_ultima():\n    assert parcelar(100, 3) == [33.33, 33.33, 33.34]\n\n@pytest.mark.parametrize(\"vezes\", [0, 13])\ndef test_de_1_a_12_vezes(vezes):\n    with pytest.raises(ValueError):\n        parcelar(100, vezes)\n"
+    "test_parcelas.py": "import pytest\nfrom parcelas import parcelar\n\ndef test_uma_vez_e_o_total():\n    assert parcelar(80, 1) == [80]\n\ndef test_divisao_exata():\n    assert parcelar(90, 3) == [30, 30, 30]\n\ndef test_o_centavo_vai_na_ultima():\n    assert parcelar(100, 3) == [33.33, 33.33, 33.34]\n\ndef test_cada_parcela_tem_no_maximo_2_casas():\n    assert parcelar(49, 3) == [16.33, 16.33, 16.34]\n\n@pytest.mark.parametrize(\"vezes\", [0, 13])\ndef test_de_1_a_12_vezes(vezes):\n    with pytest.raises(ValueError):\n        parcelar(100, vezes)\n"
    },
    "provas": [
     {

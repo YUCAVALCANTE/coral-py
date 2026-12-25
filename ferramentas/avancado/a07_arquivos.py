@@ -81,8 +81,8 @@ missao(
               d = "Chuva forte no Mirante\\n\\nsol na Baixada\\nneblina às 6h\\nfim da chuva às 18h\\n"
               r = programa({"diario.txt": d})
               a = r.arquivo("chuvas.txt")
-              exige("\\n" in a.strip(), "As linhas do arquivo saíram grudadas. `write` não pula linha sozinho: acrescente `\\\\n`.", "The lines of the file came out glued together. `write` does not add a line break: append `\\\\n`.", veio=a, esperado="1. Chuva forte no Mirante\\n2. fim da chuva às 18h\\n", bloco=True)
-              igual(a.strip().splitlines(), ["1. Chuva forte no Mirante", "2. fim da chuva às 18h"], "chuvas.txt", (["1. fim da chuva às 18h"], "`Chuva` com maiúscula ficou de fora. Compare em minúsculas.", "`Chuva` with a capital was left out. Compare in lower case."), (["1. Chuva forte no Mirante", "4. fim da chuva às 18h"], "A numeração contou todas as linhas do diário. Numere só as que vão para o arquivo.", "The numbering counted every diary line. Number only the ones that go into the file."))
+              exige(not ("1." in a.split("\\n")[0] and "2." in a.split("\\n")[0]), "As linhas do arquivo saíram grudadas. `write` não pula linha sozinho: acrescente `\\\\n`.", "The lines of the file came out glued together. `write` does not add a line break: append `\\\\n`.", veio=a, esperado="1. Chuva forte no Mirante\\n2. fim da chuva às 18h\\n", bloco=True)
+              igual(a.strip().splitlines(), ["1. Chuva forte no Mirante", "2. fim da chuva às 18h"], "chuvas.txt", (["1. fim da chuva às 18h"], "`Chuva` com maiúscula ficou de fora. Compare em minúsculas.", "`Chuva` with a capital was left out. Compare in lower case."), (["2. fim da chuva às 18h"], "Só a última linha ficou no arquivo. Com o `open(..., \\"w\\")` dentro do laço, cada volta apaga a anterior: abra uma vez, antes do `for`.", "Only the last line stayed in the file. With `open(..., \\"w\\")` inside the loop, each round erases the previous one: open it once, before the `for`."), (lambda v: "" in v, "Há linhas vazias entre as frases. A linha lida já termina em `\\\\n`, e você acrescentou outro: limpe com `strip()` antes de gravar.", "There are blank lines between the sentences. The line read already ends in `\\\\n`, and you added another: clean it with `strip()` before writing."), (["1. Chuva forte no Mirante", "4. fim da chuva às 18h"], "A numeração contou todas as linhas do diário. Numere só as que vão para o arquivo.", "The numbering counted every diary line. Number only the ones that go into the file."))
               mostra(r, ["2 de 4 linhas falam de chuva"], (["2 de 5 linhas falam de chuva"], "A linha em branco entrou na conta.", "The blank line was counted."))
               '''),
              (("Diário sem chuva e diário vazio", "A diary with no rain and an empty diary"), '''
@@ -121,7 +121,13 @@ missao(
             with open("chuvas.txt", "w", encoding="utf-8") as f:
                 f.write("\\n".join(f"{n}. {l}" for n, l in enumerate(c, 1)) + "\\n")
             print(f"{len(c)} de {len(ls)} linhas falam de chuva")
-            ''', "grudadas"), ('''
+            ''', "ficou de fora"), ('''
+            ls = [l.strip() for l in open("diario.txt", encoding="utf-8") if l.strip()]
+            c = [l for l in ls if "chuva" in l.lower()]
+            for n, l in enumerate(c, 1):
+                with open("chuvas.txt", "w", encoding="utf-8") as f: f.write(f"{n}. {l}\\n")
+            print(f"{len(c)} de {len(ls)} linhas falam de chuva")
+            ''', "Só a última linha"), ('''
             ls = [l.strip() for l in open("diario.txt", encoding="utf-8") if l.strip()]
             c = [l for l in ls if "chuva" in l.lower()]
             with open("chuvas.txt", "a", encoding="utf-8") as f:
@@ -129,8 +135,8 @@ missao(
             print(f"{len(c)} de {len(ls)} linhas falam de chuva")
             ''', "rodada anterior")]),
         programa("a07.2", ("A vírgula dentro do campo", "The comma inside the field"),
-            ("""`leituras.csv` tem as colunas `estacao,data,chuva_mm,obs`. Escreva `total_por_estacao(caminho)`, que devolve um dicionário de estação para a soma da chuva, com 1 casa (`round(x, 1)`). Quando `chuva_mm` vier vazio, a leitura não existe: ela não soma, mas a estação aparece mesmo assim, com 0.0 se não tiver outra.""",
-             """`leituras.csv` has the columns `estacao,data,chuva_mm,obs` (station, date, rain, remarks). Write `total_por_estacao(caminho)`, which returns a dictionary from station to total rainfall, with 1 decimal (`round(x, 1)`). When `chuva_mm` is empty, there is no reading: it does not add up, but the station still appears, with 0.0 if it has no other."""),
+            ("""`leituras.csv` tem as colunas `estacao,data,chuva_mm,obs`. Escreva `total_por_estacao(caminho)`, que devolve um dicionário de estação para a soma da chuva, com 1 casa (`round(x, 1)`). Quando `chuva_mm` vier vazio, a leitura não existe: ela não soma, mas a estação aparece mesmo assim, com 0.0 se não tiver outra.\n\nQuem monta a planilha às vezes troca a ordem das colunas: leia cada uma pelo **nome**, e não pela posição.""",
+             """`leituras.csv` has the columns `estacao,data,chuva_mm,obs` (station, date, rain, remarks). Write `total_por_estacao(caminho)`, which returns a dictionary from station to total rainfall, with 1 decimal (`round(x, 1)`). When `chuva_mm` is empty, there is no reading: it does not add up, but the station still appears, with 0.0 if it has no other.\n\nWhoever builds the sheet sometimes changes the order of the columns: read each one by its **name**, not by its position."""),
             '''
             def total_por_estacao(caminho):
                 totais = {}
@@ -250,7 +256,7 @@ missao(
             [(("O arquivo completa os padrões", "The file completes the defaults"), '''
               P = Programa(dados={"config.json": '{"limite_mm": 80}', "b.json": '{"avisar": ["Zé"], "novo": 1}'})
               P.caso("carregar", ["config.json"], {"limite_mm": 80, "avisar": []}, ({"limite_mm": 80}, "O que não está no arquivo sumiu. Comece pelos padrões e atualize com o que foi lido.", "Whatever is not in the file vanished. Start from the defaults and update them with what was read."))
-              P.caso("carregar", ["b.json"], {"limite_mm": 50, "avisar": ["Zé"], "novo": 1})
+              P.caso("carregar", ["b.json"], {"limite_mm": 50, "avisar": ["Zé"], "novo": 1}, (lambda v: isinstance(v, dict) and v.get("limite_mm") == 80, "O 80 veio do arquivo carregado **antes**: os padrões são um dicionário global, e a primeira chamada mudou os valores dele. Crie os padrões dentro da função.", "The 80 came from the file loaded **before**: the defaults are a global dictionary, and the first call changed it. Create the defaults inside the function."))
               '''),
              (("Sem arquivo, valem os padrões, e novos a cada vez", "With no file, the defaults apply, fresh each time"), '''
               P = Programa()
@@ -319,13 +325,20 @@ missao(
             def salvar(config, caminho): pass
             ''', "qual arquivo está quebrado"), ('''
             import json
+            PADRAO = {"limite_mm": 50, "avisar": []}
+            def carregar(caminho):
+                with open(caminho, encoding="utf-8") as f:
+                    PADRAO.update(json.load(f))
+                return PADRAO
+            ''', "carregado **antes**"), ('''
+            import json
             def carregar(caminho):
                 with open(caminho, encoding="utf-8") as f:
                     return json.load(f)
             ''', "Comece pelos padrões")]),
         programa("a07.4", ("Do CSV ao resumo da Defesa Civil", "From the CSV to the Civil Defence summary"),
-            ("""O programa inteiro, sem apoio. Lê `leituras.csv` (mesmas colunas) e grava dois arquivos:\n\n- `resumo.json`: um dicionário por estação, em ordem alfabética, com `leituras` (quantas válidas), `total` (1 casa) e `maior` (a maior leitura);\n- `rejeitadas.csv`: cabeçalho `linha,motivo` e uma linha para cada leitura ruim. `linha` é o número do registro, começando em 1 no primeiro depois do cabeçalho. O motivo é `vazia` (campo em branco), `texto` (não é número) ou `negativa`.\n\nEstação sem nenhuma leitura válida fica fora do resumo. Na tela, mostre `3 válidas, 1 rejeitadas`.""",
-             """The whole program, without support. It reads `leituras.csv` (same columns) and writes two files:\n\n- `resumo.json`: one dictionary per station, in alphabetical order, with `leituras` (how many valid readings), `total` (1 decimal) and `maior` (the largest reading);\n- `rejeitadas.csv`: header `linha,motivo` (line, reason) and one line for each bad reading. `linha` is the record number, starting at 1 for the first one after the header. The reason is `vazia` (blank field), `texto` (not a number) or `negativa` (negative).\n\nA station with no valid reading stays out of the summary. On the screen, print `3 válidas, 1 rejeitadas`."""),
+            ("""O programa inteiro, sem apoio. Lê `leituras.csv` (mesmas colunas) e grava dois arquivos:\n\n- `resumo.json`: um dicionário por estação, em ordem alfabética, com `leituras` (quantas válidas), `total` (1 casa) e `maior` (a maior leitura);\n- `rejeitadas.csv`: cabeçalho `linha,motivo` e uma linha para cada leitura ruim. `linha` é o número do registro, começando em 1 no primeiro depois do cabeçalho. O motivo é `vazia` (campo em branco), `texto` (não é número, inclusive `nan`) ou `negativa`.\n\nEstação sem nenhuma leitura válida fica fora do resumo. O JSON sai com os acentos legíveis. Na tela, mostre `3 válidas, 1 rejeitadas`.""",
+             """The whole program, without support. It reads `leituras.csv` (same columns) and writes two files:\n\n- `resumo.json`: one dictionary per station, in alphabetical order, with `leituras` (how many valid readings), `total` (1 decimal) and `maior` (the largest reading);\n- `rejeitadas.csv`: header `linha,motivo` (line, reason) and one line for each bad reading. `linha` is the record number, starting at 1 for the first one after the header. The reason is `vazia` (blank field), `texto` (not a number, `nan` included) or `negativa` (negative).\n\nA station with no valid reading stays out of the summary. The JSON is written with readable accents. On the screen, print `3 válidas, 1 rejeitadas`."""),
             '''
             # leituras.csv  ->  resumo.json + rejeitadas.csv
 
@@ -333,6 +346,7 @@ missao(
             '''
             import csv
             import json
+            import math
 
             def conferir(texto):
                 """Devolve (valor, None) ou (None, motivo)."""
@@ -341,6 +355,8 @@ missao(
                 try:
                     valor = float(texto)
                 except ValueError:
+                    return None, "texto"
+                if math.isnan(valor):  # float("nan") não levanta erro
                     return None, "texto"
                 return (None, "negativa") if valor < 0 else (valor, None)
 
@@ -371,19 +387,19 @@ missao(
             [(("O mês do exemplo", "The month in the example"), '''
               r = programa()
               R = json.loads(r.arquivo("resumo.json"))
-              igual(R, {"Baixada": {"leituras": 1, "total": 31.2, "maior": 31.2}, "Mirante": {"leituras": 2, "total": 12.5, "maior": 12.5}}, "resumo.json")
+              igual(R, {"Baixada": {"leituras": 1, "total": 31.2, "maior": 31.2}, "Mirante": {"leituras": 2, "total": 12.5, "maior": 12.5}}, "resumo.json", (lambda v: v.get("Mirante", {}).get("leituras") == 1, "Uma leitura de 0 mm é válida: não choveu, mas alguém mediu. `0.0` é falso num `if`: teste o texto vazio, antes do `float`.", "A reading of 0 mm is valid: it did not rain, but someone measured it. `0.0` is false in an `if`: test for the empty text, before `float`."))
               exige(list(R) == ["Baixada", "Mirante"], "As estações não estão em ordem alfabética no JSON.", "The stations are not in alphabetical order in the JSON.", veio=list(R))
               igual([l.split(",") for l in r.arquivo("rejeitadas.csv").split()], [["linha", "motivo"], ["2", "vazia"]], "rejeitadas.csv", ([["linha", "motivo"], ["3", "vazia"]], "O número está um acima: conte os registros a partir do primeiro depois do cabeçalho.", "The number is one too high: count the records from the first one after the header."), ([["linha", "motivo"], ["1", "vazia"]], "A contagem começou em 0.", "The count started at 0."), ([["2", "vazia"]], "Falta o cabeçalho `linha,motivo`: `writeheader()`.", "The header `linha,motivo` is missing: `writeheader()`."))
               mostra(r, ["3 válidas, 1 rejeitadas"])
               '''),
              (("Texto, negativo e estação só com pane", "Text, negative and a station with only failures"), '''
-              t = 'estacao,data,chuva_mm,obs\\nB,d,abc,\\nB,d,-3,"a, b"\\nÁgua Fria,d,0,\\nÁgua Fria,d, ,\\nÁgua Fria,d,7.25,\\n'
+              t = 'estacao,data,chuva_mm,obs\\nB,d,abc,\\nB,d,-3,"a, b"\\nÁgua Fria,d,0,\\nÁgua Fria,d, ,\\nÁgua Fria,d,7.25,\\nÁgua Fria,d,nan,\\n'
               r = programa({"leituras.csv": t})
               x = r.arquivo("resumo.json")
-              igual(json.loads(x), {"Água Fria": {"leituras": 2, "total": round(7.25, 1), "maior": 7.25}}, "resumo.json", (lambda v: "B" in v, "A estação B não tem leitura válida e deveria ficar fora.", "Station B has no valid reading and should stay out."), (lambda v: v.get("Água Fria", {}).get("leituras") == 1, "Uma leitura de 0 mm é válida: não choveu, mas alguém mediu.", "A reading of 0 mm is valid: it did not rain, but someone measured it."))
+              igual(json.loads(x), {"Água Fria": {"leituras": 2, "total": round(7.25, 1), "maior": 7.25}}, "resumo.json", (lambda v: v.get("Água Fria", {}).get("leituras") == 3, "O texto `nan` entrou como leitura: `float(\\"nan\\")` não levanta erro. Confira com `math.isnan(valor)`.", "The text `nan` went in as a reading: `float(\\"nan\\")` raises no error. Check it with `math.isnan(valor)`."), (lambda v: "B" in v, "A estação B não tem leitura válida e deveria ficar fora.", "Station B has no valid reading and should stay out."), (lambda v: v.get("Água Fria", {}).get("leituras") == 1, "Uma leitura de 0 mm é válida: não choveu, mas alguém mediu.", "A reading of 0 mm is valid: it did not rain, but someone measured it."))
               exige("Água" in x, "Os acentos do JSON viraram códigos. Use `ensure_ascii=False`.", "The accents in the JSON became codes. Use `ensure_ascii=False`.")
-              igual([l.split(",") for l in r.arquivo("rejeitadas.csv").split()], [["linha", "motivo"], ["1", "texto"], ["2", "negativa"], ["4", "vazia"]], "rejeitadas.csv")
-              mostra(r, ["2 válidas, 3 rejeitadas"])
+              igual([l.split(",") for l in r.arquivo("rejeitadas.csv").split()], [["linha", "motivo"], ["1", "texto"], ["2", "negativa"], ["4", "vazia"], ["6", "texto"]], "rejeitadas.csv")
+              mostra(r, ["2 válidas, 4 rejeitadas"])
               '''),
              (("Arquivo só com o cabeçalho", "A file with only the header"), '''
               r = programa({"leituras.csv": "estacao,data,chuva_mm,obs\\n"})
@@ -420,7 +436,9 @@ missao(
                     except ValueError:
                         ruins.append((n, "texto" if t else "vazia"))
                         continue
-                    if v < 0:
+                    if v != v:
+                        ruins.append((n, "texto"))
+                    elif v < 0:
                         ruins.append((n, "negativa"))
                     else:
                         boas.setdefault(l["estacao"], []).append(v)
@@ -443,7 +461,7 @@ missao(
                 if not v or v < 0: ruins.append((n, "negativa")); continue
                 b.setdefault(l["estacao"], []).append(v)
             json.dump({e: {"leituras": len(v), "total": round(sum(v), 1), "maior": max(v)} for e, v in sorted(b.items())}, open("resumo.json", "w"))
-            ''', "não bate"), ('''
+            ''', "0 mm é válida"), ('''
             import json
             json.dump({}, open("resumo.json", "w"))
             ''', "não bate"), ('''

@@ -12,6 +12,7 @@ import inspect
 import io
 import json
 import linecache
+import operator
 import os
 import random
 import shutil
@@ -49,6 +50,17 @@ class _Tela(io.StringIO):
         if self.tell() > MAX_SAIDA:
             raise MuitaSaida("saída demais")
         return super().write(s)
+
+
+def _soneca(sonos):
+    """`time.sleep` de mentira: anota a espera sem parar o navegador, e recusa o mesmo que o de verdade recusa."""
+    def dormir(segundos, /):
+        if not isinstance(segundos, float):
+            operator.index(segundos)  # texto levanta o mesmo TypeError do Python
+        if segundos < 0:
+            raise ValueError("sleep length must be non-negative")
+        sonos.append(segundos)
+    return dormir
 
 
 class _Vigia:
@@ -170,7 +182,7 @@ def rodar(arquivos=None, dados=None, entrada=(), principal=None, como="__main__"
         sys.stdout = sys.stderr = tela
         sys.stdin = io.StringIO("".join(f"{x}\n" for x in entrada))
         sys.modules[como] = mod
-        time.sleep = lambda s=0: r.sonos.append(s)
+        time.sleep = _soneca(r.sonos)
         try:
             codigo = compile(todos[principal], caminho, "exec")
             sys.settrace(vigia)
@@ -250,7 +262,18 @@ class Programa:
                 guarda["veio"] = f(*args, **kw)
             except tipo as e:
                 guarda["exc"] = e
-        self.dentro(tenta, txt)
+            except (LacoSemFim, MuitaSaida, Falha, KeyboardInterrupt):
+                raise
+            except BaseException as e:
+                guarda["outra"] = e
+                raise
+        try:
+            self.dentro(tenta, txt)
+        except Falha as f:
+            if "outra" not in guarda:
+                raise
+            veio = type(guarda["outra"]).__name__
+            raise Falha(f"Esta chamada levantou `{veio}`, e o pedido é `{tipo.__name__}`.", f"This call raised `{veio}`, and the request is `{tipo.__name__}`.", **f.extra) from None
         if "exc" not in guarda:
             raise Falha(f"Esta chamada deveria levantar `{tipo.__name__}`, mas terminou como se estivesse tudo bem.",
                         f"This call should raise `{tipo.__name__}`, but it ended as if all was well.",
@@ -266,7 +289,7 @@ def _dentro(pasta, fazer, chamada, corrida=None):
         os.chdir(pasta)
         sys.path.insert(0, pasta)
         sys.stdout, sys.stdin = tela, io.StringIO("")
-        time.sleep = lambda s=0: sonos.append(s)
+        time.sleep = _soneca(sonos)
         sys.settrace(vigia)
         try:
             return fazer()
@@ -423,7 +446,7 @@ def pytest_com(arquivos=None):
         os.chdir(pasta)
         sys.path.insert(0, pasta)
         sys.stdout = sys.stderr = tela
-        time.sleep = lambda _=0: None
+        time.sleep = _soneca([])
         sys.settrace(vigia)
         try:
             pytest.main(["-q", "-p", "no:cacheprovider", "--capture=sys", "--tb=short", "--rootdir", pasta, pasta], plugins=[_Anota(s)])

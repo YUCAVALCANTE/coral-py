@@ -96,6 +96,13 @@
       "en": "Revenue by species"
      },
      "codigo": "P = Programa()\nfor _ in range(10):\n    vs = [{\"especie\": e, \"quantidade\": sorteio.randrange(50), \"preco\": sorteio.randrange(1001, 9000, 2) / 1000} for e in sorteio.sample([\"ipê\", \"cedro\", \"jatobá\", \"angico\", \"peroba\"], 3)]\n    P.caso(\"faturamento\", [vs], {v[\"especie\"]: round(v[\"quantidade\"] * v[\"preco\"], 2) for v in vs},\n           (lambda x: isinstance(x, dict) and any(len(str(n).split(\".\")[-1]) > 2 for n in x.values()), \"Faltou arredondar para 2 casas com `round(x, 2)`.\", \"It still has to be rounded to 2 decimals with `round(x, 2)`.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "Uma compreensão em cada função",
+      "en": "One comprehension in each function"
+     },
+     "codigo": "for f in arvore().body:\n    if isinstance(f, ast.FunctionDef) and f.name in (\"acabando\", \"faturamento\"):\n        exige(any(isinstance(n, (ast.ListComp, ast.DictComp, ast.GeneratorExp)) for n in ast.walk(f)), f\"`{f.name}` já dá o resultado certo, com um laço. O treino agora é escrever a mesma conta como compreensão: o que vai dentro do `append` passa para antes do `for`.\", f\"`{f.name}` already gives the right result, with a loop. The practice now is writing the same thing as a comprehension: what goes inside `append` moves to before the `for`.\")\n"
     }
    ],
    "dicas": [
@@ -267,7 +274,7 @@
       "pt": "Empate, lista vazia e zero lugares",
       "en": "Ties, empty list and zero places"
      },
-     "codigo": "P = Programa()\nP.caso(\"ranking\", [[{\"especie\": e, \"quantidade\": 2} for e in \"cab\"], 3], [\"1º a: 2\", \"2º b: 2\", \"3º c: 2\"])\nP.caso(\"ranking\", [[], 5], [])\nP.caso(\"ranking\", [[{\"especie\": \"a\", \"quantidade\": 1}], 0], [])\n"
+     "codigo": "P = Programa()\nP.caso(\"ranking\", [[{\"especie\": e, \"quantidade\": 2} for e in \"cab\"], 3], [\"1º a: 2\", \"2º b: 2\", \"3º c: 2\"], (lambda v: isinstance(v, list) and len(v) == 3, \"As três empataram, e a ordem alfabética não foi respeitada. `most_common` e `reverse=True` deixam o empate na ordem de chegada: ordene por `(-total, nome)`.\", \"All three are tied, and the alphabetical order was not respected. `most_common` and `reverse=True` leave ties in order of arrival: sort by `(-total, name)`.\"))\nP.caso(\"ranking\", [[], 5], [])\nP.caso(\"ranking\", [[{\"especie\": \"a\", \"quantidade\": 1}], 0], [])\n"
     },
     {
      "nome": {

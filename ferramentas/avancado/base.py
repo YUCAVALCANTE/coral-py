@@ -42,9 +42,9 @@ def T(pt, en):
 
 def C(codigo, saida=None, legenda=None, conferir=True, pacotes=None, dados=None):
     """Trecho para ler. Com `saida`, o teste roda o código e compara com o que está escrito aqui."""
-    b = {"tipo": "codigo", "codigo": cod(codigo)}
+    b = {"tipo": "codigo", "codigo": bilingue(cod(codigo))}
     if saida is not None:
-        b["saida"] = textwrap.dedent(saida).strip("\n") if isinstance(saida, str) else t(saida)
+        b["saida"] = textwrap.dedent(saida).strip("\n") if isinstance(saida, str) else {k: textwrap.dedent(v).strip("\n") for k, v in zip(("pt", "en"), saida)}
     if legenda:
         b["legenda"] = t(legenda)
     b["_teste"] = {"conferir": conferir, "pacotes": pacotes or [], "dados": dados or {}}

@@ -87,15 +87,16 @@ def main():
             erros.append(f"{m['id']}: a maioria dos exercícios precisa ser de código")
         for i, b in enumerate(m["guia"]):
             if b["tipo"] == "codigo" and "saida" in b and b["_teste"]["conferir"]:
-                def guia(m=m, i=i, b=b):
+                def guia(m=m, i=i, b=b, lg="pt"):
                     with tempfile.TemporaryDirectory() as d:
                         for n, c in b["_teste"]["dados"].items():
                             (Path(d) / n).write_text(c, encoding="utf-8")
-                        r = subprocess.run([sys.executable, "-B", "-c", b["codigo"]], capture_output=True, text=True, cwd=d, timeout=60, env={**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1", "PYTHONPATH": d})
+                        r = subprocess.run([sys.executable, "-B", "-c", b["codigo"] if isinstance(b["codigo"], str) else b["codigo"][lg]], capture_output=True, text=True, cwd=d, timeout=60, env={**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1", "PYTHONPATH": d})
                     veio = "\n".join(l.rstrip() for l in (r.stdout + (r.stderr.strip().splitlines()[-1] if r.returncode else "")).strip().splitlines())
-                    alvo = b["saida"] if isinstance(b["saida"], str) else b["saida"]["pt"]
-                    return None if veio == alvo.strip() else f"{m['id']} guia[{i}]: o texto diz\n{alvo}\n--- e o Python mostra\n{veio}"
-                tarefa("guia", guia)
+                    alvo = b["saida"] if isinstance(b["saida"], str) else b["saida"][lg]
+                    return None if veio == alvo.strip() else f"{m['id']} guia[{i}] ({lg}): o texto diz\n{alvo}\n--- e o Python mostra\n{veio}"
+                for lg in ("pt", "en") if any(isinstance(b[k], dict) for k in ("codigo", "saida")) else ("pt",):
+                    tarefa("guia", lambda guia=guia, lg=lg: guia(lg=lg))
         for e in m["etapas"]:
             if e["tipo"] == "escolha":
                 op = e["opcoes"]

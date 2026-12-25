@@ -41,8 +41,14 @@
   },
   {
    "tipo": "codigo",
-   "codigo": "from functools import wraps\n\ndef anunciar(funcao):\n    @wraps(funcao)\n    def nova(*args, **kwargs):\n        print(\"chamando\", funcao.__name__, args)\n        return funcao(*args, **kwargs)\n    return nova\n\n@anunciar\ndef somar(a, b):\n    \"\"\"Soma dois números.\"\"\"\n    return a + b\n\nprint(somar(2, 3))\nprint(somar.__name__, \"|\", somar.__doc__)\n",
-   "saida": "chamando somar (2, 3)\n5\nsomar | Soma dois números.",
+   "codigo": {
+    "pt": "from functools import wraps\n\ndef anunciar(funcao):\n    @wraps(funcao)\n    def nova(*args, **kwargs):\n        print(\"chamando\", funcao.__name__, args)\n        return funcao(*args, **kwargs)\n    return nova\n\n@anunciar\ndef somar(a, b):\n    \"\"\"Soma dois números.\"\"\"\n    return a + b\n\nprint(somar(2, 3))\nprint(somar.__name__, \"|\", somar.__doc__)\n",
+    "en": "from functools import wraps\n\ndef anunciar(funcao):\n    @wraps(funcao)\n    def nova(*args, **kwargs):\n        print(\"chamando\", funcao.__name__, args)\n        return funcao(*args, **kwargs)\n    return nova\n\n@anunciar\ndef somar(a, b):\n    \"\"\"Adds two numbers.\"\"\"\n    return a + b\n\nprint(somar(2, 3))\nprint(somar.__name__, \"|\", somar.__doc__)\n"
+   },
+   "saida": {
+    "pt": "chamando somar (2, 3)\n5\nsomar | Soma dois números.",
+    "en": "chamando somar (2, 3)\n5\nsomar | Adds two numbers."
+   },
    "legenda": {
     "pt": "Sem `@wraps`, o nome seria `nova` e a documentação sumiria: um pesadelo na hora de ler um traceback.",
     "en": "Without `@wraps`, the name would be `nova` and the docstring would vanish: a nightmare when reading a traceback."

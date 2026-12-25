@@ -124,7 +124,7 @@ missao(
                 if not isinstance(valor, (int, float)): raise ValueError("texto")
                 if valor <= 0: raise ValueError(f"{valor}")
                 return saldo + valor
-            ''', "parou com um erro")]),
+            ''', "levantou `ValueError`, e o pedido é `TypeError`")]),
         programa("a05.2", ("A chave volta sempre", "The key always comes back"),
             ("""A sala do gerador tem uma chave só. `usar_gerador(chaveiro, tarefa)` precisa: chamar `chaveiro.pegar()`, executar `tarefa()`, devolver o resultado dela e chamar `chaveiro.devolver()` **aconteça o que acontecer**. Se a tarefa falhar, o erro dela sobe para quem chamou, mas a chave já voltou.""",
              """The generator room has a single key. `usar_gerador(chaveiro, tarefa)` ("use generator") must: call `chaveiro.pegar()` (take), run `tarefa()` (task), return its result and call `chaveiro.devolver()` (give back) **no matter what**. If the task fails, its error climbs to the caller, but the key is already back."""),
@@ -183,7 +183,7 @@ missao(
                   def devolver(self): self.h.append("devolver")
               k = K()
               igual(P.dentro(lambda: P.pega("usar_gerador")(k, lambda: (k.h.append("tarefa"), 42)[1])), 42, "usar_gerador(chaveiro, tarefa)")
-              igual(k.h, ["pegar", "tarefa", "devolver"], "ordem das chamadas")
+              igual(k.h, ["pegar", "tarefa", "devolver"], "ordem das chamadas", (["pegar", "tarefa"], "A tarefa deu certo e a chave não voltou. Devolver só no `except` esquece o caso comum: o `finally` cobre os dois.", "The task worked and the key did not come back. Handing it back only in `except` forgets the common case: `finally` covers both."))
               '''),
              (("Tarefa que falha", "A task that fails"), '''
               P = Programa()
@@ -396,8 +396,8 @@ missao(
                     self.sacar(valor)
             ''', "apareceu na outra caixinha")]),
         programa("a05.5", ("O extrato do mês", "The month's statement"),
-            ("""Escreva `importar(linhas, categorias)`. Cada linha é `descrição;categoria;valor`, com vírgula nos centavos (`Tinta;obra;89,90`). Devolva a tupla `(lancamentos, recusadas)`:\n\n- `lancamentos`: lista de dicionários com `descricao`, `categoria` e `valor` (float);\n- `recusadas`: lista de tuplas `(número da linha, motivo)`, contando a partir de 1.\n\nMotivos, nesta ordem de conferência: `"campos"` (não tem 3 partes), `"categoria"` (não está em `categorias`), `"valor"` (não é número, ou é zero ou negativo). Só dado ruim é recusado: um defeito de verdade, como `linhas` ser `None`, tem de subir.""",
-             """Write `importar(linhas, categorias)` ("import"). Each line is `description;category;amount`, with a comma for the cents (`Tinta;obra;89,90`). Return the tuple `(lancamentos, recusadas)` (entries, refused):\n\n- `lancamentos`: list of dictionaries with `descricao`, `categoria` and `valor` (float);\n- `recusadas`: list of tuples `(line number, reason)`, counting from 1.\n\nReasons, in this order of checking: `"campos"` (it does not have 3 parts), `"categoria"` (not in `categorias`), `"valor"` (not a number, or zero or negative). Only bad data is refused: a real bug, such as `linhas` being `None`, must climb."""),
+            ("""Escreva `importar(linhas, categorias)`. Cada linha é `descrição;categoria;valor`, com vírgula nos centavos (`Tinta;obra;89,90`). Devolva a tupla `(lancamentos, recusadas)`:\n\n- `lancamentos`: lista de dicionários com `descricao`, `categoria` e `valor` (float);\n- `recusadas`: lista de tuplas `(número da linha, motivo)`, contando a partir de 1.\n\nMotivos, nesta ordem de conferência: `"campos"` (não tem 3 partes), `"categoria"` (não está em `categorias`), `"valor"` (não é número maior que zero; `nan` também não serve). Só dado ruim é recusado: um defeito de verdade, como `linhas` ser `None`, tem de subir.""",
+             """Write `importar(linhas, categorias)` ("import"). Each line is `description;category;amount`, with a comma for the cents (`Tinta;obra;89,90`). Return the tuple `(lancamentos, recusadas)` (entries, refused):\n\n- `lancamentos`: list of dictionaries with `descricao`, `categoria` and `valor` (float);\n- `recusadas`: list of tuples `(line number, reason)`, counting from 1.\n\nReasons, in this order of checking: `"campos"` (it does not have 3 parts), `"categoria"` (not in `categorias`), `"valor"` (not a number above zero; `nan` will not do either). Only bad data is refused: a real bug, such as `linhas` being `None`, must climb."""),
             '''
             # escreva importar(linhas, categorias)
 
@@ -417,7 +417,7 @@ missao(
                     valor = float(texto.replace(",", "."))
                 except ValueError as erro:
                     raise LinhaRuim("valor") from erro
-                if valor <= 0:
+                if not valor > 0:  # pega também o "nan", que float() aceita
                     raise LinhaRuim("valor")
                 return {"descricao": descricao, "categoria": categoria, "valor": valor}
 
@@ -441,8 +441,8 @@ missao(
               '''),
              (("A ordem dos motivos e os valores no limite", "The order of the reasons and values at the limit"), '''
               P = Programa()
-              for l, m in [("a;b;c;d", "campos"), ("", "campos"), ("a;carro;dez", "categoria"), ("a;obra;0", "valor"), ("a;obra;-5", "valor"), ("a;obra;", "valor")]:
-                  P.caso("importar", [[l], ["obra"]], ([], [(1, m)]))
+              for l, m in [("a;b;c;d", "campos"), ("", "campos"), ("a;carro;dez", "categoria"), ("a;obra;0", "valor"), ("a;obra;-5", "valor"), ("a;obra;", "valor"), ("a;obra;nan", "valor")]:
+                  P.caso("importar", [[l], ["obra"]], ([], [(1, m)]), (lambda v: "nan" in l and v and v[0], "`float(\\"nan\\")` não levanta erro: devolve um valor que não é número, e `nan <= 0` dá `False`. Pergunte pelo que serve: `valor > 0`.", "`float(\\"nan\\")` raises no error: it returns a value that is not a number, and `nan <= 0` is `False`. Ask for what is acceptable: `valor > 0`."))
               P.caso("importar", [["a ; obra ; 0,01"], ["obra"]], ([{"descricao": "a", "categoria": "obra", "valor": 0.01}], []), (lambda v: v == ([], [(1, "categoria")]), "Os espaços em volta do `;` atrapalharam. Limpe cada parte antes de comparar.", "The spaces around `;` got in the way. Clean each part before comparing."))
               P.caso("importar", [[], ["obra"]], ([], []))
               '''),
@@ -508,12 +508,24 @@ missao(
                     if c not in categorias: b.append((n, "categoria")); continue
                     try:
                         v = float(v.replace(",", "."))
-                        if v <= 0: raise ValueError
+                        if not v > 0: raise ValueError
                     except ValueError:
                         b.append((n, "valor")); continue
                     a.append({"descricao": d, "categoria": c, "valor": v})
                 return a, b
             ''', "foi engolida"), ('''
+            def importar(linhas, categorias):
+                a, b = [], []
+                for n, l in enumerate(linhas, 1):
+                    p = [x.strip() for x in l.split(";")]
+                    if len(p) != 3: b.append((n, "campos")); continue
+                    if p[1] not in categorias: b.append((n, "categoria")); continue
+                    try: v = float(p[2].replace(",", "."))
+                    except ValueError: b.append((n, "valor")); continue
+                    if v <= 0: b.append((n, "valor")); continue
+                    a.append({"descricao": p[0], "categoria": p[1], "valor": v})
+                return a, b
+            ''', "devolve um valor que não é número"), ('''
             def importar(linhas, categorias):
                 a, b = [], []
                 for n, l in enumerate(linhas):

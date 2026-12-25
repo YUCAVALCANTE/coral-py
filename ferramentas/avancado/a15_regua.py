@@ -249,7 +249,7 @@ if __name__ == "__main__":
               igual([x[0] for x in p], [3, 5, 6, 7, 8, 9], "linhas com problema", (lambda v: v == [3, 4, 5, 6, 7, 8], "A linha em branco também conta na numeração: quem for corrigir vai abrir o arquivo no editor. `line_num`, do leitor de csv, já conta certo.", "The blank line also counts in the numbering: whoever fixes it will open the file in an editor. The csv reader's `line_num` counts correctly."), (lambda v: len(v) == 6, "Os problemas foram achados, mas a numeração não bate. O cabeçalho é a linha 1.", "The problems were found, but the numbering is off. The header is line 1."))
               exige(all(isinstance(x[1], str) and x[1].strip() for x in p), "Cada problema precisa de um motivo em texto.", "Each problem needs a reason in text.", veio=p)
               '''),
-             (("Dia repetido: vale a última linha", "Repeated day: the last row counts"), 'b, p = le("dia;nivel_cm\\n2026-01-01;200\\n2026-01-02;300\\n2026-01-01;205,5\\n2026-01-02;??\\n")\nigual(b, [(date(2026, 1, 1), 205.5), (date(2026, 1, 2), 300.0)], "ler(...)")\nigual(len(p), 1, "quantidade de problemas")'),
+             (("Dia repetido: vale a última linha", "Repeated day: the last row counts"), 'b, p = le("dia;nivel_cm\\n2026-01-01;200\\n2026-01-02;300\\n2026-01-01;205,5\\n2026-01-02;??\\n")\nigual(b, [(date(2026, 1, 1), 205.5), (date(2026, 1, 2), 300.0)], "ler(...)", (lambda v: v[:1] == [(date(2026, 1, 1), 200.0)], "Do dia repetido ficou a primeira linha. A correção vem depois: vale a última.", "The first row of the repeated day was kept. The correction comes later: the last one counts."))\nigual(len(p), 1, "quantidade de problemas")'),
              (("Só o cabeçalho, e um arquivo grande", "Only the header, and a large file"), '''
               igual(le("dia;nivel_cm\\n")[0], [], "arquivo só com cabeçalho")
               v = [(D0 + timedelta(days=i), round(sorteio.uniform(100, 500), 1)) for i in range(300)]
@@ -531,6 +531,24 @@ if __name__ == "__main__":
             ("Os defeitos plantados aqui são os que você acabou de evitar na peça 2. Teste bom é memória: ele guarda, para quem vier depois, os lugares onde é fácil errar.",
              "The bugs planted here are the ones you have just avoided in piece 2. A good test is memory: it keeps, for whoever comes next, the places where it is easy to go wrong."),
             principal="test_analise.py", pytest=True, pacotes=["pytest"], fixos={"analise.py": ANALISE, "leitura.py": LEITURA}, preparo=MATA,
+            outras=[{"test_analise.py": '''
+            from datetime import date, timedelta
+            import pytest
+            import analise
+            from leitura import Leitura
+            D = date(2025, 12, 30)
+
+            def L(i, n):
+                return Leitura(D + timedelta(days=i), n)
+
+            @pytest.mark.parametrize('l,e', [([L(0, 300)], [(D, D, 300)]), ([L(0, 299.9)], []), ([L(0, 1), L(1, 350), L(2, 340)], [(D + timedelta(1), D + timedelta(2), 350)]), ([L(0, 350), L(2, 340)], [(D, D, 350), (D + timedelta(2), D + timedelta(2), 340)]), ([L(0, 310), L(1, 390), L(2, 305), L(3, 2)], [(D, D + timedelta(2), 390)]), ([], [])])
+            def test_cheias(l, e):
+                assert analise.cheias(l, 300) == e
+
+            @pytest.mark.parametrize('dias,f', [([0, 1], []), ([0, 3], [1, 2]), ([], []), ([0, 1, 3, 5], [2, 4])])
+            def test_falt(dias, f):
+                assert analise.faltantes([L(i, 1) for i in dias]) == [D + timedelta(i) for i in f]
+            '''}],
             erros=[({"test_analise.py": '''
             from datetime import date
             from analise import cheias, faltantes
@@ -763,6 +781,11 @@ if __name__ == "__main__":
                   r, j = rel(csv_de(d_), cota)
                   exige(j["alerta"] is esp, pt, en, veio=j["alerta"], esperado=esp)
                   exige(("ALERTA" in r.saida) == esp, "A tela e o relatório não dizem a mesma coisa: `ALERTA` aparece na tela só quando `alerta` é `true`. " + pt, "The screen and the report disagree: `ALERTA` shows on the screen only when `alerta` is `true`. " + en, veio=r.saida)
+              s = [200.0 + 9 * i for i in range(12)]; amanha = Programa("previsao.py").chama("prever", s)
+              if amanha > s[-1] + 1:
+                  cota = (s[-1] + amanha) / 2
+                  r, j = rel(csv_de(list(enumerate(s))), cota)
+                  exige(j["alerta"] is True and "ALERTA" in r.saida, f"O rio sobe 9 cm por dia e está em {s[-1]} cm, abaixo da cota de {cota:.1f}, mas a sua previsão para amanhã passa dela. O alerta existe para esse caso: avisar **antes**.", f"The river rises 9 cm a day and is at {s[-1]} cm, below the threshold of {cota:.1f}, but your forecast for tomorrow goes above it. The alert exists for this case: to warn **before**.", veio=j["alerta"], esperado=True)
               '''),
              (("Poucos dados, nenhum dado e nenhum arquivo", "Little data, no data and no file"), '''
               r, j = rel(csv_de([(i, 100.0) for i in range(9)]), 300)
@@ -806,7 +829,51 @@ def rel(texto=None, cota=300):
     exige(not faltam, f"Faltam estas chaves no relatório: {', '.join(faltam)}.", f"These keys are missing from the report: {', '.join(faltam)}.")
     return r, j
 ''',
-            erros=[('''
+            outras=[{"programa.py": '''
+            import json, os
+            from datetime import timedelta
+            import analise, previsao
+            from leitura import ler
+
+            def rel(L, P, cota):
+                pv = None
+                if len(L) >= 10:
+                    s = [x.nivel for x in L]
+                    pv = {'dia': (L[-1].dia + timedelta(1)).isoformat(), 'nivel': round(previsao.prever(s), 1), 'erro_medio': round(previsao.avaliar(s, previsao.prever), 1), 'erro_ingenuo': round(previsao.avaliar(s, previsao.ingenua), 1)}
+                al = bool(L and L[-1].nivel >= cota or (pv and pv['nivel'] >= cota))
+                return {'leituras': len(L), 'descartadas': len(P), 'faltantes': [d.isoformat() for d in analise.faltantes(L)], 'cheias': [dict(inicio=str(a), fim=str(b), pico=c) for a, b, c in analise.cheias(L, cota)], 'previsao': pv, 'alerta': al, 'minha_analise': {'pergunta': 'Qual o nível médio?', 'resposta': sum((x.nivel for x in L)) / len(L) if L else None}}
+            if not os.path.exists('nivel.csv'):
+                print('Falta o arquivo nivel.csv')
+            else:
+                L, P = ler('nivel.csv')
+                r = rel(L, P, json.load(open('config.json'))['cota'])
+                with open('relatorio.json', 'w', encoding='utf-8') as f:
+                    json.dump(r, f)
+                print('ALERTA de cheia' if r['alerta'] else 'Tudo calmo no rio')
+            '''}],
+            erros=[({"programa.py": '''
+            import json, os
+            from datetime import timedelta
+            import analise, previsao
+            from leitura import ler
+
+            def rel(L, P, cota):
+                pv = None
+                if len(L) >= 10:
+                    s = [x.nivel for x in L]
+                    pv = {'dia': (L[-1].dia + timedelta(1)).isoformat(), 'nivel': round(previsao.prever(s), 1), 'erro_medio': round(previsao.avaliar(s, previsao.prever), 1), 'erro_ingenuo': round(previsao.avaliar(s, previsao.ingenua), 1)}
+                al = bool(L and L[-1].nivel >= cota)
+                return {'leituras': len(L), 'descartadas': len(P), 'faltantes': [d.isoformat() for d in analise.faltantes(L)], 'cheias': [dict(inicio=str(a), fim=str(b), pico=c) for a, b, c in analise.cheias(L, cota)], 'previsao': pv, 'alerta': al, 'minha_analise': {'pergunta': 'Qual o nível médio?', 'resposta': sum((x.nivel for x in L)) / len(L) if L else None}}
+            if not os.path.exists('nivel.csv'):
+                print('Falta o arquivo nivel.csv')
+            else:
+                L, P = ler('nivel.csv')
+                r = rel(L, P, json.load(open('config.json'))['cota'])
+                with open('relatorio.json', 'w', encoding='utf-8') as f:
+                    json.dump(r, f)
+                print('ALERTA de cheia' if r['alerta'] else 'Tudo calmo no rio')
+            '''}, "avisar **antes**"),
+                   ('''
             import json
             from leitura import ler
 

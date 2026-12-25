@@ -154,8 +154,9 @@ missao(
                   v = P.dentro(lambda: list(P.pega("lotes")(iter(range(t)), n)), f"list(lotes(range({t}), {n}))")
                   igual(v, [list(range(t))[i:i + n] for i in range(0, t, n)], f"list(lotes(range({t}), {n}))",
                         (lambda x: x and x[-1] == [] or x == [[]], "Saiu um lote vazio. Só entregue o último se houver algo nele.", "An empty batch came out. Yield the last one only if there is something in it."),
-                        (lambda x: sum(map(len, x)) < t, "Faltam itens: a sobra ficou presa dentro da função. Depois do `for`, entregue o lote que não encheu.", "Items are missing: the leftovers stayed inside the function. After the `for`, yield the batch that did not fill up."),
-                        (lambda x: len(x) > 1 and x[0] is x[1], "Todos os lotes são a mesma lista. `lote.clear()` esvazia a que você já entregou: crie outra com `lote = []`.", "All batches are the same list. `lote.clear()` empties the one you already handed over: create another with `lote = []`."))
+                        (lambda x: len(x) > 1 and x[0] is x[1], "Todos os lotes são a mesma lista. `lote.clear()` esvazia a que você já entregou: crie outra com `lote = []`.", "All batches are the same list. `lote.clear()` empties the one you already handed over: create another with `lote = []`."),
+                        (lambda x: sum(map(len, x)) < t, "Faltam itens: a sobra ficou presa dentro da função. Depois do `for`, entregue o lote que não encheu.", "Items are missing: the leftovers stayed inside the function. After the `for`, yield the batch that did not fill up."))
+              exige(not any(isinstance(x, ast.Attribute) and x.attr == "batched" or isinstance(x, ast.ImportFrom) and any(k.name == "batched" for k in x.names) for x in ast.walk(arvore())), "`itertools.batched` resolve, e no trabalho é a escolha certa. Aqui o pedido é escrever o que ele faz por dentro.", "`itertools.batched` works, and at work it is the right choice. Here the request is to write what it does inside.")
               '''),
              (("Uma fonte sem fim", "An endless source"), '''
               P = Programa()
@@ -209,7 +210,21 @@ missao(
                 itens = list(itens)
                 for i in range(0, len(itens), n):
                     yield itens[i:i + n]
-            ''', "não tem fim")]) ,
+            ''', "não tem fim"), ('''
+            import itertools
+            def lotes(itens, n):
+                if n < 1: raise ValueError(n)
+                for b in itertools.batched(itens, n): yield list(b)
+            ''', "escrever o que ele faz por dentro"), ('''
+            def lotes(itens, n):
+                lote = []
+                for i in itens:
+                    lote.append(i)
+                    if len(lote) == n:
+                        yield lote
+                        lote.clear()
+                if lote: yield lote
+            ''', "a mesma lista")]),
         escolha("a08.3", ("A média que deu erro", "The average that failed"),
             ("""A primeira linha mostra 3. A segunda para o programa com `ZeroDivisionError`. Por quê?""",
              """The first line prints 3. The second stops the program with `ZeroDivisionError`. Why?"""),

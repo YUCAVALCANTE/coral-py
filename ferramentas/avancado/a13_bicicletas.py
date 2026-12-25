@@ -69,7 +69,7 @@ missao(
             [(("Conta origem e destino", "Counts origin and destination"), '''
               P = Programa()
               P.caso("ranking", [[("Praça", "Estação"), ("Mercado", "Praça"), ("Praça", "Mercado")], 2], [("Praça", 3), ("Mercado", 2)],
-                (lambda v: bool(v) and isinstance(v[0][0], tuple), "Você contou os pares inteiros. Some a origem e o destino, um de cada vez.", "You counted whole pairs. Add the origin and the destination, one at a time."))
+                (lambda v: bool(v) and isinstance(v[0][0], tuple), "Você contou os pares inteiros. Some a origem e o destino, um de cada vez.", "You counted whole pairs. Add the origin and the destination, one at a time."), ([("Praça", 2), ("Mercado", 1)], "Só as origens foram contadas. A chegada também ocupa um lugar: some o destino.", "Only the origins were counted. The arrival also takes a slot: add the destination."))
               '''),
              (("Empate em ordem alfabética", "Ties in alphabetical order"), '''
               P = Programa()
@@ -130,6 +130,8 @@ missao(
               P = Programa()
               P.caso("minutos", ["2026-03-02T07:05", "2026-03-02T07:19"], 14)
               P.caso("minutos", ["2026-03-02T23:50", "2026-03-03T00:08"], 18, (-1422, "Deu negativo: a conta com horas e minutos soltos não sabe que o dia virou. Subtraia datas inteiras.", "It came out negative: the calculation with loose hours and minutes does not know the day changed. Subtract whole dates."))
+              v = P.chama("minutos", "2026-03-02T07:05", "2026-03-02T07:19")
+              exige(isinstance(v, int), "A conta está certa, mas veio com casas decimais, e o pedido é um número inteiro. `//` ainda devolve `float` quando um dos lados é `float`: passe por `int(...)`.", "The calculation is right, but it came with decimals, and the request is a whole number. `//` still returns a `float` when one of the sides is a `float`: pass it through `int(...)`.", chamada="minutos('2026-03-02T07:05', '2026-03-02T07:19')", veio=v, esperado=14)
               '''),
              (("Mais de um dia e fim de mês", "More than a day and month end"), '''
               P = Programa()
@@ -144,12 +146,13 @@ missao(
               P.caso("por_hora", [[]], [0] * 24)
               ''')],
             [("`datetime.fromisoformat(texto)` lê o formato inteiro, com a data.", "`datetime.fromisoformat(text)` reads the whole format, date included."),
-             ("`(fim - inicio).total_seconds() // 60` dá os minutos. Para as horas, comece com `[0] * 24` e use `.hour` como posição.", "`(fim - inicio).total_seconds() // 60` gives the minutes. For the hours, start with `[0] * 24` and use `.hour` as the position.")],
+             ("`int((fim - inicio).total_seconds() // 60)` dá os minutos inteiros. Para as horas, comece com `[0] * 24` e use `.hour` como posição.", "`int((fim - inicio).total_seconds() // 60)` gives the whole minutes. For the hours, start with `[0] * 24` and use `.hour` as the position.")],
             ("Hora vazia também é dado: um gráfico que pula as 3 da manhã engana. Por isso a lista já nasce com 24 zeros.",
              "An empty hour is data too: a chart that skips 3 am misleads. That is why the list is born with 24 zeros."),
             outras=["from datetime import datetime as dt, timedelta\nfrom collections import Counter\n\ndef minutos(saida, chegada):\n    return (dt.fromisoformat(chegada) - dt.fromisoformat(saida)) // timedelta(minutes=1)\n\ndef por_hora(saidas):\n    c = Counter(int(s[11:13]) for s in saidas)\n    return [c[h] for h in range(24)]\n"],
             erros=[("from datetime import datetime\n\ndef minutos(a, b):\n    return (datetime.fromisoformat(b) - datetime.fromisoformat(a)).seconds // 60\n\ndef por_hora(s):\n    return []\n", "Sumiram dois dias"),
                    ("def minutos(saida, chegada):\n    h1, m1 = saida[11:].split(\":\")\n    h2, m2 = chegada[11:].split(\":\")\n    return (int(h2) - int(h1)) * 60 + int(m2) - int(m1)\n\ndef por_hora(s):\n    return []\n", "Deu negativo"),
+                   ("from datetime import datetime\n\ndef minutos(a, b):\n    return (datetime.fromisoformat(b) - datetime.fromisoformat(a)).total_seconds() // 60\n\ndef por_hora(s):\n    return []\n", "o pedido é um número inteiro"),
                    ("from datetime import datetime\nfrom collections import Counter\n\ndef minutos(a, b):\n    return int((datetime.fromisoformat(b) - datetime.fromisoformat(a)).total_seconds() // 60)\n\ndef por_hora(s):\n    return dict(Counter(datetime.fromisoformat(x).hour for x in s))\n", "lista com 24 posições")]),
         escolha("a13.3", ("Que horas são, e onde?", "What time is it, and where?"),
             ("""O aplicativo vai funcionar também em Manaus, uma hora atrás de Brasília. O painel precisa ordenar as viagens das duas cidades e saber quais aconteceram ao mesmo tempo. Como guardar o horário de cada saída?""",

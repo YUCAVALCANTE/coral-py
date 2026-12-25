@@ -67,7 +67,10 @@ missao(
 
             print(dias_ate_secar(100, 30))
             ''',
-            [(("100 litros, gasto de 30: 3 dias", "100 litres, 30 a day: 3 days"), 'P = Programa()\nP.caso("dias_ate_secar", [100, 30], 3)'),
+            [(("100 litros, gasto de 30: 3 dias", "100 litres, 30 a day: 3 days"), '''
+              P = Programa()
+              P.caso("dias_ate_secar", [100, 30], 3, (4, "Sobraram 10 litros, e um dia gasta 30: o quarto dia não fica completo. O laço só continua enquanto houver água para um dia inteiro.", "There are 10 litres left, and a day uses 30: the fourth day is not complete. The loop only goes on while there is water for a full day."), (lambda v: isinstance(v, float) and v != int(v), "O pedido é de dias **completos**, um número inteiro. `/` devolve a fração.", "The request is for **full** days, a whole number. `/` returns the fraction."))
+              '''),
              (("Quando a conta é exata", "When the division is exact"), '''
               P = Programa()
               for l, g in [(90, 30), (30, 30), (7, 1)]:
@@ -103,7 +106,14 @@ missao(
                     dias += 1
                 return dias
             print(dias_ate_secar(100, 30))
-            ''', "LacoSemFim")]),
+            ''', "LacoSemFim"), ('''
+            def dias_ate_secar(litros, gasto):
+                dias = 0
+                while litros > 0:
+                    litros -= gasto
+                    dias += 1
+                return dias
+            ''', "o quarto dia não fica completo")]),
         programa("a02.2", ("O quadro de partidas", "The departures board"),
             ("""Escreva `quadro(veiculos, horarios)`, que devolve uma lista de textos numerados a partir de 1, como `"1. 07:30 Van"`. Se uma das listas for maior, não esconda o problema: a função deve levantar `ValueError`.""",
              """Write `quadro(veiculos, horarios)` ("board"), which returns a list of texts numbered from 1, such as `"1. 07:30 Van"`. If one of the lists is longer, do not hide the problem: the function must raise `ValueError`."""),
@@ -204,7 +214,7 @@ missao(
             ''',
             [(("Três veículos", "Three vehicles"), '''
               r = programa(entrada=["3.5", "8", "1", "fim"])
-              mostra(r, ["Veículos: 3", "Peso total: 12.5 t"], (lambda v: v and v[0] == "Veículos: 0", "Nenhum veículo foi contado: o laço saiu antes de somar.", "No vehicle was counted: the loop left before adding."), (["Veículos: 1", "Peso total: 3.5 t"], "O laço parou no primeiro veículo. O `break` só pode acontecer quando chega `fim`.", "The loop stopped at the first vehicle. `break` may only happen when `fim` arrives."), dados="3.5 ⏎ 8 ⏎ 1 ⏎ fim")
+              mostra(r, ["Veículos: 3", "Peso total: 12.5 t"], (lambda v: v and v[0].endswith("Veículos: 3") and v[0] != "Veículos: 3", "O texto dentro do `input(...)` também vai para a tela, e apareceu na saída. Aqui, use `input()` vazio.", "The text inside `input(...)` also goes to the screen, and it showed up in the output. Here, use an empty `input()`."), (lambda v: v and v[0] == "Veículos: 0", "Nenhum veículo foi contado: o laço saiu antes de somar.", "No vehicle was counted: the loop left before adding."), (["Veículos: 1", "Peso total: 3.5 t"], "O laço parou no primeiro veículo. O `break` só pode acontecer quando chega `fim`.", "The loop stopped at the first vehicle. `break` may only happen when `fim` arrives."), dados="3.5 ⏎ 8 ⏎ 1 ⏎ fim")
               '''),
              (("Texto no meio não derruba o programa", "Text in the middle does not break the program"), '''
               r = programa(entrada=["2", "dois", "4", "", "fim"])
@@ -256,7 +266,21 @@ missao(
                     print(f"Peso inválido: {x}")
             print(f"Veículos: {n}")
             print(f"Peso total: {t:.1f} t")
-            ''', "entraram na contagem")]),
+            ''', "entraram na contagem"), ('''
+            n = 0
+            t = 0
+            while True:
+                x = input("Peso: ")
+                if x == "fim":
+                    break
+                try:
+                    t += float(x)
+                    n += 1
+                except ValueError:
+                    print(f"Peso inválido: {x}")
+            print(f"Veículos: {n}")
+            print(f"Peso total: {t:.1f} t")
+            ''', "também vai para a tela")]),
         programa("a02.4", ("As viagens da balsa", "The ferry trips"),
             ("""Escreva `viagens(pesos, limite)`. A fila anda na ordem: a balsa recebe veículos enquanto a soma couber no `limite`; quando o próximo não cabe, ela parte e ele abre a viagem seguinte. Quem pesa sozinho mais que o limite fica em terra, sem interromper o embarque dos outros.\n\nDevolva a tupla `(lista_de_viagens, recusados)`. Para `[4, 5, 12, 3, 7]` e limite 10, sai `([[4, 5], [3, 7]], [12])`.""",
              """Write `viagens(pesos, limite)` ("trips"). The queue moves in order: the ferry takes vehicles while the sum fits within `limite`; when the next one does not fit, the ferry leaves and that vehicle opens the next trip. A vehicle that alone weighs more than the limit stays ashore, without interrupting the boarding of the others.\n\nReturn the tuple `(list_of_trips, refused)`. For `[4, 5, 12, 3, 7]` and limit 10, it is `([[4, 5], [3, 7]], [12])`."""),
@@ -286,7 +310,9 @@ missao(
             [(("A fila do exemplo", "The queue in the example"), '''
               P = Programa()
               P.caso("viagens", [[4, 5, 12, 3, 7], 10], ([[4, 5], [3, 7]], [12]),
-                     (([[4, 5]], [12]), "A última viagem sumiu: ela ainda estava aberta quando a fila acabou. Guarde-a depois do laço.", "The last trip is missing: it was still open when the queue ended. Store it after the loop."),
+                     (([[4, 5]], [12]), "A última viagem sumiu, com os veículos de 3 e 7 t. Duas causas comuns: ela ainda estava aberta quando a fila acabou, e falta guardá-la depois do laço; ou um `break` no veículo recusado parou a fila inteira.", "The last trip is missing, with the 3 t and 7 t vehicles. Two common causes: it was still open when the queue ended, and it has to be stored after the loop; or a `break` at the refused vehicle stopped the whole queue."),
+                     (lambda v: isinstance(v, tuple) and len(v) == 2 and len(v[0]) > 1 and v[0][0] is v[0][1], "As viagens são todas a mesma lista. `clear()` esvazia a que você já guardou: comece outra com `atual = []`.", "All the trips are the same list. `clear()` empties the one you already stored: start another with `atual = []`."),
+                     (([[4, 5], [3], [7]], [12]), "3 + 7 dá exatamente 10 e deveria caber na mesma viagem. Só parta quando **passar** do limite.", "3 + 7 is exactly 10 and should fit in the same trip. Only leave when it goes **over** the limit."),
                      (lambda v: isinstance(v, tuple) and len(v) == 2 and any(12 in x for x in v[0] if isinstance(x, list)), "Um veículo de 12 t embarcou numa balsa de 10 t.", "A 12 t vehicle boarded a 10 t ferry."),
                      (lambda v: isinstance(v, tuple) and len(v) == 2 and [] in v[0], "Saiu uma viagem vazia. Só parta se houver alguém a bordo.", "An empty trip left. Only depart if there is someone on board."))
               '''),
@@ -351,7 +377,18 @@ missao(
                     atual.append(p)
                 if atual: feitas.append(atual)
                 return [f for f in feitas if f], recusados
-            ''', "não bate"), ('''
+            ''', "dá exatamente 10"), ('''
+            def viagens(pesos, limite):
+                feitas, recusados, atual = [], [], []
+                for p in pesos:
+                    if p > limite:
+                        recusados.append(p); continue
+                    if sum(atual) + p > limite:
+                        feitas.append(atual); atual.clear()
+                    atual.append(p)
+                if atual: feitas.append(atual)
+                return feitas, recusados
+            ''', "a mesma lista"), ('''
             def viagens(pesos, limite):
                 feitas, atual = [], []
                 for p in pesos:

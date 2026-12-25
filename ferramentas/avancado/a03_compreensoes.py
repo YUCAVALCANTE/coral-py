@@ -97,6 +97,11 @@ missao(
                   vs = [{"especie": e, "quantidade": sorteio.randrange(50), "preco": sorteio.randrange(1001, 9000, 2) / 1000} for e in sorteio.sample(["ipê", "cedro", "jatobá", "angico", "peroba"], 3)]
                   P.caso("faturamento", [vs], {v["especie"]: round(v["quantidade"] * v["preco"], 2) for v in vs},
                          (lambda x: isinstance(x, dict) and any(len(str(n).split(".")[-1]) > 2 for n in x.values()), "Faltou arredondar para 2 casas com `round(x, 2)`.", "It still has to be rounded to 2 decimals with `round(x, 2)`."))
+              '''),
+             (("Uma compreensão em cada função", "One comprehension in each function"), '''
+              for f in arvore().body:
+                  if isinstance(f, ast.FunctionDef) and f.name in ("acabando", "faturamento"):
+                      exige(any(isinstance(n, (ast.ListComp, ast.DictComp, ast.GeneratorExp)) for n in ast.walk(f)), f"`{f.name}` já dá o resultado certo, com um laço. O treino agora é escrever a mesma conta como compreensão: o que vai dentro do `append` passa para antes do `for`.", f"`{f.name}` already gives the right result, with a loop. The practice now is writing the same thing as a comprehension: what goes inside `append` moves to before the `for`.")
               ''')],
             [("Leia o pedido em voz alta: \"o nome, para cada venda, se a quantidade for menor\". A compreensão tem a mesma ordem.", "Read the request aloud: \"the name, for each sale, if the quantity is less\". The comprehension has the same order."),
              ("`[v[\"especie\"] for v in vendas if ...]` para a primeira.", "`[v[\"especie\"] for v in vendas if ...]` for the first one."),
@@ -105,11 +110,7 @@ missao(
              "When the comprehension fits on one line and you can read it aloud, it is clearer than the loop. If it needs two `for` and two `if`, go back to the loop."),
             outras=['''
             def acabando(vendas, minimo):
-                r = []
-                for v in vendas:
-                    if v["quantidade"] < minimo:
-                        r.append(v["especie"])
-                return r
+                return list(v["especie"] for v in vendas if v["quantidade"] < minimo)
             def faturamento(vendas):
                 return dict((v["especie"], round(v["quantidade"] * v["preco"], 2)) for v in vendas)
             '''],
@@ -126,7 +127,16 @@ missao(
                 return [v["especie"] for v in vendas if v["quantidade"] < minimo]
             def faturamento(vendas):
                 return {v["especie"]: v["quantidade"] * v["preco"] for v in vendas}
-            ''', "arredondar")]),
+            ''', "arredondar"), ('''
+            def acabando(vendas, minimo):
+                r = []
+                for v in vendas:
+                    if v["quantidade"] < minimo:
+                        r.append(v["especie"])
+                return r
+            def faturamento(vendas):
+                return {v["especie"]: round(v["quantidade"] * v["preco"], 2) for v in vendas}
+            ''', "`acabando` já dá o resultado certo, com um laço")]),
         programa("a03.2", ("Dois critérios de uma vez", "Two criteria at once"),
             ("""A coordenação quer a lista de espécies da **mais** vendida para a menos vendida e, no empate, em ordem alfabética. Escreva `classificar(vendas)`, que recebe uma lista de tuplas `(especie, quantidade)` e devolve a lista ordenada, sem mexer na original.""",
              """The coordinators want the species from **most** to least sold and, when tied, in alphabetical order. Write `classificar(vendas)` ("rank"), which receives a list of tuples `(species, quantity)` and returns the sorted list, without touching the original."""),
@@ -233,7 +243,7 @@ missao(
               '''),
              (("Empate, lista vazia e zero lugares", "Ties, empty list and zero places"), '''
               P = Programa()
-              P.caso("ranking", [[{"especie": e, "quantidade": 2} for e in "cab"], 3], ["1º a: 2", "2º b: 2", "3º c: 2"])
+              P.caso("ranking", [[{"especie": e, "quantidade": 2} for e in "cab"], 3], ["1º a: 2", "2º b: 2", "3º c: 2"], (lambda v: isinstance(v, list) and len(v) == 3, "As três empataram, e a ordem alfabética não foi respeitada. `most_common` e `reverse=True` deixam o empate na ordem de chegada: ordene por `(-total, nome)`.", "All three are tied, and the alphabetical order was not respected. `most_common` and `reverse=True` leave ties in order of arrival: sort by `(-total, name)`."))
               P.caso("ranking", [[], 5], [])
               P.caso("ranking", [[{"especie": "a", "quantidade": 1}], 0], [])
               '''),
@@ -275,7 +285,7 @@ missao(
                 for v in vendas: t[v["especie"]] = t.get(v["especie"], 0) + v["quantidade"]
                 o = sorted(t.items(), key=lambda x: x[1], reverse=True)
                 return [f"{i}º {n}: {q}" for i, (n, q) in enumerate(o[:quantos], 1) if q]
-            ''', "não bate")]),
+            ''', "As três empataram")]),
     ],
     ("""A compreensão guarda a lista inteira na memória. Para dados que não cabem, troque os colchetes por parênteses e tenha um gerador, assunto da missão das formigas. E `sorted` com acentos segue a ordem do código das letras: `"ipê"` vem depois de `"ipx"`. Para ordem de dicionário, limpe os acentos na chave ou use o módulo `locale`.""",
      """A comprehension keeps the whole list in memory. For data that does not fit, swap the square brackets for parentheses and you get a generator, the subject of the ants mission. And `sorted` with accents follows the character code order: `"ipê"` comes after `"ipx"`. For dictionary order, strip the accents in the key or use the `locale` module."""),

@@ -5,10 +5,13 @@ O gerador para se aparecer um comentário novo sem tradução aqui. Para um come
 import re
 
 EN = {
+    '"""Soma dois números."""': '"""Adds two numbers."""',
+    '"""Valor da conta em reais, com 2 casas."""': '"""Amount of the bill in reais, with 2 decimals."""',
     "# escreva fechar_dia(texto) e confira:": "# write fechar_dia(texto) and check:",
     "# {'Recife': (2, 13.3), 'Natal': (1, 3.0)}": "# {'Recife': (2, 13.3), 'Natal': (1, 3.0)}",
     "# escreva viagens(pesos, limite)": "# write viagens(pesos, limite)",
     "# escreva ranking(vendas, quantos)": "# write ranking(vendas, quantos)",
+    '# pega também o "nan", que float() aceita': '# also catches "nan", which float() accepts',
     "# escreva importar(linhas, categorias)": "# write importar(linhas, categorias)",
     '"""O argumento é o motivo da recusa."""': '"""The argument is the reason for the refusal."""',
     '"""Preço da entrada do parque, em reais."""': '"""Price of the park ticket, in reais."""',
@@ -25,6 +28,7 @@ EN = {
     ValueError.
     """''',
     "# escreva a suíte": "# write the suite",
+    '# float("nan") não levanta erro': '# float("nan") raises no error',
     "# leituras.csv  ->  resumo.json + rejeitadas.csv": "# leituras.csv  ->  resumo.json + rejeitadas.csv",
     '"""Devolve (valor, None) ou (None, motivo)."""': '"""Returns (value, None) or (None, reason)."""',
     "# escreva media_movel(valores, n) e primeiro_alerta(valores, n, limite)": "# write media_movel(valores, n) and primeiro_alerta(valores, n, limite)",

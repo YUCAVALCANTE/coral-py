@@ -38,11 +38,15 @@ missao(
 
             print(somar(2, 3))
             print(somar.__name__, "|", somar.__doc__)
-          ''', """
+          ''', ("""
             chamando somar (2, 3)
             5
             somar | Soma dois números.
-          """, ("Sem `@wraps`, o nome seria `nova` e a documentação sumiria: um pesadelo na hora de ler um traceback.", "Without `@wraps`, the name would be `nova` and the docstring would vanish: a nightmare when reading a traceback.")),
+          """, """
+            chamando somar (2, 3)
+            5
+            somar | Adds two numbers.
+          """), ("Sem `@wraps`, o nome seria `nova` e a documentação sumiria: um pesadelo na hora de ler um traceback.", "Without `@wraps`, the name would be `nova` and the docstring would vanish: a nightmare when reading a traceback.")),
         T("""Quando o decorador tem parâmetros, como `@tentar(3)`, há uma camada a mais: `tentar(3)` roda primeiro e devolve o decorador. São três funções, uma dentro da outra: a que recebe o parâmetro, a que recebe a função e a que recebe os argumentos.""",
           """When the decorator has parameters, as in `@tentar(3)`, there is one more layer: `tentar(3)` runs first and returns the decorator. Three functions, one inside the other: the one that receives the parameter, the one that receives the function and the one that receives the arguments."""),
         N("""Você já usou decoradores: `@pytest.mark.parametrize` é um. A biblioteca padrão traz outros prontos, como `@property`, `@functools.cache` (desde o Python 3.9) e `@dataclass`, da próxima missão.""",
