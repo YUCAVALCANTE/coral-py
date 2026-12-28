@@ -57,6 +57,8 @@ jobs:
           for i in $(seq 1 20); do curl -fs http://localhost:8000/ >/dev/null && break; sleep 0.5; done
       - name: Missões jogadas no navegador
         run: node testes/rio.mjs http://localhost:8000/
+      - name: Botão de próxima lição
+        run: node testes/proxima.mjs http://localhost:8000/
 
   acessibilidade:
     # Abre o jogo no navegador e roda a auditoria de acessibilidade (axe-core WCAG 2.2 AA, reflow em 320 px,
