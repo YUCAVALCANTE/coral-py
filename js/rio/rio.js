@@ -215,11 +215,12 @@ function pintaDicas() {
   d.innerHTML = e.dicas.slice(0, V.dicas).map((x, i) => `<div class="dica"><b>${J.t('dica')} ${i + 1}</b>${rico(x)}</div>`).join('') + (V.sol ? `<h3 class="ch">${L('Uma solução possível', 'One possible solution')}</h3><p>${L('Leia, feche e escreva a sua. Outros caminhos também passam.', 'Read it, close it and write yours. Other ways pass too.')}</p>${Object.entries(e.solucao).map(([n, c]) => `<p class="rio-arq">${esc(n)}</p>${pre(lingua(c), '', n)}`).join('')}` : '');
 }
 const campo = (rot, v) => v == null ? '' : `<div class="rio-campo"><span>${rot}</span><pre tabindex="0" role="region" aria-label="${rot}">${esc(v)}</pre></div>`;
+const denovo = () => `<button class="btn" data-rio="denovo">${J.t('retry')}</button>`;
 function pintaVolta() {
   const e = M.etapas[passo - 1], x = V.res, volta = app.querySelector('.rio-volta'), sai = app.querySelector('.rio-sai'), prv = app.querySelector('.rio-prv'); if (!volta) return;
   const r = x && x.r, provas = r && V.conferiu && !r.erro ? r.provas : [], ruim = provas.find(p => !p.ok);
   let h = '';
-  if (x && x.semPython) h = `<div class="rio-ret nao"><p><b>${L('O Python não abriu aqui', 'Python did not open here')}</b></p><p>${L('Pode ser a conexão, ou uma rede que bloqueia o jsDelivr, de onde ele vem. O seu código está guardado: tente de novo daqui a pouco.', 'It may be the connection, or a network that blocks jsDelivr, where it comes from. Your code is saved: try again in a while.')}</p></div>`;
+  if (x && x.semPython) h = `<div class="rio-ret nao"><p><b>${L('O Python não abriu aqui', 'Python did not open here')}</b></p><p>${L('Pode ser a conexão, ou uma rede que bloqueia o jsDelivr, de onde ele vem. O seu código está guardado: a tentativa não conta como erro.', 'It may be the connection, or a network that blocks jsDelivr, where it comes from. Your code is saved, and this try does not count as a mistake.')}</p>${denovo()}</div>`;
   else if (x && x.parou) h = `<div class="rio-ret nao"><p><b>${x.parou === 'eu' ? L('Você parou o programa', 'You stopped the program') : L(`Parado depois de ${LIMITE / 1000} segundos`, `Stopped after ${LIMITE / 1000} seconds`)}</b></p><p>${L('Procure um laço que não termina, ou uma conta feita muitas vezes sem precisar.', 'Look for a loop that never ends, or a computation repeated many times without need.')}</p></div>`;
   else if (r && r.erro) h = `<div class="rio-ret nao">${erroHtml(r.erro)}</div>`;
   else if (r && V.conferiu && r.ok) h = `<div class="rio-ret ok"><p><b>${I.check}${J.praise()}</b></p>${rico(e.explica)}</div>`;
@@ -238,8 +239,10 @@ async function roda(conferir) {
   const dados = {}; Object.entries(e.dados || {}).forEach(([n, c]) => { dados[n] = TX(c); });
   const arquivos = Object.fromEntries(Object.entries(ed.arquivos).filter(([n]) => !(n in dados)));
   const pedido = { arquivos, principal: e.principal || 'programa.py', dados, entrada: v.entrada === null ? [] : v.entrada.replace(/\n+$/, '').split('\n'), preparo: e.preparo || '', provas: e.provas.map(p => p.codigo), conferir, semente: 1 + Math.floor(Math.random() * 1e9), pytest: !!e.pytest };
-  const x = await corre(pedido, e.pacotes || [], f => { v.fase = f; diz(f === 'pacotes' ? L(`Carregando ${(e.pacotes || []).join(', ')}…`, `Loading ${(e.pacotes || []).join(', ')}…`) : J.t('rodando')); if (V === v) pintaBarra(); });
-  v.ocupado = false; v.fase = ''; v.res = x; if (V !== v || tela !== 'missao') return;
+  const lento = setTimeout(() => { const vt = app.querySelector('.rio-volta'); if (V === v && v.ocupado && vt) vt.innerHTML = `<div class="rio-ret nao" role="status"><p>${J.t('pyLento')}</p>${denovo()}</div>`; }, 20000);
+  const x = await corre(pedido, e.pacotes || [], f => { v.fase = f; if (f === 'rodando') { clearTimeout(lento); const vt = app.querySelector('.rio-volta'); if (V === v && vt) vt.innerHTML = ''; } diz(f === 'pacotes' ? L(`Carregando ${(e.pacotes || []).join(', ')}…`, `Loading ${(e.pacotes || []).join(', ')}…`) : J.t('rodando')); if (V === v) pintaBarra(); });
+  clearTimeout(lento); v.ocupado = false; v.fase = ''; v.res = x; if (V !== v || tela !== 'missao') return;
+  if (v.renovar) { v.renovar = false; if (x.semPython) { roda(conferir); return; } }
   diz(''); const ok = !!(conferir && x.r && x.r.ok);
   if (ok) { J.lsSet(RAS(e.id + '.ok'), JSON.stringify(Object.fromEntries(Object.keys(e.base).map(n => [n, arquivos[n]])))); avisa(true); passou(e); }
   else if (conferir && !x.semPython) { avisa(false); v.erros++; J.sfx('bad'); }
@@ -262,6 +265,7 @@ document.addEventListener('click', ev => {
   else if (a === 'decidir') { const e = M.etapas[passo - 1], ok = V.sel === e.certa; V.conf = true; avisa(ok); if (ok) passou(e); else { V.erros++; V.descartadas.add(V.sel); J.sfx('bad'); } telaMissao(); const r = app.querySelector('.rio-ret'); if (r) r.scrollIntoView({ block: 'nearest' }); const f = app.querySelector(ok ? '[data-rio=passo].btn' : '.opt:not([disabled])'); if (f) f.focus({ preventScroll: true }); }
   else if (a === 'rodar') roda(false);
   else if (a === 'conferir') roda(true);
+  else if (a === 'denovo') { if (V.ocupado) { V.renovar = true; derruba(); } else roda(V.conferiu); }
   else if (a === 'parar') { if (corre.parar) corre.parar(); }
   else if (a === 'meu') { const x = V.meu[b.dataset.n]; x.usa = !x.usa; telaMissao(); app.querySelector('[data-rio=meu]').focus({ preventScroll: true }); }
   else if (a === 'dica') {

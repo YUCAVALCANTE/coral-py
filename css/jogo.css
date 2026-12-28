@@ -191,6 +191,9 @@ h1,h2,h3{font-family:var(--pix);font-weight:400;line-height:1.4;margin:0;text-wr
 .saida{min-height:56px;white-space:pre-wrap}
 .code.saida::before{content:"saída >"}
 .aviso{color:var(--yel);font-size:20px}
+.pyaviso{margin:14px 0;scroll-margin-bottom:130px;padding:14px;border:4px solid var(--yel);background:var(--panel)}
+.pyaviso .aviso{margin:0 0 12px}
+.pyaviso .btn{max-width:300px}
 .node.trofeu{border-style:dashed}
 /* Rodapé com privacidade, termos e métricas */
 .foot2{display:flex;flex-wrap:wrap;gap:6px 18px;padding:0 0 40px;font-size:19px;color:var(--mute)}

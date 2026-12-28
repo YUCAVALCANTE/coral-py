@@ -59,6 +59,8 @@ jobs:
         run: node testes/rio.mjs http://localhost:8000/
       - name: Botão de próxima lição
         run: node testes/proxima.mjs http://localhost:8000/
+      - name: Aviso quando o Python não baixa
+        run: node testes/python-falha.mjs http://localhost:8000/
 
   acessibilidade:
     # Abre o jogo no navegador e roda a auditoria de acessibilidade (axe-core WCAG 2.2 AA, reflow em 320 px,
