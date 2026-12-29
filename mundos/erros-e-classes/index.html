@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Gerado por ferramentas/gerar_paginas.py a partir de conteudo/. Não edite à mão. -->
 <title>try, except e classes em Python: aula grátis com exercícios · Coral.py</title>
@@ -39,8 +40,10 @@
  }
 }
 </script>
+<script src="/code-fauna/js/medicao.js" defer></script>
 </head>
 <body>
+<header class="top"><div class="wrap"><a class="voltar" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a><a class="brand" href="../../">Coral.py</a></div></header>
 <main class="wrap seo" style="padding:32px 16px 60px">
 <p class="small"><a href="../../">Coral.py</a> · Mundo 8 de 16</p>
 <h1>try, except e classes em Python</h1>
@@ -48,10 +51,10 @@
 <p><a class="btn" href="../../#mundo-8">Jogar este mundo</a></p>
 <h2>try e except</h2>
 <p>Erros acontecem: um texto onde se esperava número, uma divisão por zero. Sem cuidado, o programa para na hora e mostra o erro, que o Python chama de exceção.</p>
-<pre class="code"><code>print(10 / 0)
+<pre class="code" tabindex="0"><code>print(10 / 0)
 # ZeroDivisionError: division by zero</code></pre>
 <p>Com try e except você combina com o Python: &quot;tente fazer isto; se der este erro, faça aquilo&quot;. O programa trata o problema e continua rodando.</p>
-<pre class="code"><code>def dividir(a, b):
+<pre class="code" tabindex="0"><code>def dividir(a, b):
     try:
         return a / b
     except ZeroDivisionError:
@@ -61,7 +64,7 @@
 print(dividir(10, 2))  # 5.0
 print(dividir(10, 0))  # avisa e devolve None</code></pre>
 <p>Cada problema tem um nome. ValueError: o valor não serve, como float(&quot;abc&quot;). KeyError: a chave não existe no dicionário. TypeError: os tipos não combinam, como &quot;5&quot; + 5. Capture só o erro que você espera, para não esconder outros problemas.</p>
-<pre class="code"><code>for texto in [&quot;42&quot;, &quot;3,5&quot;, &quot;abc&quot;]:
+<pre class="code" tabindex="0"><code>for texto in [&quot;42&quot;, &quot;3,5&quot;, &quot;abc&quot;]:
     try:
         print(float(texto.replace(&quot;,&quot;, &quot;.&quot;)))
     except ValueError:
@@ -69,12 +72,12 @@ print(dividir(10, 0))  # avisa e devolve None</code></pre>
 <p class="small">5 exercícios nesta lição.</p>
 <h2>Classes</h2>
 <p>Uma classe é um molde. Com ela você cria objetos que guardam dados (os atributos) e sabem fazer coisas (os métodos). Você já usa classes sem perceber: o DataFrame do pandas é uma.</p>
-<pre class="code"><code>class Pessoa:
+<pre class="code" tabindex="0"><code>class Pessoa:
     def __init__(self, nome, idade):
         self.nome = nome
         self.idade = idade</code></pre>
 <p>O __init__ roda quando o objeto nasce e guarda os dados em self, que quer dizer &quot;o próprio objeto&quot;. Um método é uma função dentro da classe e também recebe self, para poder usar os dados.</p>
-<pre class="code"><code>class Pessoa:
+<pre class="code" tabindex="0"><code>class Pessoa:
     def __init__(self, nome, idade):
         self.nome = nome
         self.idade = idade
@@ -88,7 +91,7 @@ print(maria.idade)     # 34</code></pre>
 <p class="small">5 exercícios nesta lição.</p>
 <h2>Na prática: objetos que se protegem</h2>
 <p>Uma classe pode ter vários métodos que mudam os próprios atributos. Cada objeto guarda os seus dados: mexer em um não muda o outro.</p>
-<pre class="code"><code>class Contador:
+<pre class="code" tabindex="0"><code>class Contador:
     def __init__(self):
         self.valor = 0
 
@@ -101,7 +104,7 @@ a.somar()
 a.somar()
 print(a.valor, b.valor)  # 2 0</code></pre>
 <p>Ler dados de fora pede cuidado: um item ruim não pode derrubar o programa inteiro. Coloque o try dentro do for, e só a linha com problema é pulada.</p>
-<pre class="code"><code>total = 0
+<pre class="code" tabindex="0"><code>total = 0
 for texto in [&quot;10&quot;, &quot;x&quot;, &quot;5&quot;]:
     try:
         total += int(texto)

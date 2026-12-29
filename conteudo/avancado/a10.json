@@ -1,0 +1,361 @@
+{
+ "id": "a10",
+ "lugar": "colmeia",
+ "mundo": 8,
+ "minutos": 45,
+ "titulo": {
+  "pt": "Classes de trabalho",
+  "en": "Working classes"
+ },
+ "resumo": {
+  "pt": "dataclass, composição, propriedades e tipos",
+  "en": "dataclass, composition, properties and type hints"
+ },
+ "caso": {
+  "pt": "Uma empresa de ônibus guarda cada viagem num dicionário. Metade do código escreve `viagem[\"poltronas\"]`, a outra metade `viagem[\"assentos\"]`, e uma venda passou do limite porque ninguém conferia. Uma classe boa dá nome às coisas, avisa quando o nome está errado e não deixa o objeto ficar num estado impossível.",
+  "en": "A bus company keeps each trip in a dictionary. Half of the code writes `trip[\"seats\"]`, the other half `trip[\"places\"]`, and a sale went over the limit because nobody checked. A good class names things, warns when the name is wrong and does not let the object reach an impossible state."
+ },
+ "guia": [
+  {
+   "tipo": "texto",
+   "texto": {
+    "pt": "Você já escreveu classes com `__init__`. Quando a classe serve principalmente para guardar dados, `@dataclass` escreve por você o `__init__`, um `repr` legível e o `==` que compara os campos. Os **tipos** ao lado dos nomes são obrigatórios ali.",
+    "en": "You have already written classes with `__init__`. When a class mainly holds data, `@dataclass` writes `__init__`, a readable `repr` and an `==` that compares the fields for you. The **types** next to the names are mandatory there."
+   }
+  },
+  {
+   "tipo": "codigo",
+   "codigo": "from dataclasses import dataclass\n\n@dataclass\nclass Trecho:\n    origem: str\n    destino: str\n    km: float = 0.0\n\na = Trecho(\"Recife\", \"Natal\", 285)\nprint(a)\nprint(a == Trecho(\"Recife\", \"Natal\", 285))\n",
+   "saida": "Trecho(origem='Recife', destino='Natal', km=285)\nTrue",
+   "legenda": {
+    "pt": "O `285` ficou inteiro mesmo com `km: float`. O Python não confere os tipos quando roda: quem confere são ferramentas como o `mypy`, e o editor.",
+    "en": "The `285` stayed an integer even with `km: float`. Python does not check types at run time: tools such as `mypy`, and your editor, do."
+   }
+  },
+  {
+   "tipo": "texto",
+   "texto": {
+    "pt": "Valor padrão que muda, como lista, precisa de `field(default_factory=list)`: cada objeto ganha a sua. É o defeito da \"lista que lembra demais\", e aqui o Python recusa na hora. `frozen=True` deixa o objeto imutável, o que permite usá-lo como chave de dicionário. O método `__post_init__` roda logo depois do `__init__` e é o lugar de validar.",
+    "en": "A default that can change, such as a list, needs `field(default_factory=list)`: each object gets its own. It is the \"list that remembers too much\" bug, and here Python refuses at once. `frozen=True` makes the object immutable, which lets you use it as a dictionary key. The method `__post_init__` runs right after `__init__` and is the place to validate."
+   }
+  },
+  {
+   "tipo": "texto",
+   "texto": {
+    "pt": "`@property` faz um método parecer atributo: `viagem.livres`, sem parênteses, calculado na hora e sempre certo. Guardar `livres` como número separado é pedir para ele desencontrar das vendas.",
+    "en": "`@property` makes a method look like an attribute: `trip.livres`, no parentheses, computed on the spot and always right. Keeping `livres` as a separate number is asking for it to drift away from the sales."
+   }
+  },
+  {
+   "tipo": "codigo",
+   "codigo": "from dataclasses import dataclass, field\n\n@dataclass\nclass Viagem:\n    poltronas: int\n    vendidas: list[int] = field(default_factory=list)\n\n    def __post_init__(self):\n        if self.poltronas < 1:\n            raise ValueError(\"a viagem precisa de poltronas\")\n\n    @property\n    def livres(self) -> int:\n        return self.poltronas - len(self.vendidas)\n\nv = Viagem(3)\nv.vendidas.append(1)\nprint(v.livres, Viagem(3).livres)\n",
+   "saida": "2 3"
+  },
+  {
+   "tipo": "texto",
+   "texto": {
+    "pt": "**Compor** é um objeto **ter** outro (a viagem tem um trecho). **Herdar** é um objeto **ser** um caso do outro (leito é uma poltrona). Na dúvida, componha: trocar uma peça é fácil, trocar de família não.",
+    "en": "To **compose** is for one object to **have** another (the trip has a route). To **inherit** is for one object to **be** a case of another (a sleeper is a seat). When in doubt, compose: swapping a part is easy, changing families is not."
+   }
+  }
+ ],
+ "etapas": [
+  {
+   "id": "a10.1",
+   "tipo": "codigo",
+   "titulo": {
+    "pt": "Um trecho que não muda",
+    "en": "A route that does not change"
+   },
+   "pede": {
+    "pt": "Escreva a dataclass **imutável** `Trecho` com `origem: str`, `destino: str`, `km: float` e `minutos: int`. Ela recusa com `ValueError` quilometragem ou tempo que não seja maior que zero. A propriedade `velocidade` devolve a média em km/h, com `round(x, 1)`, e `volta()` devolve **outro** `Trecho`, com origem e destino trocados.",
+    "en": "Write the **immutable** dataclass `Trecho` (\"route\") with `origem: str`, `destino: str`, `km: float` and `minutos: int`. It refuses, with `ValueError`, a distance or a time that is not greater than zero. The property `velocidade` returns the average speed in km/h, with `round(x, 1)`, and `volta()` (\"way back\") returns **another** `Trecho`, with origin and destination swapped."
+   },
+   "base": {
+    "programa.py": "class Trecho:\n    def __init__(self, origem, destino, km, minutos):\n        self.origem = origem\n        self.destino = destino\n        self.km = km\n        self.minutos = minutos\n\nida = Trecho(\"Recife\", \"Natal\", 285, 270)\nprint(ida)\n"
+   },
+   "solucao": {
+    "programa.py": "from dataclasses import dataclass, replace\n\n@dataclass(frozen=True)\nclass Trecho:\n    origem: str\n    destino: str\n    km: float\n    minutos: int\n\n    def __post_init__(self):\n        if self.km <= 0 or self.minutos <= 0:\n            raise ValueError(\"km e minutos precisam ser maiores que zero\")\n\n    @property\n    def velocidade(self) -> float:\n        return round(self.km / (self.minutos / 60), 1)\n\n    def volta(self) -> \"Trecho\":\n        return replace(self, origem=self.destino, destino=self.origem)\n\nida = Trecho(\"Recife\", \"Natal\", 285, 270)\nprint(ida)\nprint(ida.velocidade, ida.volta())\n"
+   },
+   "provas": [
+    {
+     "nome": {
+      "pt": "Compara por valor e serve de chave",
+      "en": "Compares by value and works as a key"
+     },
+     "codigo": "P = Programa()\nt = lambda: P.chama(\"Trecho\", \"Recife\", \"Natal\", 285, 270)\nexige(t() == t(), \"Dois trechos com os mesmos dados deveriam ser iguais. `@dataclass` escreve o `==` por você.\", \"Two routes with the same data should be equal. `@dataclass` writes `==` for you.\", chamada=\"Trecho(...) == Trecho(...)\")\nx = t()\ntry: x.km = 1\nexcept AttributeError: pass\nelse: raise Falha(\"Deu para mudar `km` depois de criado. O pedido é imutável: `@dataclass(frozen=True)`.\", \"It was possible to change `km` after creation. The request is immutable: `@dataclass(frozen=True)`.\")\nigual({t(): 5}.get(t()), 5, \"{trecho: 5}[trecho igual]\")\n"
+    },
+    {
+     "nome": {
+      "pt": "Velocidade é propriedade",
+      "en": "Speed is a property"
+     },
+     "codigo": "P = Programa()\nfor km, m in [(285, 270), (90, 60), (sorteio.randrange(50, 900), sorteio.randrange(40, 700))]:\n    x = P.chama(\"Trecho\", \"A\", \"B\", km, m)\n    v = P.dentro(lambda: x.velocidade, f\"Trecho('A', 'B', {km}, {m}).velocidade\")\n    exige(not callable(v), \"`velocidade` veio como método, e precisaria de parênteses. Coloque `@property` em cima dela.\", \"`velocidade` came as a method, and would need parentheses. Put `@property` above it.\")\n    igual(v, round(km / (m / 60), 1), f\"Trecho('A', 'B', {km}, {m}).velocidade\", (round(km / m, 1), \"Essa é a velocidade em km por **minuto**.\", \"That is the speed in km per **minute**.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "Volta é outro trecho",
+      "en": "The way back is another route"
+     },
+     "codigo": "P = Programa()\nx = P.chama(\"Trecho\", \"A\", \"B\", 10, 20)\ny = P.dentro(lambda: x.volta(), \"Trecho('A', 'B', 10, 20).volta()\")\nexige(y == P.chama(\"Trecho\", \"B\", \"A\", 10, 20), \"`volta()` deveria ser um `Trecho` de B para A, com os mesmos km e minutos.\", \"`volta()` should be a `Trecho` from B to A, with the same km and minutes.\", veio=y)\nexige(x.origem == \"A\", \"O trecho original mudou.\", \"The original route changed.\")\n"
+    },
+    {
+     "nome": {
+      "pt": "Valores impossíveis são recusados",
+      "en": "Impossible values are refused"
+     },
+     "codigo": "P = Programa()\nfor km, m in [(0, 10), (10, 0), (-1, 5), (5, -1)]:\n    P.levanta(ValueError, \"Trecho\", \"A\", \"B\", km, m)\n"
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Troque o `__init__` inteiro por quatro linhas `nome: tipo` embaixo de `@dataclass(frozen=True)`.",
+     "en": "Replace the whole `__init__` with four `name: type` lines under `@dataclass(frozen=True)`."
+    },
+    {
+     "pt": "Valide em `__post_init__(self)`: os campos já estão preenchidos quando ele roda.",
+     "en": "Validate in `__post_init__(self)`: the fields are already filled when it runs."
+    },
+    {
+     "pt": "Para a volta, crie outro: `Trecho(self.destino, self.origem, self.km, self.minutos)`.",
+     "en": "For the way back, create another: `Trecho(self.destino, self.origem, self.km, self.minutos)`."
+    }
+   ],
+   "explica": {
+    "pt": "Um valor que não muda pode ser passado para qualquer parte do programa sem medo: ninguém vai alterá-lo pelas suas costas. É por isso que textos e tuplas são assim.",
+    "en": "A value that does not change can be handed to any part of the program without fear: nobody will alter it behind your back. That is why texts and tuples are like that."
+   },
+   "principal": "programa.py"
+  },
+  {
+   "id": "a10.2",
+   "tipo": "escolha",
+   "titulo": {
+    "pt": "Herdar ou compor?",
+    "en": "Inherit or compose?"
+   },
+   "pede": {
+    "pt": "A empresa vai aceitar pagamento em dinheiro, cartão e Pix, e no ano que vem deve entrar mais um. Uma `Venda` precisa cobrar pelo meio escolhido. Qual desenho aguenta melhor a mudança?",
+    "en": "The company will accept cash, card and Pix (Brazil's instant payment), and next year another is expected. A `Venda` (sale) has to charge by the chosen method. Which design copes best with the change?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "`VendaDinheiro`, `VendaCartao` e `VendaPix`, todas filhas de `Venda`, cada uma com a sua cobrança",
+      "en": "`VendaDinheiro`, `VendaCartao` and `VendaPix`, all children of `Venda`, each with its own charging"
+     },
+     "fb": {
+      "pt": "Quando a venda também puder ser balcão ou site, serão seis classes. E uma venda não consegue trocar de classe se o cliente mudar o meio.",
+      "en": "When a sale can also be counter or website, there will be six classes. And a sale cannot change class if the customer changes the method."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Uma `Venda` que herda de `Dinheiro`, `Cartao` e `Pix` ao mesmo tempo, e escolhe o método certo",
+      "en": "A `Venda` that inherits from `Dinheiro`, `Cartao` and `Pix` at once, and picks the right method"
+     },
+     "fb": {
+      "pt": "Uma venda não **é** um cartão. Com três métodos `cobrar` herdados, vale o da primeira classe da lista, e os outros ficam escondidos.",
+      "en": "A sale **is** not a card. With three inherited `cobrar` methods, the one from the first class in the list wins, and the others stay hidden."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Um `if` em cada lugar que cobra, comparando o texto `\"pix\"`, `\"cartao\"` ou `\"dinheiro\"` da venda",
+      "en": "An `if` in every place that charges, comparing the sale's text `\"pix\"`, `\"cartao\"` or `\"dinheiro\"`"
+     },
+     "fb": {
+      "pt": "Funciona até alguém escrever `\"Pix\"`. E o meio novo obriga a achar todos os `if` espalhados.",
+      "en": "It works until someone writes `\"Pix\"`. And the new method forces you to find every scattered `if`."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Uma `Venda` que **tem** um objeto de pagamento, e qualquer objeto com o método `cobrar` serve",
+      "en": "A `Venda` that **has** a payment object, and any object with a `cobrar` method will do"
+     }
+    }
+   ],
+   "certa": 3,
+   "explica": {
+    "pt": "Isso é composição, e o combinado \"ter o método `cobrar`\" pode ser escrito com `typing.Protocol`. O meio novo vira uma classe nova, e a `Venda` não muda uma linha.",
+    "en": "That is composition, and the agreement \"to have a `cobrar` method\" can be written down with `typing.Protocol`. The new method becomes a new class, and `Venda` does not change a single line."
+   }
+  },
+  {
+   "id": "a10.3",
+   "tipo": "codigo",
+   "titulo": {
+    "pt": "O relatório não escolhe o formato",
+    "en": "The report does not choose the format"
+   },
+   "pede": {
+    "pt": "`Relatorio` recebe um **formatador** pronto e o usa. Escreva dois: `Texto`, em que `linha(nome, valor)` devolve `\"Natal: 12\"`, e `Csv`, em que devolve `\"Natal;12\"`. Depois complete `Relatorio.montar()`: uma linha para cada par de `dados`, em ordem alfabética do nome, juntas por `\\n`.\n\nAs provas vão passar um formatador que você nunca viu. `Relatorio` não pode saber qual é.",
+    "en": "`Relatorio` (\"report\") receives a ready-made **formatter** and uses it. Write two: `Texto`, where `linha(nome, valor)` returns `\"Natal: 12\"`, and `Csv`, where it returns `\"Natal;12\"`. Then complete `Relatorio.montar()` (\"build\"): one line for each pair in `dados`, in alphabetical order of the name, joined by `\\n`.\n\nThe checks will pass a formatter you have never seen. `Relatorio` must not know which one it is."
+   },
+   "base": {
+    "programa.py": "from dataclasses import dataclass\nfrom typing import Protocol\n\nclass Formatador(Protocol):\n    def linha(self, nome: str, valor: int) -> str: ...\n\nclass Texto:\n    def linha(self, nome: str, valor: int) -> str:\n        ...\n\nclass Csv:\n    def linha(self, nome: str, valor: int) -> str:\n        ...\n\n@dataclass\nclass Relatorio:\n    dados: dict[str, int]\n    formatador: Formatador\n\n    def montar(self) -> str:\n        ...\n\nvendas = {\"Natal\": 12, \"Belém\": 30}\nprint(Relatorio(vendas, Texto()).montar())\nprint(Relatorio(vendas, Csv()).montar())\n"
+   },
+   "solucao": {
+    "programa.py": "from dataclasses import dataclass\nfrom typing import Protocol\n\nclass Formatador(Protocol):\n    def linha(self, nome: str, valor: int) -> str: ...\n\nclass Texto:\n    def linha(self, nome: str, valor: int) -> str:\n        return f\"{nome}: {valor}\"\n\nclass Csv:\n    def linha(self, nome: str, valor: int) -> str:\n        return f\"{nome};{valor}\"\n\n@dataclass\nclass Relatorio:\n    dados: dict[str, int]\n    formatador: Formatador\n\n    def montar(self) -> str:\n        pares = sorted(self.dados.items())\n        return \"\\n\".join(self.formatador.linha(nome, valor) for nome, valor in pares)\n\nvendas = {\"Natal\": 12, \"Belém\": 30}\nprint(Relatorio(vendas, Texto()).montar())\nprint(Relatorio(vendas, Csv()).montar())\n"
+   },
+   "provas": [
+    {
+     "nome": {
+      "pt": "Os dois formatos pedidos",
+      "en": "The two requested formats"
+     },
+     "codigo": "P = Programa()\nd = {\"Natal\": 12, \"Belém\": 30}\nfor k, e in [(\"Texto\", \"Belém: 30\\nNatal: 12\"), (\"Csv\", \"Belém;30\\nNatal;12\")]:\n    r = P.chama(\"Relatorio\", d, P.chama(k))\n    igual(P.dentro(lambda: r.montar(), f\"Relatorio({d}, {k}()).montar()\"), e, f\"Relatorio({d}, {k}()).montar()\", (\"\\n\".join(reversed(e.split(\"\\n\"))), \"As linhas estão certas, mas na ordem do dicionário. O pedido é ordem alfabética.\", \"The lines are right, but in dictionary order. The request is alphabetical order.\"), (lambda v: isinstance(v, str) and v.endswith(\"\\n\"), \"Sobrou uma quebra de linha no fim. `join` põe o separador só **entre** as linhas.\", \"There is an extra line break at the end. `join` puts the separator only **between** the lines.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "Um formatador desconhecido",
+      "en": "An unknown formatter"
+     },
+     "codigo": "P = Programa()\nclass Estrelas:\n    def __init__(self): self.n = 0\n    def linha(self, nome, valor):\n        self.n += 1\n        return f\"{self.n}) {nome} \" + \"*\" * valor\nr = P.chama(\"Relatorio\", {\"b\": 2, \"a\": 1}, Estrelas())\nigual(P.dentro(lambda: r.montar(), \"Relatorio({'b': 2, 'a': 1}, Estrelas()).montar()\"), \"1) a *\\n2) b **\", \"Relatorio(..., Estrelas()).montar()\", (lambda v: isinstance(v, str) and (\"a: 1\" in v or \"a;1\" in v), \"O relatório ignorou o formatador que recebeu. Chame `self.formatador.linha(...)`, sem perguntar o tipo dele.\", \"The report ignored the formatter it received. Call `self.formatador.linha(...)`, without asking its type.\"), (None, \"Com um formatador novo, o relatório não devolveu nada. Há um `if` escolhendo pelo tipo?\", \"With a new formatter, the report returned nothing. Is there an `if` choosing by type?\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "Sem dados",
+      "en": "No data"
+     },
+     "codigo": "P = Programa()\nr = P.chama(\"Relatorio\", {}, P.chama(\"Texto\"))\nigual(P.dentro(lambda: r.montar(), \"Relatorio({}, Texto()).montar()\"), \"\", \"Relatorio({}, Texto()).montar()\")\n"
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "`Texto` e `Csv` só precisam de uma f-string cada.",
+     "en": "`Texto` and `Csv` only need one f-string each."
+    },
+    {
+     "pt": "Dentro de `montar`, quem sabe escrever uma linha é `self.formatador`.",
+     "en": "Inside `montar`, the one who knows how to write a line is `self.formatador`."
+    },
+    {
+     "pt": "`sorted(self.dados.items())` já ordena pelo nome; junte tudo com `\"\\n\".join(...)`.",
+     "en": "`sorted(self.dados.items())` already sorts by name; join it all with `\"\\n\".join(...)`."
+    }
+   ],
+   "explica": {
+    "pt": "`Texto` não herda de `Formatador` e mesmo assim serve: basta ter o método com a forma combinada. É o *duck typing* do Python, e o `Protocol` deixa esse acordo escrito para o `mypy` conferir.",
+    "en": "`Texto` does not inherit from `Formatador` and still fits: having the method with the agreed shape is enough. This is Python's *duck typing*, and `Protocol` writes the agreement down so that `mypy` can check it."
+   },
+   "principal": "programa.py"
+  },
+  {
+   "id": "a10.4",
+   "tipo": "codigo",
+   "titulo": {
+    "pt": "O ônibus não lota demais",
+    "en": "The bus never overfills"
+   },
+   "pede": {
+    "pt": "Escreva `Viagem(trecho, poltronas)` do zero, com estas garantias:\n\n- `vender(passageiro, poltrona=None)`: vende a poltrona pedida ou, sem pedido, a **menor** livre; devolve o número;\n- antes de vender, confere nesta ordem: levanta `Lotado` (sua exceção) se não houver nenhuma livre, e `ValueError` se a poltrona não existir ou já estiver vendida;\n- `cancelar(poltrona)`: libera; `KeyError` se ela não estava vendida;\n- propriedades `livres` (quantas) e `mapa` (dicionário poltrona → passageiro, em ordem de poltrona). Mexer no `mapa` devolvido **não** muda a viagem;\n- `len(viagem)` é o número de passageiros e `\"Ana\" in viagem` diz se Ana viaja.\n\nPoltronas vão de 1 a `poltronas`.",
+    "en": "Write `Viagem(trecho, poltronas)` (\"trip\": route, seats) from scratch, with these guarantees:\n\n- `vender(passageiro, poltrona=None)` (\"sell\": passenger, seat): sells the requested seat or, with no request, the **lowest** free one; returns the number;\n- before selling, checks in this order: raises `Lotado` (\"full\", your exception) if there are none free, and `ValueError` if the seat does not exist or is already sold;\n- `cancelar(poltrona)` (\"cancel\"): frees it; `KeyError` if it was not sold;\n- properties `livres` (how many are free) and `mapa` (dictionary seat → passenger, in seat order). Changing the returned `mapa` does **not** change the trip;\n- `len(viagem)` is the number of passengers and `\"Ana\" in viagem` tells whether Ana is travelling.\n\nSeats go from 1 to `poltronas`."
+   },
+   "base": {
+    "programa.py": {
+     "pt": "# escreva Lotado e Viagem(trecho, poltronas)\n",
+     "en": "# write Lotado and Viagem(trecho, poltronas)\n"
+    }
+   },
+   "solucao": {
+    "programa.py": {
+     "pt": "class Lotado(Exception):\n    \"\"\"Não há poltrona livre nesta viagem.\"\"\"\n\nclass Viagem:\n    def __init__(self, trecho: str, poltronas: int) -> None:\n        self.trecho = trecho\n        self.poltronas = poltronas\n        self._vendidas: dict[int, str] = {}\n\n    def vender(self, passageiro: str, poltrona: int | None = None) -> int:\n        livres = [n for n in range(1, self.poltronas + 1) if n not in self._vendidas]\n        if not livres:\n            raise Lotado(self.trecho)\n        if poltrona is None:\n            poltrona = livres[0]\n        if poltrona not in livres:\n            raise ValueError(f\"poltrona {poltrona} não está disponível\")\n        self._vendidas[poltrona] = passageiro\n        return poltrona\n\n    def cancelar(self, poltrona: int) -> None:\n        del self._vendidas[poltrona]\n\n    @property\n    def livres(self) -> int:\n        return self.poltronas - len(self._vendidas)\n\n    @property\n    def mapa(self) -> dict[int, str]:\n        return dict(sorted(self._vendidas.items()))\n\n    def __len__(self) -> int:\n        return len(self._vendidas)\n\n    def __contains__(self, passageiro: str) -> bool:\n        return passageiro in self._vendidas.values()\n\nv = Viagem(\"Recife → Natal\", 4)\nv.vender(\"Ana\", 3)\nprint(v.vender(\"Beto\"), v.livres, \"Ana\" in v, v.mapa)\n",
+     "en": "class Lotado(Exception):\n    \"\"\"There is no free seat on this trip.\"\"\"\n\nclass Viagem:\n    def __init__(self, trecho: str, poltronas: int) -> None:\n        self.trecho = trecho\n        self.poltronas = poltronas\n        self._vendidas: dict[int, str] = {}\n\n    def vender(self, passageiro: str, poltrona: int | None = None) -> int:\n        livres = [n for n in range(1, self.poltronas + 1) if n not in self._vendidas]\n        if not livres:\n            raise Lotado(self.trecho)\n        if poltrona is None:\n            poltrona = livres[0]\n        if poltrona not in livres:\n            raise ValueError(f\"poltrona {poltrona} não está disponível\")\n        self._vendidas[poltrona] = passageiro\n        return poltrona\n\n    def cancelar(self, poltrona: int) -> None:\n        del self._vendidas[poltrona]\n\n    @property\n    def livres(self) -> int:\n        return self.poltronas - len(self._vendidas)\n\n    @property\n    def mapa(self) -> dict[int, str]:\n        return dict(sorted(self._vendidas.items()))\n\n    def __len__(self) -> int:\n        return len(self._vendidas)\n\n    def __contains__(self, passageiro: str) -> bool:\n        return passageiro in self._vendidas.values()\n\nv = Viagem(\"Recife → Natal\", 4)\nv.vender(\"Ana\", 3)\nprint(v.vender(\"Beto\"), v.livres, \"Ana\" in v, v.mapa)\n"
+    }
+   },
+   "provas": [
+    {
+     "nome": {
+      "pt": "Vende a pedida e a menor livre",
+      "en": "Sells the requested one and the lowest free one"
+     },
+     "codigo": "P = Programa(); v = P.chama(\"Viagem\", \"A → B\", 4)\nigual(P.dentro(lambda: [v.vender(\"Ana\", 1), v.vender(\"Beto\"), v.vender(\"Caio\", 4), v.vender(\"Duda\")], \"vender Ana na 1, Beto, Caio na 4, Duda\"), [1, 2, 4, 3], \"[vender('Ana', 1), vender('Beto'), vender('Caio', 4), vender('Duda')]\", (lambda x: x[1] == 1, \"Beto recebeu a poltrona da Ana.\", \"Beto got Ana's seat.\"), (lambda x: None in x, \"`vender` precisa **devolver** o número da poltrona.\", \"`vender` must **return** the seat number.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "Recusas certas, na ordem certa",
+      "en": "The right refusals, in the right order"
+     },
+     "codigo": "P = Programa(); v = P.chama(\"Viagem\", \"A → B\", 2); L_ = P.pega(\"Lotado\")\nexige(isinstance(L_, type) and issubclass(L_, Exception), \"`Lotado` precisa ser uma exceção.\", \"`Lotado` must be an exception.\")\ndef q(f):\n    try: f()\n    except Exception as e: return type(e).__name__\n    return \"nada\"\nigual(P.dentro(lambda: [q(lambda: v.vender(\"Ana\", n)) for n in (0, 3, -1)]), [\"ValueError\"] * 3, \"vender nas poltronas 0, 3 e -1 de um ônibus de 2\")\nP.dentro(lambda: v.vender(\"Ana\", 1))\nigual(P.dentro(lambda: q(lambda: v.vender(\"Beto\", 1))), \"ValueError\", \"vender de novo a poltrona 1\", (\"nada\", \"A mesma poltrona foi vendida duas vezes.\", \"The same seat was sold twice.\"))\nP.dentro(lambda: v.vender(\"Beto\"))\nigual(P.dentro(lambda: [q(lambda: v.vender(\"Caio\")), q(lambda: v.vender(\"Caio\", 2))]), [\"Lotado\", \"Lotado\"], \"vender num ônibus cheio, sem e com poltrona pedida\", (lambda x: x[0] != \"Lotado\", \"Com o ônibus cheio, `vender` deveria levantar `Lotado`.\", \"With the bus full, `vender` should raise `Lotado`.\"), ([\"Lotado\", \"ValueError\"], \"Com o ônibus cheio, `Lotado` vem primeiro, mesmo que a pessoa peça uma poltrona.\", \"With the bus full, `Lotado` comes first, even if the person asks for a seat.\"))\nigual(P.dentro(lambda: q(lambda: v.cancelar(9))), \"KeyError\", \"cancelar(9), que não foi vendida\")\n"
+    },
+    {
+     "nome": {
+      "pt": "Cancelar libera, e as contas acompanham",
+      "en": "Cancelling frees, and the counts follow"
+     },
+     "codigo": "P = Programa(); v = P.chama(\"Viagem\", \"A → B\", 3)\ndef r():\n    v.vender(\"Ana\"); v.vender(\"Beto\"); v.cancelar(1)\n    a = (v.livres, len(v), \"Ana\" in v, \"Beto\" in v)\n    return a, v.vender(\"Caio\"), v.mapa, list(v.mapa)\nigual(P.dentro(r, \"Ana, Beto, cancelar(1), Caio\"), ((2, 1, False, True), 1, {1: \"Caio\", 2: \"Beto\"}, [1, 2]), \"((livres, len, 'Ana' in v, 'Beto' in v), vender('Caio'), mapa, ordem)\", (lambda x: callable(x[0][0]), \"`livres` precisa ser propriedade: sem parênteses.\", \"`livres` must be a property: no parentheses.\"), (lambda x: x[3] == [2, 1], \"O `mapa` não está em ordem de poltrona.\", \"`mapa` is not in seat order.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "Ninguém mexe por fora",
+      "en": "Nobody meddles from outside"
+     },
+     "codigo": "P = Programa(); v, w = P.chama(\"Viagem\", \"A → B\", 3), P.chama(\"Viagem\", \"C → D\", 3)\ndef r():\n    v.vender(\"Ana\"); m = v.mapa; m[2] = \"Clandestino\"\n    return len(v), v.livres, len(w)\nigual(P.dentro(r, \"mudar o dicionário devolvido por mapa\"), (1, 2, 0), \"(len(v), v.livres, len(w)) depois de mudar o mapa devolvido\", (lambda x: x[0] == 2, \"Mudar o dicionário devolvido colocou um clandestino no ônibus. Devolva uma cópia.\", \"Changing the returned dictionary put a stowaway on the bus. Return a copy.\"), (lambda x: x[2] == 1, \"As duas viagens dividem os mesmos passageiros: o dicionário precisa nascer no `__init__`.\", \"Both trips share the same passengers: the dictionary must be created in `__init__`.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "Um dia sorteado de vendas e cancelamentos",
+      "en": "A random day of sales and cancellations"
+     },
+     "codigo": "P = Programa(); n = sorteio.randrange(5, 20); v, m = P.chama(\"Viagem\", \"A → B\", n), {}\ndef r():\n    for i in range(150):\n        if m and sorteio.random() < .45:\n            p = sorteio.choice(list(m)); v.cancelar(p); del m[p]\n        elif len(m) < n:\n            livre = [x for x in range(1, n + 1) if x not in m]; p = sorteio.choice([None, sorteio.choice(livre)])\n            k = v.vender(f\"p{i}\", p); exige(k == (p or livre[0]), \"A poltrona vendida não é a combinada num dia com muitos cancelamentos.\", \"The seat sold is not the agreed one on a day with many cancellations.\", veio=k, esperado=p or livre[0]); m[k] = f\"p{i}\"\n        if len(v) != len(m) or v.livres != n - len(m): raise Falha(\"`len` e `livres` se desencontraram das vendas.\", \"`len` and `livres` drifted away from the sales.\")\n    return v.mapa\nigual(P.dentro(r, \"150 operações\"), dict(sorted(m.items())), \"mapa depois de 150 operações\")\n"
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Guarde **uma** coisa só: o dicionário poltrona → passageiro. `livres`, `len` e `mapa` saem dele.",
+     "en": "Store **one** thing only: the dictionary seat → passenger. `livres`, `len` and `mapa` come from it."
+    },
+    {
+     "pt": "Confira na ordem: lotado, depois se a poltrona está entre as livres. Só então venda.",
+     "en": "Check in order: full, then whether the seat is among the free ones. Only then sell."
+    },
+    {
+     "pt": "`__len__` responde a `len(v)` e `__contains__` responde a `in`. Para a cópia, `dict(sorted(...))`.",
+     "en": "`__len__` answers `len(v)` and `__contains__` answers `in`. For the copy, `dict(sorted(...))`."
+    }
+   ],
+   "explica": {
+    "pt": "Uma verdade só, guardada num lugar só, e tudo o mais calculado. O sublinhado em `_vendidas` avisa que é assunto interno: o Python não impede o acesso, mas quem respeita o combinado não usa.",
+    "en": "A single truth, kept in a single place, and everything else computed. The underscore in `_vendidas` says it is an internal matter: Python does not prevent access, but whoever respects the convention stays out."
+   },
+   "sozinho": true,
+   "principal": "programa.py"
+  }
+ ],
+ "limites": {
+  "pt": "Nem tudo precisa ser classe. Se ela só tem `__init__` e um método, uma função basta. E tipos anotados não validam dados que chegam de fora: um JSON com `\"km\": \"dez\"` entra numa dataclass sem protesto. Para isso, valide no `__post_init__` ou use uma biblioteca como o Pydantic.",
+  "en": "Not everything needs to be a class. If it only has `__init__` and one method, a function is enough. And annotated types do not validate data coming from outside: a JSON with `\"km\": \"ten\"` enters a dataclass without protest. For that, validate in `__post_init__` or use a library such as Pydantic."
+ },
+ "trabalho": {
+  "pt": "Em equipe, os tipos são lidos o dia inteiro: o editor completa nomes, avisa do `None` esquecido e mostra o que a função devolve. Projetos sérios rodam `mypy` ou `pyright` junto com os testes.",
+  "en": "In a team, types are read all day long: the editor completes names, warns about the forgotten `None` and shows what a function returns. Serious projects run `mypy` or `pyright` along with the tests."
+ },
+ "pontes": [
+  {
+   "url": "/armadillo-ts/",
+   "texto": {
+    "pt": "Uma linguagem em que os tipos são conferidos antes de rodar: Armadillo.ts",
+    "en": "A language where types are checked before running: Armadillo.ts"
+   }
+  },
+  {
+   "url": "/heron-arch/",
+   "texto": {
+    "pt": "Desenhar sistemas maiores: Heron.arch",
+    "en": "Designing larger systems: Heron.arch"
+   }
+  }
+ ],
+ "fontes": [
+  {
+   "url": "https://docs.python.org/3.12/library/dataclasses.html",
+   "texto": "docs.python.org · dataclasses"
+  },
+  {
+   "url": "https://docs.python.org/3.12/library/typing.html#typing.Protocol",
+   "texto": "docs.python.org · typing.Protocol"
+  }
+ ]
+}

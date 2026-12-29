@@ -1,0 +1,429 @@
+{
+ "id": "a09",
+ "lugar": "casulos",
+ "mundo": 8,
+ "minutos": 45,
+ "titulo": {
+  "pt": "Funções que vestem funções",
+  "en": "Functions that dress functions"
+ },
+ "resumo": {
+  "pt": "closures, @decorador, functools.wraps e parâmetros",
+  "en": "closures, @decorator, functools.wraps and parameters"
+ },
+ "caso": {
+  "pt": "O sistema de uma biblioteca pública tem 60 funções, e a direção quer saber quais são lentas, quais falham e quantas vezes cada uma é usada. Escrever o mesmo cronômetro dentro das 60 é copiar o mesmo erro 60 vezes. Um decorador põe o comportamento **em volta** da função, com uma linha.",
+  "en": "A public library's system has 60 functions, and the board wants to know which are slow, which fail and how often each is used. Writing the same stopwatch inside all 60 means copying the same mistake 60 times. A decorator puts the behaviour **around** the function, with a single line."
+ },
+ "guia": [
+  {
+   "tipo": "texto",
+   "texto": {
+    "pt": "Função em Python é um valor como outro: dá para guardar numa variável, passar como argumento e devolver. Uma função criada dentro de outra lembra das variáveis de onde nasceu. Isso se chama **closure**.",
+    "en": "In Python a function is a value like any other: you can store it in a variable, pass it as an argument and return it. A function created inside another remembers the variables from where it was born. That is called a **closure**."
+   }
+  },
+  {
+   "tipo": "codigo",
+   "codigo": "def multiplicador(fator):\n    def conta(x):\n        return x * fator\n    return conta\n\ndobro = multiplicador(2)\ntriplo = multiplicador(3)\nprint(dobro(10), triplo(10))\n",
+   "saida": "20 30",
+   "legenda": {
+    "pt": "`multiplicador` já terminou, e `dobro` ainda sabe que o fator é 2.",
+    "en": "`multiplicador` has already finished, and `dobro` still knows the factor is 2."
+   }
+  },
+  {
+   "tipo": "texto",
+   "texto": {
+    "pt": "Um **decorador** recebe uma função e devolve outra no lugar dela. Escrever `@anunciar` em cima de `def somar` é o mesmo que escrever `somar = anunciar(somar)` logo depois. O `*args, **kwargs` repassa qualquer argumento, seja a função qual for.",
+    "en": "A **decorator** receives a function and returns another in its place. Writing `@anunciar` above `def somar` is the same as writing `somar = anunciar(somar)` right after. `*args, **kwargs` passes any argument along, whatever the function."
+   }
+  },
+  {
+   "tipo": "codigo",
+   "codigo": {
+    "pt": "from functools import wraps\n\ndef anunciar(funcao):\n    @wraps(funcao)\n    def nova(*args, **kwargs):\n        print(\"chamando\", funcao.__name__, args)\n        return funcao(*args, **kwargs)\n    return nova\n\n@anunciar\ndef somar(a, b):\n    \"\"\"Soma dois números.\"\"\"\n    return a + b\n\nprint(somar(2, 3))\nprint(somar.__name__, \"|\", somar.__doc__)\n",
+    "en": "from functools import wraps\n\ndef anunciar(funcao):\n    @wraps(funcao)\n    def nova(*args, **kwargs):\n        print(\"chamando\", funcao.__name__, args)\n        return funcao(*args, **kwargs)\n    return nova\n\n@anunciar\ndef somar(a, b):\n    \"\"\"Adds two numbers.\"\"\"\n    return a + b\n\nprint(somar(2, 3))\nprint(somar.__name__, \"|\", somar.__doc__)\n"
+   },
+   "saida": {
+    "pt": "chamando somar (2, 3)\n5\nsomar | Soma dois números.",
+    "en": "chamando somar (2, 3)\n5\nsomar | Adds two numbers."
+   },
+   "legenda": {
+    "pt": "Sem `@wraps`, o nome seria `nova` e a documentação sumiria: um pesadelo na hora de ler um traceback.",
+    "en": "Without `@wraps`, the name would be `nova` and the docstring would vanish: a nightmare when reading a traceback."
+   }
+  },
+  {
+   "tipo": "texto",
+   "texto": {
+    "pt": "Quando o decorador tem parâmetros, como `@tentar(3)`, há uma camada a mais: `tentar(3)` roda primeiro e devolve o decorador. São três funções, uma dentro da outra: a que recebe o parâmetro, a que recebe a função e a que recebe os argumentos.",
+    "en": "When the decorator has parameters, as in `@tentar(3)`, there is one more layer: `tentar(3)` runs first and returns the decorator. Three functions, one inside the other: the one that receives the parameter, the one that receives the function and the one that receives the arguments."
+   }
+  },
+  {
+   "tipo": "nota",
+   "texto": {
+    "pt": "Você já usou decoradores: `@pytest.mark.parametrize` é um. A biblioteca padrão traz outros prontos, como `@property`, `@functools.cache` (desde o Python 3.9) e `@dataclass`, da próxima missão.",
+    "en": "You have already used decorators: `@pytest.mark.parametrize` is one. The standard library brings others ready-made, such as `@property`, `@functools.cache` (since Python 3.9) and `@dataclass`, from the next mission."
+   }
+  }
+ ],
+ "etapas": [
+  {
+   "id": "a09.1",
+   "tipo": "codigo",
+   "titulo": {
+    "pt": "Uma fábrica de descontos",
+    "en": "A discount factory"
+   },
+   "pede": {
+    "pt": "Escreva `desconto(porcentagem)`, que **devolve uma função**. A função devolvida recebe um preço e devolve o preço com o desconto, em `round(x, 2)`. Assim, `meia = desconto(50)` e `meia(30)` dá `15.0`. Porcentagem fora de 0 a 100 levanta `ValueError` na hora de **criar**, e não na de usar.",
+    "en": "Write `desconto(porcentagem)` (\"discount\"), which **returns a function**. The returned function receives a price and returns the discounted price, with `round(x, 2)`. So `meia = desconto(50)` and `meia(30)` gives `15.0`. A percentage outside 0 to 100 raises `ValueError` when it is **created**, not when it is used."
+   },
+   "base": {
+    "programa.py": "def desconto(porcentagem):\n    ...\n\nmeia = desconto(50)\nsocio = desconto(15)\nprint(meia(30), socio(30))\n"
+   },
+   "solucao": {
+    "programa.py": "def desconto(porcentagem):\n    if not 0 <= porcentagem <= 100:\n        raise ValueError(f\"porcentagem inválida: {porcentagem}\")\n\n    def aplicar(preco):\n        return round(preco * (100 - porcentagem) / 100, 2)\n    return aplicar\n\nmeia = desconto(50)\nsocio = desconto(15)\nprint(meia(30), socio(30))\n"
+   },
+   "provas": [
+    {
+     "nome": {
+      "pt": "Devolve uma função que lembra a porcentagem",
+      "en": "Returns a function that remembers the percentage"
+     },
+     "codigo": "P = Programa()\nf = P.chama(\"desconto\", 50)\nexige(callable(f), \"`desconto(50)` precisa devolver uma função, e não um valor. Escreva `return aplicar`, sem parênteses.\", \"`desconto(50)` must return a function, not a value. Write `return aplicar`, without parentheses.\", chamada=\"desconto(50)\", veio=f, esperado=\"uma função\")\nigual(P.dentro(lambda: f(30), \"desconto(50)(30)\"), 15.0, \"desconto(50)(30)\")\n"
+    },
+    {
+     "nome": {
+      "pt": "Duas funções criadas não se atrapalham",
+      "en": "Two functions created do not get in each other's way"
+     },
+     "codigo": "P = Programa()\nps = [sorteio.randrange(1, 100) for _ in range(6)]\nfs = [P.chama(\"desconto\", p) for p in ps]\nfor p, f in zip(ps, fs):\n    x = sorteio.randrange(100, 20000) / 100\n    igual(P.dentro(lambda: f(x), f\"desconto({p})({x})\"), round(x * (100 - p) / 100, 2), f\"desconto({p})({x})\", (lambda v: abs(v - x * p / 100) < .011, \"Veio o valor do desconto, e não o preço já descontado.\", \"The amount of the discount came back, not the discounted price.\"), (lambda v: abs(v - x * (100 - ps[-1]) / 100) < .011, \"Todas as funções usam a última porcentagem criada. Ela precisa vir do parâmetro, e não de uma variável global.\", \"All functions use the last percentage created. It must come from the parameter, not from a global variable.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "Porcentagem sem sentido é recusada ao criar",
+      "en": "A senseless percentage is refused at creation"
+     },
+     "codigo": "P = Programa()\nfor p in (-1, 101):\n    P.levanta(ValueError, \"desconto\", p)\nigual(P.dentro(lambda: P.chama(\"desconto\", 100)(80)), 0.0, \"desconto(100)(80)\")\nigual(P.dentro(lambda: P.chama(\"desconto\", 0)(80)), 80.0, \"desconto(0)(80)\")\n"
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Escreva um `def aplicar(preco):` **dentro** de `desconto`. Ela enxerga `porcentagem` sem receber.",
+     "en": "Write a `def aplicar(preco):` **inside** `desconto`. It can see `porcentagem` without receiving it."
+    },
+    {
+     "pt": "Devolva a função, e não o resultado dela: `return aplicar`.",
+     "en": "Return the function, not its result: `return aplicar`."
+    },
+    {
+     "pt": "O `if` com o `raise` fica antes do `def` de dentro.",
+     "en": "The `if` with the `raise` goes before the inner `def`."
+    }
+   ],
+   "explica": {
+    "pt": "Cada chamada de `desconto` cria uma função nova, com a sua própria porcentagem guardada. Falhar na criação é um presente para quem usa: o erro aparece na linha onde foi cometido.",
+    "en": "Each call to `desconto` creates a new function, with its own percentage kept. Failing at creation is a gift to the user: the error shows up on the line where it was made."
+   },
+   "principal": "programa.py"
+  },
+  {
+   "id": "a09.2",
+   "tipo": "codigo",
+   "titulo": {
+    "pt": "O decorador que estraga tudo",
+    "en": "The decorator that ruins everything"
+   },
+   "pede": {
+    "pt": "`contar` deveria contar quantas vezes cada função foi usada, em `funcao.usos`. Do jeito que está, a função decorada perde o resultado, o nome e os argumentos com nome. Conserte sem mexer em `emprestar`.",
+    "en": "`contar` (\"count\") should count how many times each function was used, in `funcao.usos`. As it is, the decorated function loses its result, its name and its keyword arguments. Fix it without touching `emprestar` (\"lend\")."
+   },
+   "base": {
+    "programa.py": {
+     "pt": "def contar(funcao):\n    def nova(*args):\n        nova.usos += 1\n        funcao(*args)\n    nova.usos = 0\n    return nova\n\n@contar\ndef emprestar(livro, dias=7):\n    \"\"\"Empresta um livro.\"\"\"\n    return f\"{livro} por {dias} dias\"\n\nprint(emprestar(\"Torto Arado\"))\nprint(emprestar.__name__, emprestar.usos)\n",
+     "en": "def contar(funcao):\n    def nova(*args):\n        nova.usos += 1\n        funcao(*args)\n    nova.usos = 0\n    return nova\n\n@contar\ndef emprestar(livro, dias=7):\n    \"\"\"Lends a book.\"\"\"\n    return f\"{livro} por {dias} dias\"\n\nprint(emprestar(\"Torto Arado\"))\nprint(emprestar.__name__, emprestar.usos)\n"
+    }
+   },
+   "solucao": {
+    "programa.py": {
+     "pt": "from functools import wraps\n\ndef contar(funcao):\n    @wraps(funcao)\n    def nova(*args, **kwargs):\n        nova.usos += 1\n        return funcao(*args, **kwargs)\n    nova.usos = 0\n    return nova\n\n@contar\ndef emprestar(livro, dias=7):\n    \"\"\"Empresta um livro.\"\"\"\n    return f\"{livro} por {dias} dias\"\n\nprint(emprestar(\"Torto Arado\"))\nprint(emprestar.__name__, emprestar.usos)\n",
+     "en": "from functools import wraps\n\ndef contar(funcao):\n    @wraps(funcao)\n    def nova(*args, **kwargs):\n        nova.usos += 1\n        return funcao(*args, **kwargs)\n    nova.usos = 0\n    return nova\n\n@contar\ndef emprestar(livro, dias=7):\n    \"\"\"Lends a book.\"\"\"\n    return f\"{livro} por {dias} dias\"\n\nprint(emprestar(\"Torto Arado\"))\nprint(emprestar.__name__, emprestar.usos)\n"
+    }
+   },
+   "provas": [
+    {
+     "nome": {
+      "pt": "O resultado volta",
+      "en": "The result comes back"
+     },
+     "codigo": "P = Programa()\n@P.pega(\"contar\")\ndef f(a, b=1): \n    \"ajuda\"\n    return a * b\nigual(P.dentro(lambda: f(6), \"f(6), decorada\"), 6, \"f(6), com f decorada\", (None, \"A função rodou, mas o resultado se perdeu no caminho. Falta o `return` antes de `funcao(...)`.\", \"The function ran, but its result got lost on the way. The `return` before `funcao(...)` is missing.\"))\nigual(P.dentro(lambda: f(6, b=7), \"f(6, b=7)\"), 42, \"f(6, b=7)\")\n"
+    },
+    {
+     "nome": {
+      "pt": "Nome e documentação preservados",
+      "en": "Name and docstring kept"
+     },
+     "codigo": "P = Programa()\n@P.pega(\"contar\")\ndef renovar():\n    \"Renova o prazo.\"\nigual((renovar.__name__, renovar.__doc__), (\"renovar\", \"Renova o prazo.\"), \"(renovar.__name__, renovar.__doc__)\", (lambda v: v[0] != \"renovar\", \"A função decorada se apresenta com outro nome. Use `@wraps(funcao)`, de `functools`, em cima da função de dentro.\", \"The decorated function introduces itself with another name. Use `@wraps(funcao)`, from `functools`, above the inner function.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "Cada função com a sua contagem",
+      "en": "Each function with its own count"
+     },
+     "codigo": "P = Programa()\nc = P.pega(\"contar\")\na, b = c(lambda x: x), c(lambda: 0)\nn = sorteio.randrange(3, 20)\ndef f():\n    for i in range(n): a(i)\n    b()\nP.dentro(f, \"a() várias vezes, b() uma vez\")\nigual((a.usos, b.usos), (n, 1), \"(a.usos, b.usos)\")\n"
+    },
+    {
+     "nome": {
+      "pt": "Conta também as chamadas que falham",
+      "en": "Failing calls count too"
+     },
+     "codigo": "P = Programa()\n@P.pega(\"contar\")\ndef ruim(): raise KeyError(\"x\")\ndef f():\n    try: ruim()\n    except KeyError: return True\nexige(P.dentro(f, \"ruim()\"), \"O erro da função decorada sumiu. O decorador não deve engolir erros.\", \"The decorated function's error vanished. The decorator must not swallow errors.\")\nigual(ruim.usos, 1, \"ruim.usos\")\n"
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "São três consertos: devolver o resultado, aceitar `**kwargs` e manter a identidade.",
+     "en": "Three fixes: return the result, accept `**kwargs` and keep the identity."
+    },
+    {
+     "pt": "`return funcao(*args, **kwargs)` resolve dois deles.",
+     "en": "`return funcao(*args, **kwargs)` solves two of them."
+    },
+    {
+     "pt": "`from functools import wraps` e `@wraps(funcao)` na linha antes de `def nova`.",
+     "en": "`from functools import wraps` and `@wraps(funcao)` on the line before `def nova`."
+    }
+   ],
+   "explica": {
+    "pt": "Este é o molde para guardar: `wraps`, `*args, **kwargs` e `return`. Qualquer decorador simples começa por ele.",
+    "en": "This is the template to keep: `wraps`, `*args, **kwargs` and `return`. Any simple decorator starts from it."
+   },
+   "principal": "programa.py"
+  },
+  {
+   "id": "a09.3",
+   "tipo": "escolha",
+   "titulo": {
+    "pt": "Decorar ou não?",
+    "en": "To decorate or not?"
+   },
+   "pede": {
+    "pt": "Qual destas necessidades combina **menos** com um decorador?",
+    "en": "Which of these needs is the **worst** fit for a decorator?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Registrar quanto tempo cada uma das 60 funções levou, sem mexer no que elas fazem por dentro",
+      "en": "Recording how long each of the 60 functions took, without touching what they do inside"
+     },
+     "fb": {
+      "pt": "É o uso clássico: o mesmo comportamento em volta de muitas funções diferentes.",
+      "en": "That is the classic use: the same behaviour around many different functions."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Exigir que a pessoa esteja logada antes de abrir qualquer uma das páginas da área do leitor",
+      "en": "Requiring the person to be signed in before opening any page of the reader's area"
+     },
+     "fb": {
+      "pt": "Também combina: a conferência é igual para todas e acontece antes da função. Muitos sites em Python fazem assim.",
+      "en": "It fits too: the check is the same for all and happens before the function. Many Python sites do just that."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Mudar a regra da multa por atraso, que só existe em uma função e mudou por causa de uma lei",
+      "en": "Changing the late fee rule, which exists in a single function and changed because of a law"
+     }
+    },
+    {
+     "texto": {
+      "pt": "Guardar por uma hora a resposta de consultas lentas que recebem sempre os mesmos argumentos",
+      "en": "Keeping for one hour the answer to slow queries that always receive the same arguments"
+     },
+     "fb": {
+      "pt": "Combina bem: guardar resposta não depende do que a função calcula. É o próximo exercício, aliás.",
+      "en": "It fits well: keeping answers does not depend on what the function computes. It is the next exercise, in fact."
+     }
+    }
+   ],
+   "certa": 2,
+   "explica": {
+    "pt": "Decorador serve para o que se repete **em volta** e não depende do assunto. Regra de negócio de um lugar só fica na própria função, onde quem procura vai achar.",
+    "en": "A decorator is for what repeats **around** functions and does not depend on their subject. A business rule that lives in one place stays in the function itself, where people will look for it."
+   }
+  },
+  {
+   "id": "a09.4",
+   "tipo": "codigo",
+   "titulo": {
+    "pt": "Tentar de novo",
+    "en": "Try again"
+   },
+   "pede": {
+    "pt": "O catálogo nacional de livros cai toda hora. Escreva o decorador com parâmetro `tentar(vezes, em=Exception)`:\n\n- chama a função até `vezes` vezes no total;\n- se ela falhar com um erro do tipo `em`, tenta de novo; na última, deixa o erro **subir**;\n- erro de outro tipo sobe na primeira, sem repetir;\n- se der certo, devolve o resultado e para.",
+    "en": "The national book catalogue goes down all the time. Write the decorator with a parameter `tentar(vezes, em=Exception)` (\"try\"):\n\n- it calls the function up to `vezes` times in total;\n- if it fails with an error of type `em`, it tries again; on the last one, it lets the error **climb**;\n- an error of another type climbs at once, with no retry;\n- if it works, it returns the result and stops."
+   },
+   "base": {
+    "programa.py": "from functools import wraps\n\ndef tentar(vezes, em=Exception):\n    def decorador(funcao):\n        @wraps(funcao)\n        def nova(*args, **kwargs):\n            return funcao(*args, **kwargs)\n        return nova\n    return decorador\n\nquedas = [ConnectionError(\"fora do ar\"), ConnectionError(\"fora do ar\")]\n\n@tentar(3, em=ConnectionError)\ndef consultar(isbn):\n    if quedas:\n        raise quedas.pop()\n    return f\"{isbn}: Torto Arado\"\n\nprint(consultar(\"978-65\"))\n"
+   },
+   "solucao": {
+    "programa.py": "from functools import wraps\n\ndef tentar(vezes, em=Exception):\n    def decorador(funcao):\n        @wraps(funcao)\n        def nova(*args, **kwargs):\n            for tentativa in range(1, vezes + 1):\n                try:\n                    return funcao(*args, **kwargs)\n                except em:\n                    if tentativa == vezes:\n                        raise\n        return nova\n    return decorador\n\nquedas = [ConnectionError(\"fora do ar\"), ConnectionError(\"fora do ar\")]\n\n@tentar(3, em=ConnectionError)\ndef consultar(isbn):\n    if quedas:\n        raise quedas.pop()\n    return f\"{isbn}: Torto Arado\"\n\nprint(consultar(\"978-65\"))\n"
+   },
+   "preparo": "def _t(f):\n    try: return f()\n    except (OSError, ValueError) as e: return type(e).__name__\n",
+   "provas": [
+    {
+     "nome": {
+      "pt": "Dá certo na terceira",
+      "en": "It works on the third"
+     },
+     "codigo": "P = Programa()\nn = {\"c\": 0}\n@P.dentro(lambda: P.pega(\"tentar\")(3, em=ConnectionError), \"tentar(3, em=ConnectionError)\")\ndef f(x, y=0):\n    n[\"c\"] += 1\n    if n[\"c\"] < 3: raise ConnectionError(\"fora\")\n    return x + y\nigual(P.dentro(lambda: f(1, y=2), \"f(1, y=2), que falha duas vezes\"), 3, \"f(1, y=2), que falha duas vezes\", (None, \"Deu certo, mas o resultado não voltou.\", \"It worked, but the result did not come back.\"))\nigual(n[\"c\"], 3, \"quantas vezes a função foi chamada\")\n"
+    },
+    {
+     "nome": {
+      "pt": "Falha sempre: sobe na última",
+      "en": "Always fails: climbs on the last"
+     },
+     "codigo": "P = Programa()\nfor k in (1, 4):\n    c, subiu = [], None\n    @P.pega(\"tentar\")(k)\n    def f():\n        c.append(1); raise OSError(\"cabo\")\n    try: r = P.dentro(lambda: _t(f), \"f()\")\n    except Falha: raise\n    exige(r == \"OSError\", f\"Com {k} tentativa(s) falhando, o erro da última precisa subir, e a função terminou devolvendo algo. Quem chamou nunca saberia da falha.\", f\"With {k} failing attempt(s), the last error must climb, and the function ended returning something. The caller would never know it failed.\", veio=r, esperado=\"OSError\")\n    igual(len(c), k, f\"tentar({k}): quantas chamadas\", (k + 1, \"`vezes` é o total de chamadas, e não o de repetições depois da primeira.\", \"`vezes` is the total number of calls, not the retries after the first.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "Outro tipo de erro não é repetido",
+      "en": "Another kind of error is not retried"
+     },
+     "codigo": "P = Programa()\nc = []\n@P.pega(\"tentar\")(5, em=ConnectionError)\ndef f():\n    c.append(1); raise ValueError(\"ISBN torto\")\nigual(P.dentro(lambda: _t(f), \"f(), com ValueError\"), \"ValueError\", \"f(), com ValueError\")\nigual(len(c), 1, \"chamadas com um erro que não é o combinado\", (5, \"A função insistiu num erro que não adianta repetir. Capture o tipo de `em`, e não `Exception`.\", \"The function insisted on an error that is pointless to retry. Catch the type in `em`, not `Exception`.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "Acerto de primeira chama uma vez só",
+      "en": "Success at once calls it only once"
+     },
+     "codigo": "P = Programa()\nc = []\n@P.pega(\"tentar\")(5)\ndef buscar():\n    c.append(1); return 0\nigual(P.dentro(buscar, \"buscar()\"), 0, \"buscar(), que devolve 0\", (lambda v: v is None, \"O resultado 0 foi tratado como falha. Só exceção é falha.\", \"The result 0 was treated as a failure. Only an exception is a failure.\"))\nigual(len(c), 1, \"chamadas quando dá certo de primeira\", (5, \"Deu certo e continuou chamando. O `return` dentro do `try` encerra o laço.\", \"It worked and kept calling. A `return` inside the `try` ends the loop.\"))\nigual(buscar.__name__, \"buscar\", \"buscar.__name__\")\n"
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "As três camadas já estão no código. Só a de dentro precisa mudar.",
+     "en": "The three layers are already in the code. Only the inner one has to change."
+    },
+    {
+     "pt": "Um `for` com `vezes` voltas e, dentro, `try: return funcao(...)`. O `return` já encerra o laço.",
+     "en": "A `for` with `vezes` rounds and, inside, `try: return funcao(...)`. The `return` already ends the loop."
+    },
+    {
+     "pt": "No `except em:`, se for a última volta, `raise` sozinho relança o mesmo erro.",
+     "en": "In `except em:`, if it is the last round, a bare `raise` raises the same error again."
+    }
+   ],
+   "explica": {
+    "pt": "Repetir só ajuda em falhas passageiras, como rede. Repetir um cadastro ou um pagamento pode fazer a mesma coisa duas vezes; por isso `em` existe, e por isso a missão da API volta ao assunto com espera entre as tentativas.",
+    "en": "Retrying only helps with passing failures, such as the network. Retrying a registration or a payment may do the same thing twice; that is why `em` exists, and why the API mission returns to the subject with a wait between attempts."
+   },
+   "principal": "programa.py"
+  },
+  {
+   "id": "a09.5",
+   "tipo": "codigo",
+   "titulo": {
+    "pt": "Memória com prazo",
+    "en": "Memory with an expiry date"
+   },
+   "pede": {
+    "pt": "Escreva o decorador `guardar(segundos, relogio)`. Na primeira chamada com certos argumentos, ele calcula e guarda o resultado; nas seguintes com os **mesmos** argumentos, devolve o guardado, até passarem `segundos` desde o cálculo. A partir daí, calcula de novo.\n\n`relogio` é uma função que devolve o instante atual em segundos. Ela vem de fora para o teste poder adiantar o tempo sem esperar. Erros não são guardados. `f(1, b=2)` e `f(1, b=3)` são chamadas diferentes.",
+    "en": "Write the decorator `guardar(segundos, relogio)` (\"keep\"). On the first call with given arguments, it computes and keeps the result; on later calls with the **same** arguments, it returns what it kept, until `segundos` seconds have passed since it was computed. From then on, it computes again.\n\n`relogio` (\"clock\") is a function that returns the current instant in seconds. It comes from outside so that the test can move time forward without waiting. Errors are not kept. `f(1, b=2)` and `f(1, b=3)` are different calls."
+   },
+   "base": {
+    "programa.py": {
+     "pt": "# escreva guardar(segundos, relogio)\n",
+     "en": "# write guardar(segundos, relogio)\n"
+    }
+   },
+   "solucao": {
+    "programa.py": "from functools import wraps\n\ndef guardar(segundos, relogio):\n    def decorador(funcao):\n        memoria = {}\n\n        @wraps(funcao)\n        def nova(*args, **kwargs):\n            chave = (args, tuple(sorted(kwargs.items())))\n            agora = relogio()\n            if chave in memoria:\n                quando, resultado = memoria[chave]\n                if agora - quando < segundos:\n                    return resultado\n            resultado = funcao(*args, **kwargs)\n            memoria[chave] = (agora, resultado)\n            return resultado\n        return nova\n    return decorador\n\nhora = [0]\n\n@guardar(60, relogio=lambda: hora[0])\ndef consultar(isbn):\n    print(\"consultou de verdade\")\n    return isbn.upper()\n\nprint(consultar(\"a1\"), consultar(\"a1\"))\nhora[0] = 61\nprint(consultar(\"a1\"))\n"
+   },
+   "preparo": "def novo(P, s):\n    c, h = [], [0]\n    @P.dentro(lambda: P.pega(\"guardar\")(s, relogio=lambda: h[0]), f\"guardar({s}, relogio=...)\")\n    def f(a, b=2):\n        c.append((a, b)); return a * b\n    return f, c, h\n",
+   "provas": [
+    {
+     "nome": {
+      "pt": "Não calcula de novo dentro do prazo",
+      "en": "Does not compute again within the time limit"
+     },
+     "codigo": "P = Programa(); f, c, h = novo(P, 60)\nv = P.dentro(lambda: [f(2), f(2), f(2)], \"f(2) três vezes seguidas\")\nigual(v, [4, 4, 4], \"f(2) três vezes seguidas\")\nigual(len(c), 1, \"quantas vezes a função original rodou\", (3, \"A função original rodou nas três vezes: o resultado não está sendo guardado, ou a memória nasce de novo a cada chamada.\", \"The original function ran all three times: the result is not being kept, or the memory is born again at each call.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "Argumentos diferentes, respostas diferentes",
+      "en": "Different arguments, different answers"
+     },
+     "codigo": "P = Programa(); f, c, h = novo(P, 60)\nv = P.dentro(lambda: [f(1), f(3), f(1, b=5), f(1, b=7), f(1)], \"f(1), f(3), f(1, b=5), f(1, b=7), f(1)\")\nigual(v, [2, 6, 5, 7, 2], \"[f(1), f(3), f(1, b=5), f(1, b=7), f(1)]\", ([2, 2, 2, 2, 2], \"Toda chamada recebe o primeiro resultado. A chave da memória precisa incluir os argumentos.\", \"Every call gets the first result. The memory key must include the arguments.\"), (lambda x: x[2] == x[3] or x[2] == 2, \"Os argumentos com nome ficaram fora da chave.\", \"The keyword arguments were left out of the key.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "O prazo vence e renova",
+      "en": "The time limit expires and renews"
+     },
+     "codigo": "P = Programa(); f, c, h = novo(P, 60)\ndef r():\n    marcas = []\n    for t in (0, 59, 60, 119, 120):\n        h[0] = t; f(1); marcas.append(len(c))\n    return marcas\nigual(P.dentro(r, \"f(1) nos instantes 0, 59, 60, 119 e 120, com prazo de 60\"), [1, 1, 2, 2, 3], \"cálculos acumulados nos instantes 0, 59, 60, 119 e 120, com prazo de 60\",\n      ([1, 1, 1, 1, 1], \"O resultado nunca vence. Guarde também o instante em que ele foi calculado.\", \"The result never expires. Keep the instant when it was computed too.\"), ([1, 1, 1, 2, 2], \"Aos 60 segundos o prazo já passou: o guardado vale enquanto a idade for **menor** que `segundos`.\", \"At 60 seconds the time is up: what was kept is valid while its age is **less** than `segundos`.\"), ([1, 1, 2, 3, 4], \"Depois de recalcular, o instante guardado não foi atualizado.\", \"After recomputing, the stored instant was not updated.\"), ([1, 1, 1, 1, 2], \"O prazo está sendo renovado a cada leitura. Ele conta desde o **cálculo**.\", \"The time limit is being renewed at each read. It counts from the **computation**.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "Resultado None também se guarda; erro, não",
+      "en": "A None result is kept too; an error is not"
+     },
+     "codigo": "P = Programa(); g, c, h = P.pega(\"guardar\"), [], [0]\n@g(9, relogio=lambda: h[0])\ndef nada(): c.append(1)\nP.dentro(lambda: (nada(), nada()), \"nada() duas vezes\")\nigual(len(c), 1, \"cálculos de uma função que devolve None\", (2, \"`None` é um resultado válido, e foi confundido com \\\"não está guardado\\\". Pergunte se a chave existe.\", \"`None` is a valid result, and it was mistaken for \\\"not kept\\\". Ask whether the key exists.\"))\nd = []\n@g(9, relogio=lambda: h[0])\ndef pane():\n    d.append(1)\n    if len(d) == 1: raise OSError(\"x\")\n    return \"ok\"\ndef r():\n    try: pane()\n    except OSError: pass\n    return pane()\nigual(P.dentro(r, \"pane(), que falha só na primeira\"), \"ok\", \"segunda chamada de pane(), que falha só na primeira\")\nigual(nada.__name__, \"nada\", \"nada.__name__\")\n"
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "São três camadas, e a memória (um dicionário) nasce na do meio: uma para cada função decorada.",
+     "en": "There are three layers, and the memory (a dictionary) is born in the middle one: one for each decorated function."
+    },
+    {
+     "pt": "A chave precisa caber num dicionário: `(args, tuple(sorted(kwargs.items())))`.",
+     "en": "The key must fit in a dictionary: `(args, tuple(sorted(kwargs.items())))`."
+    },
+    {
+     "pt": "Guarde o par `(instante, resultado)` e compare `relogio() - instante < segundos`.",
+     "en": "Keep the pair `(instant, result)` and compare `relogio() - instant < segundos`."
+    }
+   ],
+   "explica": {
+    "pt": "Receber o relógio de fora é um truque de gente experiente: o teste de um prazo de 60 segundos roda em um milésimo. Sem prazo, a biblioteca já traz pronto: `functools.cache` e `functools.lru_cache`.",
+    "en": "Receiving the clock from outside is a trick of experienced people: the test of a 60-second limit runs in a millisecond. Without an expiry, the library already has it ready: `functools.cache` and `functools.lru_cache`."
+   },
+   "sozinho": true,
+   "principal": "programa.py"
+  }
+ ],
+ "limites": {
+  "pt": "Cada decorador esconde um passo. Com três empilhados, a ordem importa (o de baixo veste primeiro) e o traceback fica mais fundo. E a memória do último exercício cresce para sempre: numa aplicação real, limite o tamanho, como o `lru_cache(maxsize=...)`.",
+  "en": "Each decorator hides a step. With three stacked, the order matters (the bottom one dresses first) and the traceback gets deeper. And the memory in the last exercise grows forever: in a real application, limit its size, as `lru_cache(maxsize=...)` does."
+ },
+ "trabalho": {
+  "pt": "Frameworks como Flask, FastAPI e pytest são feitos de decoradores: `@app.get(\"/livros\")` registra a sua função para aquele endereço. Quem entende as três camadas deixa de achar que é mágica.",
+  "en": "Frameworks such as Flask, FastAPI and pytest are made of decorators: `@app.get(\"/books\")` registers your function for that address. Once you understand the three layers, it stops looking like magic."
+ },
+ "pontes": [
+  {
+   "url": "/code-fauna/",
+   "texto": {
+    "pt": "Decoradores que viram endereços de uma API: Ant.api, na Code Fauna",
+    "en": "Decorators that become API addresses: Ant.api, on Code Fauna"
+   }
+  }
+ ],
+ "fontes": [
+  {
+   "url": "https://docs.python.org/3.12/glossary.html#term-decorator",
+   "texto": "docs.python.org · decorator"
+  },
+  {
+   "url": "https://docs.python.org/3.12/library/functools.html",
+   "texto": "docs.python.org · functools"
+  }
+ ]
+}

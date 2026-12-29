@@ -1,5 +1,8 @@
 # Uma vez por dia: confere se o banco responde (isso também impede o Supabase grátis de pausar
-# o projeto por inatividade) e falha, mandando e-mail do GitHub, se houver erros do jogo nas últimas 24 horas.
+# o projeto por inatividade) e se o jogo abre. Os erros das últimas 24 horas só aparecem no log:
+# a contagem é da coleção inteira (todos os jogos) e quem alerta sobre ela é a "Saúde da coleção"
+# do repositório code-fauna, que separa falha de jogo do ruído do navegador. Antes este job falhava
+# com qualquer erro, até de outro jogo ou de um app de Android, e mandava alerta repetido.
 name: Saúde do jogo
 on:
   schedule:
@@ -17,13 +20,12 @@ jobs:
           CHAVE: sb_publishable_PSiSjHw3-xnuczAaKUvrOg_B0oe5wuR
         run: |
           set -e
-          resp=$(curl -sf -X POST "$URL_SB/rest/v1/rpc/saude" -H "apikey: $CHAVE" -H "Content-Type: application/json" -d '{}')
+          resp=$(curl -sf --retry 3 --retry-delay 15 --retry-all-errors -X POST "$URL_SB/rest/v1/rpc/saude" -H "apikey: $CHAVE" -H "Content-Type: application/json" -d '{}')
           echo "$resp"
-          erros=$(echo "$resp" | jq '.erros_24h')
+          erros=$(echo "$resp" | jq -e '.erros_24h')
           if [ "$erros" -gt 0 ]; then
-            echo "::error::$erros erros do jogo nas últimas 24 horas"
+            echo "::notice::$erros erro(s) na coleção nas últimas 24 horas (o alerta é da Saúde da coleção, no code-fauna)"
             echo "$resp" | jq -r '.erros_recentes[]'
-            exit 1
           fi
       - name: Abrir o jogo
-        run: curl -sf -o /dev/null https://yucavalcante.com/coral-py/
+        run: curl -sf --retry 3 --retry-delay 15 --retry-all-errors -o /dev/null https://yucavalcante.com/coral-py/

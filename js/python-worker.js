@@ -15,12 +15,20 @@ function limparErro(msg) {
 
 self.onmessage = async e => {
   const { id, code } = e.data;
-  let out = '';
+  let out = '', py;
+  // Baixar vem separado de rodar: se a rede falhar aqui, não é erro no código da pessoa.
   try {
-    const py = await carregar();
+    py = await carregar();
+    const falhas = [];
+    await py.loadPackagesFromImports(code, { errorCallback: m => falhas.push(m) });
+    if (falhas.length) throw new Error(falhas.join(' '));
+  } catch (err) {
+    self.postMessage({ id, fase: 'falha', msg: String(err && err.message || err).slice(-400) });
+    return;
+  }
+  try {
     py.setStdout({ batched: s => { out += s + '\n'; } });
     py.setStderr({ batched: s => { out += s + '\n'; } });
-    await py.loadPackagesFromImports(code);
     self.postMessage({ id, fase: 'rodando' });
     const ns = py.globals.get('dict')();
     try {

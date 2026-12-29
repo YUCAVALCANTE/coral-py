@@ -3,3 +3,4 @@ pandas>=2.2
 matplotlib>=3.8
 polars==1.18.0
 seaborn>=0.13
+pytest==8.1.1

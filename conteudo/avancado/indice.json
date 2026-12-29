@@ -1,0 +1,410 @@
+{
+ "trechos": [
+  {
+   "id": "campo",
+   "nome": {
+    "pt": "Campo de altitude",
+    "en": "Highland meadow"
+   },
+   "assunto": {
+    "pt": "A linguagem que faltava",
+    "en": "The rest of the language"
+   },
+   "missoes": [
+    "a01",
+    "a02",
+    "a03",
+    "a04"
+   ]
+  },
+  {
+   "id": "neblina",
+   "nome": {
+    "pt": "Mata de neblina",
+    "en": "Cloud forest"
+   },
+   "assunto": {
+    "pt": "Código em que se confia",
+    "en": "Code you can trust"
+   },
+   "missoes": [
+    "a05",
+    "a06",
+    "a07",
+    "a08"
+   ]
+  },
+  {
+   "id": "cachoeira",
+   "nome": {
+    "pt": "As cachoeiras",
+    "en": "The waterfalls"
+   },
+   "assunto": {
+    "pt": "Código para outras pessoas",
+    "en": "Code for other people"
+   },
+   "missoes": [
+    "a09",
+    "a10",
+    "a11"
+   ]
+  },
+  {
+   "id": "baixada",
+   "nome": {
+    "pt": "A baixada",
+    "en": "The lowlands"
+   },
+   "assunto": {
+    "pt": "O mundo lá fora: rede e dados",
+    "en": "The world outside: network and data"
+   },
+   "missoes": [
+    "a12",
+    "a13",
+    "a14"
+   ]
+  },
+  {
+   "id": "foz",
+   "nome": {
+    "pt": "A foz",
+    "en": "The river mouth"
+   },
+   "assunto": {
+    "pt": "O projeto aberto",
+    "en": "The open project"
+   },
+   "missoes": [
+    "a15"
+   ]
+  }
+ ],
+ "missoes": [
+  {
+   "id": "a01",
+   "lugar": "etiquetas",
+   "mundo": 7,
+   "minutos": 35,
+   "titulo": {
+    "pt": "Texto sujo, coleções limpas",
+    "en": "Dirty text, clean collections"
+   },
+   "resumo": {
+    "pt": "strip, split, join, fatias, tuplas e set",
+    "en": "strip, split, join, slices, tuples and set"
+   },
+   "etapas": [
+    "a01.1",
+    "a01.2",
+    "a01.3",
+    "a01.4",
+    "a01.5"
+   ],
+   "codigos": 4
+  },
+  {
+   "id": "a02",
+   "lugar": "balsa",
+   "mundo": 7,
+   "minutos": 35,
+   "titulo": {
+    "pt": "Laços com controle",
+    "en": "Loops under control"
+   },
+   "resumo": {
+    "pt": "while, break, enumerate e zip",
+    "en": "while, break, enumerate and zip"
+   },
+   "etapas": [
+    "a02.1",
+    "a02.2",
+    "a02.3",
+    "a02.4"
+   ],
+   "codigos": 4
+  },
+  {
+   "id": "a03",
+   "lugar": "sementes",
+   "mundo": 7,
+   "minutos": 35,
+   "titulo": {
+    "pt": "Compreensões e ordem",
+    "en": "Comprehensions and order"
+   },
+   "resumo": {
+    "pt": "listas, dicionários e sorted(key=) numa linha que se lê",
+    "en": "lists, dictionaries and sorted(key=) in a line you can read"
+   },
+   "etapas": [
+    "a03.1",
+    "a03.2",
+    "a03.3",
+    "a03.4"
+   ],
+   "codigos": 3
+  },
+  {
+   "id": "a04",
+   "lugar": "raizes",
+   "mundo": 8,
+   "minutos": 40,
+   "titulo": {
+    "pt": "Ler o erro e caçar o defeito",
+    "en": "Read the error, hunt the bug"
+   },
+   "resumo": {
+    "pt": "traceback, print com método e conserto de código alheio",
+    "en": "tracebacks, methodical prints and fixing someone else's code"
+   },
+   "etapas": [
+    "a04.1",
+    "a04.2",
+    "a04.3",
+    "a04.4"
+   ],
+   "codigos": 3
+  },
+  {
+   "id": "a05",
+   "lugar": "comporta",
+   "mundo": 8,
+   "minutos": 40,
+   "titulo": {
+    "pt": "Erros de propósito",
+    "en": "Errors on purpose"
+   },
+   "resumo": {
+    "pt": "raise, exceções próprias, finally e onde capturar",
+    "en": "raise, your own exceptions, finally and where to catch"
+   },
+   "etapas": [
+    "a05.1",
+    "a05.2",
+    "a05.3",
+    "a05.4",
+    "a05.5"
+   ],
+   "codigos": 4
+  },
+  {
+   "id": "a06",
+   "lugar": "ovos",
+   "mundo": 8,
+   "minutos": 45,
+   "titulo": {
+    "pt": "Testes que pegam defeitos",
+    "en": "Tests that catch bugs"
+   },
+   "resumo": {
+    "pt": "assert, pytest, parametrize e raises",
+    "en": "assert, pytest, parametrize and raises"
+   },
+   "etapas": [
+    "a06.1",
+    "a06.2",
+    "a06.3",
+    "a06.4",
+    "a06.5"
+   ],
+   "codigos": 4
+  },
+  {
+   "id": "a07",
+   "lugar": "arquivo",
+   "mundo": 8,
+   "minutos": 45,
+   "titulo": {
+    "pt": "Arquivos que não quebram",
+    "en": "Files that do not break"
+   },
+   "resumo": {
+    "pt": "with open, csv, json e linhas com defeito",
+    "en": "with open, csv, json and faulty lines"
+   },
+   "etapas": [
+    "a07.1",
+    "a07.2",
+    "a07.3",
+    "a07.4"
+   ],
+   "codigos": 4
+  },
+  {
+   "id": "a08",
+   "lugar": "formigas",
+   "mundo": 8,
+   "minutos": 40,
+   "titulo": {
+    "pt": "Uma folha por vez",
+    "en": "One leaf at a time"
+   },
+   "resumo": {
+    "pt": "yield, preguiça de propósito e dados que não cabem na memória",
+    "en": "yield, laziness on purpose and data that does not fit in memory"
+   },
+   "etapas": [
+    "a08.1",
+    "a08.2",
+    "a08.3",
+    "a08.4"
+   ],
+   "codigos": 3
+  },
+  {
+   "id": "a09",
+   "lugar": "casulos",
+   "mundo": 8,
+   "minutos": 45,
+   "titulo": {
+    "pt": "Funções que vestem funções",
+    "en": "Functions that dress functions"
+   },
+   "resumo": {
+    "pt": "closures, @decorador, functools.wraps e parâmetros",
+    "en": "closures, @decorator, functools.wraps and parameters"
+   },
+   "etapas": [
+    "a09.1",
+    "a09.2",
+    "a09.3",
+    "a09.4",
+    "a09.5"
+   ],
+   "codigos": 4
+  },
+  {
+   "id": "a10",
+   "lugar": "colmeia",
+   "mundo": 8,
+   "minutos": 45,
+   "titulo": {
+    "pt": "Classes de trabalho",
+    "en": "Working classes"
+   },
+   "resumo": {
+    "pt": "dataclass, composição, propriedades e tipos",
+    "en": "dataclass, composition, properties and type hints"
+   },
+   "etapas": [
+    "a10.1",
+    "a10.2",
+    "a10.3",
+    "a10.4"
+   ],
+   "codigos": 3
+  },
+  {
+   "id": "a11",
+   "lugar": "oficina",
+   "mundo": 9,
+   "minutos": 50,
+   "titulo": {
+    "pt": "Do script ao projeto",
+    "en": "From script to project"
+   },
+   "resumo": {
+    "pt": "módulos, import, main, organização e qualidade",
+    "en": "modules, import, main, structure and quality"
+   },
+   "etapas": [
+    "a11.1",
+    "a11.2",
+    "a11.3",
+    "a11.4",
+    "a11.5"
+   ],
+   "codigos": 4
+  },
+  {
+   "id": "a12",
+   "lugar": "antena",
+   "mundo": 9,
+   "minutos": 55,
+   "titulo": {
+    "pt": "Conversar com uma API",
+    "en": "Talking to an API"
+   },
+   "resumo": {
+    "pt": "status, params, páginas, novas tentativas e tempo limite",
+    "en": "status, params, pages, retries and timeouts"
+   },
+   "etapas": [
+    "a12.1",
+    "a12.2",
+    "a12.3",
+    "a12.4",
+    "a12.5"
+   ],
+   "codigos": 4
+  },
+  {
+   "id": "a13",
+   "lugar": "bicicletario",
+   "mundo": 9,
+   "minutos": 45,
+   "titulo": {
+    "pt": "Dados sem instalar nada",
+    "en": "Data without installing anything"
+   },
+   "resumo": {
+    "pt": "Counter, defaultdict, datetime e statistics",
+    "en": "Counter, defaultdict, datetime and statistics"
+   },
+   "etapas": [
+    "a13.1",
+    "a13.2",
+    "a13.3",
+    "a13.4",
+    "a13.5"
+   ],
+   "codigos": 4
+  },
+  {
+   "id": "a14",
+   "lugar": "canoas",
+   "mundo": 11,
+   "minutos": 55,
+   "titulo": {
+    "pt": "pandas com dados do mundo real",
+    "en": "pandas with real-world data"
+   },
+   "resumo": {
+    "pt": "tipos, faltantes, repetidos e merge que não mente",
+    "en": "types, missing values, duplicates and a merge that does not lie"
+   },
+   "etapas": [
+    "a14.1",
+    "a14.2",
+    "a14.3",
+    "a14.4",
+    "a14.5"
+   ],
+   "codigos": 4
+  },
+  {
+   "id": "a15",
+   "lugar": "regua",
+   "mundo": 11,
+   "minutos": 90,
+   "titulo": {
+    "pt": "O rio chega ao mar",
+    "en": "The river reaches the sea"
+   },
+   "resumo": {
+    "pt": "projeto aberto: da régua ao alerta de cheia",
+    "en": "open project: from the river gauge to the flood alert"
+   },
+   "etapas": [
+    "a15.1",
+    "a15.2",
+    "a15.3",
+    "a15.4",
+    "a15.5"
+   ],
+   "codigos": 5
+  }
+ ]
+}

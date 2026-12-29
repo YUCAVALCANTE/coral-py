@@ -1,0 +1,337 @@
+{
+ "id": "a04",
+ "lugar": "raizes",
+ "mundo": 8,
+ "minutos": 40,
+ "titulo": {
+  "pt": "Ler o erro e caçar o defeito",
+  "en": "Read the error, hunt the bug"
+ },
+ "resumo": {
+  "pt": "traceback, print com método e conserto de código alheio",
+  "en": "tracebacks, methodical prints and fixing someone else's code"
+ },
+ "caso": {
+  "pt": "Sexta, 17h40. O relatório de consumo de água do condomínio parou, quem escreveu o programa saiu da empresa e o síndico quer os números hoje. Você nunca viu esse código. Quem conserta rápido não é quem sabe mais Python: é quem lê o erro inteiro antes de mexer.",
+  "en": "Friday, 5:40 pm. The water report of an apartment block has stopped, whoever wrote the program has left the company and the manager wants the numbers today. You have never seen this code. The person who fixes things fast is not the one who knows most Python: it is the one who reads the whole error before touching anything."
+ },
+ "guia": [
+  {
+   "tipo": "texto",
+   "texto": {
+    "pt": "O **traceback** é o caminho até o erro. Leia de baixo para cima: a última linha diz **o quê** (tipo e mensagem); as de cima dizem **onde**, da chamada mais recente para a mais antiga. O defeito pode não estar na linha que quebrou, e sim em quem mandou o valor errado para ela.",
+    "en": "The **traceback** is the path to the error. Read it from the bottom up: the last line says **what** (type and message); the ones above say **where**, from the most recent call to the oldest. The defect may not be on the line that broke, but in whoever sent it the wrong value."
+   }
+  },
+  {
+   "tipo": "codigo",
+   "codigo": "def media(valores):\n    return sum(valores) / len(valores)\n\ndef relatorio(leituras):\n    return f\"média: {media(leituras)}\"\n\nprint(relatorio([]))\n",
+   "saida": "ZeroDivisionError: division by zero",
+   "legenda": {
+    "pt": "Quebrou dentro de `media`, mas a causa é a lista vazia que `relatorio` recebeu. O traceback mostra as duas funções.",
+    "en": "It broke inside `media`, but the cause is the empty list that `relatorio` received. The traceback shows both functions."
+   }
+  },
+  {
+   "tipo": "texto",
+   "texto": {
+    "pt": "Quando não há erro e o resultado está errado, use o método:\n\n- **reproduza** com o menor caso que ainda falha;\n- **divida ao meio**: imprima um valor no meio do caminho. Está certo ali? O defeito está depois. Errado? Está antes;\n- **mude uma coisa por vez** e rode de novo;\n- **guarde o caso** como teste, para o defeito não voltar.",
+    "en": "When there is no error and the result is wrong, use the method:\n\n- **reproduce** it with the smallest case that still fails;\n- **split in half**: print a value midway. Is it right there? The bug is after. Wrong? It is before;\n- **change one thing at a time** and run again;\n- **keep the case** as a test, so the bug does not return."
+   }
+  },
+  {
+   "tipo": "codigo",
+   "codigo": "consumo = [\"12\", \"7\"]\nprint(f\"{consumo=}\")\ntotal = consumo[0] + consumo[1]\nprint(f\"{total=} {type(total)=}\")\n",
+   "saida": "consumo=['12', '7']\ntotal='127' type(total)=<class 'str'>",
+   "legenda": {
+    "pt": "O `=` dentro da f-string mostra o nome e o valor. As aspas entregam o defeito: são textos.",
+    "en": "The `=` inside the f-string shows the name and the value. The quotes give the bug away: these are texts."
+   }
+  },
+  {
+   "tipo": "nota",
+   "texto": {
+    "pt": "No seu computador, `breakpoint()` numa linha pausa o programa ali e abre o depurador `pdb`: `n` anda uma linha, `p nome` mostra uma variável, `c` continua. Editores como o VS Code têm o mesmo com o mouse. Aqui no navegador não há terminal para isso, então usamos `print`.",
+    "en": "On your computer, `breakpoint()` on a line pauses the program there and opens the `pdb` debugger: `n` moves one line, `p name` shows a variable, `c` continues. Editors such as VS Code offer the same with the mouse. In the browser there is no terminal for it, so we use `print`."
+   }
+  }
+ ],
+ "etapas": [
+  {
+   "id": "a04.1",
+   "tipo": "escolha",
+   "titulo": {
+    "pt": "De quem é a culpa?",
+    "en": "Whose fault is it?"
+   },
+   "pede": {
+    "pt": "Este foi o erro que apareceu na sexta. Qual linha você olharia **primeiro** para consertar a causa?",
+    "en": "This is the error that showed up on Friday. Which line would you look at **first** to fix the cause?"
+   },
+   "codigo": "1  def consumo(anterior, atual):\n2      return atual - anterior\n...\n8  leitura = input(\"Leitura do mês: \")\n9  print(\"m³:\", consumo(151, leitura))\n\nTraceback (most recent call last):\n  File \"agua.py\", line 9, in <module>\n    print(\"m³:\", consumo(151, leitura))\n                 ^^^^^^^^^^^^^^^^^^^^^\n  File \"agua.py\", line 2, in consumo\n    return atual - anterior\n           ~~~~~~^~~~~~~~~~\nTypeError: unsupported operand type(s) for -: 'str' and 'int'\n",
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A linha 8: é ela que lê o hidrômetro e entrega a leitura como texto para a conta",
+      "en": "Line 8: it is the one that reads the meter and hands the reading as text to the sum"
+     }
+    },
+    {
+     "texto": {
+      "pt": "A linha 2: é a última do traceback, e o erro está sempre na linha que quebrou",
+      "en": "Line 2: it is the last one in the traceback, and the bug is always on the line that broke"
+     },
+     "fb": {
+      "pt": "A linha 2 só recebeu dois tipos que não combinam. Trocar a conta ali esconderia o problema: o texto continuaria chegando.",
+      "en": "Line 2 merely received two types that do not match. Changing the sum there would hide the problem: the text would keep coming in."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A linha 9: é a primeira do traceback, e o Python lista os defeitos em ordem de gravidade",
+      "en": "Line 9: it is the first in the traceback, and Python lists the bugs in order of severity"
+     },
+     "fb": {
+      "pt": "A ordem não é de gravidade: é de chamadas. A linha 9 é só onde a história começou.",
+      "en": "The order is not severity: it is calls. Line 9 is just where the story began."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nenhuma: `TypeError` é defeito da instalação do Python, e o certo é instalar de novo",
+      "en": "None: `TypeError` is a flaw in the Python installation, and the fix is to reinstall it"
+     },
+     "fb": {
+      "pt": "`TypeError` fala do seu código: uma operação recebeu um tipo que ela não aceita.",
+      "en": "`TypeError` is about your code: an operation received a type it does not accept."
+     }
+    }
+   ],
+   "explica": {
+    "pt": "A mensagem diz que um dos lados da conta era `str`. O `151` está escrito no código como número, então o texto só pode ser `leitura`. Suba um nível e pergunte de onde ela veio: da linha 8, que lê com `input()` e esquece o `int()`.",
+    "en": "The message says one side of the sum was a `str`. The `151` is written in the code as a number, so the text can only be `leitura`. Go up one level and ask where it came from: line 8, which reads with `input()` and forgets `int()`."
+   },
+   "certa": 0
+  },
+  {
+   "id": "a04.2",
+   "tipo": "codigo",
+   "titulo": {
+    "pt": "O relatório que parou",
+    "en": "The report that stopped"
+   },
+   "pede": {
+    "pt": "Rode o programa e leia o traceback. Ele lê três linhas (`apartamento anterior atual`) e mostra o consumo de cada uma. Conserte até rodar com qualquer entrada válida. A saída certa para `101 151 163` é `101: 12 m³`, e a última linha traz a soma no mesmo formato, como `Total: 40 m³`.",
+    "en": "Run the program and read the traceback. It reads three lines (`apartment previous current`) and shows the use of each. Fix it until it runs with any valid input. The right output for `101 151 163` is `101: 12 m³`, and the last line has the sum in the same format, such as `Total: 40 m³`."
+   },
+   "base": {
+    "programa.py": "def consumo(anterior, atual):\n    return atual - anterior\n\ntotal = 0\nfor i in range(1, 4):\n    apto, anterior, atual = input().split()\n    gasto = consumo(anterior, atual)\n    print(f\"{apto}: {gasto} m³\")\n    totl = total + gasto\n\nprint(\"Total: \" + total)\n"
+   },
+   "solucao": {
+    "programa.py": "def consumo(anterior, atual):\n    return atual - anterior\n\ntotal = 0\nfor i in range(1, 4):\n    apto, anterior, atual = input().split()\n    gasto = consumo(int(anterior), int(atual))\n    print(f\"{apto}: {gasto} m³\")\n    total = total + gasto\n\nprint(f\"Total: {total} m³\")\n"
+   },
+   "entrada": [
+    "101 151 163",
+    "102 80 87",
+    "201 9 30"
+   ],
+   "provas": [
+    {
+     "nome": {
+      "pt": "A entrada do síndico",
+      "en": "The manager's input"
+     },
+     "codigo": "r = programa(entrada=[\"101 151 163\", \"102 80 87\", \"201 9 30\"])\nmostra(r, [\"101: 12 m³\", \"102: 7 m³\", \"201: 21 m³\", \"Total: 40 m³\"], ([\"101: 12 m³\", \"102: 7 m³\", \"201: 21 m³\", \"Total: 0 m³\"], \"O total saiu 0 sem erro nenhum. Compare letra por letra o nome da variável que soma com o que é mostrado.\", \"The total came out as 0 with no error. Compare, letter by letter, the name of the variable that adds with the one that is printed.\"),\n       (lambda v: v[-1:] == [\"Total: 40\"] or v[-1:] == [\"Total: 0\"], \"Falta o ` m³` no total, igual às outras linhas.\", \"The total is missing ` m³`, like the other lines.\"), dados=\"101 151 163 ⏎ 102 80 87 ⏎ 201 9 30\")\n"
+    },
+    {
+     "nome": {
+      "pt": "Outras leituras",
+      "en": "Other readings"
+     },
+     "codigo": "for _ in range(5):\n    ls = [(100 + i, a := sorteio.randrange(900), a + sorteio.randrange(60)) for i in range(3)]\n    mostra(programa(entrada=[\" \".join(map(str, l)) for l in ls]), [f\"{p}: {b - a} m³\" for p, a, b in ls] + [f\"Total: {sum(b - a for _, a, b in ls)} m³\"])\n"
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "São três defeitos, e o Python só mostra um por vez. Conserte o primeiro, rode de novo, leia o próximo.",
+     "en": "There are three bugs, and Python shows only one at a time. Fix the first, run again, read the next."
+    },
+    {
+     "pt": "`split()` sempre devolve textos. Quem precisa de número tem de converter com `int()`.",
+     "en": "`split()` always returns texts. Whoever needs a number has to convert with `int()`."
+    },
+    {
+     "pt": "O terceiro não dá erro: `totl` é uma variável nova, criada por engano a cada volta.",
+     "en": "The third gives no error: `totl` is a new variable, created by mistake at each round."
+    }
+   ],
+   "explica": {
+    "pt": "O pior dos três foi o nome trocado: atribuir a um nome errado não é erro para o Python. Ferramentas como o `ruff` avisam de variável criada e nunca usada; você vai conhecê-las na missão do projeto.",
+    "en": "The worst of the three was the misspelled name: assigning to a wrong name is not an error for Python. Tools such as `ruff` warn about a variable that is created and never used; you will meet them in the project mission."
+   },
+   "principal": "programa.py"
+  },
+  {
+   "id": "a04.3",
+   "tipo": "codigo",
+   "titulo": {
+    "pt": "A lista que lembra demais",
+    "en": "The list that remembers too much"
+   },
+   "pede": {
+    "pt": "Este código não dá erro, e mesmo assim a segunda família recebe as reclamações da primeira. Rode e veja. Conserte `registrar`: chamada sem lista, ela começa uma **nova**; chamada com uma lista, ela devolve uma lista maior **sem** mudar a de quem chamou.",
+    "en": "This code gives no error, and still the second family gets the first one's complaints. Run it and see. Fix `registrar` (\"record\"): called without a list, it starts a **new** one; called with a list, it returns a longer list **without** changing the caller's."
+   },
+   "base": {
+    "programa.py": "def registrar(reclamacao, historico=[]):\n    historico.append(reclamacao)\n    return historico\n\nsilva = registrar(\"vazamento\")\nsouza = registrar(\"conta alta\")\nprint(\"Silva:\", silva)\nprint(\"Souza:\", souza)\n"
+   },
+   "solucao": {
+    "programa.py": "def registrar(reclamacao, historico=None):\n    if historico is None:\n        historico = []\n    return historico + [reclamacao]\n\nsilva = registrar(\"vazamento\")\nsouza = registrar(\"conta alta\")\nprint(\"Silva:\", silva)\nprint(\"Souza:\", souza)\n"
+   },
+   "provas": [
+    {
+     "nome": {
+      "pt": "Cada família com a sua lista",
+      "en": "Each family with its own list"
+     },
+     "codigo": "P = Programa()\nP.caso(\"registrar\", [\"a\"], [\"a\"], (lambda v: isinstance(v, list) and len(v) > 1, \"A lista do valor padrão é criada uma vez só, quando o Python lê o `def`, e todas as chamadas dividem a mesma. Use `None` como padrão e crie a lista dentro.\", \"The default list is created only once, when Python reads the `def`, and every call shares it. Use `None` as the default and create the list inside.\"))\nP.caso(\"registrar\", [\"b\"], [\"b\"], (lambda v: isinstance(v, list) and len(v) > 1, \"A segunda chamada ainda vê a reclamação da primeira. O padrão não pode ser uma lista.\", \"The second call still sees the first complaint. The default cannot be a list.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "A lista de quem chamou não muda",
+      "en": "The caller's list does not change"
+     },
+     "codigo": "P = Programa()\nminha = [\"x\"]\nv = P.chama(\"registrar\", \"y\", minha)\nigual(v, [\"x\", \"y\"], 'registrar(\"y\", [\"x\"])')\nexige(minha == [\"x\"], \"A função devolveu certo, mas também mudou a lista recebida. `append` mexe na lista original; `historico + [novo]` cria outra.\", \"The function returned the right thing, but it also changed the list it received. `append` touches the original; `historico + [new]` creates another.\", veio=minha, esperado=[\"x\"])\n"
+    },
+    {
+     "nome": {
+      "pt": "Uma lista vazia passada por alguém",
+      "en": "An empty list passed in by someone"
+     },
+     "codigo": "P = Programa()\nP.caso(\"registrar\", [\"z\", []], [\"z\"])\nP.caso(\"registrar\", [\"w\", [\"z\"]], [\"z\", \"w\"])\n"
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Imprima `silva is souza`. O resultado diz se são duas listas ou dois nomes para a mesma.",
+     "en": "Print `silva is souza`. The result says whether they are two lists or two names for the same one."
+    },
+    {
+     "pt": "O padrão de um parâmetro é criado uma vez só, no `def`. Com `historico=None`, você cria a lista a cada chamada.",
+     "en": "A parameter's default is created only once, at the `def`. With `historico=None`, you create the list at each call."
+    },
+    {
+     "pt": "Para não mexer na lista recebida, junte: `historico + [reclamacao]`.",
+     "en": "To leave the received list alone, join: `historico + [reclamacao]`."
+    }
+   ],
+   "explica": {
+    "pt": "Dois nomes para a mesma lista é a causa de muitos defeitos fantasmas. `b = a` não copia; `b = a.copy()` ou `a + [...]` copiam (só o primeiro nível: listas dentro de listas continuam divididas).",
+    "en": "Two names for the same list is the cause of many ghost bugs. `b = a` does not copy; `b = a.copy()` or `a + [...]` do (only the first level: lists inside lists remain shared)."
+   },
+   "principal": "programa.py"
+  },
+  {
+   "id": "a04.4",
+   "tipo": "codigo",
+   "titulo": {
+    "pt": "O código de quem saiu",
+    "en": "The code of the one who left"
+   },
+   "pede": {
+    "pt": "`fechamento(leituras)` recebe um dicionário de apartamento para a lista de leituras mensais do hidrômetro e deveria devolver:\n\n- `consumos`: apartamento para a lista de consumos (diferença entre leituras seguidas);\n- `media`: média de todos os consumos, com 1 casa (0.0 se não houver nenhum);\n- `alertas`: apartamentos em ordem, em que o **último** consumo passou do **dobro** da média dos anteriores dele (precisa ter pelo menos 2 consumos).\n\nHá quatro defeitos plantados, e o Python só acusa um deles ao rodar o exemplo. Faça as contas do exemplo à mão e compare para achar os outros.",
+    "en": "`fechamento(leituras)` (\"closing\") receives a dictionary from apartment to the list of monthly meter readings and should return:\n\n- `consumos`: apartment to the list of uses (difference between consecutive readings);\n- `media`: average of all uses, with 1 decimal (0.0 if there are none);\n- `alertas`: apartments in order, where the **last** use was more than **twice** the average of its previous ones (it needs at least 2 uses).\n\nFour bugs are planted, and Python only complains about one of them when you run the example. Work the example out by hand and compare to find the others."
+   },
+   "base": {
+    "programa.py": "def fechamento(leituras):\n    consumos = {}\n    todos = []\n    alertas = []\n    for apto, valores in leituras.items():\n        gastos = []\n        for i in range(1, len(valores) - 1):\n            gastos.append(valores[i] - valores[i - 1])\n        consumos[apto] = gastos\n        todos.append(gastos)\n        if len(gastos) >= 2:\n            media_antes = sum(gastos) / len(gastos)\n            if gastos[-1] > 2 * media_antes:\n                alertas.append(apto)\n    media = round(sum(todos) / len(todos), 1)\n    return {\"consumos\": consumos, \"media\": media, \"alertas\": sorted(alertas)}\n\nprint(fechamento({\"101\": [10, 20, 31, 80], \"102\": [5, 12, 18]}))\n"
+   },
+   "solucao": {
+    "programa.py": "def fechamento(leituras):\n    consumos = {}\n    todos = []\n    alertas = []\n    for apto, valores in leituras.items():\n        gastos = []\n        for i in range(1, len(valores)):\n            gastos.append(valores[i] - valores[i - 1])\n        consumos[apto] = gastos\n        todos.extend(gastos)\n        if len(gastos) >= 2:\n            media_antes = sum(gastos[:-1]) / len(gastos[:-1])\n            if gastos[-1] > 2 * media_antes:\n                alertas.append(apto)\n    media = round(sum(todos) / len(todos), 1) if todos else 0.0\n    return {\"consumos\": consumos, \"media\": media, \"alertas\": sorted(alertas)}\n\nprint(fechamento({\"101\": [10, 20, 31, 80], \"102\": [5, 12, 18]}))\n"
+   },
+   "provas": [
+    {
+     "nome": {
+      "pt": "Os consumos de cada mês",
+      "en": "The use of each month"
+     },
+     "codigo": "P = Programa()\nv = P.chama(\"fechamento\", {\"101\": [10, 20, 31, 80], \"102\": [5, 12, 18]})\nigual(v[\"consumos\"], {\"101\": [10, 11, 49], \"102\": [7, 6]}, 'fechamento({\"101\": [10, 20, 31, 80], ...})[\"consumos\"]', ({\"101\": [10, 11], \"102\": [7]}, \"Sumiu o último mês. Quatro leituras dão três consumos: confira onde o `range` para.\", \"The last month is gone. Four readings give three uses: check where the `range` stops.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "A média de todos",
+      "en": "The overall average"
+     },
+     "codigo": "P = Programa()\nv = P.chama(\"fechamento\", {\"101\": [10, 20, 31, 80], \"102\": [5, 12, 18]})\nigual(v[\"media\"], 16.6, 'fechamento(...)[\"media\"]', (lambda m: isinstance(m, (int, float)) and abs(m - 41.5) < .1, \"A soma foi dividida pelo número de apartamentos, e não pelo número de consumos.\", \"The sum was divided by the number of apartments, not by the number of uses.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "O alerta compara com os meses anteriores",
+      "en": "The alert compares with previous months"
+     },
+     "codigo": "P = Programa()\nl = {\"9\": [0, 10, 20, 45], \"3\": [0, 5, 10, 20], \"7\": [0, 10, 31]}\nigual(P.chama(\"fechamento\", l)[\"alertas\"], [\"7\", \"9\"], f\"fechamento({l})['alertas']\", ([], \"Nenhum alerta saiu, mas o apartamento 9 gastou 10, 10 e 25. A média dos anteriores não pode incluir o próprio mês que está sendo julgado.\", \"No alert came out, but apartment 9 used 10, 10 and 25. The average of the previous months cannot include the very month being judged.\"),\n      (lambda a: \"3\" in a, \"O apartamento 3 gastou exatamente o dobro. O alerta é só para quem **passou** do dobro.\", \"Apartment 3 used exactly twice. The alert is only for those **above** twice.\"))\n"
+    },
+    {
+     "nome": {
+      "pt": "Prédio novo: sem leitura ou com uma só",
+      "en": "New building: no readings or just one"
+     },
+     "codigo": "P = Programa()\nP.caso(\"fechamento\", [{}], {\"consumos\": {}, \"media\": 0.0, \"alertas\": []})\nP.caso(\"fechamento\", [{\"1\": [30], \"2\": []}], {\"consumos\": {\"1\": [], \"2\": []}, \"media\": 0.0, \"alertas\": []})\n"
+    },
+    {
+     "nome": {
+      "pt": "Um prédio sorteado",
+      "en": "A random building"
+     },
+     "codigo": "P = Programa()\nl = {}\nfor a in range(101, 121):\n    x = [sorteio.randrange(50)]\n    for _ in range(sorteio.randrange(6)): x.append(x[-1] + sorteio.randrange(1, 40))\n    l[str(a)] = x\nc = {a: [q - p for p, q in zip(x, x[1:])] for a, x in l.items()}; t = [g for x in c.values() for g in x]\nP.caso(\"fechamento\", [l], {\"consumos\": c, \"media\": round(sum(t) / len(t), 1), \"alertas\": sorted(a for a, g in c.items() if len(g) > 1 and g[-1] > 2 * sum(g[:-1]) / len(g[:-1]))})\n"
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Comece pelo erro que aparece e pergunte: `todos` deveria ser uma lista de números ou uma lista de listas?",
+     "en": "Start with the error that shows up and ask: should `todos` be a list of numbers or a list of lists?"
+    },
+    {
+     "pt": "Confira na mão: 4 leituras dão quantos consumos? E a média \"dos anteriores\" pode incluir o último?",
+     "en": "Check by hand: how many uses do 4 readings give? And can the average \"of the previous ones\" include the last?"
+    },
+    {
+     "pt": "O quarto só aparece com um prédio vazio: o que acontece com a divisão quando não há consumo nenhum?",
+     "en": "The fourth only shows with an empty building: what happens to the division when there are no uses at all?"
+    }
+   ],
+   "explica": {
+    "pt": "Cada defeito era de uma família conhecida: limite do laço errado por um, `append` no lugar de `extend`, conta que inclui o que não devia e o caso vazio esquecido. Quem já viu as famílias acha os próximos mais depressa.",
+    "en": "Each bug came from a well-known family: loop limit off by one, `append` instead of `extend`, a computation that includes what it should not, and the forgotten empty case. Once you know the families, you find the next ones faster."
+   },
+   "sozinho": true,
+   "principal": "programa.py"
+  }
+ ],
+ "limites": {
+  "pt": "`print` resolve muito, mas some quando o programa roda num servidor sem tela. Para isso existe o módulo `logging`, que grava data, nível e mensagem num arquivo e pode ser desligado sem apagar linhas.",
+  "en": "`print` goes a long way, but it vanishes when the program runs on a server with no screen. For that there is the `logging` module, which records date, level and message in a file and can be turned off without deleting lines."
+ },
+ "trabalho": {
+  "pt": "Nas empresas, a maior parte do tempo é gasta lendo e mudando código que já existe. Ao abrir um chamado, mande o traceback inteiro em texto, a entrada que causou o erro e o que você esperava ver: metade dos defeitos se resolve só com isso.",
+  "en": "At work, most of the time goes into reading and changing code that already exists. When you open a ticket, send the whole traceback as text, the input that caused it and what you expected to see: half of the bugs are solved with just that."
+ },
+ "pontes": [
+  {
+   "url": "/raven-sh/",
+   "texto": {
+    "pt": "Investigar logs no terminal: Raven.sh",
+    "en": "Investigating logs in the terminal: Raven.sh"
+   }
+  }
+ ],
+ "fontes": [
+  {
+   "url": "https://docs.python.org/3.12/tutorial/errors.html",
+   "texto": "docs.python.org · Errors and Exceptions"
+  },
+  {
+   "url": "https://docs.python.org/3.12/library/pdb.html",
+   "texto": "docs.python.org · pdb"
+  }
+ ]
+}

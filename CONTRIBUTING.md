@@ -44,6 +44,17 @@ Se você criou exercícios novos, registre os ids com `python testes/verificar_c
 
 Depois de mudar o conteúdo, rode `python ferramentas/gerar_paginas.py`: ele atualiza o texto que o Google lê no `index.html` e as páginas de cada mundo em `mundos/`. O CI confere se você esqueceu.
 
+### Nível avançado (a trilha do rio)
+
+As 15 missões são escritas em `ferramentas/avancado/`, um arquivo Python por missão, e geradas em `conteudo/avancado/`. Não edite o JSON à mão. Cada etapa de código leva o enunciado, o código inicial, as provas, três dicas em degraus e a solução. Escreva também outras soluções certas (`outras`) e enganos típicos (`erros`), com um pedaço do retorno que cada um deve receber: o teste roda todos.
+
+```
+python ferramentas/gerar_avancado.py
+python testes/avancado.py a05          # só uma missão; sem nada, confere todas (Python 3.12)
+```
+
+O nível avançado não conta para o certificado nem muda a ordem das lições. Os ids ficam em `conteudo/avancado-ids.txt` e também não podem sumir (`python testes/avancado.py --atualizar` registra os novos).
+
 Se o número de lições mudar, atualize o mínimo do certificado em `supabase/certificado.sql` e rode o arquivo de novo no Supabase. Sem isso, quem terminar a trilha não consegue emitir o certificado com código (o teste de conteúdo avisa).
 
 ## Mudar o código

@@ -15,8 +15,8 @@ import re
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 URL = "https://yucavalcante.com/coral-py/"
 TITULO = "Curso de Python grátis e jogando, do zero · Coral.py"
-DESCRICAO = ("Curso de Python grátis, do zero e jogando: 16 mundos e {n} lições, do print a pandas, "
-             "gráficos e árvore de decisão, com Python de verdade no navegador.")
+DESCRICAO = ("Curso de Python grátis, do zero e jogando: 16 mundos, {n} lições e {a} missões avançadas, "
+             "do print a pandas e árvore de decisão, com Python de verdade no navegador.")
 
 # Como cada mundo aparece na busca ("<tema>: aula grátis com exercícios").
 BUSCA = {
@@ -49,10 +49,17 @@ def mundos():
         yield m
 
 
-def bloco_index(ms, n):
+def avancado():
+    """O nível avançado (a trilha do rio): missões à parte dos mundos, fora do certificado."""
+    return json.loads((RAIZ / "conteudo/avancado/indice.json").read_text(encoding="utf-8"))["missoes"]
+
+
+def bloco_index(ms, n, av):
     itens = "\n".join(
         f'<li><a href="mundos/{m["slug"]}/">Mundo {m["num"]}: {e(m["titulo"]["pt"])}</a>: {e(m["descricao"]["pt"])}</li>'
         for m in ms)
+    extra = "\n".join(f'<li><a href="#rio/{m["id"]}">{e(m["titulo"]["pt"])}</a>: {e(m["resumo"]["pt"])}</li>' for m in av)
+    etapas = sum(len(m["etapas"]) for m in av)
     return f"""<!-- seo:inicio (gerado por ferramentas/gerar_paginas.py; o jogo troca este bloco ao carregar) -->
 <main class="wrap seo" style="padding:32px 16px">
 <h1>Curso de Python grátis e jogando, do zero</h1>
@@ -62,30 +69,57 @@ def bloco_index(ms, n):
 <ol>
 {itens}
 </ol>
+<h2>Nível avançado: a trilha do rio</h2>
+<p>Depois do curso, {len(av)} missões com casos de trabalho e {etapas} etapas, quase todas de escrever e consertar programas inteiros, com o código conferido por testes de verdade. Cada missão abre quando você termina o mundo ligado a ela, e todas ficam abertas para quem terminou o curso. É um extra: não conta para o certificado.</p>
+<ol>
+{extra}
+</ol>
 <p>Carregando a trilha…</p>
 </main>
 <!-- seo:fim -->"""
 
 
-def json_ld(ms, n):
+# A mesma carga horária que o certificado mostra (CARGA.py em js/certificado.js, no hub Code Fauna).
+HORAS_DO_CERTIFICADO = 12
+
+
+def json_ld(ms, n, av):
+    casa = {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"}
+    gratis = {"@type": "Offer", "price": 0, "priceCurrency": "BRL", "category": "Free"}
+    minutos = sum(m["minutos"] for m in av)
     dados = {
         "@context": "https://schema.org",
         "@type": "Course",
         "name": "Curso de Python grátis e jogando · Coral.py",
-        "description": DESCRICAO.format(n=n),
+        "description": DESCRICAO.format(n=n, a=len(av)),
         "url": URL,
         "inLanguage": ["pt-BR", "en"],
         "isAccessibleForFree": True,
-        "educationalLevel": "Iniciante",
+        "educationalLevel": "Do iniciante ao intermediário",
         "teaches": ["Python", "pandas", "análise de dados", "visualização de dados"],
         "image": URL + "img/og.png",
-        "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"},
+        "provider": casa,
         "author": {"@type": "Person", "name": "Yury Cavalcante", "url": "https://yucavalcante.com/"},
-        "offers": {"@type": "Offer", "price": 0, "priceCurrency": "BRL", "category": "Free"},
-        "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "PT20H"},
+        "offers": gratis,
+        "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": f"PT{HORAS_DO_CERTIFICADO}H"},
         "syllabusSections": [
             {"@type": "Syllabus", "name": f"Mundo {m['num']}: {m['titulo']['pt']}", "description": m["descricao"]["pt"],
              "url": f"{URL}mundos/{m['slug']}/"} for m in ms],
+        # o extra é um curso à parte, com a própria duração: ele não conta para o certificado
+        "hasPart": {
+            "@type": "Course",
+            "name": "A trilha do rio · nível avançado do Coral.py",
+            "description": f"{len(av)} missões de trabalho em Python depois do curso: testes, arquivos, APIs, pandas e um projeto aberto. Extra opcional, fora do certificado.",
+            "url": URL + "#rio",
+            "inLanguage": ["pt-BR", "en"],
+            "isAccessibleForFree": True,
+            "educationalLevel": "Avançado",
+            "coursePrerequisites": "Os mundos 1 a 11 do Coral.py, ou o equivalente em Python básico.",
+            "provider": casa,
+            "offers": gratis,
+            "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": f"PT{minutos // 60}H{minutos % 60}M"},
+            "syllabusSections": [{"@type": "Syllabus", "name": m["titulo"]["pt"], "description": m["resumo"]["pt"], "url": f"{URL}#rio/{m['id']}"} for m in av],
+        },
     }
     return ('<!-- ld:inicio -->\n<script type="application/ld+json">\n'
             + json.dumps(dados, ensure_ascii=False, indent=1) + "\n</script>\n<!-- ld:fim -->")
@@ -111,7 +145,7 @@ def pagina_mundo(m, ms):
                 corpo.append(f"<h3>{e(c['titulo']['pt'])}</h3>")
             corpo.append(f"<p>{e(c['texto']['pt'])}</p>")
             if c.get("codigo"):
-                corpo.append(f'<pre class="code"><code>{e(c["codigo"])}</code></pre>')
+                corpo.append(f'<pre class="code" tabindex="0"><code>{e(c["codigo"])}</code></pre>')
         corpo.append(f"<p class=\"small\">{len(l['exercicios'])} exercícios nesta lição.</p>")
     if m.get("desafio"):
         d = m["desafio"]
@@ -130,6 +164,7 @@ def pagina_mundo(m, ms):
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Gerado por ferramentas/gerar_paginas.py a partir de conteudo/. Não edite à mão. -->
 <title>{e(titulo)}</title>
@@ -152,8 +187,10 @@ def pagina_mundo(m, ms):
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=1)}
 </script>
+<script src="/code-fauna/js/medicao.js" defer></script>
 </head>
 <body>
+<header class="top"><div class="wrap"><a class="voltar" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a><a class="brand" href="../../">Coral.py</a></div></header>
 <main class="wrap seo" style="padding:32px 16px 60px">
 <p class="small"><a href="../../">Coral.py</a> · Mundo {m['num']} de {len(ms)}</p>
 <h1>{e(busca)}</h1>
@@ -171,15 +208,16 @@ def pagina_mundo(m, ms):
 def main():
     ms = list(mundos())
     n = sum(len(m["licoes"]) for m in ms)
+    av = avancado()
     idx = RAIZ / "index.html"
     t = idx.read_text(encoding="utf-8")
-    for marca, novo in (("seo", bloco_index(ms, n)), ("ld", json_ld(ms, n))):
+    for marca, novo in (("seo", bloco_index(ms, n, av)), ("ld", json_ld(ms, n, av))):
         r = trocar(t, marca, novo)
         if r is None:
             raise SystemExit(f"Marcadores <!-- {marca}:inicio --> / <!-- {marca}:fim --> não encontrados no index.html")
         t = r
     t = re.sub(r"<title>.*?</title>", f"<title>{e(TITULO)}</title>", t)
-    t = re.sub(r'(<meta name="description" content=")[^"]*', lambda x: x.group(1) + e(DESCRICAO.format(n=n)), t)
+    t = re.sub(r'(<meta name="description" content=")[^"]*', lambda x: x.group(1) + e(DESCRICAO.format(n=n, a=len(av))), t)
     idx.write_text(t, encoding="utf-8")
     for m in ms:
         p = RAIZ / "mundos" / m["slug"] / "index.html"
