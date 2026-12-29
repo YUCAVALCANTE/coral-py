@@ -272,7 +272,12 @@ const faltou=()=>dn(today())-dn(S.last)-1;
 const liveStreak=()=>S.last&&faltou()<=(S.prot||0)?S.streak:0;
 const feitasHoje=()=>S.hoje&&S.hoje.d===today()?S.hoje.n:0;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(sb&&U){clearTimeout(nuvemT);nuvemT=setTimeout(enviar,600)}};
-async function enviar(){if(!sb||!U)return;const {error}=await sb.from('progresso').upsert({user_id:U.id,dados:S,atualizado:new Date().toISOString()});if(error)toast(t('offline'))}
+// lido: o progresso da conta já foi lido e juntado nesta sessão. Sem isso, nada é gravado por cima dele.
+let lido=false;
+// Lê a linha da pessoa e junta com o que está no aparelho. Se falhar, a próxima gravação tenta de novo.
+async function ler(){const quem=U.id;const {data,error}=await sb.from('progresso').select('dados').eq('user_id',quem).maybeSingle();
+  if(error||!U||U.id!==quem)return false;lido=true;S=juntar(S,data&&data.dados);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}return true}
+async function enviar(){if(!sb||!U)return;if(!lido&&!await ler()){if(U)toast(t('offline'));return}const {error}=await sb.from('progresso').upsert({user_id:U.id,dados:S,atualizado:new Date().toISOString()});if(error)toast(t('offline'))}
 const dnum=x=>{if(!x)return 0;const [y,m,d]=x.split('-').map(Number);return y*10000+m*100+d};
 // Junta o progresso do navegador com o da conta: nada que foi feito em um dos dois se perde.
 function juntar(a,b){if(!b||typeof b!=='object')return a;const done=Object.assign({},b.done||{},a.done||{});const na=dnum(a.last),nb=dnum(b.last);const w=na>nb?a:nb>na?b:((a.streak||0)>=(b.streak||0)?a:b);
@@ -289,9 +294,9 @@ async function conectar(){
 }
 async function entrou(ses){
   if(!ses){U=null;auth='fora';render();return}
-  U=ses.user;auth='dentro';
-  const {data,error}=await sb.from('progresso').select('dados').eq('user_id',U.id).maybeSingle();
-  if(error)toast(t('offline'));S=juntar(S,data&&data.dados);save();render();
+  U=ses.user;auth='dentro';lido=false;
+  if(await ler())save();else if(U)toast(t('offline'));
+  render();
 }
 // A Microsoft só devolve o e-mail se ele for pedido no escopo (igual ao Silk.web, que usa a mesma conta)
 function entrar(p){if(!sb)return;sb.auth.signInWithOAuth({provider:p,options:Object.assign({redirectTo:location.origin+location.pathname},p==='azure'?{scopes:'email'}:{})})}
