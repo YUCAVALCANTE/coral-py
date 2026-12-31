@@ -18,6 +18,7 @@ async function pessoa({ largura = 1280, feitas = [], conta = null, fora = false,
     nuvem.pedidos++;
     return r.fulfill({ status: nuvem.fora ? 500 : 200, headers: { 'access-control-allow-origin': '*' }, json: { external: { google: true, github: true, azure: true } } });
   });
+  if (semBiblioteca) await ctx.route('**/js/vendor/supabase.js', r => r.abort());
   await ctx.addInitScript(({ CHAVE, feitas, conta, semBiblioteca, sessao }) => {
     window.PORTA_FECHADA = true;
     if (location.protocol === 'about:') return;

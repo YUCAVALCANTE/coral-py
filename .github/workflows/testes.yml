@@ -65,6 +65,8 @@ jobs:
         run: node testes/nuvem.mjs http://localhost:8000/
       - name: Primeira lição livre e login para continuar
         run: node testes/porta.mjs http://localhost:8000/
+      - name: Biblioteca de login servida pelo próprio site
+        run: node testes/biblioteca.mjs http://localhost:8000/
 
   acessibilidade:
     # Abre o jogo no navegador e roda a auditoria de acessibilidade (axe-core WCAG 2.2 AA, reflow em 320 px,
