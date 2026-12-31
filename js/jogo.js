@@ -310,7 +310,7 @@ function juntar(a,b){if(!b||typeof b!=='object')return a;const done=Object.assig
   const rev=Object.assign({},b.rev||{});Object.entries(a.rev||{}).forEach(([k,v])=>{if(!rev[k]||v.t>=rev[k].t)rev[k]=v});
   const ha=a.hoje||{},hb=b.hoje||{},hoje=dnum(ha.d)>dnum(hb.d)?ha:dnum(hb.d)>dnum(ha.d)?hb:((ha.n||0)>=(hb.n||0)?ha:hb);
   return {lang:a.lang,done,xp:Math.max(a.xp||0,b.xp||0),streak:w.streak||0,last:w.last||'',rev,desafios:Object.assign({},b.desafios||{},a.desafios||{}),nivelFeito:!!(a.nivelFeito||b.nivelFeito),meta:a.meta||b.meta||1,hoje:{d:hoje.d||'',n:hoje.n||0},prot:w.prot||0,avancado:RIO.juntar(a.avancado,b.avancado)}}
-const carregarLib=()=>new Promise((ok,no)=>{if(window.supabase)return ok();const el=document.createElement('script');el.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js';el.integrity='sha384-7i/4BYWz4Mn+lJfg2HWfEPfZQ7tmFKF3CTSKlXBpxWjNlLjcg+T6smpHG4gLmU1u';el.crossOrigin='anonymous';el.onload=ok;el.onerror=no;document.head.appendChild(el)});
+const carregarLib=()=>new Promise((ok,no)=>{if(window.supabase)return ok();const el=document.createElement('script');el.src='js/vendor/supabase.js';el.onload=ok;el.onerror=no;document.head.appendChild(el)});
 async function conectar(){
   try{await carregarLib();sb=window.supabase.createClient(NUVEM.url,NUVEM.chave);
     try{const r=await fetch(NUVEM.url+'/auth/v1/settings',{headers:{apikey:NUVEM.chave}});const j=await r.json();ATIVOS=NUVEM.provedores.filter(p=>j.external&&j.external[p])}catch(e){ATIVOS=null}
