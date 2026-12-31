@@ -57,8 +57,8 @@ const snakeRows=mood=>{const b=snakeBody(0),h=snakeHead(mood);return b.map((r,y)
 const CEN=window.CoralCenarios;CEN.preparar();
 const snake=(mood,cls)=>`<span class="sn${cls?' '+cls:''}" aria-hidden="true">${snakeFrames().join('')}${PX(snakeHead(mood),SNK,'snake sh')}${PX(snakeHead(mood,'blink'),SNK,'snake sh f-blink')}${mood==='sad'?'':PX(snakeHead(mood,'tongue'),SNK,'snake sh f-tongue')}</span>`;
 // Progressão: XP para chegar a cada nível e o título de cada um
-const LV=[0,25,60,110,180,270,380,520,700];
-const LVN={pt:['Ovo','Filhote','Aprendiz','Caça-bugs','Encanta-loops','Doma-dados','Fera dos gráficos','Lenda Python','Mestre Coral'],en:['Egg','Hatchling','Apprentice','Bug hunter','Loop charmer','Data tamer','Chart beast','Python legend','Coral master']};
+const LV=[0,25,60,110,180,270,380,520,700,860,1300,1700];
+const LVN={pt:['Ovo','Filhote','Aprendiz','Caça-bugs','Encanta-loops','Doma-dados','Fera dos gráficos','Lenda Python','Mestre Coral','Voz da selva','Oráculo dos dados','Realeza Coral'],en:['Egg','Hatchling','Apprentice','Bug hunter','Loop charmer','Data tamer','Chart beast','Python legend','Coral master','Voice of the jungle','Data oracle','Coral royalty']};
 const nivel=xp=>{let i=0;while(i+1<LV.length&&xp>=LV[i+1])i++;return i};
 const scene=()=>'<div class="scene" aria-hidden="true"></div>';
 let ATIVOS=null;
@@ -449,12 +449,12 @@ function check(){const q=R.q[0].q;let ok;if(q.k==='py')ok=R.pyOk;else if(q.k==='
 function next(){const it=R.q[0];
   if(it.intro||R.ok||R.modo==='nivel'){R.q.shift();R.n++}else if(R.hearts<=0){R.recarga=true;sfx('over');render();return}else R.q.push(R.q.shift());
   if(!R.q.length){finish();return}prep();render();window.scrollTo(0,0)}
-function finish(){const lv0=nivel(S.xp),nq=R.l.qs.length;let gain,pulou=null;
+function finish(){const lv0=nivel(S.xp),nq=R.l.qs.length;let gain,pulou=null,jornada=false;
   if(R.modo==='nivel'){let k=0;while(k<NIVEL_MUNDOS&&(R.res[k]||[]).length&&R.res[k].every(Boolean))k++;UNITS.slice(0,k).forEach(u=>u.ls.forEach(l=>{S.done[l.id]=true}));S.nivelFeito=true;pulou=k;gain=0;ev('nivel',{detalhe:String(k)})}
   else if(R.modo==='treino'){gain=R.wrong?3:5;ev('treino',{acertou:!R.wrong})}
-  else{const first=!S.done[R.l.id];gain=first?10+(R.wrong?0:5):5;S.done[R.l.id]=true;ev('licao_fim',{licao:R.l.id,acertou:!R.wrong})}
+  else{const first=!S.done[R.l.id];gain=first?10+(R.wrong?0:5):5;S.done[R.l.id]=true;ev('licao_fim',{licao:R.l.id,acertou:!R.wrong});jornada=first&&ALL.every(l=>S.done[l.id])}
   S.xp+=gain;marcarDia();save();
-  const lv1=nivel(S.xp);R.end={gain,pulou,acc:Math.round(100*(R.modo==='nivel'?nq-R.wrong:nq)/(R.modo==='nivel'?nq:nq+R.wrong)),up:lv1>lv0?lv1:null,conv:hojeConvida()};render();const b=app.querySelector('.btns .btn');if(b)b.focus({preventScroll:true});confetti();sfx(R.end.up!==null?'up':'win')}
+  const lv1=nivel(S.xp);R.end={gain,pulou,acc:Math.round(100*(R.modo==='nivel'?nq-R.wrong:nq)/(R.modo==='nivel'?nq:nq+R.wrong)),up:lv1>lv0?lv1:null,jornada,conv:hojeConvida()};render();const b=app.querySelector('.btns .btn');if(b)b.focus({preventScroll:true});confetti();sfx(R.end.up!==null?'up':'win')}
 function recarregar(){R.recarga=false;R.hearts=3;R.q.push(R.q.shift());prep();render();window.scrollTo(0,0)}
 function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('div');c.className='conf';const cols=['#4aa3ff','#ffd43b','#ff4d6d','#5ee06a','#b06cff'];
   c.innerHTML=Array.from({length:36},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${Math.random()*.6}s;animation-duration:${1.6+Math.random()}s"></i>`).join('');document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}
@@ -471,8 +471,12 @@ const cenario=(ui,bicho='')=>`<div class="cenario" style="${CEN.estilo(ui)}" ari
 function ajustarBarra(){const b=document.querySelector('.lesson>.bar'),c=document.querySelector('.lesson>.cenario');if(!b||!c)return;
   const h=b.offsetHeight;if(R&&R.phase!=='fb')R.barra=h;const base=(R&&R.barra)||h,fixo=getComputedStyle(c).position==='fixed';c.style.setProperty('--barra',base+'px');b.parentElement.style.paddingBottom=(fixo?h+24:Math.max(base,h-c.offsetHeight))+'px'}
 addEventListener('resize',ajustarBarra);
+// Fim da jornada: a cobra, o que a pessoa fez e o caminho até o certificado. Aparece uma vez, na última lição que faltava.
+function fimDaJornada(){const d=UNITS.filter(u=>u.desafio),feitos=d.filter(u=>S.desafios[u.desafio.id]).length,lv=nivel(S.xp),tile=(v,r)=>`<div class="tile"><b>${v}</b><span>${r}</span></div>`;
+  return `<div class="lesson" role="main"><h1 class="vh">${esc(JOGO.nome)}</h1><div class="wrap center jornada"><p class="kicker">${I.trofeu}${tr(L('Fim da jornada','End of the journey'))}</p>${snake('','hop')}<h2>${tr(L('Você aprendeu Python!','You learned Python!'))}</h2><p>${tr(L(`Do primeiro print à árvore de decisão: ${UNITS.length} mundos e ${ALL.length} lições, uma de cada vez.`,`From the first print to the decision tree: ${UNITS.length} worlds and ${ALL.length} lessons, one at a time.`))}</p><div class="lvup"><b>LV ${lv+1} · ${esc(LVN[S.lang][lv])}</b></div><div class="tiles">${tile(`${ALL.length}/${ALL.length}`,tr(L('lições','lessons')))}${tile(`${feitos}/${d.length}`,tr(L('desafios','challenges')))}${tile(I.star+S.xp,'XP')}</div><div class="btns"><button class="btn" data-act="cert">${tr(L('Fazer o meu certificado','Get my certificate'))}</button><button class="btn alt" data-act="home">${t('aoMapa')}</button></div><p class="small">${feitos<d.length?tr(L(`No mapa ainda ${d.length-feitos===1?'falta 1 desafio':`faltam ${d.length-feitos} desafios`}, e a Trilha do rio leva o Python para casos maiores.`,`The map still has ${d.length-feitos===1?'1 challenge':`${d.length-feitos} challenges`} to go, and the River trail takes Python to bigger cases.`)):tr(L('Quer ir além? A Trilha do rio, no mapa, leva o Python para casos maiores.','Want to go further? The River trail, on the map, takes Python to bigger cases.'))}</p></div>${cenario(R.l.ui)}</div>`}
 function renderLesson(){
   const head=`<h1 class="vh">${esc(JOGO.nome)}${R.l&&R.l.t?' · '+esc(tr(R.l.t)):''}</h1><div class="wrap lhead"><button class="xbtn" data-act="quit" aria-label="${t('quit')}">${I.x}</button><div class="track"><i style="width:${R.n/R.total*100}%"></i></div>${R.modo==='nivel'?'':`<div class="hearts" role="img" aria-label="${R.hearts}/3">${[0,1,2].map(i=>i<R.hearts?I.heart:I.heart0).join('')}</div>`}</div>`;
+  if(R.end&&R.end.jornada){app.innerHTML=fimDaJornada();return}
   if(R.end){app.innerHTML=`<div class="lesson" role="main"><h1 class="vh">${esc(JOGO.nome)}</h1><div class="wrap center">${snake('','hop')}<h2>${R.modo==='treino'?t('treinoFim'):R.modo==='nivel'?(R.end.pulou?t('nivelFim').replace('{n}',R.end.pulou):t('nivelZero')):t('done')}</h2>${R.end.up!==null?`<div class="lvup"><span class="blink">LEVEL UP!</span><b>LV ${R.end.up+1} · ${esc(LVN[S.lang][R.end.up])}</b></div>`:''}<p>${R.modo==='treino'?t('treinoTx'):R.modo==='nivel'?'':t('doneTx')}</p><div class="tiles"><div class="tile"><b>${I.star}+${R.end.gain}</b><span>${t('xp')}</span></div><div class="tile"><b>${R.end.acc}%</b><span>${t('acc')}</span></div><div class="tile"><b>${I.flame}${liveStreak()}</b><span>${t('streak')}</span></div></div>${botoesFim()}${R.end.conv?caixaConvite(false):''}</div>${cenario(R.modo==='licao'?R.l.ui:R.mundo||0)}</div>`;return}
   if(R.recarga){const q=R.q[0].q,x=cardAjuda(QL[q.id]||R.l,q);app.innerHTML=`<div class="lesson" role="main">${head}<div class="wrap center">${snake('sad','shake')}<h2>${t('fail')}</h2><p>${t('recargaTx')}</p><div class="say">${esc(tr(x.tx))}</div>${codeBlock(x.code)}<div class="btns"><button class="btn" data-act="recarregar" autofocus>${t('recargaBtn')}</button><button class="btn alt" data-act="home">${t('back')}</button></div></div>${cenario(mundoAtual())}</div>`;return}
   if(R.fail){app.innerHTML=`<div class="lesson" role="main">${head}<div class="wrap center"><div class="go">GAME<br>OVER</div>${snake('sad','shake')}<h2>${t('fail')}</h2><p>${t('failTx')}</p><p class="blink">${t('cont2')}</p><div class="btns"><button class="btn" data-act="retry">${t('retry')}</button><button class="btn alt" data-act="home">${t('back')}</button></div></div>${cenario(mundoAtual())}</div>`;return}
@@ -488,6 +492,8 @@ function renderLesson(){
     else main=`<button class="btn" data-act="main" id="go" ${canCheck()?'':'disabled'}>${t('check')}</button>`}
   app.innerHTML=`<div class="lesson" role="main">${head}<div class="wrap lbody">${body}</div>${cenario(R.mundo,it.intro||R.phase==='fb'?'':snake())}<div class="bar${bar}"><div class="wrap">${main}</div></div>${R.help&&R.q[0].q?ajuda():''}</div>`;
   ajustarBarra();
+  // a cobra dá um oi para quem fica parado na lição
+  gestoDeEspera(app.querySelector('.cenario .sn')||app.querySelector('.intro .sn'),tr(L('Oi!','Hi!')));
   const f=document.getElementById('ans');if(f&&!f.disabled)f.focus();const hb=document.querySelector('.pop .btn,.mbox .btn');if(hb)hb.focus();
 }
 function renderBoasVindas(){
@@ -609,7 +615,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='treinar')startTreino();
   else if(a==='baixar')baixarDados();
   else if(a==='fonte'){lsSet(KF,lsGet(KF)==='1'?'0':'1');aplicarFonte();render();const f=document.querySelector('[data-act=fonte]');if(f)f.focus()}
-  else if(a==='cert'){certAberto=true;certEst={st:'',msg:'',cert:null};render()}
+  else if(a==='cert'){R=null;certAberto=true;certEst={st:'',msg:'',cert:null};render()}
   else if(a==='meta'){S.meta=(S.meta||1)%3+1;save();render();toast(t('metaNova').replace('{n}',S.meta))}
   else if(a==='lembrete'){lembreteAberto=true;render()}
   else if(a==='lembrete-fechar'){lembreteAberto=false;render()}
