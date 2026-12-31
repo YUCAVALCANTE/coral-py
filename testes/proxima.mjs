@@ -66,7 +66,11 @@ const proxima = p => p.locator('.btns [data-act=open]'), naLicao = p => p.evalua
 }
 {
   const u = LICOES.length - 1, p = await pagina(ate(u)); await termina(p, u);
-  confere(await proxima(p).count() === 0 && /continuar/i.test(await p.locator('.btns').first().innerText()), 'última do curso: só "Continuar"');
+  const fim = await p.locator('.jornada').innerText();
+  confere(await proxima(p).count() === 0 && /aprendeu python/i.test(fim) && fim.includes(`${LICOES.length}/${LICOES.length}`), 'última do curso: a tela de fim da jornada, com os totais', fim);
+  await p.click('.jornada [data-act=cert]'); confere(await p.locator('#ceT').count() === 1, 'e o botão leva ao certificado');
+  await p.keyboard.press('Escape'); await termina(p, u);
+  confere(await p.locator('.jornada').count() === 0 && /continuar/i.test(await p.locator('.btns').first().innerText()), 'ao refazer a última, a tela comum, só com "Continuar"');
   await p.click('.btns [data-act=home]'); confere(await p.locator('[data-act=cert]').count() === 1, 'e o certificado está no mapa');
   await p.context().close();
 }

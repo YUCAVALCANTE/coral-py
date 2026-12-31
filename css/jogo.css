@@ -422,3 +422,11 @@ html[lang=en] .rio-m .code.saida:not(.cru)::before{content:"output >"}
 @media(prefers-reduced-motion:reduce){.rio-cena .queda::before{animation:none}.tabua{transition:none}}
 @media(max-width:380px){.pedra{width:31px}.lhead{gap:6px}.tabua{padding:5px 8px 7px}}
 @media(min-width:1240px){.lesson.rio-m:has(>.bar)>.cenario .sn{left:max(8px,calc(50% - 680px))}}
+/* o gesto de quem espera (js/espera.js) */
+.oi{position:absolute;z-index:3;left:58%;top:-22px;padding:4px 10px;background:var(--ink);color:var(--edge);font-weight:700;font-size:16px;line-height:1.3;clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px));pointer-events:none;animation:oi 2.6s steps(6) both}
+@keyframes oi{0%,100%{opacity:0;transform:translateY(8px)}14%,84%{opacity:1;transform:none}}
+.sn.acena{animation:hop .6s steps(4) 2}
+/* fim da jornada */
+.jornada .sn{width:240px;margin:0 auto}
+.jornada .kicker{justify-content:center}
+.intro .sn .oi{top:auto;bottom:-28px;left:22%}
