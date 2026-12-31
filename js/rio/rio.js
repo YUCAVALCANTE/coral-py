@@ -281,6 +281,7 @@ document.addEventListener('keydown', ev => {
   const e = M.etapas[passo - 1]; if (e && e.tipo === 'escolha' && V && !V.ok && /^[1-4]$/.test(ev.key)) { const b = app.querySelectorAll('.opt')[+ev.key - 1]; if (b && !b.disabled) b.click(); }
 });
 function abrir(alvo) {
+  if (J.porta({ rio: alvo || '' })) return;
   if (!IND) { J.toast(L('A trilha do rio não carregou. Confira a conexão e recarregue a página.', 'The river trail did not load. Check your connection and reload the page.')); return; }
   tela = 'trilha'; M = null; V = null; J.render(); scrollTo(0, 0);
   const b = alvo && app.querySelector(`[data-m="${alvo}"]`); if (b) { b.scrollIntoView({ block: 'center' }); b.focus({ preventScroll: true }); } else { const h = document.getElementById('rioT'); if (h) h.focus({ preventScroll: true }); }

@@ -15,7 +15,7 @@ Jogo grátis e open source para aprender Python do zero, em português e inglês
 - **Treinar**: revisão espaçada das perguntas que você já viu, no momento certo para não esquecer.
 - **Teste de nivelamento** para quem já sabe um pouco e quer pular o começo.
 - **Para não desistir**: meta do dia, proteção da sequência (ganha a cada 7 dias seguidos), lembrete diário na sua agenda, corações que não obrigam a recomeçar a lição, dicas em degraus antes da solução e erros do Python explicados em português.
-- Jogue sem conta, ou entre com Google, Microsoft ou GitHub para guardar o progresso na nuvem.
+- A primeira lição é livre, sem conta. Para continuar, entre com Google, Microsoft ou GitHub: é grátis, e o progresso fica salvo na nuvem.
 - Funciona offline depois da primeira visita, tem fonte legível opcional e certificado de conclusão. Com a conta, o certificado sai com código de validação e QR code, que qualquer pessoa confere em [yucavalcante.com/code-fauna/validar/](https://yucavalcante.com/code-fauna/validar/).
 
 ## Como está organizado
@@ -55,7 +55,7 @@ Qualquer servidor estático serve:
 python -m http.server 8000
 ```
 
-e abra http://localhost:8000/. O login só funciona no endereço publicado; jogar sem conta funciona em qualquer lugar.
+e abra http://localhost:8000/. O login só funciona no endereço publicado; no `localhost`, todas as lições ficam abertas sem conta.
 
 ## Testes
 
