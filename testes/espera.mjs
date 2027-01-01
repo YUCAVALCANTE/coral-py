@@ -77,8 +77,10 @@ await Promise.all([
   for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
     const q = await abre({ viewport }, true), anda = q.locator('.marco-anda');
     ok(await q.evaluate(s => document.querySelector(s).getAnimations().length, '.marco-anda') === 1 && await q.evaluate(() => localStorage.getItem('coral-py-caminho') === '3'), 'o bicho espera o lugar aparecer na tela');
+    // anota o começo do caminho: numa máquina lenta, ele pode terminar antes de o teste olhar
+    await q.evaluate(() => { window.ANDOU = false; new MutationObserver(l => l.forEach(m => { if (m.target.classList.contains('andando')) window.ANDOU = true; })).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] }); });
     await q.evaluate(s => document.querySelector(s).parentElement.scrollIntoView({ block: 'center', behavior: 'instant' }), '.marco-anda'); await q.waitForTimeout(400);
-    ok(await anda.evaluate(x => x.classList.contains('andando')), 'e então anda até lá'); await q.waitForTimeout(4700);
+    ok(await q.evaluate(() => window.ANDOU), 'e então anda até lá'); await q.waitForTimeout(4700);
     ok(await anda.evaluate(x => !x.classList.contains('andando') && !x.getAnimations().length), 'chega e para');
     ok(await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `sem rolagem lateral em ${viewport.width}`);
     await q.reload(); await anda.waitFor(); ok(await anda.evaluate(x => !x.getAnimations().length), 'não repete o caminho'); ok(!q.erros.length, `sem erro na página ${q.erros}`);
