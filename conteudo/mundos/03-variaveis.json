@@ -128,10 +128,10 @@
    "cartoes": [
     {
      "texto": {
-      "pt": "Strings têm superpoderes: len() conta os caracteres, .upper() deixa tudo maiúsculo e a f-string coloca variáveis dentro do texto com {chaves}.",
-      "en": "Strings have superpowers: len() counts characters, .upper() makes everything uppercase, and an f-string puts variables inside text with {braces}."
+      "pt": "Strings têm superpoderes: len() conta os caracteres, .upper() deixa tudo maiúsculo e a f-string coloca variáveis dentro do texto com {chaves}. Sem o f antes das aspas, as chaves aparecem como estão.",
+      "en": "Strings have superpowers: len() counts characters, .upper() makes everything uppercase, and an f-string puts variables inside text with {braces}. Without the f before the quotes, the braces show up as they are."
      },
-     "codigo": "nome = \"Ana\"\nprint(f\"Oi, {nome}!\")  # Oi, Ana!"
+     "codigo": "nome = \"Ana\"\nprint(f\"Oi, {nome}!\")  # Oi, Ana!\nprint(\"Oi, {nome}!\")   # Oi, {nome}!"
     }
    ],
    "exercicios": [
