@@ -48,6 +48,45 @@ await Promise.all([
     console.log(curso, rio, parte);
   })(),
 ]);
+// os sons do jogo e a voz do bicho têm controles separados, e o bicho anda no mapa até o lugar da vez
+{
+  const abre = async (opcoes = {}, de) => {
+    const p = await (await b.newContext({ locale: 'pt-BR', viewport: { width: 1280, height: 800 }, ...opcoes })).newPage();
+    p.erros = []; p.on('pageerror', e => p.erros.push(e.message));
+    await p.addInitScript(() => { window.TOQUES = 0; for (const c of [OscillatorNode, AudioBufferSourceNode]) { const o = c.prototype.start; c.prototype.start = function (...x) { window.TOQUES++; return o.apply(this, x); }; } });
+    await p.goto(BASE + 'creditos.html');
+    await p.evaluate(async ([de]) => {
+      const J = u => fetch(u).then(r => r.json());
+      const ids = (await Promise.all((await J('conteudo/indice.json')).mundos.slice(0, 2).map(m => J('conteudo/mundos/' + m)))).flatMap(m => m.licoes.map(l => l.id)); localStorage.setItem('trilha-python-v1', JSON.stringify({ lang: 'pt', done: Object.fromEntries(ids.slice(0, 5).map(x => [x, true])), xp: 50 })); localStorage.setItem('trilha-python-visitante', '1');
+      if (de) localStorage.setItem('coral-py-caminho', '3');
+    }, [de]);
+    await p.goto(BASE); await p.locator('.hero .sn').first().waitFor(); await p.waitForTimeout(700); return p; // espera a conta responder: a tela é redesenhada
+  };
+  const p = await abre(); const toques = () => p.evaluate(() => window.TOQUES);
+  ok(await toques() === 0, 'nada toca antes do primeiro toque');
+  const fala = async () => { await p.waitForTimeout(950); await p.evaluate(() => { window.TOQUES = 0; }); await p.locator('.hero .sn').first().click({ force: true }); return toques(); };
+  const toca = async () => { await p.evaluate(() => { window.TOQUES = 0; }); await p.locator('[data-act=lang][data-v=pt]').first().click(); return toques(); };
+  const ajusta = async (qual, v) => { const x = p.locator(`[data-act=${qual}]`); if ((await x.getAttribute('aria-pressed') === 'true') !== v) await x.click(); };
+  ok(await fala() > 0 && await toca() > 0, 'clicar no bicho faz ele falar, e os botões têm som');
+  await ajusta('sons', false); ok(await fala() > 0 && await toca() === 0, 'só o som do bicho ligado');
+  await ajusta('som-bicho', false); ok(await fala() === 0, 'os dois desligados: silêncio');
+  await p.reload(); await p.locator('.hero .sn').first().waitFor(); ok(await fala() === 0 && await toca() === 0, 'a escolha fica guardada');
+  const topo = p.locator('[data-act=som]'); await topo.click(); ok(await fala() > 0 && await toca() > 0, 'o botão do topo liga os dois');
+  await topo.click(); ok(await fala() === 0 && await toca() === 0, 'o botão do topo cala os dois');
+  ok(!p.erros.length, `sem erro na página ${p.erros}`);
+  for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+    const q = await abre({ viewport }, true), anda = q.locator('.marco-anda');
+    ok(await q.evaluate(s => document.querySelector(s).getAnimations().length, '.marco-anda') === 1 && await q.evaluate(() => localStorage.getItem('coral-py-caminho') === '3'), 'o bicho espera o lugar aparecer na tela');
+    // anota o começo do caminho: numa máquina lenta, ele pode terminar antes de o teste olhar
+    await q.evaluate(() => { window.ANDOU = false; new MutationObserver(l => l.forEach(m => { if (m.target.classList.contains('andando')) window.ANDOU = true; })).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] }); });
+    await q.evaluate(s => document.querySelector(s).parentElement.scrollIntoView({ block: 'center', behavior: 'instant' }), '.marco-anda'); await q.waitForTimeout(400);
+    ok(await q.evaluate(() => window.ANDOU), 'e então anda até lá'); await q.waitForTimeout(4700);
+    ok(await anda.evaluate(x => !x.classList.contains('andando') && !x.getAnimations().length), 'chega e para');
+    ok(await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `sem rolagem lateral em ${viewport.width}`);
+    await q.reload(); await anda.waitFor(); ok(await anda.evaluate(x => !x.getAnimations().length), 'não repete o caminho'); ok(!q.erros.length, `sem erro na página ${q.erros}`);
+  }
+  const r = await abre({ reducedMotion: 'reduce' }, true); ok(await r.locator('.marco-anda').evaluate(x => !x.getAnimations().length), 'com movimento reduzido, já aparece no lugar certo');
+}
 await b.close();
 console.log(`${oks} conferências ok, ${falhas} falharam`);
 process.exit(falhas ? 1 : 0);
