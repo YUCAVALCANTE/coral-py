@@ -251,8 +251,8 @@ async function emitirCert(){const nome=lerNomeCert();if(!nome)return;const C=CF_
   certEst={st:'emitindo',msg:'',cert:null};render();
   // O banco lê o progresso salvo na conta: manda o que falta antes de pedir o certificado.
   clearTimeout(nuvemT);await enviar();
-  try{const c=await C.emitir(sb,'py',nome);certEst={st:'ok',msg:'',cert:c};render();await desenharCert(c.nome,c)}
-  catch(err){const m=err&&err.motivo;certEst={st:'',cert:null,msg:m==='curso_incompleto'&&err.minimo?t('certFalta').replace('{m}',err.minimo).replace('{n}',err.minimo-(err.feitos||0)):m==='nome_invalido'?t('certNomeCurto'):t('certErro')};render()}}
+  try{const c=await C.emitir(sb,'py',nome,{mascote:m=>m==='triste'?snake('sad'):snake('',m==='festa'?'hop':'')});certEst={st:'ok',msg:'',cert:c};render();await desenharCert(c.nome,c)}
+  catch(err){const m=err&&err.motivo;certEst={st:'',cert:null,msg:m==='curso_incompleto'&&err.minimo?t('certFalta').replace('{m}',err.minimo).replace('{n}',err.minimo-(err.feitos||0)):m==='nome_invalido'?t('certNomeCurto'):err&&err.texto||t('certErro')};render()}}
 function baixarCert(){const nome=lerNomeCert();if(nome)desenharCert(nome,null)}
 async function desenharCert(nome,cert){
   const W=1600,H=1130,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
