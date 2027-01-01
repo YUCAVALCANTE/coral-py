@@ -5,9 +5,35 @@
   const SINAIS = ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart'], DURA = 2600, VEZES = 3;
   const parado = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('calmo');
   const aVista = el => { const r = el.getBoundingClientRect(); return r.height > 0 && r.bottom > 0 && r.top < innerHeight - 60; };
+  // O bicho atento: inclina o corpo para a opção que a pessoa marca e fica ocupado enquanto o código roda. Uma vez só e sem som.
+  // A tela é redesenhada a cada clique: o lugar da opção é lido antes, e o bicho é procurado depois do redesenho.
+  let quemEspera = null, olhou = 0;
+  const gesto = (id, b, quadros, tempo) => {
+    if (!b || !b.isConnected || !b.animate || !aVista(b) || parado() || document.hidden) return null;
+    const a = b.animate(quadros, { composite: 'add', ...tempo }); // soma com o que o bicho já estiver fazendo
+    a.id = id; return a;
+  };
+  const olhar = o => requestAnimationFrame(() => {
+    const b = quemEspera; if (!b || performance.now() - olhou < 250) return;
+    olhou = performance.now();
+    const r = b.getBoundingClientRect(), lado = o.left + o.width / 2 < r.left + r.width / 2 ? -1 : 1;
+    const rotate = `${lado * (4 + Math.min(4, Math.max(0, (o.top - r.top) / 120)))}deg`; // quanto mais embaixo está a opção, mais ele se inclina
+    gesto('olha', b, [{ rotate: '0deg' }, { rotate, offset: 0.22 }, { rotate, offset: 0.68 }, { rotate: '0deg' }], { duration: 1100, easing: 'ease-in-out' });
+  });
+  const marcou = (e, sel) => { const o = e.target.closest && e.target.closest(sel); if (o && !o.disabled && !e.target.closest('dialog, [role=dialog]')) olhar(o.getBoundingClientRect()); };
+  document.addEventListener('click', e => marcou(e, 'button.opt, button.opcao, [role=radio]'), true);
+  document.addEventListener('change', e => { if (e.target.matches && e.target.matches('input[type=radio], input[type=checkbox]')) marcou(e, 'label, input'); }, true);
+  // Enquanto a promessa não responde, o bicho trabalha junto (no máximo 4,5 segundos).
+  window.trabalhando = (promessa, onde) => {
+    let a = null, fim = false;
+    requestAnimationFrame(() => { if (!fim) a = gesto('trabalha', document.querySelector(onde), [{ rotate: '-2.5deg' }, { rotate: '2.5deg' }], { duration: 320, direction: 'alternate', easing: 'ease-in-out', iterations: 14 }); });
+    Promise.resolve(promessa).catch(() => {}).then(() => { fim = true; if (a) a.cancel(); });
+    return promessa;
+  };
   let soltarAnterior = null;
   window.gestoDeEspera = (el, texto, acenar = null) => {
     if (soltarAnterior) soltarAnterior(); // a tela é redesenhada inteira: só um bicho espera por vez
+    quemEspera = el;
     if (!el) return;
     let feitos = 0, tempo = null, ultimo = 0;
     const base = window.ESPERA_MS || 45000; // os testes encurtam a espera

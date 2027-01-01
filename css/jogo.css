@@ -436,3 +436,11 @@ html[lang=en] .rio-m .code.saida:not(.cru)::before{content:"output >"}
 .marco-anda.direita{right:auto;left:calc(50% + 44px)}
 .anda-corpo{display:block}
 .marco-anda.direita .sn{transform:scaleX(-1)}
+
+/* o troféu do desafio pula em quadros, como em jogo antigo de videogame; uma vez só */
+.trofeu-novo { display: inline-block; flex: none; }
+.fb h3 .trofeu-novo svg { display: block; width: 44px; height: 40px; }
+.trofeu-novo { animation: trofeu-pula .9s steps(4, end) .2s both; }
+@keyframes trofeu-pula { 0% { opacity: 0; transform: translateY(18px); } 12% { opacity: 1; transform: translateY(0); } 40% { transform: translateY(-20px); } 62% { transform: translateY(0); } 78% { transform: translateY(-8px); } 92%, 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .trofeu-novo { animation: none; } }
+html.calmo .trofeu-novo { animation: none; }
