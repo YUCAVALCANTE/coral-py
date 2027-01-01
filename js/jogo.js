@@ -246,7 +246,7 @@ const caixaCert=()=>{const logado=!!(sb&&U),e=certEst,c=e.cert;
    :`<p class="hint">${t('certEntrar')}</p>${podeEntrar()?`<div class="btns">${botoesLogin()}</div>`:''}<div class="btns"><button class="btn alt" data-act="cert-local">${t('certSemCodigo')}</button><button class="btn alt" data-act="cert-fechar">${t('certFechar')}</button></div><p class="small">${t('certSemCodigoTx')}</p>`);
   return `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="ceT"><div class="mbox"><div class="fbrow">${snake('','hop')}<h3 id="ceT">${t('certT')}</h3></div>${corpo}</div></div>`};
 const lerNomeCert=()=>{const f=document.getElementById('certNome'),nome=(f&&f.value||'').trim().replace(/\s+/g,' ').slice(0,80);if(nome.length<2){certEst.msg=t('certNomeCurto');render();const g=document.getElementById('certNome');if(g)g.focus();return null}lsSet('trilha-python-cert-nome',nome);return nome};
-async function emitirCert(){const nome=lerNomeCert();if(!nome)return;const C=CF_CERT();
+async function emitirCert(){if(certEst.st==='emitindo')return;const nome=lerNomeCert();if(!nome)return;const C=CF_CERT();
   if(!C||!sb||!U){certEst.msg=t('certErro');render();return}
   certEst={st:'emitindo',msg:'',cert:null};render();
   // O banco lê o progresso salvo na conta: manda o que falta antes de pedir o certificado.
