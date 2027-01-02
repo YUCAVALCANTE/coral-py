@@ -70,7 +70,8 @@ const testes = {
     const nuvem = {}, outro = await abrir(await aparelho(nuvem, com(UM))); await espera(() => feitas(nuvem.dados?.u1) === '1');
     const p = await abrir(await aparelho(nuvem)); await espera(async () => await local(p) === '1');
     ok(await p.getByText('Apagar progresso neste aparelho e na conta').count() === 1, 'com a conta, o botão diz que apaga também nela');
-    await acao(p, 'reset'); await acao(p, 'reset'); ok(await espera(() => feitas(nuvem.dados.u1) === ''), 'apagar: a conta fica vazia');
+    await acao(p, 'reset'); await acao(p, 'reset'); await p.waitForTimeout(700); ok(await local(p) === '1' && feitas(nuvem.dados.u1) === '1', 'apagar: duplo clique só pergunta, não apaga');
+    await acao(p, 'reset'); ok(await espera(() => feitas(nuvem.dados.u1) === ''), 'apagar: a conta fica vazia');
     await salvar(outro); ok(feitas(nuvem.dados.u1) === '' && await local(outro) === '', `apagar: outro aparelho aberto não traz de volta (${feitas(nuvem.dados.u1)})`);
   },
   async outraPessoa() {
