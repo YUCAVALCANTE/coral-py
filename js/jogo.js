@@ -318,7 +318,7 @@ function doAparelho(){const b=localStorage.getItem(KEY);if(!b||b===gravado)retur
 // Duas abas gravam no mesmo lugar: antes de gravar, o que a outra aba escreveu é lido e juntado.
 function juntarAparelho(){const d=doAparelho();if(!d)return false;if((d.limpo||0)>(S.limpo||0)){d.lang=S.lang;S=d;return true}if((d.limpo||0)<(S.limpo||0))return false;
   const zero=Math.max(S.zero||0,d.zero||0),dono=S.dono||d.dono;S=juntar(S,d);S.zero=zero;S.dono=dono;return true}
-function gravar(){try{juntarAparelho();const x=JSON.stringify(S);localStorage.setItem(KEY,x);gravado=x}catch(e){}}
+function gravar(){try{juntarAparelho();const x=JSON.stringify(S);localStorage.setItem(KEY,x);gravado=x}catch(e){dispatchEvent(new Event('sem-guardar'))}}
 const agendar=ms=>{clearTimeout(nuvemT);nuvemT=setTimeout(enviar,ms)};
 const save=()=>{carimbar(S,Date.now());gravar();if(sb&&U)agendar(600)};
 // Esvazia o aparelho. Com dono (quem está na conta), marca também a conta, e o vazio vale por cima do que está lá.
@@ -519,12 +519,14 @@ const PY_LENTO=20000; // depois disso, a tela avisa que o download está demoran
 function pyDesliga(){if(PW){PW.terminate();PW=null}pyPronto=false}
 // O Python caiu (ou a pessoa pediu para tentar de novo): quem espera recebe a falha, e o próximo pedido baixa do começo.
 function pyCai(){pyDesliga();Object.values(pwEsp).forEach(f=>f({fase:'falha'}))}
+// A pessoa saiu da tela com o código ainda rodando: ele para ali, para não prender o próximo.
+function pyLarga(){Object.values(pwEsp).forEach(f=>f({fase:'largou'}))}
 function pyWorker(){if(!PW){PW=new Worker('js/python-worker.js');PW.onmessage=e=>{const f=pwEsp[e.data.id];if(f)f(e.data)};PW.onerror=e=>{e.preventDefault();pyCai()}}return PW}
 // Devolve {ok,out} quando o código rodou, ou {semPython:true} quando o Python não chegou a abrir.
 function rodarPy(code,lento){return new Promise(fim=>{const id=++pwSeq,aviso=setTimeout(lento,PY_LENTO);
-  const acaba=(r,mata)=>{clearTimeout(tm);clearTimeout(aviso);delete pwEsp[id];if(mata)pyDesliga();fim(r)};
-  let tm=setTimeout(()=>acaba({semPython:true},true),180000);
-  pwEsp[id]=d=>{if(d.fase==='rodando'){pyPronto=true;clearTimeout(aviso);clearTimeout(tm);tm=setTimeout(()=>acaba({ok:false,out:t('tempo')},true),10000)}else if(d.fase==='falha')acaba({semPython:true},true);else acaba(d)};
+  const acaba=(r,mata)=>{clearTimeout(tm);clearTimeout(aviso);delete pwEsp[id];if(mata)pyDesliga();fim(r);if(mata===2)Object.values(pwEsp).forEach(f=>f({fase:'de-novo'}))};
+  let rodou=false,tm=setTimeout(()=>acaba({semPython:true},true),180000);
+  pwEsp[id]=d=>{if(d.fase==='rodando'){rodou=pyPronto=true;clearTimeout(aviso);clearTimeout(tm);tm=setTimeout(()=>acaba({ok:false,out:t('tempo')},2),10000)}else if(d.fase==='de-novo')pyWorker().postMessage({id,code});else if(d.fase==='largou'){if(rodou)acaba({ok:false,out:''},2)}else if(d.fase==='falha')acaba({semPython:true},true);else acaba(d)};
   pyWorker().postMessage({id,code})})}
 // O aviso vale para o desafio (DZ) e para o mini desafio da lição (R): py é '', 'lento' ou 'falha'.
 const pyAviso=o=>o.py?`<div class="pyaviso" role="${o.py==='falha'?'alert':'status'}"><p class="aviso">${t(o.py==='falha'?'pyFalha':'pyLento')}</p><button class="btn" data-act="py-denovo">${t('retry')}</button></div>`:'';
@@ -617,7 +619,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   if(a==='lang'){S.lang=b.dataset.v;save();render()}
   else if(a==='open'){const g=+b.dataset.g;if(trancada(g))toast(t('lock'));else startLesson(g)}
   else if(a==='reset'){if(!separado(e))return;if(resetArm){esvaziar(U&&U.id);resetArm=false}else{resetArm=true;setTimeout(()=>{if(resetArm){resetArm=false;if(!R)render()}},4000)}render()}
-  else if(a==='quit'||a==='home'){R=null;render();window.scrollTo(0,0)}
+  else if(a==='quit'||a==='home'){pyLarga();R=null;render();window.scrollTo(0,0)}
   else if(a==='retry')repetir();
   else if(a==='main')main();
   else if(a==='ajuda-sim'){R.help='open';render()}
@@ -641,7 +643,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='metricas'){lsSet(KM,lsGet(KM)==='0'?'1':'0');if(lsGet(KM)==='0')filaEv=[];render()}
   else if(a==='nivel'){lsSet(KV,'1');startNivel()}
   else if(a==='desafio'){const ui=+b.dataset.u;if(UNITS[ui].ls.every(l=>S.done[l.id]))abrirDesafio(ui);else toast(t('desafioLock'))}
-  else if(a==='fecha-desafio'){DZ=null;render();window.scrollTo(0,0)}
+  else if(a==='fecha-desafio'){pyLarga();DZ=null;render();window.scrollTo(0,0)}
   else if(a==='rodar')acaoRodar(false);
   else if(a==='py-rodar')rodarLicao(false);
   else if(a==='py-denovo')pyDeNovo();
@@ -666,7 +668,7 @@ document.addEventListener('keydown',e=>{if(convite&&!U&&e.key==='Escape'&&docume
   if(DZ){const ed=e.target.id==='cod';
     if(ed&&e.key==='Tab'&&!e.shiftKey&&!escEditor){e.preventDefault();e.target.setRangeText('    ',e.target.selectionStart,e.target.selectionEnd,'end');DZ.code=e.target.value;return}
     escEditor=ed&&e.key==='Escape';if(ed&&(e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();acaoRodar(false)}
-    else if(!ed&&e.key==='Escape'){DZ=null;render()}return}
+    else if(!ed&&e.key==='Escape'){pyLarga();DZ=null;render()}return}
   if(R&&e.target.id==='pyl'){
     if(e.key==='Tab'&&!e.shiftKey&&!escEditor){e.preventDefault();e.target.setRangeText('    ',e.target.selectionStart,e.target.selectionEnd,'end');R.code=e.target.value;return}
     escEditor=e.key==='Escape';if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();main()}return}

@@ -65,6 +65,8 @@ jobs:
         run: node testes/nuvem.mjs http://localhost:8000/
       - name: Duas abas, dois aparelhos e sair sem internet
         run: node testes/aparelhos.mjs http://localhost:8000/
+      - name: Cuidados de todas as telas (duplo clique, recados)
+        run: node testes/cuidados.mjs http://localhost:8000/
       - name: Níveis e o gesto de quem espera
         run: node testes/espera.mjs http://localhost:8000/
       - name: Primeira lição livre e login para continuar
