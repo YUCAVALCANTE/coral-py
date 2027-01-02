@@ -385,6 +385,9 @@ function baixarDados(){const prov=U&&U.app_metadata&&U.app_metadata.provider;
   const dados={jogo:'Coral.py',exportado:new Date().toISOString(),conta:U?{id:U.id,email:U.email||null,nome:nomeU()||null,provedor:prov||null,criada:U.created_at||null}:null,progresso:S};
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(dados,null,2)],{type:'application/json'}));a.download='coral-py-meus-dados.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 let apagando=false;
+// Ação sem volta pede dois cliques separados: duplo clique, toque duplo e tecla segurada contam como um clique só.
+let ultimoClique=-1e9;
+const separado=e=>{const colado=e.detail>1||e.timeStamp-ultimoClique<600;ultimoClique=e.timeStamp;return !colado};
 async function apagarConta(){if(!sb||!U)return;const {error}=await sb.rpc('apagar_minha_conta');if(error){apagando=false;render();toast(t('apagarErro'));return}
   try{[KEY,KV,KC].forEach(k=>localStorage.removeItem(k));Object.keys(localStorage).filter(k=>k.startsWith(KR)).forEach(k=>localStorage.removeItem(k))}catch(e){}
   clearTimeout(nuvemT);await sb.auth.signOut().catch(()=>{});U=null;auth='fora';apagando=false;esvaziar();render();toast(t('apagado'))}
@@ -613,7 +616,7 @@ async function rodarLicao(conferir){if(!R||R.running)return;const el=document.ge
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,i=+b.dataset.i;if((a==='open'&&+b.dataset.g>0&&!trancada(+b.dataset.g)||a==='treinar'||a==='nivel'||a==='desafio'&&UNITS[+b.dataset.u].ls.every(l=>S.done[l.id]))&&porta(Object.assign({},b.dataset)))return;if(a!=='main'||R&&(R.q[0].intro||R.phase==='fb'))sfx(a==='open'?'go':'tap');
   if(a==='lang'){S.lang=b.dataset.v;save();render()}
   else if(a==='open'){const g=+b.dataset.g;if(trancada(g))toast(t('lock'));else startLesson(g)}
-  else if(a==='reset'){if(resetArm){esvaziar(U&&U.id);resetArm=false}else{resetArm=true;setTimeout(()=>{if(resetArm){resetArm=false;if(!R)render()}},4000)}render()}
+  else if(a==='reset'){if(!separado(e))return;if(resetArm){esvaziar(U&&U.id);resetArm=false}else{resetArm=true;setTimeout(()=>{if(resetArm){resetArm=false;if(!R)render()}},4000)}render()}
   else if(a==='quit'||a==='home'){R=null;render();window.scrollTo(0,0)}
   else if(a==='retry')repetir();
   else if(a==='main')main();
@@ -632,9 +635,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='cert-fechar'){certAberto=false;render()}
   else if(a==='cert-baixar')emitirCert();
   else if(a==='cert-local')baixarCert();
-  else if(a==='apagar'){apagando=true;render()}
+  else if(a==='apagar'){separado(e);apagando=true;render()}
   else if(a==='apagar-nao'){apagando=false;render()}
-  else if(a==='apagar-sim'){b.disabled=true;apagarConta()}
+  else if(a==='apagar-sim'){if(!separado(e))return;b.disabled=true;apagarConta()}
   else if(a==='metricas'){lsSet(KM,lsGet(KM)==='0'?'1':'0');if(lsGet(KM)==='0')filaEv=[];render()}
   else if(a==='nivel'){lsSet(KV,'1');startNivel()}
   else if(a==='desafio'){const ui=+b.dataset.u;if(UNITS[ui].ls.every(l=>S.done[l.id]))abrirDesafio(ui);else toast(t('desafioLock'))}
